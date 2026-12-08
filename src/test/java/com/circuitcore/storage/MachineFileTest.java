@@ -29,7 +29,7 @@ class MachineFileTest {
         MachineFile file = new MachineFile();
         file.machines.add(new MachineFile.MachineEntry(
                 "5f0d8b0a-0000-0000-0000-000000000001",
-                "compressor", 10, 64, -3, 120.5, 0.4, inventory,
+                "compressor", 10, 64, -3, 120.5, 0.4, 800.0, inventory,
                 "5f0d8b0a-0000-0000-0000-000000000002"));
 
         MachineFile parsed = gson.fromJson(gson.toJson(file), MachineFile.class);
@@ -45,6 +45,7 @@ class MachineFileTest {
         assertEquals(-3, entry.z);
         assertEquals(120.5, entry.energy);
         assertEquals(0.4, entry.progress);
+        assertEquals(800.0, entry.fuel);
         assertEquals("slot-payload", entry.inv.get("0"));
         assertEquals("5f0d8b0a-0000-0000-0000-000000000002", entry.owner);
     }

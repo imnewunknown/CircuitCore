@@ -38,6 +38,7 @@ public final class MachineFile {
         public int z;
         public double energy;
         public double progress;
+        public double fuel;
         public Map<String, String> inv = new LinkedHashMap<>();
         public String owner;
 
@@ -45,7 +46,7 @@ public final class MachineFile {
         }
 
         public MachineEntry(String id, String type, int x, int y, int z,
-                            double energy, double progress,
+                            double energy, double progress, double fuel,
                             Map<String, String> inv, String owner) {
             this.id = id;
             this.type = type;
@@ -54,6 +55,7 @@ public final class MachineFile {
             this.z = z;
             this.energy = energy;
             this.progress = progress;
+            this.fuel = fuel;
             this.inv = new LinkedHashMap<>(inv);
             this.owner = owner;
         }

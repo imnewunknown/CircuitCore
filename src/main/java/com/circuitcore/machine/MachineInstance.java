@@ -24,6 +24,8 @@ public final class MachineInstance {
     private final Map<Integer, String> inventory = new LinkedHashMap<>();
     private double energy;
     private double progress;
+    private double fuel;
+    private long lastCrankMillis;
 
     public MachineInstance(@NotNull UUID id, @NotNull String typeId, @NotNull LocationKey location,
                            @Nullable UUID owner) {
@@ -69,7 +71,30 @@ public final class MachineInstance {
     }
 
     /**
-     * @return mutable slot → serialized item map, used by GUIs in later milestones
+     * @return CE left in the currently burning fuel item; generators refill this from
+     *         their fuel slot when it reaches zero
+     */
+    public double fuel() {
+        return fuel;
+    }
+
+    public void fuel(double fuel) {
+        this.fuel = Math.max(0.0, fuel);
+    }
+
+    /**
+     * @return wall-clock time of the last hand-crank interaction, used for the click cooldown
+     */
+    public long lastCrankMillis() {
+        return lastCrankMillis;
+    }
+
+    public void lastCrankMillis(long lastCrankMillis) {
+        this.lastCrankMillis = lastCrankMillis;
+    }
+
+    /**
+     * @return mutable slot → serialized item map, used by machine inventories and GUIs
      */
     public @NotNull Map<Integer, String> inventory() {
         return inventory;
