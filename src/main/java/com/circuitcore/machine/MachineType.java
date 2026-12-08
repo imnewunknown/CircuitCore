@@ -1,0 +1,161 @@
+package com.circuitcore.machine;
+
+import com.circuitcore.item.ItemKey;
+import org.bukkit.Material;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
+
+/**
+ * Immutable definition of a placeable machine.
+ *
+ * <p>Instances of this record describe <em>what</em> a machine is; per-block state such as
+ * stored energy lives in {@link MachineInstance}.</p>
+ *
+ * @param id             stable id, also used for the item and the JSON entry
+ * @param display        English display name
+ * @param tier           progression tier
+ * @param maxEnergy      internal buffer in CE, {@code 0} for machines without a buffer
+ * @param energyPerTick  CE consumed/produced per game tick (applied every energy tick)
+ * @param inputSlots     input inventory size (GUI arrives in M3/M4)
+ * @param outputSlots    output inventory size
+ * @param block          vanilla block used as the placeholder appearance
+ * @param recipe         crafting ingredients, populated when the crafting system lands
+ */
+public record MachineType(
+        @NotNull String id,
+        @NotNull String display,
+        int tier,
+        double maxEnergy,
+        double energyPerTick,
+        int inputSlots,
+        int outputSlots,
+        @NotNull Material block,
+        @NotNull List<ItemKey> recipe
+) {
+
+    public MachineType {
+        if (maxEnergy < 0 || energyPerTick < 0) {
+            throw new IllegalArgumentException("Negative energy values for machine " + id);
+        }
+        if (inputSlots < 0 || outputSlots < 0) {
+            throw new IllegalArgumentException("Negative slot count for machine " + id);
+        }
+        recipe = List.copyOf(recipe);
+    }
+
+    // ---------------------------------------------------------------------
+    // Machines
+    // ---------------------------------------------------------------------
+
+    public static final MachineType RESEARCH_TABLE = new MachineType(
+            "research_table", "Research Table", 0,
+            0.0, 0.0, 0, 0, Material.ENCHANTING_TABLE, List.of());
+
+    public static final MachineType COMPRESSOR = new MachineType(
+            "compressor", "Compressor", 1,
+            1000.0, 20.0, 3, 3, Material.STONECUTTER, List.of());
+
+    public static final MachineType SMELTER = new MachineType(
+            "smelter", "Smelter", 1,
+            1200.0, 15.0, 3, 3, Material.BLAST_FURNACE, List.of());
+
+    public static final MachineType WIRE_DRAWER = new MachineType(
+            "wire_drawer", "Wire Drawer", 2,
+            800.0, 5.0, 2, 4, Material.GRINDSTONE, List.of());
+
+    public static final MachineType PCB_ETCHER = new MachineType(
+            "pcb_etcher", "PCB Etcher", 2,
+            1000.0, 12.0, 2, 2, Material.CAULDRON, List.of());
+
+    public static final MachineType SOLDER_STATION = new MachineType(
+            "solder_station", "Solder Station", 2,
+            2000.0, 10.0, 9, 2, Material.SMITHING_TABLE, List.of());
+
+    public static final MachineType PRINTER_3D = new MachineType(
+            "printer_3d", "3D Printer", 2,
+            1500.0, 15.0, 3, 3, Material.LOOM, List.of());
+
+    public static final MachineType ASSEMBLER = new MachineType(
+            "assembler", "Assembler", 3,
+            5000.0, 20.0, 12, 1, Material.CRAFTING_TABLE, List.of());
+
+    public static final MachineType CHARGER = new MachineType(
+            "charger", "Charger", 2,
+            2000.0, 100.0, 1, 1, Material.RESPAWN_ANCHOR, List.of());
+
+    // ---------------------------------------------------------------------
+    // Energy
+    // ---------------------------------------------------------------------
+
+    public static final MachineType HAND_CRANK = new MachineType(
+            "hand_crank", "Hand Crank", 1,
+            64.0, 0.0, 0, 0, Material.LEVER, List.of());
+
+    public static final MachineType COAL_GENERATOR = new MachineType(
+            "coal_generator", "Coal Generator", 1,
+            4000.0, 20.0, 1, 0, Material.FURNACE, List.of());
+
+    public static final MachineType SOLAR_MK1 = new MachineType(
+            "solar_mk1", "Solar Panel Mk I", 1,
+            1000.0, 10.0, 0, 0, Material.DAYLIGHT_DETECTOR, List.of());
+
+    public static final MachineType SOLAR_MK2 = new MachineType(
+            "solar_mk2", "Solar Panel Mk II", 2,
+            2500.0, 25.0, 0, 0, Material.DAYLIGHT_DETECTOR, List.of());
+
+    public static final MachineType SOLAR_MK3 = new MachineType(
+            "solar_mk3", "Solar Panel Mk III", 3,
+            6000.0, 60.0, 0, 0, Material.DAYLIGHT_DETECTOR, List.of());
+
+    public static final MachineType WIND_TURBINE = new MachineType(
+            "wind_turbine", "Wind Turbine", 3,
+            3000.0, 15.0, 0, 0, Material.LIGHTNING_ROD, List.of());
+
+    public static final MachineType CABLE_COPPER = new MachineType(
+            "cable_copper", "Copper Cable", 1,
+            0.0, 0.0, 0, 0, Material.COPPER_BLOCK, List.of());
+
+    public static final MachineType CABLE_IRON = new MachineType(
+            "cable_iron", "Iron Cable", 2,
+            0.0, 0.0, 0, 0, Material.COPPER_BLOCK, List.of());
+
+    public static final MachineType CABLE_GOLD = new MachineType(
+            "cable_gold", "Gold Cable", 3,
+            0.0, 0.0, 0, 0, Material.COPPER_BLOCK, List.of());
+
+    public static final MachineType CABLE_DIAMOND = new MachineType(
+            "cable_diamond", "Diamond Cable", 3,
+            0.0, 0.0, 0, 0, Material.COPPER_BLOCK, List.of());
+
+    public static final MachineType BATTERY_BANK = new MachineType(
+            "battery_bank", "Battery Bank", 2,
+            100_000.0, 0.0, 0, 0, Material.LODESTONE, List.of());
+
+    public static final MachineType BATTERY_BANK_LARGE = new MachineType(
+            "battery_bank_large", "Large Battery Bank", 4,
+            500_000.0, 0.0, 0, 0, Material.LODESTONE, List.of());
+
+    public static final MachineType REACTOR = new MachineType(
+            "reactor", "Reactor", 4,
+            50_000.0, 500.0, 1, 0, Material.CONDUIT, List.of());
+
+    /**
+     * Every built-in machine definition.
+     */
+    public static final List<MachineType> CATALOG = List.of(
+            RESEARCH_TABLE,
+            COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER, SOLDER_STATION, PRINTER_3D,
+            ASSEMBLER, CHARGER,
+            HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3, WIND_TURBINE,
+            CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,
+            BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR
+    );
+
+    /**
+     * @return {@code true} if this machine can store energy
+     */
+    public boolean storesEnergy() {
+        return maxEnergy > 0.0;
+    }
+}

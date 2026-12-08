@@ -1,0 +1,171 @@
+package com.circuitcore.machine;
+
+import com.circuitcore.CircuitCore;
+import com.circuitcore.item.ItemRegistry;
+import com.circuitcore.util.LocationKey;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * Owns every placed machine: the type registry, the live instances and their lifecycle.
+ */
+public final class MachineManager {
+
+    private final CircuitCore plugin;
+    private final ItemRegistry items;
+    private final Map<String, MachineType> types = new LinkedHashMap<>();
+    private final Map<LocationKey, MachineInstance> machines = new LinkedHashMap<>();
+
+    public MachineManager(@NotNull CircuitCore plugin, @NotNull ItemRegistry items) {
+        this.plugin = plugin;
+        this.items = items;
+        for (MachineType type : MachineType.CATALOG) {
+            MachineType previous = types.putIfAbsent(type.id(), type);
+            if (previous != null) {
+                throw new IllegalStateException("Duplicate machine id: " + type.id());
+            }
+        }
+    }
+
+    /**
+     * @return the definition registered under {@code id}, if any
+     */
+    public @NotNull Optional<MachineType> type(@NotNull String id) {
+        return Optional.ofNullable(types.get(id.toLowerCase(Locale.ROOT)));
+    }
+
+    /**
+     * @return every machine definition, unmodifiable
+     */
+    public @NotNull Collection<MachineType> types() {
+        return List.copyOf(types.values());
+    }
+
+    /**
+     * @return the machine at the given block, if any
+     */
+    public @NotNull Optional<MachineInstance> at(@NotNull LocationKey location) {
+        return Optional.ofNullable(machines.get(location));
+    }
+
+    /**
+     * @return the machine at the given block, if any
+     */
+    public @NotNull Optional<MachineInstance> at(@NotNull Location location) {
+        return at(LocationKey.of(location));
+    }
+
+    /**
+     * @return {@code true} if a machine instance is registered at this block
+     */
+    public boolean isMachine(@NotNull LocationKey location) {
+        return machines.containsKey(location);
+    }
+
+    /**
+     * Registers a new machine, replacing any state that existed at the same block.
+     */
+    public @NotNull MachineInstance place(@NotNull Location location, @NotNull MachineType type,
+                                          @Nullable UUID owner) {
+        LocationKey key = LocationKey.of(location);
+        machines.remove(key);
+        MachineInstance instance = new MachineInstance(UUID.randomUUID(), type.id(), key, owner);
+        machines.put(key, instance);
+        return instance;
+    }
+
+    /**
+     * Removes the machine at the given block.
+     *
+     * @return the removed instance, or {@code null} if there was none
+     */
+    public @Nullable MachineInstance remove(@NotNull LocationKey location) {
+        return machines.remove(location);
+    }
+
+    /**
+     * @return a snapshot of every placed machine
+     */
+    public @NotNull List<MachineInstance> all() {
+        return List.copyOf(machines.values());
+    }
+
+    /**
+     * @return number of placed machines
+     */
+    public int count() {
+        return machines.size();
+    }
+
+    /**
+     * Adds an instance loaded from disk, clamping its energy to the type's buffer.
+     *
+     * @return {@code false} if the type is unknown and the instance was rejected
+     */
+    public boolean addLoaded(@NotNull MachineInstance instance) {
+        MachineType type = type(instance.typeId()).orElse(null);
+        if (type == null) {
+            return false;
+        }
+        instance.energy(clamp(instance.energy(), 0.0, type.maxEnergy()));
+        instance.progress(clamp(instance.progress(), 0.0, 1.0));
+        machines.put(instance.location(), instance);
+        return true;
+    }
+
+    /**
+     * Called every energy tick.
+     *
+     * <p>Until the energy network lands (M3) this validates that the block behind each
+     * instance still exists, so removed/replaced blocks do not leave ghost machines.</p>
+     */
+    public void tickAll() {
+        int ghosts = 0;
+        for (Map.Entry<LocationKey, MachineInstance> entry : List.copyOf(machines.entrySet())) {
+            LocationKey key = entry.getKey();
+            MachineInstance instance = entry.getValue();
+
+            World world = Bukkit.getWorld(key.world());
+            if (world == null) {
+                continue;
+            }
+            if (!world.isChunkLoaded(key.chunkX(), key.chunkZ())) {
+                continue;
+            }
+
+            MachineType type = type(instance.typeId()).orElse(null);
+            Material actual = world.getBlockAt(key.x(), key.y(), key.z()).getType();
+            if (type == null || actual != type.block()) {
+                machines.remove(key);
+                ghosts++;
+            }
+        }
+        if (ghosts > 0) {
+            plugin.getLogger().info("Removed " + ghosts + " machine(s) whose block no longer exists.");
+        }
+    }
+
+    /**
+     * @return the item stack representing a machine, or {@code null} if the item is missing
+     */
+    public @Nullable ItemStack itemFor(@NotNull MachineInstance instance) {
+        return items.create(instance.typeId(), 1);
+    }
+
+    private static double clamp(double value, double min, double max) {
+        return Math.max(min, Math.min(max, value));
+    }
+}
