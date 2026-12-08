@@ -1,5 +1,7 @@
 # CircuitCore
 
+[English](README.md) · **فارسی**
+
 > ماشین‌های تکنولوژی، انرژی و پیشرفت برای سرورهای Paper
 
 **CircuitCore** یک پلاگین تکنولوژی الهام‌گرفته از SlimeFun است: مواد خام را در
@@ -208,7 +210,8 @@ CircuitCore/
 ├─ design/                          مستندات طراحی و بالانس
 ├─ docs/images/                     تصاویر پروژه (این پوشه)
 ├─ build.gradle.kts                 تنظیمات Gradle
-└─ README.md                        نسخه انگلیسی معرفی
+├─ README.md                        نسخه انگلیسی معرفی
+└─ README.fa.md                     نسخه فارسی معرفی (همین فایل)
 ```
 
 مستندات کامل طراحی در [`design/00_OVERVIEW.md`](design/00_OVERVIEW.md) قرار دارد.

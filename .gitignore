@@ -7,3 +7,4 @@ run/
 logs/
 *.log
 .DS_Store
+design/

@@ -1,5 +1,7 @@
 # CircuitCore
 
+**English** · [فارسی](README.fa.md)
+
 > Technology machines, energy and progression for Paper servers.
 
 CircuitCore is a SlimeFun-inspired **technology** plugin: process raw materials into
