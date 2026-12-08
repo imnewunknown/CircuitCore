@@ -79,7 +79,7 @@ loads/unloads. Use `/cc debug energy` to inspect them.
 
 - **M1** Project scaffold, `/cc` command, CI — done
 - **M2** Item registry, machine framework, place/break, JSON persistence — done
-- **M3** Energy network, cables, batteries, generators, machine GUI — in progress
+- **M3** Energy network, cables, batteries, generators, machine GUI — done
 - **M4** PCB production chain
 - **M5** Components and devices
 - **M6** Automation, AI robot, research tree, release
