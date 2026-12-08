@@ -3,9 +3,11 @@ package com.circuitcore;
 import com.circuitcore.command.CircuitCoreCommand;
 import com.circuitcore.core.ConfigManager;
 import com.circuitcore.core.TickService;
+import com.circuitcore.energy.EnergyNetworkManager;
 import com.circuitcore.item.ItemRegistry;
 import com.circuitcore.listener.BlockBreakListener;
 import com.circuitcore.listener.BlockPlaceListener;
+import com.circuitcore.listener.ChunkListener;
 import com.circuitcore.machine.MachineManager;
 import com.circuitcore.storage.JsonStorage;
 import org.bukkit.command.PluginCommand;
@@ -25,6 +27,7 @@ public final class CircuitCore extends JavaPlugin {
     private ConfigManager configManager;
     private ItemRegistry itemRegistry;
     private MachineManager machineManager;
+    private EnergyNetworkManager energyManager;
     private JsonStorage storage;
     private TickService tickService;
 
@@ -43,11 +46,12 @@ public final class CircuitCore extends JavaPlugin {
         configManager = new ConfigManager(this);
         itemRegistry = new ItemRegistry(this);
         machineManager = new MachineManager(this, itemRegistry);
+        energyManager = new EnergyNetworkManager(this, machineManager);
 
         storage = new JsonStorage(this, machineManager);
         storage.loadAll();
 
-        tickService = new TickService(this, machineManager, configManager);
+        tickService = new TickService(this, machineManager, energyManager, configManager);
 
         registerListeners();
         registerCommands();
@@ -97,6 +101,7 @@ public final class CircuitCore extends JavaPlugin {
     private void registerListeners() {
         getServer().getPluginManager().registerEvents(new BlockPlaceListener(this), this);
         getServer().getPluginManager().registerEvents(new BlockBreakListener(this), this);
+        getServer().getPluginManager().registerEvents(new ChunkListener(this), this);
     }
 
     /**
@@ -125,6 +130,13 @@ public final class CircuitCore extends JavaPlugin {
      */
     public @NotNull JsonStorage storage() {
         return storage;
+    }
+
+    /**
+     * @return the cable network cache and energy tick logic
+     */
+    public @NotNull EnergyNetworkManager energyManager() {
+        return energyManager;
     }
 
     /**

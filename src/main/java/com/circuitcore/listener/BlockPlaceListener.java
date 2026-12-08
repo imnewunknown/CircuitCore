@@ -45,6 +45,7 @@ public final class BlockPlaceListener implements Listener {
         }
 
         machines.place(block.getLocation(), type, event.getPlayer().getUniqueId());
+        plugin.energyManager().invalidate();
         if (plugin.configManager().debug()) {
             plugin.getLogger().info("Placed machine " + type.id() + " at "
                     + block.getLocation().getBlockX() + "," + block.getLocation().getBlockY()

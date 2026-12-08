@@ -34,6 +34,7 @@ public final class BlockBreakListener implements Listener {
 
         event.setDropItems(false);
         machines.remove(key);
+        plugin.energyManager().invalidate();
 
         ItemStack drop = machines.itemFor(instance);
         if (drop != null) {

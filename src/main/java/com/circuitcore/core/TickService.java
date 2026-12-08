@@ -1,6 +1,7 @@
 package com.circuitcore.core;
 
 import com.circuitcore.CircuitCore;
+import com.circuitcore.energy.EnergyNetworkManager;
 import com.circuitcore.machine.MachineManager;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitTask;
@@ -17,13 +18,15 @@ public final class TickService {
 
     private final CircuitCore plugin;
     private final MachineManager machines;
+    private final EnergyNetworkManager energy;
     private final ConfigManager config;
     private BukkitTask task;
 
     public TickService(@NotNull CircuitCore plugin, @NotNull MachineManager machines,
-                       @NotNull ConfigManager config) {
+                       @NotNull EnergyNetworkManager energy, @NotNull ConfigManager config) {
         this.plugin = plugin;
         this.machines = machines;
+        this.energy = energy;
         this.config = config;
     }
 
@@ -60,5 +63,6 @@ public final class TickService {
 
     private void tick() {
         machines.tickAll();
+        energy.tickAll(config.tickPeriod());
     }
 }

@@ -57,4 +57,18 @@ public record LocationKey(@NotNull String world, int x, int y, int z) {
     public @NotNull String display() {
         return world + " " + x + " " + y + " " + z;
     }
+
+    /**
+     * @return the six block positions sharing a face with this one
+     */
+    public @NotNull java.util.List<LocationKey> neighbours() {
+        return java.util.List.of(
+                new LocationKey(world, x + 1, y, z),
+                new LocationKey(world, x - 1, y, z),
+                new LocationKey(world, x, y + 1, z),
+                new LocationKey(world, x, y - 1, z),
+                new LocationKey(world, x, y, z + 1),
+                new LocationKey(world, x, y, z - 1)
+        );
+    }
 }

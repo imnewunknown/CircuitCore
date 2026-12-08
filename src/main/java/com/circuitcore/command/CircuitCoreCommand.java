@@ -230,6 +230,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         block.setType(type.block(), false);
         plugin.machineManager().place(location, type,
                 sender instanceof Player player ? player.getUniqueId() : null);
+        plugin.energyManager().invalidate();
 
         sender.sendMessage(prefix().append(message("messages.debug-placed",
                 "<green>Placed <white>%type%</white> at <white>%location%</white>.</green>",
@@ -271,6 +272,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
         world.getBlockAt(x, y, z).setType(Material.AIR, false);
         plugin.machineManager().remove(key);
+        plugin.energyManager().invalidate();
 
         ItemStack drop = plugin.machineManager().itemFor(instance);
         if (drop != null) {
