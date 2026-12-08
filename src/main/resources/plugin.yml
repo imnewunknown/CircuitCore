@@ -4,7 +4,7 @@ main: com.circuitcore.CircuitCore
 api-version: '1.21'
 description: Technology machines, energy and progression for Paper servers.
 author: CircuitCore Team
-website: https://github.com/
+website: https://github.com/imnewunknown/CircuitCore
 folia-supported: false
 
 commands:

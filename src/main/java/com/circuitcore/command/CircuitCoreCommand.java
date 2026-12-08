@@ -1,13 +1,25 @@
 package com.circuitcore.command;
 
 import com.circuitcore.CircuitCore;
+import com.circuitcore.item.ItemKey;
+import com.circuitcore.machine.MachineInstance;
+import com.circuitcore.machine.MachineType;
+import com.circuitcore.util.LocationKey;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
+import org.bukkit.block.Block;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +30,10 @@ import java.util.Locale;
  */
 public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
-    private static final List<String> SUBCOMMANDS = List.of("help", "info", "reload");
+    private static final List<String> SUBCOMMANDS =
+            List.of("help", "info", "reload", "give", "debug");
+    private static final List<String> DEBUG_TARGETS = List.of("machine");
+    private static final List<String> DEBUG_ACTIONS = List.of("list", "place", "break", "save");
 
     private final CircuitCore plugin;
     private final MiniMessage miniMessage = MiniMessage.miniMessage();
@@ -36,6 +51,8 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             case "help" -> sendHelp(sender);
             case "info" -> sendInfo(sender);
             case "reload" -> reload(sender);
+            case "give" -> give(sender, args);
+            case "debug" -> debug(sender, args);
             default -> {
                 sender.sendMessage(prefix().append(message("messages.unknown-subcommand",
                         "<red>Unknown subcommand: <white>%input%</white></red>", "%input%", args[0])));
@@ -52,6 +69,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         if (lines.isEmpty()) {
             lines = List.of(
                     "<gray>/cc info <dark_gray>-</dark_gray> <white>Plugin information</white></gray>",
+                    "<gray>/cc give <id> [n] <dark_gray>-</dark_gray> <white>Get an item</white></gray>",
                     "<gray>/cc reload <dark_gray>-</dark_gray> <white>Reload configuration</white></gray>");
         }
         for (String line : lines) {
@@ -63,19 +81,235 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(prefix().append(message("messages.info",
                 "<gray>CircuitCore <white>v%version%</white> <dark_gray>-</dark_gray> "
                         + "<gray>technology machines for Paper.</gray>")));
+        sender.sendMessage(message("messages.info-stats",
+                "<dark_gray>Items: <white>%items%</white> <dark_gray>|</dark_gray> "
+                        + "<gray>Machines placed: <white>%machines%</white></dark_gray>",
+                "%items%", Integer.toString(plugin.itemRegistry().size()),
+                "%machines%", Integer.toString(plugin.machineManager().count())));
     }
 
     private void reload(CommandSender sender) {
         if (!sender.hasPermission("circuitcore.admin")) {
-            sender.sendMessage(prefix().append(message("messages.no-permission",
-                    "<red>You don't have permission to do that.</red>")));
+            sendNoPermission(sender);
             return;
         }
 
-        plugin.reloadConfig();
+        plugin.reloadSettings();
         sender.sendMessage(prefix().append(message("messages.reloaded",
                 "<green>Configuration reloaded.</green>")));
         plugin.getLogger().info("Configuration reloaded by " + sender.getName());
+    }
+
+    private void give(CommandSender sender, String[] args) {
+        if (!sender.hasPermission("circuitcore.give")) {
+            sendNoPermission(sender);
+            return;
+        }
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(prefix().append(message("messages.player-only",
+                    "<red>This command can only be used by a player.</red>")));
+            return;
+        }
+        if (args.length < 2) {
+            sender.sendMessage(prefix().append(message("messages.give-usage",
+                    "<gray>Usage: <white>/cc give <id> [amount]</white></gray>")));
+            return;
+        }
+
+        ItemKey key = plugin.itemRegistry().byId(args[1]).orElse(null);
+        if (key == null) {
+            sender.sendMessage(prefix().append(message("messages.give-unknown-item",
+                    "<red>Unknown item: <white>%input%</white></red>", "%input%", args[1])));
+            return;
+        }
+
+        int amount = 1;
+        if (args.length >= 3) {
+            try {
+                amount = Integer.parseInt(args[2]);
+            } catch (NumberFormatException exception) {
+                sender.sendMessage(prefix().append(message("messages.give-invalid-amount",
+                        "<red>Invalid amount: <white>%input%</white></red>", "%input%", args[2])));
+                return;
+            }
+        }
+        amount = Math.max(1, Math.min(64, amount));
+
+        ItemStack stack = plugin.itemRegistry().create(key, amount);
+        player.getInventory().addItem(stack).forEach((slot, leftover) ->
+                player.getWorld().dropItemNaturally(player.getLocation(), leftover));
+
+        sender.sendMessage(prefix().append(message("messages.give-success",
+                "<green>Gave <white>%amount%x</white> <white>%item%</white><green>.</green>",
+                "%amount%", Integer.toString(amount), "%item%", key.display())));
+    }
+
+    private void debug(CommandSender sender, String[] args) {
+        if (!sender.hasPermission("circuitcore.admin")) {
+            sendNoPermission(sender);
+            return;
+        }
+        if (args.length < 3 || !args[1].equalsIgnoreCase("machine")) {
+            sender.sendMessage(prefix().append(message("messages.debug-usage",
+                    "<gray>Usage: <white>/cc debug machine <list|place|break|save></white></gray>")));
+            return;
+        }
+
+        switch (args[2].toLowerCase(Locale.ROOT)) {
+            case "list" -> debugList(sender);
+            case "save" -> {
+                plugin.storage().saveAll();
+                sender.sendMessage(prefix().append(message("messages.debug-saved",
+                        "<green>Machines saved to disk.</green>")));
+            }
+            case "place" -> debugPlace(sender, args);
+            case "break" -> debugBreak(sender, args);
+            default -> sender.sendMessage(prefix().append(message("messages.debug-usage",
+                    "<gray>Usage: <white>/cc debug machine <list|place|break|save></white></gray>")));
+        }
+    }
+
+    private void debugList(CommandSender sender) {
+        List<MachineInstance> all = plugin.machineManager().all();
+        sender.sendMessage(prefix().append(message("messages.debug-list-header",
+                "<gray>Placed machines: <white>%count%</white></gray>",
+                "%count%", Integer.toString(all.size()))));
+
+        int limit = Math.min(all.size(), 20);
+        for (int i = 0; i < limit; i++) {
+            MachineInstance instance = all.get(i);
+            String type = plugin.machineManager().type(instance.typeId())
+                    .map(MachineType::display)
+                    .orElse(instance.typeId());
+            sender.sendMessage(miniMessage.deserialize(
+                    "<dark_gray> - </dark_gray><white>" + type + "</white> <gray>@ "
+                            + instance.location().display() + "</gray>"));
+        }
+        if (all.size() > limit) {
+            sender.sendMessage(miniMessage.deserialize("<dark_gray> ... and "
+                    + (all.size() - limit) + " more</dark_gray>"));
+        }
+    }
+
+    private void debugPlace(CommandSender sender, String[] args) {
+        // /cc debug machine place <type> <x> <y> <z> [world]
+        if (args.length < 7) {
+            sender.sendMessage(prefix().append(message("messages.debug-place-usage",
+                    "<gray>Usage: <white>/cc debug machine place <type> <x> <y> <z> [world]</white></gray>")));
+            return;
+        }
+
+        MachineType type = plugin.machineManager().type(args[3]).orElse(null);
+        if (type == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-unknown-machine",
+                    "<red>Unknown machine: <white>%input%</white></red>", "%input%", args[3])));
+            return;
+        }
+
+        Integer x = parseInt(args[4]);
+        Integer y = parseInt(args[5]);
+        Integer z = parseInt(args[6]);
+        if (x == null || y == null || z == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-invalid-coordinates",
+                    "<red>Coordinates must be whole numbers.</red>")));
+            return;
+        }
+
+        World world = resolveWorld(sender, args, 7);
+        if (world == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-unknown-world",
+                    "<red>Unknown world.</red>")));
+            return;
+        }
+
+        Location location = new Location(world, x, y, z);
+        loadChunk(world, x, z);
+        plugin.machineManager().remove(LocationKey.of(location));
+
+        Block block = location.getBlock();
+        block.setType(type.block(), false);
+        plugin.machineManager().place(location, type,
+                sender instanceof Player player ? player.getUniqueId() : null);
+
+        sender.sendMessage(prefix().append(message("messages.debug-placed",
+                "<green>Placed <white>%type%</white> at <white>%location%</white>.</green>",
+                "%type%", type.display(), "%location%", LocationKey.of(location).display())));
+    }
+
+    private void debugBreak(CommandSender sender, String[] args) {
+        // /cc debug machine break <x> <y> <z> [world]
+        if (args.length < 6) {
+            sender.sendMessage(prefix().append(message("messages.debug-break-usage",
+                    "<gray>Usage: <white>/cc debug machine break <x> <y> <z> [world]</white></gray>")));
+            return;
+        }
+
+        Integer x = parseInt(args[3]);
+        Integer y = parseInt(args[4]);
+        Integer z = parseInt(args[5]);
+        if (x == null || y == null || z == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-invalid-coordinates",
+                    "<red>Coordinates must be whole numbers.</red>")));
+            return;
+        }
+
+        World world = resolveWorld(sender, args, 6);
+        if (world == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-unknown-world",
+                    "<red>Unknown world.</red>")));
+            return;
+        }
+
+        loadChunk(world, x, z);
+        LocationKey key = new LocationKey(world.getName(), x, y, z);
+        MachineInstance instance = plugin.machineManager().at(key).orElse(null);
+        if (instance == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-no-machine",
+                    "<red>No machine at that block.</red>")));
+            return;
+        }
+
+        world.getBlockAt(x, y, z).setType(Material.AIR, false);
+        plugin.machineManager().remove(key);
+
+        ItemStack drop = plugin.machineManager().itemFor(instance);
+        if (drop != null) {
+            world.dropItemNaturally(new Location(world, x + 0.5, y + 0.5, z + 0.5), drop);
+        }
+
+        sender.sendMessage(prefix().append(message("messages.debug-broken",
+                "<green>Removed <white>%type%</white> at <white>%location%</white>.</green>",
+                "%type%", instance.typeId(), "%location%", key.display())));
+    }
+
+    private @Nullable World resolveWorld(CommandSender sender, String[] args, int index) {
+        if (args.length > index) {
+            return Bukkit.getWorld(args[index]);
+        }
+        if (sender instanceof Player player) {
+            return player.getWorld();
+        }
+        List<World> worlds = Bukkit.getWorlds();
+        return worlds.isEmpty() ? null : worlds.get(0);
+    }
+
+    private static void loadChunk(World world, int x, int z) {
+        if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+            world.getChunkAt(x >> 4, z >> 4).load();
+        }
+    }
+
+    private static @Nullable Integer parseInt(String value) {
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException exception) {
+            return null;
+        }
+    }
+
+    private void sendNoPermission(CommandSender sender) {
+        sender.sendMessage(prefix().append(message("messages.no-permission",
+                "<red>You don't have permission to do that.</red>")));
     }
 
     private Component prefix() {
@@ -99,20 +333,69 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
     @Override
     public @NotNull List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command,
                                                @NotNull String alias, @NotNull String[] args) {
-        if (args.length != 1) {
-            return List.of();
+        if (args.length == 1) {
+            return filter(sender, SUBCOMMANDS, args[0]);
         }
 
-        String current = args[0].toLowerCase(Locale.ROOT);
+        String sub = args[0].toLowerCase(Locale.ROOT);
+
+        if (args.length == 2) {
+            if (sub.equals("give")) {
+                if (!sender.hasPermission("circuitcore.give")) {
+                    return List.of();
+                }
+                return filter(plugin.itemRegistry().ids(), args[1]);
+            }
+            if (sub.equals("debug") && sender.hasPermission("circuitcore.admin")) {
+                return filter(DEBUG_TARGETS, args[1]);
+            }
+        }
+
+        if (sub.equals("debug") && sender.hasPermission("circuitcore.admin")) {
+            if (args.length == 3 && args[1].equalsIgnoreCase("machine")) {
+                return filter(DEBUG_ACTIONS, args[2]);
+            }
+            if (args.length == 4 && args[1].equalsIgnoreCase("machine")
+                    && args[2].equalsIgnoreCase("place")) {
+                List<String> machineIds = new ArrayList<>();
+                for (MachineType type : plugin.machineManager().types()) {
+                    machineIds.add(type.id());
+                }
+                return filter(machineIds, args[3]);
+            }
+        }
+
+        return List.of();
+    }
+
+    private List<String> filter(CommandSender sender, List<String> options, String current) {
         List<String> result = new ArrayList<>();
-        for (String sub : SUBCOMMANDS) {
-            if (!sub.startsWith(current)) {
+        String prefix = current.toLowerCase(Locale.ROOT);
+        for (String option : options) {
+            if (!option.toLowerCase(Locale.ROOT).startsWith(prefix)) {
                 continue;
             }
-            if (sub.equals("reload") && !sender.hasPermission("circuitcore.admin")) {
+            if (option.equals("give") && !sender.hasPermission("circuitcore.give")) {
                 continue;
             }
-            result.add(sub);
+            if (option.equals("debug") && !sender.hasPermission("circuitcore.admin")) {
+                continue;
+            }
+            if (option.equals("reload") && !sender.hasPermission("circuitcore.admin")) {
+                continue;
+            }
+            result.add(option);
+        }
+        return result;
+    }
+
+    private static List<String> filter(List<String> options, String current) {
+        List<String> result = new ArrayList<>();
+        String prefix = current.toLowerCase(Locale.ROOT);
+        for (String option : options) {
+            if (option.toLowerCase(Locale.ROOT).startsWith(prefix)) {
+                result.add(option);
+            }
         }
         return result;
     }
