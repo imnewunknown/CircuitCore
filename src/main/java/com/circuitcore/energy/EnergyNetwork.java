@@ -127,51 +127,12 @@ public final class EnergyNetwork {
                 sinks.add(member);
             }
         }
-        if (sources.isEmpty() || sinks.isEmpty()) {
-            return;
-        }
 
         // Batteries are filled before other machine buffers, as the design requires.
         sinks.sort((left, right) -> Boolean.compare(
                 GeneratorLogic.isBattery(right.type()), GeneratorLogic.isBattery(left.type())));
 
-        double available = 0.0;
-        for (MachineEnergy source : sources) {
-            available += source.stored();
-        }
-        double capacity = 0.0;
-        for (MachineEnergy sink : sinks) {
-            capacity += sink.free();
-        }
-
-        double move = Math.min(budget, Math.min(available, capacity));
-        if (move <= 0.0) {
-            return;
-        }
-
-        double taken = 0.0;
-        for (MachineEnergy source : sources) {
-            taken += source.extract(move - taken, false);
-            if (taken >= move) {
-                break;
-            }
-        }
-
-        double left = taken;
-        for (MachineEnergy sink : sinks) {
-            if (left <= 0.0) {
-                break;
-            }
-            left -= sink.insert(left, false);
-        }
-
-        // If a sink rejected energy (race with another network), keep it in the sources.
-        for (MachineEnergy source : sources) {
-            if (left <= 0.0) {
-                break;
-            }
-            left -= source.insert(left, false);
-        }
+        EnergyTransfer.move(sources, sinks, budget);
     }
 
     private List<MachineEnergy> orderedSinks() {
