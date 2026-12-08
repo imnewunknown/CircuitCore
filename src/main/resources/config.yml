@@ -15,11 +15,13 @@ messages:
   reloaded: "<green>Configuration reloaded.</green>"
   unknown-subcommand: "<red>Unknown subcommand: <white>%input%</white></red>"
   info: "<gray>CircuitCore <white>v%version%</white> <dark_gray>-</dark_gray> <gray>technology machines for Paper.</gray>"
-  info-stats: "<dark_gray>Items: <white>%items%</white> <dark_gray>|</dark_gray> <gray>Machines placed: <white>%machines%</white></dark_gray>"
+  info-stats: "<dark_gray>Items: <white>%items%</white> <dark_gray>|</dark_gray> <gray>Machines placed: <white>%machines%</white> <dark_gray>|</dark_gray> <gray>Energy networks: <white>%networks%</white></dark_gray>"
   help-header: "<gray>Commands:</gray>"
   help:
     - "<gray>/cc info <dark_gray>-</dark_gray> <white>Plugin information</white></gray>"
     - "<gray>/cc give <id> [n] <dark_gray>-</dark_gray> <white>Get a CircuitCore item</white></gray>"
+    - "<gray>/cc debug energy <dark_gray>-</dark_gray> <white>Show cable networks</white></gray>"
+    - "<gray>/cc debug machine <list|place|break|save> <dark_gray>-</dark_gray> <white>Machine tools</white></gray>"
     - "<gray>/cc reload <dark_gray>-</dark_gray> <white>Reload configuration</white></gray>"
 
   player-only: "<red>This command can only be used by a player.</red>"
@@ -29,6 +31,7 @@ messages:
   give-success: "<green>Gave <white>%amount%x</white> <white>%item%</white><green>.</green>"
 
   debug-usage: "<gray>Usage: <white>/cc debug machine <list|place|break|save></white></gray>"
+  debug-energy-header: "<gray>Energy networks: <white>%count%</white></gray>"
   debug-list-header: "<gray>Placed machines: <white>%count%</white></gray>"
   debug-saved: "<green>Machines saved to disk.</green>"
   debug-place-usage: "<gray>Usage: <white>/cc debug machine place <type> <x> <y> <z> [world]</white></gray>"

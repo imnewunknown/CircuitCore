@@ -32,7 +32,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
     private static final List<String> SUBCOMMANDS =
             List.of("help", "info", "reload", "give", "debug");
-    private static final List<String> DEBUG_TARGETS = List.of("machine");
+    private static final List<String> DEBUG_TARGETS = List.of("machine", "energy");
     private static final List<String> DEBUG_ACTIONS = List.of("list", "place", "break", "save");
 
     private final CircuitCore plugin;
@@ -83,9 +83,11 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                         + "<gray>technology machines for Paper.</gray>")));
         sender.sendMessage(message("messages.info-stats",
                 "<dark_gray>Items: <white>%items%</white> <dark_gray>|</dark_gray> "
-                        + "<gray>Machines placed: <white>%machines%</white></dark_gray>",
+                        + "<gray>Machines placed: <white>%machines%</white> <dark_gray>|</dark_gray> "
+                        + "<gray>Energy networks: <white>%networks%</white></dark_gray>",
                 "%items%", Integer.toString(plugin.itemRegistry().size()),
-                "%machines%", Integer.toString(plugin.machineManager().count())));
+                "%machines%", Integer.toString(plugin.machineManager().count()),
+                "%networks%", Integer.toString(plugin.energyManager().networkCount())));
     }
 
     private void reload(CommandSender sender) {
@@ -149,7 +151,22 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             sendNoPermission(sender);
             return;
         }
-        if (args.length < 3 || !args[1].equalsIgnoreCase("machine")) {
+        if (args.length < 2) {
+            sender.sendMessage(prefix().append(message("messages.debug-usage",
+                    "<gray>Usage: <white>/cc debug <machine|energy></white></gray>")));
+            return;
+        }
+
+        switch (args[1].toLowerCase(Locale.ROOT)) {
+            case "machine" -> debugMachine(sender, args);
+            case "energy" -> debugEnergy(sender);
+            default -> sender.sendMessage(prefix().append(message("messages.debug-usage",
+                    "<gray>Usage: <white>/cc debug <machine|energy></white></gray>")));
+        }
+    }
+
+    private void debugMachine(CommandSender sender, String[] args) {
+        if (args.length < 3) {
             sender.sendMessage(prefix().append(message("messages.debug-usage",
                     "<gray>Usage: <white>/cc debug machine <list|place|break|save></white></gray>")));
             return;
@@ -166,6 +183,28 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             case "break" -> debugBreak(sender, args);
             default -> sender.sendMessage(prefix().append(message("messages.debug-usage",
                     "<gray>Usage: <white>/cc debug machine <list|place|break|save></white></gray>")));
+        }
+    }
+
+    private void debugEnergy(CommandSender sender) {
+        var networks = plugin.energyManager().networks();
+        sender.sendMessage(prefix().append(message("messages.debug-energy-header",
+                "<gray>Energy networks: <white>%count%</white></gray>",
+                "%count%", Integer.toString(networks.size()))));
+
+        int index = 1;
+        for (var network : networks) {
+            sender.sendMessage(miniMessage.deserialize(String.format(Locale.ROOT,
+                    "<dark_gray>#%d</dark_gray> <white>%s</white> <gray>- %d cable(s), "
+                            + "throughput %.0f CE/t, stored %,.0f / %,.0f CE</gray>",
+                    index++, network.world(), network.cables().size(),
+                    network.throughputPerTick(), network.totalStored(),
+                    network.totalCapacity())));
+            if (!network.members().isEmpty()) {
+                sender.sendMessage(miniMessage.deserialize(
+                        "<dark_gray>   members: </dark_gray><gray>"
+                                + network.summary() + "</gray>"));
+            }
         }
     }
 
