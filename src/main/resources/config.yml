@@ -4,6 +4,10 @@
 settings:
   # Extra console output used while developing.
   debug: false
+  # How often machines are ticked, in ticks. 10 = twice per second (design default).
+  tick-period: 10
+  # How often machine state is written to disk, in minutes. 0 disables auto-save.
+  save-interval-minutes: 5
 
 messages:
   prefix: "<gradient:#00e5ff:#7c4dff><bold>CircuitCore</bold></gradient> <dark_gray>»</dark_gray> "
@@ -11,7 +15,27 @@ messages:
   reloaded: "<green>Configuration reloaded.</green>"
   unknown-subcommand: "<red>Unknown subcommand: <white>%input%</white></red>"
   info: "<gray>CircuitCore <white>v%version%</white> <dark_gray>-</dark_gray> <gray>technology machines for Paper.</gray>"
+  info-stats: "<dark_gray>Items: <white>%items%</white> <dark_gray>|</dark_gray> <gray>Machines placed: <white>%machines%</white></dark_gray>"
   help-header: "<gray>Commands:</gray>"
   help:
     - "<gray>/cc info <dark_gray>-</dark_gray> <white>Plugin information</white></gray>"
+    - "<gray>/cc give <id> [n] <dark_gray>-</dark_gray> <white>Get a CircuitCore item</white></gray>"
     - "<gray>/cc reload <dark_gray>-</dark_gray> <white>Reload configuration</white></gray>"
+
+  player-only: "<red>This command can only be used by a player.</red>"
+  give-usage: "<gray>Usage: <white>/cc give <id> [amount]</white></gray>"
+  give-unknown-item: "<red>Unknown item: <white>%input%</white></red>"
+  give-invalid-amount: "<red>Invalid amount: <white>%input%</white></red>"
+  give-success: "<green>Gave <white>%amount%x</white> <white>%item%</white><green>.</green>"
+
+  debug-usage: "<gray>Usage: <white>/cc debug machine <list|place|break|save></white></gray>"
+  debug-list-header: "<gray>Placed machines: <white>%count%</white></gray>"
+  debug-saved: "<green>Machines saved to disk.</green>"
+  debug-place-usage: "<gray>Usage: <white>/cc debug machine place <type> <x> <y> <z> [world]</white></gray>"
+  debug-break-usage: "<gray>Usage: <white>/cc debug machine break <x> <y> <z> [world]</white></gray>"
+  debug-unknown-machine: "<red>Unknown machine: <white>%input%</white></red>"
+  debug-invalid-coordinates: "<red>Coordinates must be whole numbers.</red>"
+  debug-unknown-world: "<red>Unknown world.</red>"
+  debug-placed: "<green>Placed <white>%type%</white> at <white>%location%</white>.</green>"
+  debug-no-machine: "<red>No machine at that block.</red>"
+  debug-broken: "<green>Removed <white>%type%</white> at <white>%location%</white>.</green>"

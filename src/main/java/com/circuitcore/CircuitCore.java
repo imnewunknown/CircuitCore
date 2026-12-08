@@ -1,6 +1,13 @@
 package com.circuitcore;
 
 import com.circuitcore.command.CircuitCoreCommand;
+import com.circuitcore.core.ConfigManager;
+import com.circuitcore.core.TickService;
+import com.circuitcore.item.ItemRegistry;
+import com.circuitcore.listener.BlockBreakListener;
+import com.circuitcore.listener.BlockPlaceListener;
+import com.circuitcore.machine.MachineManager;
+import com.circuitcore.storage.JsonStorage;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
@@ -15,6 +22,12 @@ public final class CircuitCore extends JavaPlugin {
 
     private static @Nullable CircuitCore instance;
 
+    private ConfigManager configManager;
+    private ItemRegistry itemRegistry;
+    private MachineManager machineManager;
+    private JsonStorage storage;
+    private TickService tickService;
+
     /**
      * @return the active plugin instance, or {@code null} while disabled.
      */
@@ -27,15 +40,46 @@ public final class CircuitCore extends JavaPlugin {
         instance = this;
 
         saveDefaultConfig();
+        configManager = new ConfigManager(this);
+        itemRegistry = new ItemRegistry(this);
+        machineManager = new MachineManager(this, itemRegistry);
+
+        storage = new JsonStorage(this, machineManager);
+        storage.loadAll();
+
+        tickService = new TickService(this, machineManager, configManager);
+
+        registerListeners();
         registerCommands();
 
-        getLogger().info("CircuitCore v" + pluginVersion() + " enabled.");
+        tickService.start();
+        storage.startAutoSave(configManager.saveIntervalMinutes());
+
+        getLogger().info("CircuitCore v" + pluginVersion() + " enabled ("
+                + itemRegistry.size() + " items, " + machineManager.types().size()
+                + " machine types, " + machineManager.count() + " placed).");
     }
 
     @Override
     public void onDisable() {
+        if (tickService != null) {
+            tickService.stop();
+        }
+        if (storage != null) {
+            storage.stopAutoSave();
+            storage.saveAll();
+        }
         getLogger().info("CircuitCore disabled.");
         instance = null;
+    }
+
+    /**
+     * Re-reads config and applies every setting that can change at runtime.
+     */
+    public void reloadSettings() {
+        configManager.reload();
+        tickService.restart(configManager.tickPeriod());
+        storage.startAutoSave(configManager.saveIntervalMinutes());
     }
 
     private void registerCommands() {
@@ -48,6 +92,46 @@ public final class CircuitCore extends JavaPlugin {
         CircuitCoreCommand executor = new CircuitCoreCommand(this);
         command.setExecutor(executor);
         command.setTabCompleter(executor);
+    }
+
+    private void registerListeners() {
+        getServer().getPluginManager().registerEvents(new BlockPlaceListener(this), this);
+        getServer().getPluginManager().registerEvents(new BlockBreakListener(this), this);
+    }
+
+    /**
+     * @return typed config access
+     */
+    public @NotNull ConfigManager configManager() {
+        return configManager;
+    }
+
+    /**
+     * @return the item catalog
+     */
+    public @NotNull ItemRegistry itemRegistry() {
+        return itemRegistry;
+    }
+
+    /**
+     * @return the placed machine registry
+     */
+    public @NotNull MachineManager machineManager() {
+        return machineManager;
+    }
+
+    /**
+     * @return JSON persistence for machines
+     */
+    public @NotNull JsonStorage storage() {
+        return storage;
+    }
+
+    /**
+     * @return the global tick loop
+     */
+    public @NotNull TickService tickService() {
+        return tickService;
     }
 
     /**
