@@ -33,7 +33,8 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
     private static final List<String> SUBCOMMANDS =
             List.of("help", "info", "reload", "give", "debug");
     private static final List<String> DEBUG_TARGETS = List.of("machine", "energy");
-    private static final List<String> DEBUG_ACTIONS = List.of("list", "place", "break", "save");
+    private static final List<String> DEBUG_ACTIONS =
+            List.of("list", "place", "break", "save", "energy", "fuel");
 
     private final CircuitCore plugin;
     private final MiniMessage miniMessage = MiniMessage.miniMessage();
@@ -181,6 +182,8 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             }
             case "place" -> debugPlace(sender, args);
             case "break" -> debugBreak(sender, args);
+            case "energy" -> debugSet(sender, args, true);
+            case "fuel" -> debugSet(sender, args, false);
             default -> sender.sendMessage(prefix().append(message("messages.debug-usage",
                     "<gray>Usage: <white>/cc debug machine <list|place|break|save></white></gray>")));
         }
@@ -276,8 +279,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                 "%type%", type.display(), "%location%", LocationKey.of(location).display())));
     }
 
-    private void debugBreak(CommandSender sender, String[] args) {
-        // /cc debug machine break <x> <y> <z> [world]
+    private void debugBreak(CommandSender sender, String[] args) {        // /cc debug machine break <x> <y> <z> [world]
         if (args.length < 6) {
             sender.sendMessage(prefix().append(message("messages.debug-break-usage",
                     "<gray>Usage: <white>/cc debug machine break <x> <y> <z> [world]</white></gray>")));
@@ -323,6 +325,64 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                 "%type%", instance.typeId(), "%location%", key.display())));
     }
 
+    private void debugSet(CommandSender sender, String[] args, boolean energy) {
+        // /cc debug machine energy|fuel <x> <y> <z> <amount> [world]
+        String action = energy ? "energy" : "fuel";
+        if (args.length < 8) {
+            sender.sendMessage(prefix().append(message("messages.debug-set-usage",
+                    "<gray>Usage: <white>/cc debug machine <energy|fuel> <x> <y> <z> <amount> [world]</white></gray>")));
+            return;
+        }
+
+        Integer x = parseInt(args[4]);
+        Integer y = parseInt(args[5]);
+        Integer z = parseInt(args[6]);
+        Double amount = parseDouble(args[7]);
+        if (x == null || y == null || z == null || amount == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-invalid-coordinates",
+                    "<red>Coordinates and amount must be numbers.</red>")));
+            return;
+        }
+
+        World world = resolveWorld(sender, args, 8);
+        if (world == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-unknown-world",
+                    "<red>Unknown world.</red>")));
+            return;
+        }
+
+        LocationKey key = new LocationKey(world.getName(), x, y, z);
+        MachineInstance instance = plugin.machineManager().at(key).orElse(null);
+        MachineType type = instance == null ? null
+                : plugin.machineManager().type(instance.typeId()).orElse(null);
+        if (instance == null || type == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-no-machine",
+                    "<red>No machine at that block.</red>")));
+            return;
+        }
+
+        double value = Math.max(0.0, amount);
+        if (energy) {
+            value = Math.min(value, type.maxEnergy());
+            instance.energy(value);
+            sender.sendMessage(prefix().append(message("messages.debug-set-energy",
+                    "<green>Set energy of <white>%type%</white> to <white>%value% CE</white>.</green>",
+                    "%type%", type.display(),
+                    "%value%", String.format(Locale.ROOT, "%.1f", value))));
+        } else {
+            instance.fuel(value);
+            sender.sendMessage(prefix().append(message("messages.debug-set-fuel",
+                    "<green>Set fuel of <white>%type%</white> to <white>%value% CE</white>.</green>",
+                    "%type%", type.display(),
+                    "%value%", String.format(Locale.ROOT, "%.1f", value))));
+        }
+
+        if (plugin.configManager().debug()) {
+            plugin.getLogger().info("Debug set " + action + "=" + value + " for "
+                    + instance.typeId() + " at " + key.display());
+        }
+    }
+
     private @Nullable World resolveWorld(CommandSender sender, String[] args, int index) {
         if (args.length > index) {
             return Bukkit.getWorld(args[index]);
@@ -343,6 +403,14 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
     private static @Nullable Integer parseInt(String value) {
         try {
             return Integer.parseInt(value);
+        } catch (NumberFormatException exception) {
+            return null;
+        }
+    }
+
+    private static @Nullable Double parseDouble(String value) {
+        try {
+            return Double.parseDouble(value);
         } catch (NumberFormatException exception) {
             return null;
         }
