@@ -105,7 +105,8 @@ public final class GeneratorLogic {
 
     private static void produceSolar(MachineInstance instance, MachineType type,
                                      LocationKey location, int ticks) {
-        World world = location.toLocation() == null ? null : location.toLocation().getWorld();
+        var placed = location.toLocation();
+        World world = placed == null ? null : placed.getWorld();
         if (world == null) {
             return;
         }
@@ -119,7 +120,8 @@ public final class GeneratorLogic {
 
     private static void produceWind(MachineInstance instance, MachineType type,
                                     LocationKey location, int ticks) {
-        World world = location.toLocation() == null ? null : location.toLocation().getWorld();
+        var placed = location.toLocation();
+        World world = placed == null ? null : placed.getWorld();
         if (world == null || !hasOpenSky(world, location)) {
             return;
         }

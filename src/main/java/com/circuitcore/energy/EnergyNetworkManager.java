@@ -75,6 +75,18 @@ public final class EnergyNetworkManager {
     }
 
     /**
+     * Finds the network that contains the given cable or energy machine.
+     */
+    public @NotNull java.util.Optional<EnergyNetwork> networkAt(@NotNull LocationKey location) {
+        for (EnergyNetwork network : networks()) {
+            if (network.containsCable(location) || network.memberAt(location) != null) {
+                return java.util.Optional.of(network);
+            }
+        }
+        return java.util.Optional.empty();
+    }
+
+    /**
      * Runs one energy tick for every cached network.
      *
      * @param ticks ticks elapsed since the previous run

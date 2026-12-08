@@ -26,6 +26,7 @@ public final class ItemSerializer {
     /**
      * @return encoded stack, or {@code null} for {@code null}/air input
      */
+    @SuppressWarnings("deprecation")
     public static @Nullable String encode(@Nullable ItemStack stack) {
         if (stack == null || stack.getType().isAir()) {
             return null;
@@ -44,6 +45,7 @@ public final class ItemSerializer {
     /**
      * @return the decoded stack, or {@code null} when the payload is missing/invalid
      */
+    @SuppressWarnings("deprecation")
     public static @Nullable ItemStack decode(@Nullable String data) {
         if (data == null || data.isBlank()) {
             return null;

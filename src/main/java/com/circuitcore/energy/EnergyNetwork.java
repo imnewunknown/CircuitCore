@@ -123,15 +123,12 @@ public final class EnergyNetwork {
         for (MachineEnergy member : members) {
             if (GeneratorLogic.isGenerator(member.type())) {
                 sources.add(member);
-            } else {
+            } else if (GeneratorLogic.isBattery(member.type())) {
                 sinks.add(member);
             }
         }
 
-        // Batteries are filled before other machine buffers, as the design requires.
-        sinks.sort((left, right) -> Boolean.compare(
-                GeneratorLogic.isBattery(right.type()), GeneratorLogic.isBattery(left.type())));
-
+        // Only batteries receive energy in M3; consumer demand arrives with the recipe chain.
         EnergyTransfer.move(sources, sinks, budget);
     }
 
@@ -195,7 +192,6 @@ public final class EnergyNetwork {
         }
         return null;
     }
-
     /**
      * @return {@code true} when the location is one of the cables of this network
      */

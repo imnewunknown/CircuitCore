@@ -155,8 +155,10 @@ public final class MachineGui implements InventoryHolder {
         lore.add(line("ID: " + type.id(), NamedTextColor.DARK_GRAY));
         lore.add(line(String.format(Locale.ROOT, "Progress: %.0f%%", instance.progress() * 100.0),
                 NamedTextColor.GRAY));
-        lore.add(line(String.format(Locale.ROOT, "Cables: %d",
-                plugin.energyManager().networkCount()), NamedTextColor.DARK_GRAY));
+        String network = plugin.energyManager().networkAt(instance.location())
+                .map(found -> found.cables().size() + " cable(s)")
+                .orElse("not connected");
+        lore.add(line("Network: " + network, NamedTextColor.DARK_GRAY));
         return named(Material.PAPER, type.display(), lore);
     }
 
