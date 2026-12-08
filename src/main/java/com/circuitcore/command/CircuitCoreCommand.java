@@ -328,23 +328,23 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
     private void debugSet(CommandSender sender, String[] args, boolean energy) {
         // /cc debug machine energy|fuel <x> <y> <z> <amount> [world]
         String action = energy ? "energy" : "fuel";
-        if (args.length < 8) {
+        if (args.length < 7) {
             sender.sendMessage(prefix().append(message("messages.debug-set-usage",
                     "<gray>Usage: <white>/cc debug machine <energy|fuel> <x> <y> <z> <amount> [world]</white></gray>")));
             return;
         }
 
-        Integer x = parseInt(args[4]);
-        Integer y = parseInt(args[5]);
-        Integer z = parseInt(args[6]);
-        Double amount = parseDouble(args[7]);
+        Integer x = parseInt(args[3]);
+        Integer y = parseInt(args[4]);
+        Integer z = parseInt(args[5]);
+        Double amount = parseDouble(args[6]);
         if (x == null || y == null || z == null || amount == null) {
             sender.sendMessage(prefix().append(message("messages.debug-invalid-coordinates",
                     "<red>Coordinates and amount must be numbers.</red>")));
             return;
         }
 
-        World world = resolveWorld(sender, args, 8);
+        World world = resolveWorld(sender, args, 7);
         if (world == null) {
             sender.sendMessage(prefix().append(message("messages.debug-unknown-world",
                     "<red>Unknown world.</red>")));
