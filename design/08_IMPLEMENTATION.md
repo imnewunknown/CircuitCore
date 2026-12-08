@@ -121,14 +121,18 @@ public interface EnergyStorage {
 
 ## مایل‌استون‌ها
 
-### M1 — اسکلت (۰.۵ روز)
+### M1 — اسکلت (۰.۵ روز) ✅
 - Gradle wrapper، plugin.yml، main class، `/cc info|reload`
 - CI سبز + artifact
 - **معیار:** `gradlew build` → jar قابل نصب روی Paper 1.21.4
 
-### M2 — آیتم‌ها + فریمورک ماشین
+### M2 — آیتم‌ها + فریمورک ماشین ✅
 - ItemRegistry/PDC، MachineType/Instance، place/break، JSON storage
 - **معیار:** یک ماشین تستی بذار/بردار، ری‌استارت کن، وضعیت حفظ شود
+- **وضعیت:** ۳۹ آیتم و ۲۱ نوع ماشین ثبت شد؛ آیتم‌ها PDC (`cc:item`/`cc:tier`)
+  دارند، ماشین‌ها با `cc:item` روی بلاک ساخته می‌شوند و در
+  `plugins/CircuitCore/machines/<world>.json` ذخیره می‌شوند. دستور
+  `/cc debug machine` برای تست/ادمین اضافه شد. API عمومی (`api/`) با M3 می‌آید.
 
 ### M3 — انرژی
 - CE، دسته‌گردان، کابل، باتری، زغال‌سوز، GUI
@@ -179,9 +183,11 @@ jobs:
 ```
 Continue developing "CircuitCore", a Paper 1.21.4 Minecraft plugin
 (Java 21, Gradle Kotlin DSL, MIT). Design docs are in:
-E:\about apps\plugin\design
+E:\about_apps\plugin\design
 Read 00_OVERVIEW.md and 08_IMPLEMENTATION.md first, then only the
-files needed for the current task. Implement milestone M1: Gradle
-wrapper + plugin.yml + main class + /cc info|reload + CI.
-Follow the package structure in 08_IMPLEMENTATION.md exactly.
+files needed for the current task. M1 (scaffold) and M2 (items +
+machine framework + JSON persistence) are done. Implement milestone
+M3: the CE energy network, cables, batteries, generators (hand crank,
+coal generator, solar) and the machine GUI. Follow the package
+structure in 08_IMPLEMENTATION.md exactly.
 ```
