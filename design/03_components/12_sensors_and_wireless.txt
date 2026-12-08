@@ -1,0 +1,32 @@
+NAME: Sensors & Wireless | سنسور و ماژول بی‌سیم
+IDs: camera_module / motion_sensor / wifi_module
+TIER: 3–4
+TYPE: Components
+
+------------------------------------------------------------
+RECIPES
+------------------------------------------------------------
+camera_module @ Solder Station:
+  1x glass + 1x silicon_chunk + 1x basic_circuit_board + 1x copper_wire
+  energy 50 CE, time 5s
+
+motion_sensor @ Solder Station:
+  1x silicon_chunk + 1x basic_circuit_board + 1x redstone + 1x copper_wire
+  energy 40 CE, time 4s
+
+wifi_module @ Solder Station:
+  1x advanced_circuit_board + 2x copper_wire + 1x gold_foil
+  energy 60 CE, time 6s
+
+------------------------------------------------------------
+USES
+------------------------------------------------------------
+camera_module → گوشی، پهپاد، ربات AI، مانیتور امنیتی
+motion_sensor → ربات AI، سیستم امنیتی، درب خودکار
+wifi_module   → گوشی، لپ‌تاپ، روتر، سرور، PC
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- wifi_module برد شبکه دستگاه‌ها را تعیین می‌کند (رنج ۱۶ بلاک).
+- بدون سنسور، ربات AI کور است (فقط حرکت مستقیم).

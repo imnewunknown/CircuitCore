@@ -1,0 +1,27 @@
+NAME: Motherboard | مادربرد
+IDs: motherboard / server_motherboard
+TIER: 4
+TYPE: Component
+
+------------------------------------------------------------
+RECIPES
+------------------------------------------------------------
+motherboard @ Assembler:
+  1x master_circuit_board + 8x ic_chip + 4x copper_wire + 2x gold_foil + 1x plastic_pellet
+  energy 350 CE, time 20s
+
+server_motherboard @ Assembler:
+  2x motherboard + 4x ic_chip + 2x gold_foil
+  energy 500 CE, time 30s
+
+------------------------------------------------------------
+USES
+------------------------------------------------------------
+motherboard        → کیس PC، لپ‌تاپ (نسخه compact)، کنسول
+server_motherboard → سرور رک
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- مادربرد «هاب» اتصال CPU/GPU/RAM/SSD است؛ در GUI مونتاژ باید جای مشخص داشته باشد.
+- بدون مادربرد، هیچ دستگاهی مونتاژ نمی‌شود.

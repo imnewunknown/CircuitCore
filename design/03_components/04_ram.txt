@@ -1,0 +1,32 @@
+NAME: RAM | حافظه موقت
+IDs: ram_4gb / ram_16gb / ram_64gb
+TIER: 3–4
+TYPE: Component
+
+------------------------------------------------------------
+RECIPES
+------------------------------------------------------------
+ram_4gb @ Solder Station:
+  1x basic_circuit_board + 4x ic_chip + 1x silicon_chunk
+  energy 60 CE, time 6s
+
+ram_16gb @ Solder Station:
+  1x advanced_circuit_board + 8x ic_chip + 2x silicon_chunk
+  energy 100 CE, time 8s
+
+ram_64gb @ Assembler:
+  1x master_circuit_board + 16x ic_chip + 4x silicon_chunk
+  energy 180 CE, time 12s
+
+------------------------------------------------------------
+USES
+------------------------------------------------------------
+ram_4gb  → PC پایه، لپ‌تاپ، کنسول
+ram_16gb → PC پیشرفته، سرور، گوشی پرچم‌دار
+ram_64gb → سرور، AI Core
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- برای هر دستگاه حداقل تعداد RAM مشخص است (در فایل دستگاه‌ها).
+- ظرفیت واقعی بازی ندارد؛ فقط کلید رسپی است.

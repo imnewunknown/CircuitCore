@@ -1,0 +1,33 @@
+NAME: Solar Panel | پنل خورشیدی
+IDs: solar_mk1 / solar_mk2 / solar_mk3
+TIER: 1–3
+TYPE: Energy Generator
+BLOCK: Material.DAYLIGHT_DETECTOR (placeholder v0.1)
+
+------------------------------------------------------------
+RECIPES
+------------------------------------------------------------
+solar_mk1 @ Assembler:
+  4x glass + 4x copper_wire + 2x redstone + 1x silicon_chunk
+  energy 100 CE, time 10s
+
+solar_mk2 @ Assembler:
+  2x solar_mk1 + 2x silicon_chunk + 1x advanced_circuit_board
+  energy 200 CE, time 15s
+
+solar_mk3 @ Assembler:
+  2x solar_mk2 + 4x silicon_chunk + 1x master_circuit_board
+  energy 350 CE, time 20s
+
+------------------------------------------------------------
+OUTPUT
+------------------------------------------------------------
+mk1: 10 CE/t روز | mk2: 25 | mk3: 60
+شب: صفر — در باران: ۵۰٪
+buffer: 1000 / 2500 / 6000
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- نیاز به آسمان باز (بلاک بالای سر خالی).
+- مکمل خوب زغال‌سوز؛ در روز برق رایگان.

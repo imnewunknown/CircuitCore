@@ -1,0 +1,31 @@
+NAME: Cooling & Chassis | خنک‌کننده و بدنه
+IDs: cooling_fan / chassis / compact_chassis
+TIER: 3
+TYPE: Components
+
+------------------------------------------------------------
+RECIPES
+------------------------------------------------------------
+cooling_fan @ Assembler:
+  1x motor + 4x plastic_pellet + 1x copper_wire
+  energy 30 CE, time 4s
+
+chassis @ Assembler:
+  4x iron_plate? (iron_ingot) + 2x plastic_pellet + 4x copper_wire
+  energy 60 CE, time 6s
+
+compact_chassis @ Assembler:
+  2x iron_ingot + 2x plastic_pellet + 2x copper_wire
+  energy 45 CE, time 5s
+
+------------------------------------------------------------
+USES
+------------------------------------------------------------
+cooling_fan     → GPU، PC، سرور، AI Core
+chassis         → PC، مانیتور، TV، سرور
+compact_chassis → لپ‌تاپ، گوشی، تبلت، ساعت، کنسول
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- بدون cooling، دستگاه‌های پرقدرت در GUI خطای «Overheat» می‌دهند (v0.2).

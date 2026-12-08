@@ -1,0 +1,32 @@
+NAME: Energy Cable | کابل انرژی
+IDs: cable_copper / cable_iron / cable_gold / cable_diamond
+TIER: 1–3
+TYPE: Transfer
+BLOCK: Material.COPPER_BLOCK (placeholder)
+
+------------------------------------------------------------
+RECIPES (Assembler)
+------------------------------------------------------------
+cable_copper:
+  4x copper_wire + 1x plastic_pellet → 8x cable
+cable_iron:
+  4x copper_wire + 1x iron_ingot → 8x cable
+cable_gold:
+  4x copper_wire + 1x gold_ingot → 8x cable
+cable_diamond:
+  4x copper_wire + 1x diamond → 8x cable
+
+------------------------------------------------------------
+THROUGHPUT
+------------------------------------------------------------
+copper  : 128 CE/t
+iron    : 512 CE/t
+gold    : 2048 CE/t
+diamond : 8192 CE/t
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- کابل‌ها شبکه را می‌سازند (BFS همبند).
+- اگر مصرف از throughput بیشتر شود، ماشین‌ها کند می‌شوند (brownout).
+- اتصال کابل به ماشین از هر ۶ جهت.

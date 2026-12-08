@@ -1,0 +1,17 @@
+# CircuitCore configuration
+# Messages use MiniMessage: https://docs.advntr.dev/minimessage/format.html
+
+settings:
+  # Extra console output used while developing.
+  debug: false
+
+messages:
+  prefix: "<gradient:#00e5ff:#7c4dff><bold>CircuitCore</bold></gradient> <dark_gray>»</dark_gray> "
+  no-permission: "<red>You don't have permission to do that.</red>"
+  reloaded: "<green>Configuration reloaded.</green>"
+  unknown-subcommand: "<red>Unknown subcommand: <white>%input%</white></red>"
+  info: "<gray>CircuitCore <white>v%version%</white> <dark_gray>-</dark_gray> <gray>technology machines for Paper.</gray>"
+  help-header: "<gray>Commands:</gray>"
+  help:
+    - "<gray>/cc info <dark_gray>-</dark_gray> <white>Plugin information</white></gray>"
+    - "<gray>/cc reload <dark_gray>-</dark_gray> <white>Reload configuration</white></gray>"

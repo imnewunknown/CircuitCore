@@ -1,0 +1,29 @@
+name: CircuitCore
+version: '${version}'
+main: com.circuitcore.CircuitCore
+api-version: '1.21'
+description: Technology machines, energy and progression for Paper servers.
+author: CircuitCore Team
+website: https://github.com/
+folia-supported: false
+
+commands:
+  circuitcore:
+    description: CircuitCore main command.
+    usage: /<command> help
+    aliases: [cc]
+    permission: circuitcore.use
+
+permissions:
+  circuitcore.use:
+    description: Allows using basic CircuitCore commands.
+    default: true
+  circuitcore.give:
+    description: Allows giving CircuitCore items.
+    default: op
+  circuitcore.research:
+    description: Allows opening the research tree.
+    default: true
+  circuitcore.admin:
+    description: Allows administrative commands such as reload.
+    default: op

@@ -1,0 +1,82 @@
+RESEARCH TREE | درخت تحقیق CircuitCore
+============================================================
+هر گره: هزینه آیتم + زمان + CE. پیش‌نیازها باید قبلش Done باشند.
+تحقیق فقط در Research Table انجام می‌شود.
+
+------------------------------------------------------------
+T0 — BASICS  (رایگان، خودکار)
+------------------------------------------------------------
+unlocks: hand_crank, research_table, compressor? (نه)
+prereq : —
+
+------------------------------------------------------------
+T1 — POWER
+------------------------------------------------------------
+prereq: BASICS
+cost  : 4x copper_plate + 2x redstone + 1x copper_wire
+time  : 30s | CE: 100
+unlocks: coal_generator, cable_copper, battery_bank, solar_mk1, wire_drawer
+
+------------------------------------------------------------
+T2 — PCB
+------------------------------------------------------------
+prereq: POWER
+cost  : 4x fiberglass_sheet + 2x plastic_pellet + 1x copper_plate
+time  : 45s | CE: 200
+unlocks: blank_pcb, copper_clad_board, etched_board,
+         pcb_etcher, printer_3d, solder_station
+
+------------------------------------------------------------
+T3 — ELECTRONICS
+------------------------------------------------------------
+prereq: PCB
+cost  : 8x basic_circuit_board + 2x gold_foil + 4x silicon_chunk
+time  : 90s | CE: 400
+unlocks: basic_circuit_board, passives, ic_chip, cpu_mk1, gpu_mk1,
+         ram_4gb/16gb, ssd_256, psu_300w, display_panel, battery,
+         cooling_fan, chassis, keyboard, mouse, motor, sensors
+
+------------------------------------------------------------
+T4 — DEVICES
+------------------------------------------------------------
+prereq: ELECTRONICS
+cost  : 4x advanced_circuit_board + 2x ic_chip + 1x gold_foil
+time  : 150s | CE: 800
+unlocks: monitor, tv, desktop_pc, laptop, smartphone, tablet,
+         smartwatch, server, router, console, advanced_board, master_board
+
+------------------------------------------------------------
+T5 — AUTOMATION
+------------------------------------------------------------
+prereq: DEVICES  +  ساخت Desktop PC
+cost  : 2x motherboard + 4x motor + 2x advanced_circuit_board
+time  : 240s | CE: 1500
+unlocks: robot_arm, drone, assembler, conveyor? (v0.2), AI Core
+
+------------------------------------------------------------
+T6 — ARTIFICIAL INTELLIGENCE
+------------------------------------------------------------
+prereq: AUTOMATION + سرور فعال + cpu_mk3
+cost  : 2x master_circuit_board + 1x cpu_mk2 + 4x motion_sensor
+         + 2x camera_module + 1x nether_star
+time  : 600s | CE: 5000
+unlocks: ai_core, ai_robot
+
+------------------------------------------------------------
+GATING RULES
+------------------------------------------------------------
+1. بدون T2 هیچ برد مداری ساخته نمی‌شود.
+2. بدون T4 هیچ دستگاهی مونتاژ نمی‌شود.
+3. بدون PC، گره T5 قابل تحقیق نیست.
+4. بدون سرور روشن، گره T6 قفل است.
+5. هر گره فقط یک بار خریده می‌شود (per-player یا per-server؟)
+   → v0.1: per-player (PDC روی player)
+   → v0.2: per-server (تیمی)
+
+------------------------------------------------------------
+BLUEPRINT ITEMS
+------------------------------------------------------------
+هر گره بعد از Done یک آیتم Blueprint می‌دهد:
+  research_<node>  با PDC `cc:blueprint`
+برای ساخت آیتم‌های آن گره لازم است (یا صرفاً پرمیشن منطقی).
+پیشنهاد: v0.1 فقط چک منطقی، بدون آیتم اجباری.

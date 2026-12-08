@@ -1,0 +1,36 @@
+NAME: Passive Components & IC | مقاومت، خازن، ترانزیستور، IC
+IDs: resistor / capacitor / transistor / ic_chip
+TIER: 3
+TYPE: Components
+
+------------------------------------------------------------
+RECIPES (Solder Station)
+------------------------------------------------------------
+resistor:
+  1x copper_wire + 1x coal
+  energy 10 CE, time 2s, out 2x
+
+capacitor:
+  1x copper_wire + 1x plastic_pellet
+  energy 10 CE, time 2s, out 2x
+
+transistor:
+  1x silicon_chunk + 1x gold_foil + 1x copper_wire
+  energy 25 CE, time 4s, out 1x
+
+ic_chip:
+  1x basic_circuit_board + 1x silicon_chunk + 1x gold_foil
+  energy 40 CE, time 5s, out 1x
+
+------------------------------------------------------------
+USES
+------------------------------------------------------------
+- مقاومت/خازن → PSU، صفحه‌نمایش، مادربرد
+- ترانزیستور → CPU، IC
+- IC → برد پیشرفته، CPU، GPU، RAM، هر چیز دیجیتال
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- IC «دروازه»ی ورود به دنیای دیجیتال است.
+- همه در Solder Station ساخته می‌شوند (که خودش نیاز به برق دارد).

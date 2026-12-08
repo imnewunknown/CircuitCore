@@ -1,0 +1,32 @@
+NAME: CPU | پردازنده
+IDs: cpu_mk1 / cpu_mk2 / cpu_mk3
+TIER: 3–4
+TYPE: Component
+
+------------------------------------------------------------
+RECIPES
+------------------------------------------------------------
+cpu_mk1 @ Solder Station:
+  1x advanced_circuit_board + 4x ic_chip + 2x silicon_chunk + 1x gold_foil
+  energy 120 CE, time 10s
+
+cpu_mk2 @ Assembler:
+  1x cpu_mk1 + 1x master_circuit_board + 2x ic_chip + 1x silicon_chunk
+  energy 200 CE, time 15s
+
+cpu_mk3 @ Assembler (endgame):
+  2x cpu_mk2 + 2x master_circuit_board + 4x ic_chip + 1x diamond
+  energy 400 CE, time 25s
+
+------------------------------------------------------------
+USES
+------------------------------------------------------------
+CPU MK1 → کیس PC سطح ۱، لپ‌تاپ
+CPU MK2 → سرور، کنسول، PC پیشرفته
+CPU MK3 → AI Core، ربات AI
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- CPU گران‌ترین قطعه پس از مادربرد است.
+- هر Tier سرعت ماشین‌های متصل (در صورت اتصال) را ۱۰٪ زیاد می‌کند — اختیاری برای v0.2.

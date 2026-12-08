@@ -1,0 +1,29 @@
+NAME: Tablet & Smartwatch | تبلت و ساعت هوشمند
+IDs: tablet / smartwatch
+TIER: 4
+TYPE: Devices (portable)
+FUNCTION: نسخه‌های کوچک/بزرگ گوشی
+
+------------------------------------------------------------
+RECIPES (Assembler)
+------------------------------------------------------------
+tablet:
+  cpu_mk1 + gpu_mk1 + ram_4gb + 2x oled_panel + battery_pack
+  + wifi_module + compact_chassis + camera_module
+  energy 380 CE, time 28s
+
+smartwatch:
+  cpu_mk1 + ram_4gb + lcd_panel + li_cell ×2 + motion_sensor
+  + wifi_module + compact_chassis
+  energy 250 CE, time 20s
+
+------------------------------------------------------------
+FUNCTION
+------------------------------------------------------------
+- tablet: صفحات بزرگ‌تر GUI (research + آمار + نقشه کارخانه)
+- smartwatch: فقط نوتیفیکیشن و ضربان/وضعیت ربات
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- ساعت ارزان‌ترین دستگاه قابل‌حمل است → نقطه شروع T4.

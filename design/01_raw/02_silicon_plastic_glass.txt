@@ -1,0 +1,30 @@
+NAME: Silicon, Plastic & Glass | سیلیکون، پلاستیک، شیشه
+TYPE: Refined raw materials
+TIER: 0–1
+
+------------------------------------------------------------
+ITEMS
+------------------------------------------------------------
+silicon_chunk     ← 2x sand + 1x coal        @ Smelter (15 CE, 3s)
+                    یا 1x quartz + 1x coal   @ Smelter (15 CE, 3s)
+plastic_pellet    ← 2x coal                  @ Smelter (10 CE, 2s)
+fiberglass_sheet  ← 2x sand + 1x plastic_pellet @ 3D Printer (25 CE, 4s)
+lithium_crystal   ← 1x amethyst_shard + 1x redstone @ Smelter (30 CE) → Lithium Dust
+                    سپس Lithium Dust @ Smelter (10 CE) → lithium_crystal
+etchant           ← 1x water_bottle + 1x redstone @ Solder Station (5 CE)
+
+------------------------------------------------------------
+USES
+------------------------------------------------------------
+silicon_chunk    → IC، CPU، GPU، RAM، SSD، سلول خورشیدی
+plastic_pellet   → PCB خام، بدنه، کیبورد، باتری
+fiberglass_sheet → PCB خام
+lithium_crystal  → باتری لیتیومی
+etchant          → Etched Board
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- سیلیکون از شیشه/شن ساخته می‌شود تا حس «استخراج از طبیعت» حفظ شود.
+- پلاستیک از زغال → صنعت پتروشیمی ساده‌شده.
+- برای بالانس: هر silicon_chunk = ۱ ثانیه کوره واقعی.

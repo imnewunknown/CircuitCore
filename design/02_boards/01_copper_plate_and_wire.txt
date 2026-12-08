@@ -1,0 +1,40 @@
+NAME: Copper Plate & Wire | ورق و سیم مس
+ID: copper_plate / copper_wire
+TIER: 1
+TYPE: Intermediate
+
+------------------------------------------------------------
+RECIPE
+------------------------------------------------------------
+copper_plate:
+  in : 1x copper_ingot
+  machine: Compressor
+  energy: 10 CE
+  time: 2s
+
+copper_wire:
+  in : 1x copper_plate
+  machine: Wire Drawer
+  energy: 5 CE
+  time: 1s
+  out: 4x copper_wire
+
+gold_foil:
+  in : 1x gold_ingot
+  machine: Compressor
+  energy: 20 CE
+  time: 3s
+  out: 2x gold_foil
+
+------------------------------------------------------------
+USES
+------------------------------------------------------------
+copper_plate → PCB مس‌اندود، PSU، مادربرد
+copper_wire  → مقاومت، موتور، سیم‌کشی، آنتن
+gold_foil    → IC، CPU، کنتاکت، برد پیشرفته
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- بدون Compressor/Wire Drawer این‌ها ساخته نمی‌شوند → گیت T1.
+- سیم ۴تایی خروجی می‌دهد تا ساخت بردها ارزان‌تر حس شود.

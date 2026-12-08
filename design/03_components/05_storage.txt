@@ -1,0 +1,30 @@
+NAME: Storage (SSD) | حافظه دائمی
+IDs: ssd_256 / ssd_1tb / ssd_4tb
+TIER: 3–4
+TYPE: Component
+
+------------------------------------------------------------
+RECIPES
+------------------------------------------------------------
+ssd_256 @ Solder Station:
+  1x advanced_circuit_board + 2x silicon_chunk + 2x plastic_pellet + 1x iron_ingot
+  energy 90 CE, time 8s
+
+ssd_1tb @ Assembler:
+  1x ssd_256 + 2x silicon_chunk + 1x advanced_circuit_board
+  energy 150 CE, time 10s
+
+ssd_4tb @ Assembler:
+  2x ssd_1tb + 1x master_circuit_board + 4x silicon_chunk
+  energy 250 CE, time 15s
+
+------------------------------------------------------------
+USES
+------------------------------------------------------------
+PC، لپ‌تاپ، گوشی، سرور، کنسول، AI Core
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- در سرور: ۴ عدد ssd_1tb لازم است.
+- بعداً می‌توان HDD ارزان‌تر اضافه کرد (v0.2).

@@ -1,0 +1,31 @@
+NAME: Battery Bank | بانک باتری
+IDs: battery_bank / battery_bank_large
+TIER: 2–4
+TYPE: Energy Storage
+BLOCK: Material.LODESTONE (placeholder)
+
+------------------------------------------------------------
+RECIPES (Assembler)
+------------------------------------------------------------
+battery_bank:
+  8x iron_ingot + 4x li_cell + 4x copper_wire + 1x advanced_circuit_board
+  energy 200 CE, time 18s
+  capacity: 100,000 CE | throughput: 1024 CE/t
+
+battery_bank_large:
+  2x battery_bank + 8x li_cell + 1x master_circuit_board
+  energy 400 CE, time 30s
+  capacity: 500,000 CE | throughput: 4096 CE/t
+
+------------------------------------------------------------
+GUI
+------------------------------------------------------------
+- نوار شارژ بزرگ
+- عدد دقیق CE / ظرفیت
+- دکمه تخلیه (اختیاری)
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+- ذخیره‌سازی برق برای شب و پیک مصرف.
+- اگر شبکه چند بانک داشته باشد، همه share می‌شوند.

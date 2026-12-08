@@ -1,0 +1,187 @@
+# CircuitCore — Implementation Plan
+
+## Stack
+- Paper **1.21.4** (`io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT`, compileOnly)
+- Java **21** (Gradle toolchain + foojay auto-download)
+- Gradle **8.10.2** wrapper, Kotlin DSL
+- Adventure / MiniMessage برای پیام‌ها
+- PersistentDataContainer برای شناسه آیتم‌ها
+- Gson (روی سرور Paper موجود است) برای ذخیره‌سازی JSON
+- bStats در M6
+
+## ساختار پکیج
+
+```
+com.circuitcore
+├─ CircuitCore.java              main plugin
+├─ api/                          ← API عمومی برای addonها
+│  ├─ CircuitCoreAPI.java
+│  ├─ energy/EnergyStorage.java  (interface)
+│  └─ machine/Machine.java       (interface)
+├─ core/
+│  ├─ Registry.java              ثبت ماشین‌ها/آیتم‌ها
+│  ├─ ConfigManager.java
+│  └─ TickService.java           حلقه تیک انرژی/ماشین
+├─ item/
+│  ├─ ItemKey.java               (enum-ish id + tier)
+│  ├─ ItemRegistry.java          ساخت ItemStack از id
+│  └─ ItemBuilder.java           PDC + نام + lore
+├─ energy/
+│  ├─ EnergyNetwork.java         BFS + کش
+│  ├─ CableTier.java
+│  └─ EnergyStorageImpl.java
+├─ machine/
+│  ├─ MachineType.java           رکورد تعریف
+│  ├─ MachineInstance.java       وضعیت ذخیره‌شده
+│  ├─ MachineManager.java
+│  └─ impl/                      HandCrank, CoalGenerator, Crusher, ...
+├─ device/
+│  ├─ DeviceType.java
+│  └─ impl/                      PcDevice, PhoneDevice, AiRobotDevice ...
+├─ research/
+│  ├─ ResearchTree.java
+│  └─ ResearchNode.java
+├─ listener/                     Place, Break, Interact, ChunkLoad/Unload
+├─ storage/
+│  └─ JsonStorage.java
+├─ command/CircuitCoreCommand.java
+└─ util/                         Text, LocationKey, Cooldown
+```
+
+## APIهای کلیدی
+
+```java
+public interface Machine {
+    MachineType type();
+    MachineInstance instance();
+    void tick(TickContext ctx);   // هر 10 تیک
+    boolean canRun();
+    void onPlace(Player player);
+    void onBreak(Player player);
+}
+
+public record MachineType(
+    String id, String display, int tier,
+    double maxEnergy, double energyPerTick,
+    int inputSlots, int outputSlots,
+    Material block, List<ItemKey> recipe
+) {}
+
+public interface EnergyStorage {
+    double stored();
+    double capacity();
+    double insert(double ce, boolean simulate);
+    double extract(double ce, boolean simulate);
+}
+```
+
+## شبکه انرژی (v0.1)
+- شبکه = مؤلفه‌ی همبندِ کابل‌ها (BFS، سقف 4096 بلاک)
+- `dirty` روی place/break/chunk-load؛ محاسبه‌ی lazy در اولین تیک
+- ترتیب توزیع: ماشین‌های فعال → شارژ باتری‌ها → تولیدکننده‌ها
+- GUI ماشین نوار انرژی نشان می‌دهد (BossBar یا Inventory item)
+
+## چرخه تیک
+- یک task جهانی هر **10 تیک**
+- فقط ماشین‌های chunk‌های load شده
+- هر ماشین: `if (!canRun()) return;` سپس consume → progress → output
+- پیشرفت ذخیره می‌شود (ضد کرش/ری‌استارت)
+
+## آیتم‌ها و PDC
+کلیدها: `cc:item` (id)، `cc:tier`، `cc:charge` (باتری‌ها)، `cc:owner`
+همه آیتم‌ها از `ItemRegistry.create(id, amount)` ساخته می‌شوند — هیچ `new ItemStack` پراکنده.
+
+## دستگاه‌ها
+دستگاه = آیتم قابل استفاده (right-click) نه بلاک:
+- PC → GUI کنترل کارخانه + Research
+- مانیتور/TV → نمایش آمار سرور/پیام
+- گوشی → نوتیفیکیشن و ریموت
+- سرور → ذخیره داده/سرعت تحقیق
+- روتر → افزایش برد شبکه دستگاه‌ها
+- پهپاد/ربات → موجودیت (Entity) با AI ساده + نیاز به شارژ
+
+## ذخیره‌سازی v0.1
+`plugins/CircuitCore/machines/<world>.json`
+
+```json
+{"version":1,"machines":[{"id":"uuid","type":"crusher","x":10,"y":64,"z":-3,"energy":120.0,"progress":0.4,"inv":{}}]}
+```
+
+ذخیره: هر ۵ دقیقه (async) + onDisable. لود در ChunkLoad.
+
+## دستورات و پرمیشن‌ها
+| دستور | کار | پرمیشن |
+|---|---|---|
+| `/cc` , `/cc help` | راهنما | `circuitcore.use` (default true) |
+| `/cc info` | نسخه/آمار | `circuitcore.use` |
+| `/cc give <id> [n]` | گرفتن آیتم | `circuitcore.give` (op) |
+| `/cc research` | باز کردن درخت تحقیق | `circuitcore.research` |
+| `/cc reload` | ری‌لود کانفیگ | `circuitcore.admin` (op) |
+| `/cc debug energy` | نمایش شبکه | `circuitcore.admin` |
+
+## مایل‌استون‌ها
+
+### M1 — اسکلت (۰.۵ روز)
+- Gradle wrapper، plugin.yml، main class، `/cc info|reload`
+- CI سبز + artifact
+- **معیار:** `gradlew build` → jar قابل نصب روی Paper 1.21.4
+
+### M2 — آیتم‌ها + فریمورک ماشین
+- ItemRegistry/PDC، MachineType/Instance، place/break، JSON storage
+- **معیار:** یک ماشین تستی بذار/بردار، ری‌استارت کن، وضعیت حفظ شود
+
+### M3 — انرژی
+- CE، دسته‌گردان، کابل، باتری، زغال‌سوز، GUI
+- **معیار:** زغال‌سوز → کابل → باتری، عدد انرژی در GUI درست بالا برود
+
+### M4 — زنجیره PCB
+- Compressor، Wire Drawer، Smelter، Etcher، Solder
+- **معیار:** سنگ معدن → … → Basic Circuit Board با ماشین‌ها
+
+### M5 — قطعات + دستگاه‌ها
+- CPU/GPU/RAM/SSD/مادربرد/PSU/نمایشگر/باتری
+- Assembler + دستگاه‌های اصلی
+- **معیار:** PC کامل از صفر ساخته شود و کار کند
+
+### M6 — اتوماسیون + AI + انتشار
+- نوار نقاله، اسمبلر خودکار، پهپاد، ربات AI، پژوهش، مستندات، bStats
+- **معیار:** انتشار روی Modrinth + Hangar
+
+## تست
+- JUnit 5 برای منطق خالص: انرژی، BFS، رسپی، research unlock
+- چک‌لیست دستی هر M
+- `gradlew test` در CI
+
+## CI (`.github/workflows/build.yml`)
+```yaml
+name: build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: { name: CircuitCore, path: build/libs/*.jar }
+```
+
+## گیت‌هاب
+1. ریپوی خالی بساز (بدون README)
+2. `git init && git add -A && git commit -m "chore: scaffold"`
+3. `git remote add origin <url>`
+4. `git push -u origin main`
+
+## پرامپت برای چت بعدی
+```
+Continue developing "CircuitCore", a Paper 1.21.4 Minecraft plugin
+(Java 21, Gradle Kotlin DSL, MIT). Design docs are in:
+E:\about apps\plugin\design
+Read 00_OVERVIEW.md and 08_IMPLEMENTATION.md first, then only the
+files needed for the current task. Implement milestone M1: Gradle
+wrapper + plugin.yml + main class + /cc info|reload + CI.
+Follow the package structure in 08_IMPLEMENTATION.md exactly.
+```
