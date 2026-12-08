@@ -8,6 +8,8 @@ import com.circuitcore.item.ItemRegistry;
 import com.circuitcore.listener.BlockBreakListener;
 import com.circuitcore.listener.BlockPlaceListener;
 import com.circuitcore.listener.ChunkListener;
+import com.circuitcore.listener.GuiListener;
+import com.circuitcore.listener.MachineInteractListener;
 import com.circuitcore.machine.MachineManager;
 import com.circuitcore.storage.JsonStorage;
 import org.bukkit.command.PluginCommand;
@@ -102,6 +104,8 @@ public final class CircuitCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new BlockPlaceListener(this), this);
         getServer().getPluginManager().registerEvents(new BlockBreakListener(this), this);
         getServer().getPluginManager().registerEvents(new ChunkListener(this), this);
+        getServer().getPluginManager().registerEvents(new MachineInteractListener(this), this);
+        getServer().getPluginManager().registerEvents(new GuiListener(), this);
     }
 
     /**

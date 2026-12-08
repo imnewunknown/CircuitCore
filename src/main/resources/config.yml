@@ -39,3 +39,9 @@ messages:
   debug-placed: "<green>Placed <white>%type%</white> at <white>%location%</white>.</green>"
   debug-no-machine: "<red>No machine at that block.</red>"
   debug-broken: "<green>Removed <white>%type%</white> at <white>%location%</white>.</green>"
+
+  hand-crank: "<aqua>Hand Crank <dark_gray>»</dark_gray> <white>%energy%/%max% CE</white></aqua>"
+  hand-crank-full: "<gray>Hand Crank buffer is full.</gray>"
+  fuel-inserted: "<green>Inserted <white>%amount%x</white> <white>%fuel%</white>.</green>"
+  fuel-wrong-type: "<red>This generator is already stocked with another fuel type.</red>"
+  fuel-full: "<red>The fuel slot is full.</red>"

@@ -1,0 +1,149 @@
+package com.circuitcore.listener;
+
+import com.circuitcore.CircuitCore;
+import com.circuitcore.energy.FuelValues;
+import com.circuitcore.gui.MachineGui;
+import com.circuitcore.machine.MachineInstance;
+import com.circuitcore.machine.MachineType;
+import com.circuitcore.util.ItemSerializer;
+import com.circuitcore.util.Text;
+import org.bukkit.Sound;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Locale;
+
+/**
+ * Handles right-click interaction with placed machines.
+ *
+ * <ul>
+ *     <li>normal right-click opens the machine panel (the hand crank generates CE instead);</li>
+ *     <li>shift-right-click with coal inserts fuel into a coal generator;</li>
+ *     <li>shift-right-click without fuel still opens the panel.</li>
+ * </ul>
+ */
+public final class MachineInteractListener implements Listener {
+
+    private static final long CRANK_COOLDOWN_MILLIS = 300L;
+    private static final double CRANK_CHARGE = 8.0;
+
+    private final CircuitCore plugin;
+
+    public MachineInteractListener(@NotNull CircuitCore plugin) {
+        this.plugin = plugin;
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onInteract(@NotNull PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK
+                || event.getHand() != EquipmentSlot.HAND) {
+            return;
+        }
+        Block block = event.getClickedBlock();
+        if (block == null) {
+            return;
+        }
+
+        MachineInstance instance = plugin.machineManager().at(block.getLocation()).orElse(null);
+        if (instance == null) {
+            return;
+        }
+        MachineType type = plugin.machineManager().type(instance.typeId()).orElse(null);
+        if (type == null) {
+            return;
+        }
+
+        Player player = event.getPlayer();
+        event.setCancelled(true);
+
+        if (player.isSneaking()) {
+            if (tryInsertFuel(player, instance, type, event.getItem())) {
+                return;
+            }
+            MachineGui.open(plugin, player, instance);
+            return;
+        }
+
+        if (type.id().equals("hand_crank")) {
+            crank(player, instance, type);
+            return;
+        }
+        MachineGui.open(plugin, player, instance);
+    }
+
+    private boolean tryInsertFuel(Player player, MachineInstance instance, MachineType type,
+                                  ItemStack hand) {
+        if (!acceptsFuel(type) || hand == null || !FuelValues.isFuel(hand.getType())) {
+            return false;
+        }
+
+        ItemStack stored = ItemSerializer.decode(instance.inventory().get(0));
+        if (stored != null && stored.getType() != hand.getType()) {
+            player.sendActionBar(Text.message(plugin, "messages.fuel-wrong-type",
+                    "<red>This generator is already stocked with another fuel type.</red>"));
+            return true;
+        }
+
+        int capacity = hand.getMaxStackSize();
+        int current = stored == null ? 0 : stored.getAmount();
+        int insert = Math.min(hand.getAmount(), capacity - current);
+        if (insert <= 0) {
+            player.sendActionBar(Text.message(plugin, "messages.fuel-full",
+                    "<red>The fuel slot is full.</red>"));
+            return true;
+        }
+
+        ItemStack updated = stored == null ? hand.clone() : stored;
+        updated.setAmount(current + insert);
+        instance.inventory().put(0, ItemSerializer.encode(updated));
+
+        int left = hand.getAmount() - insert;
+        if (left <= 0) {
+            player.getInventory().setItemInMainHand(null);
+        } else {
+            hand.setAmount(left);
+        }
+
+        player.playSound(player.getLocation(), Sound.ITEM_ARMOR_EQUIP_GENERIC, 0.5f, 1.6f);
+        player.sendActionBar(Text.message(plugin, "messages.fuel-inserted",
+                "<green>Inserted <white>%amount%x</white> <white>%fuel%</white>.</green>",
+                "%amount%", Integer.toString(insert),
+                "%fuel%", hand.getType().name().toLowerCase(Locale.ROOT)
+                        .replace('_', ' ')));
+        return true;
+    }
+
+    private void crank(Player player, MachineInstance instance, MachineType type) {
+        long now = System.currentTimeMillis();
+        if (now - instance.lastCrankMillis() < CRANK_COOLDOWN_MILLIS) {
+            return;
+        }
+        instance.lastCrankMillis(now);
+
+        double added = Math.min(CRANK_CHARGE, type.maxEnergy() - instance.energy());
+        if (added <= 0.0) {
+            player.sendActionBar(Text.message(plugin, "messages.hand-crank-full",
+                    "<gray>Hand Crank buffer is full.</gray>"));
+            return;
+        }
+
+        instance.energy(instance.energy() + added);
+        player.playSound(player.getLocation(), Sound.BLOCK_LEVER_CLICK, 0.7f, 1.3f);
+        player.sendActionBar(Text.message(plugin, "messages.hand-crank",
+                "<aqua>Hand Crank <dark_gray>»</dark_gray> <white>%energy%/%max% CE</white></aqua>",
+                "%energy%", String.format(Locale.ROOT, "%.0f", instance.energy()),
+                "%max%", String.format(Locale.ROOT, "%.0f", type.maxEnergy())));
+    }
+
+    private static boolean acceptsFuel(MachineType type) {
+        return type.id().equals("coal_generator") || type.id().equals("reactor");
+    }
+}
