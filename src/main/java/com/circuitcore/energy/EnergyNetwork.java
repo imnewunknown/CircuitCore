@@ -119,16 +119,21 @@ public final class EnergyNetwork {
         }
 
         List<MachineEnergy> sources = new ArrayList<>();
-        List<MachineEnergy> sinks = new ArrayList<>();
+        List<MachineEnergy> consumers = new ArrayList<>();
+        List<MachineEnergy> batteries = new ArrayList<>();
         for (MachineEnergy member : members) {
             if (GeneratorLogic.isGenerator(member.type())) {
                 sources.add(member);
             } else if (GeneratorLogic.isBattery(member.type())) {
-                sinks.add(member);
+                batteries.add(member);
+            } else if (member.type().storesEnergy()) {
+                consumers.add(member);
             }
         }
 
-        // Only batteries receive energy in M3; consumer demand arrives with the recipe chain.
+        // Working machines are served before batteries so the PCB chain keeps running.
+        List<MachineEnergy> sinks = new ArrayList<>(consumers);
+        sinks.addAll(batteries);
         EnergyTransfer.move(sources, sinks, budget);
     }
 

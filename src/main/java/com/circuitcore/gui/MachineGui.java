@@ -4,6 +4,7 @@ import com.circuitcore.CircuitCore;
 import com.circuitcore.energy.GeneratorLogic;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
+import com.circuitcore.recipe.ProcessingRecipe;
 import com.circuitcore.util.ItemSerializer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -24,30 +25,39 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Read-only inventory panel showing a machine's energy, fuel and progress.
+ * Machine panel with the energy bar, input/output slots and job progress.
  *
- * <p>Fuel is inserted by shift-right-clicking the machine with coal in hand; the panel only
- * displays state so players cannot accidentally lose items while it refreshes.</p>
+ * <p>Inputs live in the first row ({@code 0…inputSlots-1}), outputs in the second row
+ * ({@code 9…9+outputSlots-1}). The panel never writes slot contents itself: every click is
+ * handled by {@link com.circuitcore.listener.GuiListener}, which keeps the machine state and
+ * the open inventory in sync without duplicating items.</p>
  */
 public final class MachineGui implements InventoryHolder {
 
     private static final int SIZE = 27;
-    private static final int ENERGY_SLOT = 4;
-    private static final int FUEL_SLOT = 13;
-    private static final int INFO_SLOT = 22;
+    private static final int OUTPUT_ROW = 9;
+    private static final int ENERGY_SLOT = 18;
+    private static final int PROGRESS_SLOT = 22;
+    private static final int INFO_SLOT = 26;
+    private static final int MAX_ROW = 9;
 
     private final CircuitCore plugin;
     private final MachineInstance instance;
     private final MachineType type;
     private final Inventory inventory;
+    private final int inputCount;
+    private final int outputCount;
 
     private MachineGui(@NotNull CircuitCore plugin, @NotNull MachineInstance instance,
                        @NotNull MachineType type) {
         this.plugin = plugin;
         this.instance = instance;
         this.type = type;
+        this.inputCount = Math.min(type.inputSlots(), MAX_ROW);
+        this.outputCount = Math.min(type.outputSlots(), MAX_ROW);
         this.inventory = Bukkit.createInventory(this, SIZE, title(type));
         fillBackground();
+        refreshSlots();
         refresh();
     }
 
@@ -78,11 +88,25 @@ public final class MachineGui implements InventoryHolder {
     }
 
     /**
-     * Updates the dynamic slots from the live machine state.
+     * @return every player currently looking at this machine's panel
+     */
+    public @NotNull List<Player> viewers() {
+        List<Player> viewers = new ArrayList<>();
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (player.getOpenInventory().getTopInventory().getHolder() == this) {
+                viewers.add(player);
+            }
+        }
+        return viewers;
+    }
+
+    /**
+     * Updates the slots from the live machine state.
      */
     public void refresh() {
+        refreshSlots();
         inventory.setItem(ENERGY_SLOT, energyIcon());
-        inventory.setItem(FUEL_SLOT, fuelIcon());
+        inventory.setItem(PROGRESS_SLOT, progressIcon());
         inventory.setItem(INFO_SLOT, infoIcon());
     }
 
@@ -98,11 +122,83 @@ public final class MachineGui implements InventoryHolder {
         return instance;
     }
 
+    /**
+     * @return the machine definition shown by this panel
+     */
+    public @NotNull MachineType type() {
+        return type;
+    }
+
+    /**
+     * @return {@code true} when the panel slot accepts player items
+     */
+    public boolean isInputSlot(int guiSlot) {
+        return guiSlot >= 0 && guiSlot < inputCount;
+    }
+
+    /**
+     * @return {@code true} when the panel slot is machine output
+     */
+    public boolean isOutputSlot(int guiSlot) {
+        return guiSlot >= OUTPUT_ROW && guiSlot < OUTPUT_ROW + outputCount;
+    }
+
+    /**
+     * Maps a panel slot to the index used in {@link MachineInstance#inventory()}.
+     *
+     * @return the instance slot, or {@code -1} for decorative slots
+     */
+    public int instanceSlot(int guiSlot) {
+        if (isInputSlot(guiSlot)) {
+            return guiSlot;
+        }
+        if (isOutputSlot(guiSlot)) {
+            return inputCount + (guiSlot - OUTPUT_ROW);
+        }
+        return -1;
+    }
+
+    /**
+     * Persists one panel slot into the machine state after a click.
+     */
+    public void syncSlot(int guiSlot) {
+        int slot = instanceSlot(guiSlot);
+        if (slot < 0) {
+            return;
+        }
+        String encoded = ItemSerializer.encode(inventory.getItem(guiSlot));
+        if (encoded == null) {
+            instance.inventory().remove(slot);
+        } else {
+            instance.inventory().put(slot, encoded);
+        }
+    }
+
+    private void refreshSlots() {
+        for (int guiSlot = 0; guiSlot < SIZE; guiSlot++) {
+            int slot = instanceSlot(guiSlot);
+            if (slot < 0) {
+                continue;
+            }
+            ItemStack item = ItemSerializer.decode(instance.inventory().get(slot));
+            if (item == null) {
+                inventory.setItem(guiSlot, slotFiller());
+            } else {
+                inventory.setItem(guiSlot, item);
+            }
+        }
+    }
+
     private void fillBackground() {
         ItemStack filler = named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of());
         for (int slot = 0; slot < SIZE; slot++) {
             inventory.setItem(slot, filler);
         }
+    }
+
+    private static ItemStack slotFiller() {
+        return named(Material.LIGHT_GRAY_STAINED_GLASS_PANE, " ",
+                List.of(line("Empty slot", NamedTextColor.DARK_GRAY)));
     }
 
     private ItemStack energyIcon() {
@@ -126,39 +222,41 @@ public final class MachineGui implements InventoryHolder {
         return named(material, "Energy", lore);
     }
 
-    private ItemStack fuelIcon() {
-        String encoded = instance.inventory().get(0);
-        ItemStack fuel = ItemSerializer.decode(encoded);
-        double burn = instance.fuel();
-
-        if (fuel == null) {
-            List<Component> lore = new ArrayList<>();
-            lore.add(line("No fuel", NamedTextColor.GRAY));
-            if (type.id().equals("coal_generator")) {
-                lore.add(line("Shift-right-click with coal to insert.", NamedTextColor.DARK_GRAY));
-            }
-            return named(Material.GRAY_DYE, "Fuel", lore);
-        }
-
+    private ItemStack progressIcon() {
+        List<ProcessingRecipe> recipes = plugin.machineManager().recipes().forMachine(type.id());
         List<Component> lore = new ArrayList<>();
-        lore.add(line("Amount: " + fuel.getAmount(), NamedTextColor.WHITE));
-        if (burn > 0.0) {
-            lore.add(line(String.format(Locale.ROOT, "Burn buffer: %,.0f CE", burn),
-                    NamedTextColor.GOLD));
+
+        if (recipes.isEmpty()) {
+            lore.add(line(status(), NamedTextColor.GRAY));
+            if (type.id().equals("coal_generator") && instance.fuel() > 0.0) {
+                lore.add(line(String.format(Locale.ROOT, "Burn buffer: %,.0f CE", instance.fuel()),
+                        NamedTextColor.GOLD));
+            }
+            return named(Material.CLOCK, "Status", lore);
         }
-        return named(fuel.getType(), "Fuel", lore);
+
+        lore.add(line(String.format(Locale.ROOT, "Job: %.0f%%", instance.progress() * 100.0),
+                NamedTextColor.WHITE));
+        lore.add(line(bar(instance.progress()), NamedTextColor.AQUA));
+        String active = instance.recipeId();
+        lore.add(line(active == null ? "Idle" : active, NamedTextColor.GRAY));
+        lore.add(line("Drop inputs in the top row.", NamedTextColor.DARK_GRAY));
+        return named(Material.CLOCK, "Progress", lore);
     }
 
     private ItemStack infoIcon() {
         List<Component> lore = new ArrayList<>();
         lore.add(line("Tier " + type.tier(), NamedTextColor.AQUA));
         lore.add(line("ID: " + type.id(), NamedTextColor.DARK_GRAY));
-        lore.add(line(String.format(Locale.ROOT, "Progress: %.0f%%", instance.progress() * 100.0),
-                NamedTextColor.GRAY));
         String network = plugin.energyManager().networkAt(instance.location())
                 .map(found -> found.cables().size() + " cable(s)")
                 .orElse("not connected");
         lore.add(line("Network: " + network, NamedTextColor.DARK_GRAY));
+
+        List<ProcessingRecipe> recipes = plugin.machineManager().recipes().forMachine(type.id());
+        if (!recipes.isEmpty()) {
+            lore.add(line("Recipes: " + recipes.size(), NamedTextColor.DARK_GRAY));
+        }
         return named(Material.PAPER, type.display(), lore);
     }
 
@@ -183,17 +281,23 @@ public final class MachineGui implements InventoryHolder {
         if (GeneratorLogic.isBattery(type)) {
             return instance.energy() >= type.maxEnergy() ? "Charged" : "Storing";
         }
+        if (!plugin.machineManager().recipes().forMachine(type.id()).isEmpty()) {
+            if (instance.recipeId() != null) {
+                return instance.energy() > 0.0 ? "Working" : "No power";
+            }
+            return "Idle";
+        }
         return GeneratorLogic.isGenerator(type) ? "Generating" : "Idle";
     }
 
     private static String bar(double ratio) {
-        int filled = (int) Math.round(ratio * 10.0);
+        int filled = (int) Math.round(Math.max(0.0, Math.min(1.0, ratio)) * 10.0);
         return "|".repeat(filled) + "-".repeat(10 - filled);
     }
 
     private static @NotNull Component title(@NotNull MachineType type) {
         return Component.text(type.display(), NamedTextColor.AQUA)
-                .append(Component.text(" — Energy", NamedTextColor.DARK_GRAY))
+                .append(Component.text(" — Machine", NamedTextColor.DARK_GRAY))
                 .decoration(TextDecoration.ITALIC, false);
     }
 

@@ -60,6 +60,13 @@ public final class MachineManager {
     }
 
     /**
+     * @return the processing recipe catalog
+     */
+    public @NotNull RecipeRegistry recipes() {
+        return recipes;
+    }
+
+    /**
      * @return the machine at the given block, if any
      */
     public @NotNull Optional<MachineInstance> at(@NotNull LocationKey location) {
