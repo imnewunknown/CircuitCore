@@ -93,6 +93,24 @@ public final class CraftingService {
                 'P', choice(Material.PISTON),
                 'L', choice(Material.LOOM)));
 
+        shaped("assembler", result("assembler", 1), List.of(
+                "IPI",
+                "PMA",
+                "IPI"), Map.of(
+                'I', choice(Material.IRON_INGOT),
+                'P', choice(Material.PISTON),
+                'M', custom("motor"),
+                'A', custom("advanced_circuit_board")));
+
+        shaped("charger", result("charger", 1), List.of(
+                "IWI",
+                "WLW",
+                "IBI"), Map.of(
+                'I', choice(Material.IRON_INGOT),
+                'W', custom("copper_wire"),
+                'L', custom("li_cell"),
+                'B', custom("basic_circuit_board")));
+
         plugin.getLogger().info("Registered " + keys.size() + " crafting recipe(s).");
     }
 
