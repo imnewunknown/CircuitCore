@@ -1,14 +1,18 @@
 package com.circuitcore.listener;
 
 import com.circuitcore.CircuitCore;
+import com.circuitcore.gui.MachineGui;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineManager;
+import com.circuitcore.util.ItemSerializer;
 import com.circuitcore.util.LocationKey;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -35,15 +39,32 @@ public final class BlockBreakListener implements Listener {
         event.setDropItems(false);
         machines.remove(key);
         plugin.energyManager().invalidate();
+        closePanels(instance);
+
+        Location center = event.getBlock().getLocation().add(0.5, 0.5, 0.5);
+        for (String encoded : instance.inventory().values()) {
+            ItemStack stored = ItemSerializer.decode(encoded);
+            if (stored != null) {
+                event.getBlock().getWorld().dropItemNaturally(center, stored);
+            }
+        }
 
         ItemStack drop = machines.itemFor(instance);
         if (drop != null) {
-            Location center = event.getBlock().getLocation().add(0.5, 0.5, 0.5);
             event.getBlock().getWorld().dropItemNaturally(center, drop);
         }
 
         if (plugin.configManager().debug()) {
             plugin.getLogger().info("Broke machine " + instance.typeId() + " at " + key.display());
+        }
+    }
+
+    private static void closePanels(MachineInstance instance) {
+        for (Player player : org.bukkit.Bukkit.getOnlinePlayers()) {
+            Inventory top = player.getOpenInventory().getTopInventory();
+            if (top.getHolder() instanceof MachineGui gui && gui.instance() == instance) {
+                player.closeInventory();
+            }
         }
     }
 }

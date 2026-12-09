@@ -317,9 +317,17 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         plugin.machineManager().remove(key);
         plugin.energyManager().invalidate();
 
+        Location center = new Location(world, x + 0.5, y + 0.5, z + 0.5);
+        for (String encoded : instance.inventory().values()) {
+            ItemStack stored = com.circuitcore.util.ItemSerializer.decode(encoded);
+            if (stored != null) {
+                world.dropItemNaturally(center, stored);
+            }
+        }
+
         ItemStack drop = plugin.machineManager().itemFor(instance);
         if (drop != null) {
-            world.dropItemNaturally(new Location(world, x + 0.5, y + 0.5, z + 0.5), drop);
+            world.dropItemNaturally(center, drop);
         }
 
         sender.sendMessage(prefix().append(message("messages.debug-broken",

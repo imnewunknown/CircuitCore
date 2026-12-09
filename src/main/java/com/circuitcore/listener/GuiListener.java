@@ -90,6 +90,7 @@ public final class GuiListener implements Listener {
             int left = current.getAmount() - add;
             top.setItem(slot, left <= 0 ? null : withAmount(current, left));
             event.getView().setCursor(withAmount(cursor, cursor.getAmount() + add));
+            gui.syncSlot(slot);
             return;
         }
 
