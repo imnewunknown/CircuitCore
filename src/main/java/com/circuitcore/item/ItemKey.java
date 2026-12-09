@@ -95,6 +95,90 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     public static final ItemKey IC_CHIP =
             new ItemKey("ic_chip", 3, Material.BLACK_DYE, "Integrated Circuit", 204);
 
+    public static final ItemKey CPU_MK1 =
+            new ItemKey("cpu_mk1", 3, Material.NETHERITE_SCRAP, "CPU Mk I", 205);
+    public static final ItemKey CPU_MK2 =
+            new ItemKey("cpu_mk2", 4, Material.NETHERITE_SCRAP, "CPU Mk II", 206);
+    public static final ItemKey CPU_MK3 =
+            new ItemKey("cpu_mk3", 4, Material.NETHERITE_SCRAP, "CPU Mk III", 207);
+    public static final ItemKey GPU_MK1 =
+            new ItemKey("gpu_mk1", 3, Material.PRISMARINE_CRYSTALS, "GPU Mk I", 208);
+    public static final ItemKey GPU_MK2 =
+            new ItemKey("gpu_mk2", 4, Material.PRISMARINE_CRYSTALS, "GPU Mk II", 209);
+    public static final ItemKey RAM_4GB =
+            new ItemKey("ram_4gb", 3, Material.AMETHYST_CLUSTER, "RAM 4GB", 210);
+    public static final ItemKey RAM_16GB =
+            new ItemKey("ram_16gb", 3, Material.AMETHYST_CLUSTER, "RAM 16GB", 211);
+    public static final ItemKey RAM_64GB =
+            new ItemKey("ram_64gb", 4, Material.AMETHYST_CLUSTER, "RAM 64GB", 212);
+    public static final ItemKey SSD_256 =
+            new ItemKey("ssd_256", 3, Material.ECHO_SHARD, "SSD 256GB", 213);
+    public static final ItemKey SSD_1TB =
+            new ItemKey("ssd_1tb", 4, Material.ECHO_SHARD, "SSD 1TB", 214);
+    public static final ItemKey SSD_4TB =
+            new ItemKey("ssd_4tb", 4, Material.ECHO_SHARD, "SSD 4TB", 215);
+    public static final ItemKey MOTHERBOARD =
+            new ItemKey("motherboard", 4, Material.GILDED_BLACKSTONE, "Motherboard", 216);
+    public static final ItemKey SERVER_MOTHERBOARD =
+            new ItemKey("server_motherboard", 4, Material.GILDED_BLACKSTONE, "Server Motherboard", 217);
+    public static final ItemKey PSU_300W =
+            new ItemKey("psu_300w", 3, Material.REDSTONE_BLOCK, "PSU 300W", 218);
+    public static final ItemKey PSU_750W =
+            new ItemKey("psu_750w", 4, Material.REDSTONE_BLOCK, "PSU 750W", 219);
+    public static final ItemKey LCD_PANEL =
+            new ItemKey("lcd_panel", 3, Material.GLASS_PANE, "LCD Panel", 220);
+    public static final ItemKey OLED_PANEL =
+            new ItemKey("oled_panel", 3, Material.BLACK_STAINED_GLASS_PANE, "OLED Panel", 221);
+    public static final ItemKey LI_CELL =
+            new ItemKey("li_cell", 3, Material.GLOWSTONE_DUST, "Lithium Cell", 222);
+    public static final ItemKey BATTERY_PACK =
+            new ItemKey("battery_pack", 3, Material.RESPAWN_ANCHOR, "Battery Pack", 223);
+    public static final ItemKey COOLING_FAN =
+            new ItemKey("cooling_fan", 3, Material.FEATHER, "Cooling Fan", 224);
+    public static final ItemKey CHASSIS =
+            new ItemKey("chassis", 3, Material.IRON_BARS, "Chassis", 225);
+    public static final ItemKey COMPACT_CHASSIS =
+            new ItemKey("compact_chassis", 3, Material.IRON_BARS, "Compact Chassis", 226);
+    public static final ItemKey KEYBOARD =
+            new ItemKey("keyboard", 3, Material.LEVER, "Keyboard", 227);
+    public static final ItemKey MOUSE =
+            new ItemKey("mouse", 3, Material.FIREWORK_STAR, "Mouse", 228);
+    public static final ItemKey CAMERA_MODULE =
+            new ItemKey("camera_module", 3, Material.ENDER_EYE, "Camera Module", 229);
+    public static final ItemKey MOTION_SENSOR =
+            new ItemKey("motion_sensor", 3, Material.SCULK_SENSOR, "Motion Sensor", 230);
+    public static final ItemKey WIFI_MODULE =
+            new ItemKey("wifi_module", 3, Material.END_CRYSTAL, "Wi-Fi Module", 231);
+    public static final ItemKey MOTOR =
+            new ItemKey("motor", 3, Material.PISTON, "Motor", 232);
+    public static final ItemKey AI_CORE =
+            new ItemKey("ai_core", 6, Material.NETHER_STAR, "AI Core", 233);
+
+    // ---------------------------------------------------------------------
+    // Devices (T4)
+    // ---------------------------------------------------------------------
+
+    public static final ItemKey MONITOR =
+            new ItemKey("monitor", 4, Material.OBSERVER, "Monitor", 301);
+    public static final ItemKey TV =
+            new ItemKey("tv", 4, Material.BLACK_CONCRETE, "TV", 302);
+    public static final ItemKey DESKTOP_PC =
+            new ItemKey("desktop_pc", 4, Material.CHISELED_QUARTZ_BLOCK, "Desktop PC", 303);
+    public static final ItemKey LAPTOP =
+            new ItemKey("laptop", 4, Material.WRITABLE_BOOK, "Laptop", 304);
+    public static final ItemKey SMARTPHONE =
+            new ItemKey("smartphone", 4, Material.RECOVERY_COMPASS, "Smartphone", 305);
+    public static final ItemKey TABLET =
+            new ItemKey("tablet", 4, Material.MAP, "Tablet", 306);
+    public static final ItemKey SMARTWATCH =
+            new ItemKey("smartwatch", 4, Material.CLOCK, "Smartwatch", 307);
+    public static final ItemKey SERVER =
+            new ItemKey("server", 4, Material.IRON_BLOCK, "Server", 308);
+    public static final ItemKey ROUTER =
+            new ItemKey("router", 4, Material.SCULK_SENSOR, "Router", 309);
+    public static final ItemKey CONSOLE =
+            new ItemKey("console", 4, Material.NOTE_BLOCK, "Game Console", 310);
+
     // ---------------------------------------------------------------------
     // Machines (T0-T3)
     // ---------------------------------------------------------------------
@@ -158,6 +242,14 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
             BLANK_PCB, COPPER_CLAD_BOARD, ETCHED_BOARD, BASIC_CIRCUIT_BOARD,
             ADVANCED_CIRCUIT_BOARD, MASTER_CIRCUIT_BOARD,
             RESISTOR, CAPACITOR, TRANSISTOR, IC_CHIP,
+            CPU_MK1, CPU_MK2, CPU_MK3, GPU_MK1, GPU_MK2,
+            RAM_4GB, RAM_16GB, RAM_64GB, SSD_256, SSD_1TB, SSD_4TB,
+            MOTHERBOARD, SERVER_MOTHERBOARD, PSU_300W, PSU_750W,
+            LCD_PANEL, OLED_PANEL, LI_CELL, BATTERY_PACK,
+            COOLING_FAN, CHASSIS, COMPACT_CHASSIS, KEYBOARD, MOUSE,
+            CAMERA_MODULE, MOTION_SENSOR, WIFI_MODULE, MOTOR, AI_CORE,
+            MONITOR, TV, DESKTOP_PC, LAPTOP, SMARTPHONE, TABLET, SMARTWATCH,
+            SERVER, ROUTER, CONSOLE,
             RESEARCH_TABLE, COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER,
             SOLDER_STATION, PRINTER_3D, ASSEMBLER, CHARGER,
             HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3,
