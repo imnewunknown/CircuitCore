@@ -71,6 +71,47 @@ class RecipeRegistryTest {
     }
 
     @Test
+    void everyCustomIngredientIsARealItem() {
+        Set<ItemKey> catalog = new HashSet<>(ItemKey.CATALOG);
+        for (ProcessingRecipe recipe : registry.all()) {
+            for (Ingredient ingredient : recipe.inputs()) {
+                if (ingredient.item() != null) {
+                    assertTrue(catalog.contains(ingredient.item()),
+                            "Unknown ingredient " + ingredient.item().id()
+                                    + " for recipe " + recipe.id());
+                }
+            }
+        }
+    }
+
+    @Test
+    void coversTheComponentAndDeviceChain() {
+        Set<ItemKey> outputs = registry.all().stream()
+                .map(ProcessingRecipe::output)
+                .collect(Collectors.toSet());
+
+        assertTrue(outputs.contains(ItemKey.ADVANCED_CIRCUIT_BOARD));
+        assertTrue(outputs.contains(ItemKey.MASTER_CIRCUIT_BOARD));
+        assertTrue(outputs.contains(ItemKey.IC_CHIP));
+        assertTrue(outputs.contains(ItemKey.CPU_MK3));
+        assertTrue(outputs.contains(ItemKey.GPU_MK2));
+        assertTrue(outputs.contains(ItemKey.RAM_64GB));
+        assertTrue(outputs.contains(ItemKey.SSD_4TB));
+        assertTrue(outputs.contains(ItemKey.MOTHERBOARD));
+        assertTrue(outputs.contains(ItemKey.SERVER_MOTHERBOARD));
+        assertTrue(outputs.contains(ItemKey.PSU_750W));
+        assertTrue(outputs.contains(ItemKey.BATTERY_PACK));
+        assertTrue(outputs.contains(ItemKey.DESKTOP_PC));
+        assertTrue(outputs.contains(ItemKey.LAPTOP));
+        assertTrue(outputs.contains(ItemKey.SMARTPHONE));
+        assertTrue(outputs.contains(ItemKey.SERVER));
+        assertTrue(outputs.contains(ItemKey.CONSOLE));
+        assertTrue(outputs.contains(ItemKey.AI_CORE));
+
+        assertFalse(registry.forMachine("assembler").isEmpty());
+    }
+
+    @Test
     void machinesWithoutRecipesReturnEmpty() {
         assertTrue(registry.forMachine("coal_generator").isEmpty());
         assertTrue(registry.forMachine("cable_copper").isEmpty());
