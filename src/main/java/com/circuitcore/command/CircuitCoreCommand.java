@@ -431,12 +431,22 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         }
 
         int stackAmount = amount;
-        ItemStack stack = plugin.itemRegistry().byId(id)
-                .map(key -> plugin.itemRegistry().create(key, stackAmount))
-                .orElseGet(() -> {
-                    Material material = Material.matchMaterial(id);
-                    return material == null ? null : new ItemStack(material, stackAmount);
-                });
+        ItemStack stack;
+        if (id.equals("water_bottle")) {
+            ItemStack bottle = new ItemStack(Material.POTION, stackAmount);
+            if (bottle.getItemMeta() instanceof org.bukkit.inventory.meta.PotionMeta meta) {
+                meta.setBasePotionType(org.bukkit.potion.PotionType.WATER);
+                bottle.setItemMeta(meta);
+            }
+            stack = bottle;
+        } else {
+            stack = plugin.itemRegistry().byId(id)
+                    .map(key -> plugin.itemRegistry().create(key, stackAmount))
+                    .orElseGet(() -> {
+                        Material material = Material.matchMaterial(id);
+                        return material == null ? null : new ItemStack(material, stackAmount);
+                    });
+        }
         if (stack == null) {
             sender.sendMessage(prefix().append(message("messages.debug-unknown-item",
                     "<red>Unknown item: <white>%input%</white></red>", "%input%", id)));
