@@ -532,9 +532,17 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             if (encoded == null) {
                 continue;
             }
+            ItemStack stack = com.circuitcore.util.ItemSerializer.decode(encoded);
+            String label = com.circuitcore.util.ItemSerializer.describe(encoded);
+            if (stack != null) {
+                String custom = plugin.itemRegistry().idOf(stack);
+                if (custom != null) {
+                    label = custom + " x" + stack.getAmount();
+                }
+            }
             String role = slot < type.inputSlots() ? "in" : "out";
             sender.sendMessage(miniMessage.deserialize("<dark_gray>   " + role + "[" + slot + "] </dark_gray>"
-                    + "<white>" + com.circuitcore.util.ItemSerializer.describe(encoded) + "</white>"));
+                    + "<white>" + label + "</white>"));
         }
     }
 

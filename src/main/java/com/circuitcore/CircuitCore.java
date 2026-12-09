@@ -2,6 +2,7 @@ package com.circuitcore;
 
 import com.circuitcore.command.CircuitCoreCommand;
 import com.circuitcore.core.ConfigManager;
+import com.circuitcore.core.CraftingService;
 import com.circuitcore.core.TickService;
 import com.circuitcore.energy.EnergyNetworkManager;
 import com.circuitcore.item.ItemRegistry;
@@ -32,6 +33,7 @@ public final class CircuitCore extends JavaPlugin {
     private EnergyNetworkManager energyManager;
     private JsonStorage storage;
     private TickService tickService;
+    private CraftingService craftingService;
 
     /**
      * @return the active plugin instance, or {@code null} while disabled.
@@ -58,6 +60,9 @@ public final class CircuitCore extends JavaPlugin {
         registerListeners();
         registerCommands();
 
+        craftingService = new CraftingService(this, itemRegistry);
+        craftingService.register();
+
         tickService.start();
         storage.startAutoSave(configManager.saveIntervalMinutes());
 
@@ -70,6 +75,9 @@ public final class CircuitCore extends JavaPlugin {
     public void onDisable() {
         if (tickService != null) {
             tickService.stop();
+        }
+        if (craftingService != null) {
+            craftingService.unregister();
         }
         if (storage != null) {
             storage.stopAutoSave();
