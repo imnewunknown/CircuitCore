@@ -6,6 +6,33 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-09
+
+### Added
+
+- PCB production chain recipes for the Compressor, Wire Drawer, Smelter, 3D Printer,
+  PCB Etcher and Solder Station.
+- Interactive machine panel: input row, output row, energy bar, job progress and status.
+  Output slots are take-only and every click is applied manually.
+- Processing engine with recipe matching across input slots, per-recipe energy cost and
+  duration, and output-overflow protection.
+- Active recipe id persisted in the world JSON, so jobs resume after a restart.
+- Working machines are charged by the cable network before battery banks.
+- Crafting-table recipes for the six M4 machines plus a manual bootstrap wire recipe.
+- `/cc debug machine insert|items` for testing production lines.
+- Machine inventories drop their contents when the block is broken.
+
+### Changed
+
+- Machine panels are no longer read-only; generators still accept fuel by shift-right-click.
+- Machine energy drain now uses the recipe's total CE cost instead of a fixed per-tick
+  value, keeping the documented 10–50 CE recipes honest.
+
+### Notes
+
+- Existing machine files stay compatible; the `recipe` field is optional.
+- M5 components and devices are next.
+
 ## [0.3.0] - 2026-12-09
 
 ### Added

@@ -34,7 +34,12 @@ com.circuitcore
 │  ├─ MachineType.java           رکورد تعریف
 │  ├─ MachineInstance.java       وضعیت ذخیره‌شده
 │  ├─ MachineManager.java
+│  ├─ MachineProcessor.java      اجرای رسپی‌های داخل ماشین
 │  └─ impl/                      HandCrank, CoalGenerator, Crusher, ...
+├─ recipe/
+│  ├─ Ingredient.java            ورودی رسپی (آیتم سفارشی یا vanilla)
+│  ├─ ProcessingRecipe.java      رسپی ماشین: ورودی، خروجی، CE، زمان
+│  └─ RecipeRegistry.java        کاتالوگ زنجیره PCB
 ├─ device/
 │  ├─ DeviceType.java
 │  └─ impl/                      PcDevice, PhoneDevice, AiRobotDevice ...
@@ -87,6 +92,13 @@ public interface EnergyStorage {
 - هر ماشین: `if (!canRun()) return;` سپس consume → progress → output
 - پیشرفت ذخیره می‌شود (ضد کرش/ری‌استارت)
 
+### پردازش رسپی (M4)
+- اسلات‌ها: ورودی‌ها `0 … inputSlots-1`، خروجی‌ها از `inputSlots` به بعد
+- تطبیق ورودی با backtracking روی اسلات‌ها؛ هر Ingredient باید در یک اسلات کامل باشد
+- ورودی‌ها هنگام شروع کار مصرف می‌شوند؛ `recipeId` و `progress` ذخیره می‌شوند
+- هزینه انرژی هر رسپی به‌صورت مجموع CE تقسیم بر تعداد تیک‌ها کسر می‌شود
+- اگر اسلات خروجی پر باشد، کار در ۱۰۰٪ می‌ماند و آیتم تولید نمی‌شود
+
 ## آیتم‌ها و PDC
 کلیدها: `cc:item` (id)، `cc:tier`، `cc:charge` (باتری‌ها)، `cc:owner`
 همه آیتم‌ها از `ItemRegistry.create(id, amount)` ساخته می‌شوند — هیچ `new ItemStack` پراکنده.
@@ -104,7 +116,7 @@ public interface EnergyStorage {
 `plugins/CircuitCore/machines/<world>.json`
 
 ```json
-{"version":1,"machines":[{"id":"uuid","type":"crusher","x":10,"y":64,"z":-3,"energy":120.0,"progress":0.4,"inv":{}}]}
+{"version":1,"machines":[{"id":"uuid","type":"crusher","x":10,"y":64,"z":-3,"energy":120.0,"progress":0.4,"fuel":0.0,"recipe":"copper_plate","inv":{}}]}
 ```
 
 ذخیره: هر ۵ دقیقه (async) + onDisable. لود در ChunkLoad.
@@ -141,9 +153,16 @@ public interface EnergyStorage {
   باتری، پنل خواندنی ماشین و `/cc debug energy` پیاده‌سازی شد. تست زنده: ۱۶۰۰ CE از
   زغال‌سوز به باتری رسید، سقف ۱۰۰٬۰۰۰ CE رعایت شد و قطع/وصل کابل شبکه را درست تغییر داد.
 
-### M4 — زنجیره PCB
+### M4 — زنجیره PCB ✅
 - Compressor، Wire Drawer، Smelter، Etcher، Solder
 - **معیار:** سنگ معدن → … → Basic Circuit Board با ماشین‌ها
+- **وضعیت:** کاتالوگ رسپی (۱۳ رسپی) اضافه شد و هر ماشین ورودی را از اسلات‌ها
+  برمی‌دارد، CE مصرف می‌کند و خروجی می‌دهد. پنل ماشین حالا اسلات ورودی/خروجی
+  تعاملی دارد و کلیک‌ها دستی همگام می‌شوند. `recipeId` و پیشرفت در JSON ذخیره
+  می‌شوند و کار نیمه‌تمام بعد از ری‌استارت ادامه پیدا می‌کند. شش رسپی کرفتینگ
+  برای ماشین‌های M4 و یک رسپی دستی سیم برای شروع اضافه شد. تست زنده: شمش مس →
+  ورق → سیم ۴تایی، زغال → پلاستیک، شن+پلاستیک → فایبرگلاس، PCB خام → مس‌اندود →
+  اچ‌شده → برد مدار پایه، و شارژ ماشین در حال کار از شبکه کابل.
 
 ### M5 — قطعات + دستگاه‌ها
 - CPU/GPU/RAM/SSD/مادربرد/PSU/نمایشگر/باتری

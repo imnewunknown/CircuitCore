@@ -21,7 +21,7 @@ messages:
     - "<gray>/cc info <dark_gray>-</dark_gray> <white>Plugin information</white></gray>"
     - "<gray>/cc give <id> [n] <dark_gray>-</dark_gray> <white>Get a CircuitCore item</white></gray>"
     - "<gray>/cc debug energy <dark_gray>-</dark_gray> <white>Show cable networks</white></gray>"
-    - "<gray>/cc debug machine <list|place|break|save> <dark_gray>-</dark_gray> <white>Machine tools</white></gray>"
+    - "<gray>/cc debug machine <list|place|break|save|energy|fuel|insert|items> <dark_gray>-</dark_gray> <white>Machine tools</white></gray>"
     - "<gray>/cc reload <dark_gray>-</dark_gray> <white>Reload configuration</white></gray>"
 
   player-only: "<red>This command can only be used by a player.</red>"

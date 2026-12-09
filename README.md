@@ -11,7 +11,7 @@ server, AI robot) and power everything with a real energy network.
 - **Minecraft:** Paper 1.21.4
 - **Java:** 21
 - **License:** MIT
-- **Status:** v0.3 (in development)
+- **Status:** v0.4 (in development)
 
 > Not affiliated with Mojang or SlimeFun.
 
@@ -23,7 +23,7 @@ Requires JDK 21 (Gradle can auto-download it through the toolchain resolver).
 ./gradlew build
 ```
 
-The plugin jar is written to `build/libs/CircuitCore-0.3.0.jar`.
+The plugin jar is written to `build/libs/CircuitCore-0.4.0.jar`.
 
 ## Install
 
@@ -41,11 +41,34 @@ Placed machines are tracked per block and saved to
 `plugins/CircuitCore/machines/<world>.json`:
 
 ```json
-{"version":1,"machines":[{"id":"...","type":"compressor","x":10,"y":64,"z":-3,"energy":120.0,"progress":0.4,"fuel":0.0,"inv":{}}]}
+{"version":1,"machines":[{"id":"...","type":"compressor","x":10,"y":64,"z":-3,"energy":120.0,"progress":0.4,"fuel":0.0,"recipe":"copper_plate","inv":{}}]}
 ```
 
 Saving runs every 5 minutes (configurable) and on shutdown; state is restored on the
-next start.
+next start. An in-progress job keeps its recipe id and progress, so it resumes after a
+restart.
+
+## PCB production chain
+
+The whole basic circuit board chain runs inside machines:
+
+| Step | Machine | Recipe |
+|---|---|---|
+| Refine | Compressor | 1 copper ingot → 1 copper plate (10 CE) |
+| Draw | Wire Drawer | 1 copper plate → 4 copper wire (5 CE) |
+| Smelt | Smelter | 2 coal → 1 plastic pellet (10 CE) |
+| Print | 3D Printer | 2 sand + 1 plastic pellet → 1 fiberglass sheet (25 CE) |
+| Print | 3D Printer | 2 fiberglass + 1 plastic pellet → 1 blank PCB (40 CE) |
+| Laminate | Compressor | 1 blank PCB + 2 copper plates → copper-clad board (40 CE) |
+| Etch | PCB Etcher | copper-clad board + etchant → etched board (50 CE) |
+| Solder | Solder Station | water bottle + redstone → etchant (5 CE) |
+| Solder | Solder Station | etched board + 4 copper wire + redstone → **basic circuit board** (30 CE) |
+
+Drop inputs into the top row of a machine panel and take finished items from the second
+row. Working machines are served before battery banks, so a connected coal generator
+keeps the chain running. Machine recipes for the Compressor, Smelter, Wire Drawer, PCB
+Etcher, Solder Station and 3D Printer are registered in the crafting table; a manual
+shapeless recipe (2 copper ingots → 1 wire) bootstraps the first machines.
 
 ## Commands
 
@@ -54,7 +77,7 @@ next start.
 | `/cc help` | `circuitcore.use` | Show help |
 | `/cc info` | `circuitcore.use` | Plugin information and machine count |
 | `/cc give <id> [amount]` | `circuitcore.give` | Give a CircuitCore item (op) |
-| `/cc debug machine <list\|place\|break\|save>` | `circuitcore.admin` | Inspect and test machines |
+| `/cc debug machine <list\|place\|break\|save\|energy\|fuel\|insert\|items>` | `circuitcore.admin` | Inspect and test machines |
 | `/cc debug energy` | `circuitcore.admin` | List cable networks and stored CE |
 | `/cc reload` | `circuitcore.admin` | Reload configuration |
 
@@ -67,10 +90,10 @@ every 10 game ticks (twice per second).
   (burns coal, charcoal and coal blocks), solar panels and wind turbines.
 - **Cables** connect machines from any of their six faces. A network's throughput is the
   throughput of its weakest cable: copper 128, iron 512, gold 2048, diamond 8192 CE/t.
-- **Battery banks** receive the generated energy first and keep it for later.
-- **Machine panel:** normal right-click opens a read-only GUI with the energy bar, fuel
-  status, progress and network size. Shift-right-click a coal generator with fuel to insert
-  it. Right-click a hand crank to generate CE.
+- **Battery banks** receive leftover energy and keep it for later.
+- **Machine panel:** normal right-click opens the machine panel with the energy bar, input
+  and output slots, job progress and network size. Shift-right-click a coal generator with
+  fuel to insert it. Right-click a hand crank to generate CE.
 
 Networks are cached and rebuilt lazily when a machine is placed/broken or a chunk
 loads/unloads. Use `/cc debug energy` to inspect them.
@@ -80,7 +103,7 @@ loads/unloads. Use `/cc debug energy` to inspect them.
 - **M1** Project scaffold, `/cc` command, CI — done
 - **M2** Item registry, machine framework, place/break, JSON persistence — done
 - **M3** Energy network, cables, batteries, generators, machine GUI — done
-- **M4** PCB production chain
+- **M4** PCB production chain, machine crafting, interactive machine panels — done
 - **M5** Components and devices
 - **M6** Automation, AI robot, research tree, release
 

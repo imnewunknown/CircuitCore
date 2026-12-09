@@ -169,7 +169,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
     private void debugMachine(CommandSender sender, String[] args) {
         if (args.length < 3) {
             sender.sendMessage(prefix().append(message("messages.debug-usage",
-                    "<gray>Usage: <white>/cc debug machine <list|place|break|save></white></gray>")));
+                    "<gray>Usage: <white>/cc debug machine <list|place|break|save|energy|fuel|insert|items></white></gray>")));
             return;
         }
 
@@ -187,7 +187,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             case "insert" -> debugInsert(sender, args);
             case "items" -> debugItems(sender, args);
             default -> sender.sendMessage(prefix().append(message("messages.debug-usage",
-                    "<gray>Usage: <white>/cc debug machine <list|place|break|save></white></gray>")));
+                    "<gray>Usage: <white>/cc debug machine <list|place|break|save|energy|fuel|insert|items></white></gray>")));
         }
     }
 
