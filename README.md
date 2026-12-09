@@ -11,7 +11,7 @@ server, AI robot) and power everything with a real energy network.
 - **Minecraft:** Paper 1.21.4
 - **Java:** 21
 - **License:** MIT
-- **Status:** v0.4 (in development)
+- **Status:** v0.5 (in development)
 
 > Not affiliated with Mojang or SlimeFun.
 
@@ -23,7 +23,7 @@ Requires JDK 21 (Gradle can auto-download it through the toolchain resolver).
 ./gradlew build
 ```
 
-The plugin jar is written to `build/libs/CircuitCore-0.4.0.jar`.
+The plugin jar is written to `build/libs/CircuitCore-0.5.0.jar`.
 
 ## Install
 
@@ -70,6 +70,29 @@ keeps the chain running. Machine recipes for the Compressor, Smelter, Wire Drawe
 Etcher, Solder Station and 3D Printer are registered in the crafting table; a manual
 shapeless recipe (2 copper ingots → 1 wire) bootstraps the first machines.
 
+## Components and devices
+
+The **Solder Station** turns boards and raw materials into T3 electronics: resistors,
+capacitors, transistors, ICs, CPU/GPU Mk I, RAM 4/16GB, SSD 256GB, PSU 300W, lithium
+cells, motors, sensors, Wi-Fi modules, keyboards and mice.
+
+The **Assembler** combines those parts into T4 hardware: LCD/OLED panels, cooling fans,
+chassis, CPU MK II/III, GPU MK II, RAM 64GB, SSD 1TB/4TB, motherboards, PSU 750W and the
+finished devices:
+
+| Device | Type | What it does |
+|---|---|---|
+| Monitor / TV | Placeable | Live server, factory and energy overview |
+| Desktop PC | Placeable | Factory overview and network status |
+| Server / Router | Placeable | Network and infrastructure overview |
+| Game Console | Placeable | Status panel |
+| Laptop / Smartphone / Tablet / Smartwatch | Portable | Opens the same device panel from the hand |
+| AI Core | Component | Endgame part for the robotics milestone |
+
+Placeable devices need CE from a cable network and drain a small idle draw; right-click
+opens the read-only **Device** panel. Portable devices open the same panel when
+right-clicked. Device panels never accept items, so nothing can be lost in them.
+
 ## Commands
 
 | Command | Permission | Description |
@@ -104,7 +127,7 @@ loads/unloads. Use `/cc debug energy` to inspect them.
 - **M2** Item registry, machine framework, place/break, JSON persistence — done
 - **M3** Energy network, cables, batteries, generators, machine GUI — done
 - **M4** PCB production chain, machine crafting, interactive machine panels — done
-- **M5** Components and devices
+- **M5** Components, Assembler, monitors, PCs and portable devices — done
 - **M6** Automation, AI robot, research tree, release
 
 Full design docs live in [`design/`](design/00_OVERVIEW.md).

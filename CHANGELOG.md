@@ -6,6 +6,36 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-09
+
+### Added
+
+- T3/T4 component catalog: CPU, GPU, RAM, SSD, motherboard, PSU, display panels,
+  lithium cells, battery packs, cooling, chassis, input devices, sensors, Wi-Fi
+  modules, motors and the AI Core.
+- Full component chain across the Solder Station and Assembler, including advanced and
+  master circuit boards.
+- Crafting recipes for the Assembler and Charger.
+- Placeable devices: Monitor, TV, Desktop PC, Server, Router and Game Console. They
+  join the cable network, draw idle CE and open a live Device panel with server TPS,
+  factory jobs and energy statistics.
+- Portable devices: Laptop, Smartphone, Tablet and Smartwatch open the same read-only
+  panel when right-clicked from the inventory.
+- Device panels are click-locked so items cannot be stored or lost in them.
+
+### Changed
+
+- The Assembler now has a complete production role instead of being a registered but
+  idle machine.
+- Device buffers fill from the same consumer-first energy network as processing
+  machines.
+
+### Notes
+
+- Portable battery charging and the robotics entities (drone, robot arm, AI robot)
+  remain scheduled for M6.
+- Existing machine files stay compatible; devices are saved through the same schema.
+
 ## [0.4.0] - 2026-12-09
 
 ### Added
