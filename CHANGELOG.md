@@ -6,6 +6,25 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-09
+
+### Added
+
+- In-game CircuitCore Guide with chapters for the quick start, machines, the PCB
+  chain, components, devices, energy and commands.
+- Machine pages show the crafting-table layout, tier, energy role and every recipe the
+  machine can run; item pages show inputs, CE cost, duration, output and consumers.
+- `/cc guide [item|machine]` opens the guide, or jumps directly to one entry.
+- Every player receives a CircuitCore Guide book on their first join, with a clickable
+  welcome message.
+- Read-only guide inventory: clicks and drags are cancelled, so the guide cannot store
+  or duplicate items.
+- `GuideCatalogTest` verifies that every item referenced by the guide still exists.
+
+### Changed
+
+- Player guide permission `circuitcore.guide` (default: true).
+
 ## [0.5.0] - 2026-12-09
 
 ### Added

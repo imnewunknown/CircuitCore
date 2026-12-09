@@ -8,10 +8,10 @@ CircuitCore is a SlimeFun-inspired **technology** plugin: process raw materials 
 circuit boards, build electronic components, assemble devices (PC, laptop, phone,
 server, AI robot) and power everything with a real energy network.
 
-- **Minecraft:** Paper 1.21.4
+- **Minecraft:** Paper 1.21.4 (tested on 1.21.11)
 - **Java:** 21
 - **License:** MIT
-- **Status:** v0.5 (in development)
+- **Status:** v0.6 (in development)
 
 > Not affiliated with Mojang or SlimeFun.
 
@@ -23,7 +23,7 @@ Requires JDK 21 (Gradle can auto-download it through the toolchain resolver).
 ./gradlew build
 ```
 
-The plugin jar is written to `build/libs/CircuitCore-0.5.0.jar`.
+The plugin jar is written to `build/libs/CircuitCore-0.6.0.jar`.
 
 ## Install
 
@@ -93,11 +93,27 @@ Placeable devices need CE from a cable network and drain a small idle draw; righ
 opens the read-only **Device** panel. Portable devices open the same panel when
 right-clicked. Device panels never accept items, so nothing can be lost in them.
 
+## In-game guide
+
+Every player receives a **CircuitCore Guide** book on their first join. Right-click it,
+or run `/cc guide`, to open a read-only guide with chapters for the quick start, every
+machine, the PCB chain, components, devices, energy and commands.
+
+- Machine pages show the crafting-table layout, tier, energy draw and every recipe the
+  machine can run.
+- Item pages show the producing machine, inputs, CE cost, duration, output amount and
+  which recipes consume the item.
+- `/cc guide <item|machine>` jumps straight to one entry.
+
+The guide reads the live recipe catalogue, so it always matches the recipes that are
+actually registered on the server.
+
 ## Commands
 
 | Command | Permission | Description |
 |---|---|---|
 | `/cc help` | `circuitcore.use` | Show help |
+| `/cc guide [item\|machine]` | `circuitcore.guide` | Open the in-game guide |
 | `/cc info` | `circuitcore.use` | Plugin information and machine count |
 | `/cc give <id> [amount]` | `circuitcore.give` | Give a CircuitCore item (op) |
 | `/cc debug machine <list\|place\|break\|save\|energy\|fuel\|insert\|items>` | `circuitcore.admin` | Inspect and test machines |
@@ -128,6 +144,7 @@ loads/unloads. Use `/cc debug energy` to inspect them.
 - **M3** Energy network, cables, batteries, generators, machine GUI — done
 - **M4** PCB production chain, machine crafting, interactive machine panels — done
 - **M5** Components, Assembler, monitors, PCs and portable devices — done
+- **0.6** In-game guide with live recipe pages — done
 - **M6** Automation, AI robot, research tree, release
 
 Full design docs live in [`design/`](design/00_OVERVIEW.md).
