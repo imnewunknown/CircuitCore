@@ -387,29 +387,29 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
     private void debugInsert(CommandSender sender, String[] args) {
         // /cc debug machine insert <x> <y> <z> <item> [amount] [world]
-        if (args.length < 8) {
+        if (args.length < 7) {
             sender.sendMessage(prefix().append(message("messages.debug-insert-usage",
                     "<gray>Usage: <white>/cc debug machine insert <x> <y> <z> <item> [amount] [world]</white></gray>")));
             return;
         }
 
-        Integer x = parseInt(args[4]);
-        Integer y = parseInt(args[5]);
-        Integer z = parseInt(args[6]);
+        Integer x = parseInt(args[3]);
+        Integer y = parseInt(args[4]);
+        Integer z = parseInt(args[5]);
         if (x == null || y == null || z == null) {
             sender.sendMessage(prefix().append(message("messages.debug-invalid-coordinates",
                     "<red>Coordinates must be whole numbers.</red>")));
             return;
         }
 
-        String id = args[7].toLowerCase(Locale.ROOT);
+        String id = args[6].toLowerCase(Locale.ROOT);
         int amount = 1;
-        int worldIndex = 8;
-        if (args.length > 8) {
-            Integer parsed = parseInt(args[8]);
+        int worldIndex = 7;
+        if (args.length > 7) {
+            Integer parsed = parseInt(args[7]);
             if (parsed != null) {
                 amount = Math.max(1, Math.min(64, parsed));
-                worldIndex = 9;
+                worldIndex = 8;
             }
         }
 
@@ -482,22 +482,22 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
     private void debugItems(CommandSender sender, String[] args) {
         // /cc debug machine items <x> <y> <z> [world]
-        if (args.length < 7) {
+        if (args.length < 6) {
             sender.sendMessage(prefix().append(message("messages.debug-items-usage",
                     "<gray>Usage: <white>/cc debug machine items <x> <y> <z> [world]</white></gray>")));
             return;
         }
 
-        Integer x = parseInt(args[4]);
-        Integer y = parseInt(args[5]);
-        Integer z = parseInt(args[6]);
+        Integer x = parseInt(args[3]);
+        Integer y = parseInt(args[4]);
+        Integer z = parseInt(args[5]);
         if (x == null || y == null || z == null) {
             sender.sendMessage(prefix().append(message("messages.debug-invalid-coordinates",
                     "<red>Coordinates must be whole numbers.</red>")));
             return;
         }
 
-        World world = resolveWorld(sender, args, 7);
+        World world = resolveWorld(sender, args, 6);
         if (world == null) {
             sender.sendMessage(prefix().append(message("messages.debug-unknown-world",
                     "<red>Unknown world.</red>")));
@@ -627,9 +627,9 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                 }
                 return filter(machineIds, args[3]);
             }
-            if (args.length == 8 && args[1].equalsIgnoreCase("machine")
+            if (args.length == 7 && args[1].equalsIgnoreCase("machine")
                     && args[2].equalsIgnoreCase("insert")) {
-                return filter(plugin.itemRegistry().ids(), args[7]);
+                return filter(plugin.itemRegistry().ids(), args[6]);
             }
         }
 
