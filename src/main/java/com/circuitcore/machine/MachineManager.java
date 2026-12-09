@@ -2,6 +2,7 @@ package com.circuitcore.machine;
 
 import com.circuitcore.CircuitCore;
 import com.circuitcore.item.ItemRegistry;
+import com.circuitcore.recipe.RecipeRegistry;
 import com.circuitcore.util.LocationKey;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -26,12 +27,16 @@ public final class MachineManager {
 
     private final CircuitCore plugin;
     private final ItemRegistry items;
+    private final RecipeRegistry recipes;
+    private final MachineProcessor processor;
     private final Map<String, MachineType> types = new LinkedHashMap<>();
     private final Map<LocationKey, MachineInstance> machines = new LinkedHashMap<>();
 
     public MachineManager(@NotNull CircuitCore plugin, @NotNull ItemRegistry items) {
         this.plugin = plugin;
         this.items = items;
+        this.recipes = new RecipeRegistry();
+        this.processor = new MachineProcessor(items, recipes);
         for (MachineType type : MachineType.CATALOG) {
             MachineType previous = types.putIfAbsent(type.id(), type);
             if (previous != null) {
@@ -151,7 +156,10 @@ public final class MachineManager {
             if (type == null || actual != type.block()) {
                 machines.remove(key);
                 ghosts++;
+                continue;
             }
+
+            processor.tick(instance, type, plugin.configManager().tickPeriod());
         }
         if (ghosts > 0) {
             plugin.getLogger().info("Removed " + ghosts + " machine(s) whose block no longer exists.");

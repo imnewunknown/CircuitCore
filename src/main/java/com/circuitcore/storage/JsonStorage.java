@@ -114,6 +114,7 @@ public final class JsonStorage {
             instance.energy(entry.energy);
             instance.progress(entry.progress);
             instance.fuel(entry.fuel);
+            instance.recipeId(entry.recipe);
             if (entry.inv != null) {
                 for (Map.Entry<String, String> slot : entry.inv.entrySet()) {
                     try {
@@ -203,6 +204,7 @@ public final class JsonStorage {
                 instance.energy(),
                 instance.progress(),
                 instance.fuel(),
+                instance.recipeId(),
                 inventory,
                 instance.owner() == null ? null : instance.owner().toString());
     }

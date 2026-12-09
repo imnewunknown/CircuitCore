@@ -25,6 +25,7 @@ public final class MachineInstance {
     private double energy;
     private double progress;
     private double fuel;
+    private String recipeId;
     private long lastCrankMillis;
 
     public MachineInstance(@NotNull UUID id, @NotNull String typeId, @NotNull LocationKey location,
@@ -80,6 +81,17 @@ public final class MachineInstance {
 
     public void fuel(double fuel) {
         this.fuel = Math.max(0.0, fuel);
+    }
+
+    /**
+     * @return id of the recipe currently being processed, or {@code null} when idle
+     */
+    public @Nullable String recipeId() {
+        return recipeId;
+    }
+
+    public void recipeId(@Nullable String recipeId) {
+        this.recipeId = recipeId;
     }
 
     /**
