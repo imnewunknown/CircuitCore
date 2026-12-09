@@ -3,6 +3,8 @@ package com.circuitcore.device;
 import com.circuitcore.CircuitCore;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
+import org.bukkit.Bukkit;
+import org.bukkit.World;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
@@ -79,6 +81,11 @@ public final class DeviceService {
         for (MachineInstance instance : plugin.machineManager().all()) {
             MachineType type = plugin.machineManager().type(instance.typeId()).orElse(null);
             if (type == null || !isPlaceable(type.id()) || type.energyPerTick() <= 0.0) {
+                continue;
+            }
+            World world = Bukkit.getWorld(instance.location().world());
+            if (world == null || !world.isChunkLoaded(instance.location().chunkX(),
+                    instance.location().chunkZ())) {
                 continue;
             }
             double draw = type.energyPerTick() * ticks;
