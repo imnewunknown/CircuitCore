@@ -64,6 +64,8 @@ public final class TickService {
     private void tick() {
         machines.tickAll();
         energy.tickAll(config.tickPeriod());
+        plugin.deviceService().tick(config.tickPeriod());
         com.circuitcore.gui.MachineGui.refreshOpen(plugin);
+        com.circuitcore.gui.DeviceGui.refreshOpen(plugin);
     }
 }

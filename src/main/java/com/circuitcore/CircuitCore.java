@@ -4,13 +4,16 @@ import com.circuitcore.command.CircuitCoreCommand;
 import com.circuitcore.core.ConfigManager;
 import com.circuitcore.core.CraftingService;
 import com.circuitcore.core.TickService;
+import com.circuitcore.device.DeviceService;
 import com.circuitcore.energy.EnergyNetworkManager;
 import com.circuitcore.item.ItemRegistry;
 import com.circuitcore.listener.BlockBreakListener;
 import com.circuitcore.listener.BlockPlaceListener;
 import com.circuitcore.listener.ChunkListener;
+import com.circuitcore.listener.DeviceGuiListener;
 import com.circuitcore.listener.GuiListener;
 import com.circuitcore.listener.MachineInteractListener;
+import com.circuitcore.listener.PortableDeviceListener;
 import com.circuitcore.machine.MachineManager;
 import com.circuitcore.storage.JsonStorage;
 import org.bukkit.command.PluginCommand;
@@ -31,6 +34,7 @@ public final class CircuitCore extends JavaPlugin {
     private ItemRegistry itemRegistry;
     private MachineManager machineManager;
     private EnergyNetworkManager energyManager;
+    private DeviceService deviceService;
     private JsonStorage storage;
     private TickService tickService;
     private CraftingService craftingService;
@@ -51,6 +55,7 @@ public final class CircuitCore extends JavaPlugin {
         itemRegistry = new ItemRegistry(this);
         machineManager = new MachineManager(this, itemRegistry);
         energyManager = new EnergyNetworkManager(this, machineManager);
+        deviceService = new DeviceService(this);
 
         storage = new JsonStorage(this, machineManager);
         storage.loadAll();
@@ -113,7 +118,9 @@ public final class CircuitCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new BlockBreakListener(this), this);
         getServer().getPluginManager().registerEvents(new ChunkListener(this), this);
         getServer().getPluginManager().registerEvents(new MachineInteractListener(this), this);
+        getServer().getPluginManager().registerEvents(new PortableDeviceListener(this), this);
         getServer().getPluginManager().registerEvents(new GuiListener(), this);
+        getServer().getPluginManager().registerEvents(new DeviceGuiListener(), this);
     }
 
     /**
@@ -149,6 +156,13 @@ public final class CircuitCore extends JavaPlugin {
      */
     public @NotNull EnergyNetworkManager energyManager() {
         return energyManager;
+    }
+
+    /**
+     * @return device behaviour and portable device ids
+     */
+    public @NotNull DeviceService deviceService() {
+        return deviceService;
     }
 
     /**

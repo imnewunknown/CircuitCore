@@ -64,6 +64,11 @@ public final class MachineInteractListener implements Listener {
         Player player = event.getPlayer();
         event.setCancelled(true);
 
+        if (plugin.deviceService().isPlaceable(type.id())) {
+            com.circuitcore.gui.DeviceGui.openPlaceable(plugin, player, instance, type);
+            return;
+        }
+
         if (player.isSneaking()) {
             if (tryInsertFuel(player, instance, type, event.getItem())) {
                 return;

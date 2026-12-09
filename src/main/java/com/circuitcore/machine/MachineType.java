@@ -85,6 +85,34 @@ public record MachineType(
             2000.0, 100.0, 1, 1, Material.RESPAWN_ANCHOR, List.of());
 
     // ---------------------------------------------------------------------
+    // Devices
+    // ---------------------------------------------------------------------
+
+    public static final MachineType MONITOR = new MachineType(
+            "monitor", "Monitor", 4,
+            2000.0, 2.0, 0, 0, Material.OBSERVER, List.of());
+
+    public static final MachineType TV = new MachineType(
+            "tv", "TV", 4,
+            4000.0, 4.0, 0, 0, Material.BLACK_CONCRETE, List.of());
+
+    public static final MachineType DESKTOP_PC = new MachineType(
+            "desktop_pc", "Desktop PC", 4,
+            10000.0, 20.0, 0, 0, Material.CHISELED_QUARTZ_BLOCK, List.of());
+
+    public static final MachineType SERVER = new MachineType(
+            "server", "Server", 4,
+            20000.0, 100.0, 0, 0, Material.IRON_BLOCK, List.of());
+
+    public static final MachineType ROUTER = new MachineType(
+            "router", "Router", 4,
+            3000.0, 5.0, 0, 0, Material.SCULK_SENSOR, List.of());
+
+    public static final MachineType CONSOLE = new MachineType(
+            "console", "Game Console", 4,
+            5000.0, 10.0, 0, 0, Material.NOTE_BLOCK, List.of());
+
+    // ---------------------------------------------------------------------
     // Energy
     // ---------------------------------------------------------------------
 
@@ -147,6 +175,7 @@ public record MachineType(
             RESEARCH_TABLE,
             COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER, SOLDER_STATION, PRINTER_3D,
             ASSEMBLER, CHARGER,
+            MONITOR, TV, DESKTOP_PC, SERVER, ROUTER, CONSOLE,
             HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3, WIND_TURBINE,
             CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,
             BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR
