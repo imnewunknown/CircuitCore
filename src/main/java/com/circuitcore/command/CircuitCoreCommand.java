@@ -1,6 +1,7 @@
 package com.circuitcore.command;
 
 import com.circuitcore.CircuitCore;
+import com.circuitcore.gui.GuideGui;
 import com.circuitcore.item.ItemKey;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
@@ -31,7 +32,7 @@ import java.util.Locale;
 public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
     private static final List<String> SUBCOMMANDS =
-            List.of("help", "info", "reload", "give", "debug");
+            List.of("help", "guide", "info", "reload", "give", "debug");
     private static final List<String> DEBUG_TARGETS = List.of("machine", "energy");
     private static final List<String> DEBUG_ACTIONS =
             List.of("list", "place", "break", "save", "energy", "fuel", "insert", "items");
@@ -50,6 +51,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
         switch (sub) {
             case "help" -> sendHelp(sender);
+            case "guide" -> guide(sender, args);
             case "info" -> sendInfo(sender);
             case "reload" -> reload(sender);
             case "give" -> give(sender, args);
@@ -76,6 +78,35 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         for (String line : lines) {
             sender.sendMessage(miniMessage.deserialize(line));
         }
+    }
+
+    private void guide(CommandSender sender, String[] args) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(prefix().append(message("messages.player-only",
+                    "<red>This command can only be used by a player.</red>")));
+            return;
+        }
+        if (!sender.hasPermission("circuitcore.guide")) {
+            sendNoPermission(sender);
+            return;
+        }
+
+        if (args.length >= 2) {
+            String id = args[1].toLowerCase(Locale.ROOT);
+            if (plugin.itemRegistry().byId(id).isPresent()) {
+                GuideGui.openItem(plugin, player, id);
+                return;
+            }
+            if (plugin.machineManager().type(id).isPresent()) {
+                GuideGui.openMachine(plugin, player, id);
+                return;
+            }
+            sender.sendMessage(prefix().append(message("messages.guide-unknown",
+                    "<red>Unknown guide entry: <white>%input%</white></red>", "%input%", args[1])));
+            return;
+        }
+
+        GuideGui.open(plugin, player);
     }
 
     private void sendInfo(CommandSender sender) {
@@ -636,6 +667,13 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                 }
                 return filter(plugin.itemRegistry().ids(), args[1]);
             }
+            if (sub.equals("guide") && sender.hasPermission("circuitcore.guide")) {
+                List<String> entries = new ArrayList<>(plugin.itemRegistry().ids());
+                for (MachineType type : plugin.machineManager().types()) {
+                    entries.add(type.id());
+                }
+                return filter(entries, args[1]);
+            }
             if (sub.equals("debug") && sender.hasPermission("circuitcore.admin")) {
                 return filter(DEBUG_TARGETS, args[1]);
             }
@@ -670,6 +708,9 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                 continue;
             }
             if (option.equals("give") && !sender.hasPermission("circuitcore.give")) {
+                continue;
+            }
+            if (option.equals("guide") && !sender.hasPermission("circuitcore.guide")) {
                 continue;
             }
             if (option.equals("debug") && !sender.hasPermission("circuitcore.admin")) {

@@ -18,6 +18,7 @@ messages:
   info-stats: "<dark_gray>Items: <white>%items%</white> <dark_gray>|</dark_gray> <gray>Machines placed: <white>%machines%</white> <dark_gray>|</dark_gray> <gray>Energy networks: <white>%networks%</white></dark_gray>"
   help-header: "<gray>Commands:</gray>"
   help:
+    - "<gray>/cc guide [item] <dark_gray>-</dark_gray> <white>Open the in-game guide</white></gray>"
     - "<gray>/cc info <dark_gray>-</dark_gray> <white>Plugin information</white></gray>"
     - "<gray>/cc give <id> [n] <dark_gray>-</dark_gray> <white>Get a CircuitCore item</white></gray>"
     - "<gray>/cc debug energy <dark_gray>-</dark_gray> <white>Show cable networks</white></gray>"
@@ -25,6 +26,8 @@ messages:
     - "<gray>/cc reload <dark_gray>-</dark_gray> <white>Reload configuration</white></gray>"
 
   player-only: "<red>This command can only be used by a player.</red>"
+  guide-unknown: "<red>Unknown guide entry: <white>%input%</white></red>"
+  guide-welcome: "<gray>New to CircuitCore? <click:run_command:'/cc guide'><aqua><bold>[Open Guide]</bold></aqua></click> <dark_gray>or</dark_gray> <white>/cc guide</white></gray>"
   give-usage: "<gray>Usage: <white>/cc give <id> [amount]</white></gray>"
   give-unknown-item: "<red>Unknown item: <white>%input%</white></red>"
   give-invalid-amount: "<red>Invalid amount: <white>%input%</white></red>"

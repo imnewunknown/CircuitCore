@@ -45,6 +45,13 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     }
 
     // ---------------------------------------------------------------------
+    // Guide
+    // ---------------------------------------------------------------------
+
+    public static final ItemKey GUIDE_BOOK =
+            new ItemKey("guide_book", 0, Material.BOOK, "CircuitCore Guide", 400);
+
+    // ---------------------------------------------------------------------
     // Refined raw materials (T1)
     // ---------------------------------------------------------------------
 
@@ -237,6 +244,7 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
      * All registered item definitions, in progression order.
      */
     public static final List<ItemKey> CATALOG = List.of(
+            GUIDE_BOOK,
             COPPER_PLATE, GOLD_FOIL, COPPER_WIRE, SILICON_CHUNK, PLASTIC_PELLET,
             FIBERGLASS_SHEET, LITHIUM_CRYSTAL, ETCHANT,
             BLANK_PCB, COPPER_CLAD_BOARD, ETCHED_BOARD, BASIC_CIRCUIT_BOARD,

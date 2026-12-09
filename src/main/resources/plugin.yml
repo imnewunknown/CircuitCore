@@ -21,6 +21,9 @@ permissions:
   circuitcore.give:
     description: Allows giving CircuitCore items.
     default: op
+  circuitcore.guide:
+    description: Allows opening the in-game CircuitCore guide.
+    default: true
   circuitcore.research:
     description: Allows opening the research tree.
     default: true
