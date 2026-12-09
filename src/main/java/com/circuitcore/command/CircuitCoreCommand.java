@@ -34,7 +34,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             List.of("help", "info", "reload", "give", "debug");
     private static final List<String> DEBUG_TARGETS = List.of("machine", "energy");
     private static final List<String> DEBUG_ACTIONS =
-            List.of("list", "place", "break", "save", "energy", "fuel");
+            List.of("list", "place", "break", "save", "energy", "fuel", "insert", "items");
 
     private final CircuitCore plugin;
     private final MiniMessage miniMessage = MiniMessage.miniMessage();
@@ -184,6 +184,8 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             case "break" -> debugBreak(sender, args);
             case "energy" -> debugSet(sender, args, true);
             case "fuel" -> debugSet(sender, args, false);
+            case "insert" -> debugInsert(sender, args);
+            case "items" -> debugItems(sender, args);
             default -> sender.sendMessage(prefix().append(message("messages.debug-usage",
                     "<gray>Usage: <white>/cc debug machine <list|place|break|save></white></gray>")));
         }
@@ -383,6 +385,159 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         }
     }
 
+    private void debugInsert(CommandSender sender, String[] args) {
+        // /cc debug machine insert <x> <y> <z> <item> [amount] [world]
+        if (args.length < 8) {
+            sender.sendMessage(prefix().append(message("messages.debug-insert-usage",
+                    "<gray>Usage: <white>/cc debug machine insert <x> <y> <z> <item> [amount] [world]</white></gray>")));
+            return;
+        }
+
+        Integer x = parseInt(args[4]);
+        Integer y = parseInt(args[5]);
+        Integer z = parseInt(args[6]);
+        if (x == null || y == null || z == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-invalid-coordinates",
+                    "<red>Coordinates must be whole numbers.</red>")));
+            return;
+        }
+
+        String id = args[7].toLowerCase(Locale.ROOT);
+        int amount = 1;
+        int worldIndex = 8;
+        if (args.length > 8) {
+            Integer parsed = parseInt(args[8]);
+            if (parsed != null) {
+                amount = Math.max(1, Math.min(64, parsed));
+                worldIndex = 9;
+            }
+        }
+
+        World world = resolveWorld(sender, args, worldIndex);
+        if (world == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-unknown-world",
+                    "<red>Unknown world.</red>")));
+            return;
+        }
+
+        MachineInstance instance = plugin.machineManager()
+                .at(new LocationKey(world.getName(), x, y, z)).orElse(null);
+        MachineType type = instance == null ? null
+                : plugin.machineManager().type(instance.typeId()).orElse(null);
+        if (instance == null || type == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-no-machine",
+                    "<red>No machine at that block.</red>")));
+            return;
+        }
+
+        int stackAmount = amount;
+        ItemStack stack = plugin.itemRegistry().byId(id)
+                .map(key -> plugin.itemRegistry().create(key, stackAmount))
+                .orElseGet(() -> {
+                    Material material = Material.matchMaterial(id);
+                    return material == null ? null : new ItemStack(material, stackAmount);
+                });
+        if (stack == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-unknown-item",
+                    "<red>Unknown item: <white>%input%</white></red>", "%input%", id)));
+            return;
+        }
+
+        int inserted = insertIntoInputs(instance, type, stack);
+        if (inserted <= 0) {
+            sender.sendMessage(prefix().append(message("messages.debug-input-full",
+                    "<red>No free input slot for <white>%item%</white>.</red>",
+                    "%item%", id)));
+            return;
+        }
+
+        sender.sendMessage(prefix().append(message("messages.debug-inserted",
+                "<green>Inserted <white>%amount%x</white> <white>%item%</white> into <white>%type%</white>.</green>",
+                "%amount%", Integer.toString(inserted), "%item%", id, "%type%", type.display())));
+    }
+
+    private int insertIntoInputs(MachineInstance instance, MachineType type, ItemStack stack) {
+        int remaining = stack.getAmount();
+        for (int slot = 0; slot < type.inputSlots() && remaining > 0; slot++) {
+            ItemStack existing = com.circuitcore.util.ItemSerializer.decode(
+                    instance.inventory().get(slot));
+            if (existing == null) {
+                int add = Math.min(remaining, stack.getMaxStackSize());
+                ItemStack placed = stack.clone();
+                placed.setAmount(add);
+                instance.inventory().put(slot, com.circuitcore.util.ItemSerializer.encode(placed));
+                remaining -= add;
+            } else if (existing.isSimilar(stack)) {
+                int add = Math.min(remaining, existing.getMaxStackSize() - existing.getAmount());
+                if (add > 0) {
+                    existing.setAmount(existing.getAmount() + add);
+                    instance.inventory().put(slot,
+                            com.circuitcore.util.ItemSerializer.encode(existing));
+                    remaining -= add;
+                }
+            }
+        }
+        return stack.getAmount() - remaining;
+    }
+
+    private void debugItems(CommandSender sender, String[] args) {
+        // /cc debug machine items <x> <y> <z> [world]
+        if (args.length < 7) {
+            sender.sendMessage(prefix().append(message("messages.debug-items-usage",
+                    "<gray>Usage: <white>/cc debug machine items <x> <y> <z> [world]</white></gray>")));
+            return;
+        }
+
+        Integer x = parseInt(args[4]);
+        Integer y = parseInt(args[5]);
+        Integer z = parseInt(args[6]);
+        if (x == null || y == null || z == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-invalid-coordinates",
+                    "<red>Coordinates must be whole numbers.</red>")));
+            return;
+        }
+
+        World world = resolveWorld(sender, args, 7);
+        if (world == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-unknown-world",
+                    "<red>Unknown world.</red>")));
+            return;
+        }
+
+        MachineInstance instance = plugin.machineManager()
+                .at(new LocationKey(world.getName(), x, y, z)).orElse(null);
+        MachineType type = instance == null ? null
+                : plugin.machineManager().type(instance.typeId()).orElse(null);
+        if (instance == null || type == null) {
+            sender.sendMessage(prefix().append(message("messages.debug-no-machine",
+                    "<red>No machine at that block.</red>")));
+            return;
+        }
+
+        sender.sendMessage(prefix().append(message("messages.debug-items-header",
+                "<gray>%type% <white>@ %location%</white> <dark_gray>-</dark_gray> "
+                        + "<gray>energy <white>%energy%/%max%</white> CE, "
+                        + "progress <white>%progress%%</white></gray>",
+                "%type%", type.display(), "%location%", instance.location().display(),
+                "%energy%", String.format(Locale.ROOT, "%,.0f", instance.energy()),
+                "%max%", String.format(Locale.ROOT, "%,.0f", type.maxEnergy()),
+                "%progress%", String.format(Locale.ROOT, "%.0f", instance.progress() * 100.0))));
+
+        if (instance.recipeId() != null) {
+            sender.sendMessage(miniMessage.deserialize("<dark_gray>   recipe: </dark_gray><white>"
+                    + instance.recipeId() + "</white>"));
+        }
+        for (int slot = 0; slot < type.inputSlots() + type.outputSlots(); slot++) {
+            String encoded = instance.inventory().get(slot);
+            if (encoded == null) {
+                continue;
+            }
+            String role = slot < type.inputSlots() ? "in" : "out";
+            sender.sendMessage(miniMessage.deserialize("<dark_gray>   " + role + "[" + slot + "] </dark_gray>"
+                    + "<white>" + com.circuitcore.util.ItemSerializer.describe(encoded) + "</white>"));
+        }
+    }
+
     private @Nullable World resolveWorld(CommandSender sender, String[] args, int index) {
         if (args.length > index) {
             return Bukkit.getWorld(args[index]);
@@ -471,6 +626,10 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                     machineIds.add(type.id());
                 }
                 return filter(machineIds, args[3]);
+            }
+            if (args.length == 8 && args[1].equalsIgnoreCase("machine")
+                    && args[2].equalsIgnoreCase("insert")) {
+                return filter(plugin.itemRegistry().ids(), args[7]);
             }
         }
 

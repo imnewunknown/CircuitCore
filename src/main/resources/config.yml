@@ -45,6 +45,12 @@ messages:
   debug-set-usage: "<gray>Usage: <white>/cc debug machine <energy|fuel> <x> <y> <z> <amount> [world]</white></gray>"
   debug-set-energy: "<green>Set energy of <white>%type%</white> to <white>%value% CE</white>.</green>"
   debug-set-fuel: "<green>Set fuel of <white>%type%</white> to <white>%value% CE</white>.</green>"
+  debug-insert-usage: "<gray>Usage: <white>/cc debug machine insert <x> <y> <z> <item> [amount] [world]</white></gray>"
+  debug-inserted: "<green>Inserted <white>%amount%x</white> <white>%item%</white> into <white>%type%</white>.</green>"
+  debug-input-full: "<red>No free input slot for <white>%item%</white>.</red>"
+  debug-unknown-item: "<red>Unknown item: <white>%input%</white></red>"
+  debug-items-usage: "<gray>Usage: <white>/cc debug machine items <x> <y> <z> [world]</white></gray>"
+  debug-items-header: "<gray>%type% <white>@ %location%</white> <dark_gray>-</dark_gray> <gray>energy <white>%energy%/%max%</white> CE, progress <white>%progress%%</white></gray>"
 
   hand-crank: "<aqua>Hand Crank <dark_gray>»</dark_gray> <white>%energy%/%max% CE</white></aqua>"
   hand-crank-full: "<gray>Hand Crank buffer is full.</gray>"
