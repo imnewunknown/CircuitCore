@@ -32,7 +32,7 @@ import java.util.Locale;
 public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
     private static final List<String> SUBCOMMANDS =
-            List.of("help", "guide", "info", "reload", "give", "debug");
+            List.of("help", "guide", "guidebook", "workbench", "info", "reload", "give", "debug");
     private static final List<String> DEBUG_TARGETS = List.of("machine", "energy");
     private static final List<String> DEBUG_ACTIONS =
             List.of("list", "place", "break", "save", "energy", "fuel", "insert", "items");
@@ -52,6 +52,12 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         switch (sub) {
             case "help" -> sendHelp(sender);
             case "guide" -> guide(sender, args);
+            case "guidebook" -> giveStarter(sender, ItemKey.GUIDE_BOOK,
+                    "messages.guidebook-success",
+                    "<green>You received a <white>CircuitCore Guide</white>. Right-click it to open.</green>");
+            case "workbench" -> giveStarter(sender, ItemKey.WORKBENCH,
+                    "messages.workbench-success",
+                    "<green>You received a <white>Circuit Workbench</white>.</green>");
             case "info" -> sendInfo(sender);
             case "reload" -> reload(sender);
             case "give" -> give(sender, args);
@@ -75,6 +81,14 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                     "<gray>/cc give <id> [n] <dark_gray>-</dark_gray> <white>Get an item</white></gray>",
                     "<gray>/cc reload <dark_gray>-</dark_gray> <white>Reload configuration</white></gray>");
         }
+        // Older config files do not contain the starter-item commands yet.
+        if (lines.stream().noneMatch(line -> line.contains("/cc workbench"))) {
+            lines = new ArrayList<>(lines);
+            lines.add("<gray>/cc guidebook <dark_gray>-</dark_gray> "
+                    + "<white>Get another guide book</white></gray>");
+            lines.add("<gray>/cc workbench <dark_gray>-</dark_gray> "
+                    + "<white>Get another Circuit Workbench</white></gray>");
+        }
         for (String line : lines) {
             sender.sendMessage(miniMessage.deserialize(line));
         }
@@ -93,12 +107,12 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
         if (args.length >= 2) {
             String id = args[1].toLowerCase(Locale.ROOT);
-            if (plugin.itemRegistry().byId(id).isPresent()) {
-                GuideGui.openItem(plugin, player, id);
-                return;
-            }
             if (plugin.machineManager().type(id).isPresent()) {
                 GuideGui.openMachine(plugin, player, id);
+                return;
+            }
+            if (plugin.itemRegistry().byId(id).isPresent()) {
+                GuideGui.openItem(plugin, player, id);
                 return;
             }
             sender.sendMessage(prefix().append(message("messages.guide-unknown",
@@ -132,6 +146,24 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(prefix().append(message("messages.reloaded",
                 "<green>Configuration reloaded.</green>")));
         plugin.getLogger().info("Configuration reloaded by " + sender.getName());
+    }
+
+    private void giveStarter(CommandSender sender, ItemKey item, String messagePath,
+                             String fallback) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(prefix().append(message("messages.player-only",
+                    "<red>This command can only be used by a player.</red>")));
+            return;
+        }
+        if (!sender.hasPermission("circuitcore.guide")) {
+            sendNoPermission(sender);
+            return;
+        }
+
+        ItemStack stack = plugin.itemRegistry().create(item, 1);
+        player.getInventory().addItem(stack).values().forEach(leftover ->
+                player.getWorld().dropItemNaturally(player.getLocation(), leftover));
+        sender.sendMessage(prefix().append(message(messagePath, fallback)));
     }
 
     private void give(CommandSender sender, String[] args) {

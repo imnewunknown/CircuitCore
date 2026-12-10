@@ -56,6 +56,7 @@ public final class ItemBuilder {
                 .decoration(TextDecoration.ITALIC, false));
         lore.add(Component.text("ID: " + key.id(), NamedTextColor.DARK_GRAY)
                 .decoration(TextDecoration.ITALIC, false));
+        lore.addAll(ItemLore.describe(key));
         meta.lore(lore);
 
         if (key.customModelData() > 0) {

@@ -1,0 +1,198 @@
+package com.circuitcore.item;
+
+import com.circuitcore.device.DeviceService;
+import com.circuitcore.energy.CableTier;
+import com.circuitcore.energy.GeneratorLogic;
+import com.circuitcore.machine.MachineType;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+
+/**
+ * SlimeFun-style stat lines shown under every CircuitCore item name.
+ *
+ * <p>The lines are generated from the same {@link MachineType} and {@link CableTier}
+ * definitions that drive machine behaviour, so the tooltip cannot drift away from the
+ * actual numbers.</p>
+ */
+public final class ItemLore {
+
+    private static final Set<String> REFINED = Set.of(
+            "copper_plate", "gold_foil", "copper_wire", "silicon_chunk",
+            "plastic_pellet", "fiberglass_sheet", "lithium_crystal", "etchant");
+
+    private static final Set<String> BOARDS = Set.of(
+            "blank_pcb", "copper_clad_board", "etched_board",
+            "basic_circuit_board", "advanced_circuit_board", "master_circuit_board");
+
+    private static final Set<String> COMPONENTS = Set.of(
+            "resistor", "capacitor", "transistor", "ic_chip",
+            "cpu_mk1", "cpu_mk2", "cpu_mk3", "gpu_mk1", "gpu_mk2",
+            "ram_4gb", "ram_16gb", "ram_64gb", "ssd_256", "ssd_1tb", "ssd_4tb",
+            "motherboard", "server_motherboard", "psu_300w", "psu_750w",
+            "lcd_panel", "oled_panel", "li_cell", "battery_pack",
+            "cooling_fan", "chassis", "compact_chassis", "keyboard", "mouse",
+            "camera_module", "motion_sensor", "wifi_module", "motor", "ai_core");
+
+    private ItemLore() {
+    }
+
+    /**
+     * @return extra lore for an item, never {@code null}
+     */
+    public static @NotNull List<Component> describe(@NotNull ItemKey key) {
+        List<Component> lore = new ArrayList<>();
+        String id = key.id();
+
+        MachineType machine = machine(id);
+        if (machine != null) {
+            describeMachine(lore, machine);
+            return lore;
+        }
+
+        if (id.equals("guide_book")) {
+            lore.add(line("Type: Guide", NamedTextColor.GRAY));
+            lore.add(line("Right-click to open the guide.", NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
+        if (DeviceService.isPortableId(id)) {
+            lore.add(line("Type: Portable device", NamedTextColor.GRAY));
+            lore.add(line(DeviceService.functionOf(id), NamedTextColor.WHITE));
+            lore.add(line("Remote range: " + range(DeviceService.rangeOf(id)),
+                    NamedTextColor.DARK_GRAY));
+            lore.add(line("Right-click to open the device panel.", NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
+        if (REFINED.contains(id)) {
+            lore.add(line("Type: Refined material", NamedTextColor.GRAY));
+            lore.add(line("Made in a CircuitCore machine.", NamedTextColor.DARK_GRAY));
+        } else if (BOARDS.contains(id)) {
+            lore.add(line("Type: Circuit board", NamedTextColor.GRAY));
+            lore.add(line("PCB production chain.", NamedTextColor.DARK_GRAY));
+        } else if (COMPONENTS.contains(id)) {
+            lore.add(line("Type: Component", NamedTextColor.GRAY));
+            addComponentHint(lore, id);
+        }
+
+        return lore;
+    }
+
+    private static void describeMachine(List<Component> lore, MachineType machine) {
+        String id = machine.id();
+        lore.add(line("Type: Machine", NamedTextColor.GRAY));
+
+        if (id.equals("workbench")) {
+            lore.add(line("Crafts every CircuitCore machine.", NamedTextColor.WHITE));
+            lore.add(line("Uses a read-only 3x3 recipe grid.", NamedTextColor.DARK_GRAY));
+            lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (id.equals("research_table")) {
+            lore.add(line("Tier 0 research station.", NamedTextColor.WHITE));
+            lore.add(line("Place it, then right-click to inspect.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        CableTier cable = CableTier.of(id).orElse(null);
+        if (cable != null) {
+            lore.add(line("Throughput: " + money(cable.throughputPerTick()) + " CE/t",
+                    NamedTextColor.YELLOW));
+            lore.add(line("Network speed = weakest cable.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (DeviceService.isPlaceableId(id)) {
+            lore.add(line(DeviceService.functionOf(id), NamedTextColor.WHITE));
+            lore.add(line("Remote range: " + range(DeviceService.rangeOf(id)),
+                    NamedTextColor.DARK_GRAY));
+            lore.add(line("Draws: " + money(machine.energyPerTick()) + " CE/t",
+                    NamedTextColor.YELLOW));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (GeneratorLogic.isBattery(machine)) {
+            lore.add(line("Stores: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            lore.add(line("Working machines are served first.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (GeneratorLogic.isGenerator(machine)) {
+            if (id.equals("hand_crank")) {
+                lore.add(line("Generates: 8 CE per crank", NamedTextColor.YELLOW));
+                lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE",
+                        NamedTextColor.YELLOW));
+                lore.add(line("Right-click to crank.", NamedTextColor.DARK_GRAY));
+                return;
+            }
+            lore.add(line("Generates: " + money(machine.energyPerTick()) + " CE/t",
+                    NamedTextColor.YELLOW));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            if (id.startsWith("solar_mk")) {
+                lore.add(line("Needs daylight and open sky.", NamedTextColor.DARK_GRAY));
+            } else if (id.equals("wind_turbine")) {
+                lore.add(line("Needs open sky; storms double output.", NamedTextColor.DARK_GRAY));
+            } else {
+                lore.add(line("Fuel slot: coal and other furnace fuels.", NamedTextColor.DARK_GRAY));
+            }
+            return;
+        }
+
+        lore.add(line("Draws: " + money(machine.energyPerTick()) + " CE/t",
+                NamedTextColor.YELLOW));
+        lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+        if (machine.inputSlots() > 0 || machine.outputSlots() > 0) {
+            lore.add(line("Slots: " + machine.inputSlots() + " in / "
+                    + machine.outputSlots() + " out", NamedTextColor.GRAY));
+        }
+        lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
+    }
+
+    private static void addComponentHint(List<Component> lore, String id) {
+        switch (id) {
+            case "psu_300w", "psu_750w" -> lore.add(line("Power supply for T4 devices.",
+                    NamedTextColor.DARK_GRAY));
+            case "battery_pack" -> lore.add(line("Portable battery assembly.",
+                    NamedTextColor.DARK_GRAY));
+            case "li_cell" -> lore.add(line("Lithium storage cell.",
+                    NamedTextColor.DARK_GRAY));
+            case "motor" -> lore.add(line("Mechanical drive for moving parts.",
+                    NamedTextColor.DARK_GRAY));
+            case "ic_chip" -> lore.add(line("Integrated circuit for logic and memory.",
+                    NamedTextColor.DARK_GRAY));
+            case "ai_core" -> lore.add(line("Tier 6 computing core.", NamedTextColor.DARK_GRAY));
+            default -> lore.add(line("Used in higher-tier recipes.", NamedTextColor.DARK_GRAY));
+        }
+    }
+
+    private static MachineType machine(String id) {
+        for (MachineType type : MachineType.CATALOG) {
+            if (type.id().equals(id)) {
+                return type;
+            }
+        }
+        return null;
+    }
+
+    private static String range(int blocks) {
+        return blocks < 0 ? "global" : blocks + " blocks";
+    }
+
+    private static String money(double value) {
+        return String.format(Locale.ROOT, "%,.0f", value);
+    }
+
+    private static Component line(String text, NamedTextColor color) {
+        return Component.text(text, color).decoration(TextDecoration.ITALIC, false);
+    }
+}

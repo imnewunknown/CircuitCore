@@ -64,6 +64,11 @@ public final class MachineInteractListener implements Listener {
         Player player = event.getPlayer();
         event.setCancelled(true);
 
+        if (type.id().equals("workbench")) {
+            com.circuitcore.gui.WorkbenchGui.open(plugin, player, instance);
+            return;
+        }
+
         if (plugin.deviceService().isPlaceable(type.id())) {
             com.circuitcore.gui.DeviceGui.openPlaceable(plugin, player, instance, type);
             return;

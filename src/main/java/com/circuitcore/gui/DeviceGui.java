@@ -1,6 +1,7 @@
 package com.circuitcore.gui;
 
 import com.circuitcore.CircuitCore;
+import com.circuitcore.device.DeviceService;
 import com.circuitcore.energy.EnergyNetwork;
 import com.circuitcore.item.ItemKey;
 import com.circuitcore.machine.MachineInstance;
@@ -9,6 +10,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -20,8 +22,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.function.Consumer;
 
 /**
  * Information panel shared by placeable and portable M5 devices.
@@ -34,11 +39,14 @@ public final class DeviceGui implements InventoryHolder {
 
     private static final int SIZE = 27;
     private static final int DEVICE_SLOT = 4;
+    private static final int REFRESH_SLOT = 6;
     private static final int SERVER_SLOT = 10;
     private static final int FACTORY_SLOT = 12;
     private static final int ENERGY_SLOT = 14;
     private static final int LINK_SLOT = 16;
+    private static final int REMOTE_SLOT = 20;
     private static final int HELP_SLOT = 22;
+    private static final int GUIDE_SLOT = 24;
 
     private final CircuitCore plugin;
     private final String id;
@@ -48,6 +56,7 @@ public final class DeviceGui implements InventoryHolder {
     private final @Nullable MachineInstance instance;
     private final @Nullable MachineType type;
     private final Inventory inventory;
+    private final Map<Integer, Consumer<Player>> actions = new HashMap<>();
 
     private DeviceGui(@NotNull CircuitCore plugin, @NotNull String id, @NotNull String display,
                       int tier, boolean portable, @Nullable MachineInstance instance,
@@ -61,6 +70,7 @@ public final class DeviceGui implements InventoryHolder {
         this.type = type;
         this.inventory = Bukkit.createInventory(this, SIZE, title(display));
         fillBackground();
+        installActions();
         refresh();
     }
 
@@ -112,15 +122,61 @@ public final class DeviceGui implements InventoryHolder {
     }
 
     /**
+     * @return the placed device shown by this panel, or {@code null} for a portable device
+     */
+    public @Nullable MachineInstance instance() {
+        return instance;
+    }
+
+    /**
      * Updates every information icon from the live server and machine state.
      */
     public void refresh() {
+        inventory.setItem(REFRESH_SLOT, refreshIcon());
         inventory.setItem(DEVICE_SLOT, deviceIcon());
         inventory.setItem(SERVER_SLOT, serverIcon());
         inventory.setItem(FACTORY_SLOT, factoryIcon());
         inventory.setItem(ENERGY_SLOT, energyIcon());
         inventory.setItem(LINK_SLOT, linkIcon());
+        inventory.setItem(REMOTE_SLOT, remoteIcon());
         inventory.setItem(HELP_SLOT, helpIcon());
+        inventory.setItem(GUIDE_SLOT, guideIcon());
+    }
+
+    /**
+     * Runs the action attached to a clicked panel slot.
+     */
+    public void handleClick(int slot, @NotNull Player player) {
+        Consumer<Player> action = actions.get(slot);
+        if (action != null) {
+            action.accept(player);
+        }
+    }
+
+    private void installActions() {
+        actions.put(REFRESH_SLOT, player -> refresh());
+        actions.put(REMOTE_SLOT, this::openRemote);
+        actions.put(GUIDE_SLOT, player -> GuideGui.open(plugin, player));
+    }
+
+    private void openRemote(@NotNull Player player) {
+        if (instance != null && type != null
+                && !plugin.deviceService().isPowered(instance, type)) {
+            player.sendActionBar(Component.text("Device offline - connect a powered cable.",
+                    NamedTextColor.RED));
+            return;
+        }
+
+        Location center = instance == null ? player.getLocation() : instance.location().toLocation();
+        if (center == null || center.getWorld() == null) {
+            return;
+        }
+
+        int range = DeviceService.rangeOf(id);
+        String title = display + " Terminal";
+        player.closeInventory();
+        Bukkit.getScheduler().runTask(plugin, () -> RemoteTerminalGui.open(
+                plugin, player, center, range, instance, title));
     }
 
     private void fillBackground() {
@@ -150,10 +206,40 @@ public final class DeviceGui implements InventoryHolder {
             }
         } else {
             lore.add(line("Status: Ready", NamedTextColor.GREEN));
-            lore.add(line("Battery link is planned for the robotics milestone.",
+            lore.add(line(DeviceService.functionOf(id), NamedTextColor.GRAY));
+            lore.add(line("Range: " + rangeLabel(DeviceService.rangeOf(id)),
                     NamedTextColor.DARK_GRAY));
         }
         return named(icon(), display, lore);
+    }
+
+    private ItemStack remoteIcon() {
+        boolean online = instance == null || type == null
+                || plugin.deviceService().isPowered(instance, type);
+        List<Component> lore = new ArrayList<>();
+        lore.add(line("Range: " + rangeLabel(DeviceService.rangeOf(id)),
+                NamedTextColor.AQUA));
+        if (online) {
+            lore.add(line("Click to list machines in range.", NamedTextColor.GRAY));
+        } else {
+            lore.add(line("Offline: connect a powered cable.", NamedTextColor.RED));
+        }
+        return named(online ? Material.ENDER_EYE : Material.ENDER_PEARL,
+                "Remote Access", lore);
+    }
+
+    private ItemStack refreshIcon() {
+        return named(Material.LIME_DYE, "Refresh",
+                List.of(line("Update every panel value.", NamedTextColor.GRAY)));
+    }
+
+    private ItemStack guideIcon() {
+        return named(Material.BOOK, "Open Guide",
+                List.of(line("Open the CircuitCore guide.", NamedTextColor.GRAY)));
+    }
+
+    private static String rangeLabel(int blocks) {
+        return blocks < 0 ? "global" : blocks + " blocks";
     }
 
     private ItemStack serverIcon() {
@@ -238,10 +324,12 @@ public final class DeviceGui implements InventoryHolder {
 
     private ItemStack helpIcon() {
         List<Component> lore = new ArrayList<>();
-        lore.add(line("Left-click: inspect", NamedTextColor.GRAY));
+        lore.add(line("Remote Access opens machine panels.", NamedTextColor.GRAY));
         lore.add(line("Items cannot be stored here.", NamedTextColor.DARK_GRAY));
         if (!portable) {
             lore.add(line("Right-click the block to reopen.", NamedTextColor.DARK_GRAY));
+        } else {
+            lore.add(line("Right-click the item to reopen.", NamedTextColor.DARK_GRAY));
         }
         return named(Material.PAPER, "Device Panel", lore);
     }

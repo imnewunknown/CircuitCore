@@ -6,6 +6,38 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-10
+
+### Added
+
+- **Circuit Workbench** block and GUI. Every CircuitCore recipe now lives in its own 3x3
+  workbench instead of the vanilla crafting table, so custom recipes no longer mix with
+  vanilla recipes or the recipe book.
+- The workbench keeps its grid in the placed block: closing the panel, breaking the block
+  and restarting the server never duplicate or delete ingredients.
+- Workbench recipes match shaped layouts anywhere in the grid and shapeless recipes in any
+  order, with shift-click crafting up to the available stack sizes.
+- Every player receives a Circuit Workbench on their first join; `/cc workbench` and
+  `/cc guidebook` replace lost starter items.
+- SlimeFun-style stat lines on every tooltip: machine draw/output, buffer, slots, cable
+  throughput, device range and usage hints.
+- Devices are now **remote terminals**: select **Remote Access** to list every machine in
+  range and open its real panel. Ranges: smartwatch 16, monitor 24, TV/smartphone 32,
+  desktop PC/tablet 48, router/laptop 64, server/console global.
+- Devices report **Offline** without power, and their idle draw is reduced so one generator
+  can support a small control room.
+- The Reactor now burns furnace fuel like the Coal Generator.
+
+### Changed
+
+- Guide right-click now reads the item from the interacted hand, supports right-clicking
+  the book inside the inventory, and opens the GUI on the next tick so the guide reliably
+  opens.
+- Guide machine and item pages render the workbench layout and mention the workbench.
+- Processing recipes are somewhat more expensive: gold foil needs two ingots, boards and
+  higher-tier components need more wire, ICs, silicon and foil.
+- The workbench is a Tier 0 machine and appears in the guide's machine list.
+
 ## [0.6.0] - 2026-12-09
 
 ### Added

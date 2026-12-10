@@ -48,6 +48,10 @@ public record MachineType(
     // Machines
     // ---------------------------------------------------------------------
 
+    public static final MachineType WORKBENCH = new MachineType(
+            "workbench", "Circuit Workbench", 0,
+            0.0, 0.0, 9, 0, Material.CARTOGRAPHY_TABLE, List.of());
+
     public static final MachineType RESEARCH_TABLE = new MachineType(
             "research_table", "Research Table", 0,
             0.0, 0.0, 0, 0, Material.ENCHANTING_TABLE, List.of());
@@ -90,27 +94,27 @@ public record MachineType(
 
     public static final MachineType MONITOR = new MachineType(
             "monitor", "Monitor", 4,
-            2000.0, 2.0, 0, 0, Material.OBSERVER, List.of());
+            1000.0, 1.0, 0, 0, Material.OBSERVER, List.of());
 
     public static final MachineType TV = new MachineType(
             "tv", "TV", 4,
-            4000.0, 4.0, 0, 0, Material.BLACK_CONCRETE, List.of());
+            2000.0, 2.0, 0, 0, Material.BLACK_CONCRETE, List.of());
 
     public static final MachineType DESKTOP_PC = new MachineType(
             "desktop_pc", "Desktop PC", 4,
-            10000.0, 20.0, 0, 0, Material.CHISELED_QUARTZ_BLOCK, List.of());
+            6000.0, 5.0, 0, 0, Material.CHISELED_QUARTZ_BLOCK, List.of());
 
     public static final MachineType SERVER = new MachineType(
             "server", "Server", 4,
-            20000.0, 100.0, 0, 0, Material.IRON_BLOCK, List.of());
+            20000.0, 20.0, 0, 0, Material.IRON_BLOCK, List.of());
 
     public static final MachineType ROUTER = new MachineType(
             "router", "Router", 4,
-            3000.0, 5.0, 0, 0, Material.SCULK_SENSOR, List.of());
+            1500.0, 2.0, 0, 0, Material.SCULK_SENSOR, List.of());
 
     public static final MachineType CONSOLE = new MachineType(
             "console", "Game Console", 4,
-            5000.0, 10.0, 0, 0, Material.NOTE_BLOCK, List.of());
+            3000.0, 4.0, 0, 0, Material.NOTE_BLOCK, List.of());
 
     // ---------------------------------------------------------------------
     // Energy
@@ -172,7 +176,7 @@ public record MachineType(
      * Every built-in machine definition.
      */
     public static final List<MachineType> CATALOG = List.of(
-            RESEARCH_TABLE,
+            WORKBENCH, RESEARCH_TABLE,
             COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER, SOLDER_STATION, PRINTER_3D,
             ASSEMBLER, CHARGER,
             MONITOR, TV, DESKTOP_PC, SERVER, ROUTER, CONSOLE,

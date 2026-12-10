@@ -1,6 +1,7 @@
 package com.circuitcore.gui;
 
 import com.circuitcore.CircuitCore;
+import com.circuitcore.device.DeviceService;
 import com.circuitcore.energy.CableTier;
 import com.circuitcore.energy.GeneratorLogic;
 import com.circuitcore.guide.GuideCatalog;
@@ -8,6 +9,7 @@ import com.circuitcore.item.ItemKey;
 import com.circuitcore.machine.MachineType;
 import com.circuitcore.recipe.Ingredient;
 import com.circuitcore.recipe.ProcessingRecipe;
+import com.circuitcore.recipe.WorkbenchRecipe;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -18,9 +20,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.Recipe;
-import org.bukkit.inventory.ShapedRecipe;
-import org.bukkit.inventory.ShapelessRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.potion.PotionType;
@@ -198,10 +197,11 @@ public final class GuideGui implements InventoryHolder {
         inventory.setItem(4, named(Material.WRITABLE_BOOK, "Quick Start",
                 List.of(line("Follow these steps in order.", NamedTextColor.GRAY))));
 
-        addEntry(10, Material.CRAFTING_TABLE, "1. Build the first machines",
-                List.of(line("Craft a Compressor, Smelter, Wire Drawer,", NamedTextColor.GRAY),
-                        line("PCB Etcher, 3D Printer, Solder Station", NamedTextColor.GRAY),
-                        line("and Assembler at a crafting table.", NamedTextColor.GRAY)),
+        addEntry(10, Material.CARTOGRAPHY_TABLE, "1. Build the first machines",
+                List.of(line("Place the Circuit Workbench you received", NamedTextColor.GRAY),
+                        line("on your first join, then craft a Compressor,", NamedTextColor.GRAY),
+                        line("Smelter, Wire Drawer, PCB Etcher, 3D Printer,", NamedTextColor.GRAY),
+                        line("Solder Station and Assembler there.", NamedTextColor.GRAY)),
                 Page.of(View.MACHINES));
         addEntry(11, Material.FURNACE, "2. Power the factory",
                 List.of(line("Craft a Coal Generator and put coal in it.", NamedTextColor.GRAY),
@@ -217,13 +217,13 @@ public final class GuideGui implements InventoryHolder {
                 List.of(line("The Solder Station turns boards into", NamedTextColor.GRAY),
                         line("resistors, ICs, CPUs, RAM, SSDs and PSUs.", NamedTextColor.GRAY)),
                 Page.of(View.COMPONENTS));
-        addEntry(14, Material.CRAFTING_TABLE, "5. Assemble devices",
-                List.of(line("The Assembler builds T4 parts", NamedTextColor.GRAY),
-                        line("and the finished devices.", NamedTextColor.GRAY)),
-                Page.of(View.DEVICES));
+        addEntry(14, Material.CARTOGRAPHY_TABLE, "5. Build the machines",
+                List.of(line("The Circuit Workbench builds machines.", NamedTextColor.GRAY),
+                        line("The Assembler builds T4 parts and devices.", NamedTextColor.GRAY)),
+                Page.of(View.MACHINES));
         addEntry(15, Material.COMPASS, "6. Use the panels",
                 List.of(line("Right-click a machine to open its panel.", NamedTextColor.GRAY),
-                        line("Right-click a device for live factory stats.", NamedTextColor.GRAY),
+                        line("Right-click a device to open its terminal.", NamedTextColor.GRAY),
                         line("Portable devices open from the inventory.", NamedTextColor.GRAY)),
                 Page.of(View.DEVICES));
         addEntry(16, Material.COMMAND_BLOCK, "7. Commands",
@@ -272,17 +272,21 @@ public final class GuideGui implements InventoryHolder {
         appendLore(icon, lore);
         inventory.setItem(4, icon);
 
-        Recipe craft = findCraftingRecipe(type.id());
-        if (craft instanceof ShapedRecipe shaped) {
-            renderShaped(shaped);
-            inventory.setItem(22, named(Material.CRAFTING_TABLE, "Crafting recipe",
-                    List.of(line("Arrange these items in a crafting table.", NamedTextColor.GRAY))));
-        } else if (craft instanceof ShapelessRecipe shapeless) {
-            renderShapeless(shapeless);
-            inventory.setItem(22, named(Material.CRAFTING_TABLE, "Crafting recipe",
-                    List.of(line("Combine these items in a crafting table.", NamedTextColor.GRAY))));
+        WorkbenchRecipe craft = plugin.craftingService().forResult(type.id()).orElse(null);
+        if (craft != null && craft.shapeless()) {
+            renderShapeless(craft);
+            inventory.setItem(22, named(Material.CARTOGRAPHY_TABLE, "Circuit Workbench recipe",
+                    List.of(line("Combine these items in the Circuit Workbench.", NamedTextColor.GRAY))));
+        } else if (craft != null) {
+            renderShaped(craft);
+            inventory.setItem(22, named(Material.CARTOGRAPHY_TABLE, "Circuit Workbench recipe",
+                    List.of(line("Arrange these items in the Circuit Workbench.", NamedTextColor.GRAY))));
+        } else if (type.id().equals("workbench")) {
+            inventory.setItem(22, named(Material.BARRIER, "Starter item",
+                    List.of(line("Given to every player with the guide.", NamedTextColor.GRAY),
+                            line("Use /cc workbench to get another.", NamedTextColor.DARK_GRAY))));
         } else {
-            inventory.setItem(22, named(Material.BARRIER, "No crafting recipe yet",
+            inventory.setItem(22, named(Material.BARRIER, "No workbench recipe",
                     List.of(line("Use /cc give " + type.id(), NamedTextColor.DARK_GRAY))));
         }
 
@@ -330,8 +334,8 @@ public final class GuideGui implements InventoryHolder {
 
     private void renderDevices() {
         inventory.setItem(4, named(Material.OBSERVER, "Devices",
-                List.of(line("Placeable devices need CE and open a panel.", NamedTextColor.GRAY),
-                        line("Portable devices open the panel from the hand.", NamedTextColor.GRAY))));
+                List.of(line("Devices consume CE and open a remote terminal.", NamedTextColor.GRAY),
+                        line("Portable devices work from the hand.", NamedTextColor.GRAY))));
         List<Entry> entries = new ArrayList<>();
         for (String id : DEVICES) {
             ItemKey key = plugin.itemRegistry().byId(id).orElse(null);
@@ -342,7 +346,11 @@ public final class GuideGui implements InventoryHolder {
             if (icon == null) {
                 icon = new ItemStack(key.material());
             }
-            appendLore(icon, List.of(line(deviceFunction(id), NamedTextColor.GRAY)));
+            int range = DeviceService.rangeOf(id);
+            appendLore(icon, List.of(
+                    line(deviceFunction(id), NamedTextColor.GRAY),
+                    line("Remote range: " + (range < 0 ? "global" : range + " blocks"),
+                            NamedTextColor.DARK_GRAY)));
             entries.add(new Entry(icon, new Page(View.ITEM, id, 0)));
         }
         renderEntries(entries);
@@ -386,17 +394,23 @@ public final class GuideGui implements InventoryHolder {
 
         inventory.setItem(10, named(Material.PAPER, "/cc guide [item]",
                 List.of(line("Open this guide or jump to one item.", NamedTextColor.GRAY))));
-        inventory.setItem(12, named(Material.CHEST, "/cc give <id> [amount]",
+        inventory.setItem(11, named(Material.BOOK, "/cc guidebook",
+                List.of(line("Get another CircuitCore Guide book.", NamedTextColor.GRAY),
+                        line("Right-click the book to open this guide.", NamedTextColor.GRAY))));
+        inventory.setItem(12, named(Material.CARTOGRAPHY_TABLE, "/cc workbench",
+                List.of(line("Get another Circuit Workbench.", NamedTextColor.GRAY))));
+        inventory.setItem(13, named(Material.CHEST, "/cc give <id> [amount]",
                 List.of(line("Give yourself a CircuitCore item.", NamedTextColor.GRAY),
                         line("Requires circuitcore.give.", NamedTextColor.DARK_GRAY))));
         inventory.setItem(14, named(Material.COMPASS, "/cc info",
                 List.of(line("Plugin version, item count and placed machines.", NamedTextColor.GRAY))));
-        inventory.setItem(16, named(Material.REDSTONE_TORCH, "/cc debug machine ...",
+        inventory.setItem(15, named(Material.REDSTONE_TORCH, "/cc debug machine ...",
                 List.of(line("Admin tools: list, place, break, energy,", NamedTextColor.GRAY),
                         line("fuel, insert and items.", NamedTextColor.GRAY))));
         inventory.setItem(22, named(Material.WRITABLE_BOOK, "Guide book",
-                List.of(line("New players receive a CircuitCore Guide book.", NamedTextColor.GRAY),
-                        line("Right-click it to open this guide.", NamedTextColor.GRAY))));
+                List.of(line("Every player receives a guide and a", NamedTextColor.GRAY),
+                        line("Circuit Workbench on first join.", NamedTextColor.GRAY),
+                        line("Right-click the book to open this guide.", NamedTextColor.GRAY))));
 
         addBackAndClose();
     }
@@ -432,8 +446,8 @@ public final class GuideGui implements InventoryHolder {
             if (recipes.size() > 1) {
                 lore.add(line("Alternate recipes: " + (recipes.size() - 1), NamedTextColor.DARK_GRAY));
             }
-        } else if (findCraftingRecipe(key) != null) {
-            lore.add(line("Crafted at a crafting table", NamedTextColor.GREEN));
+        } else if (plugin.craftingService().forResult(key.id()).isPresent()) {
+            lore.add(line("Crafted at the Circuit Workbench", NamedTextColor.GREEN));
         } else {
             lore.add(line("No recipe yet.", NamedTextColor.RED));
             lore.add(line("Use /cc give " + key.id(), NamedTextColor.DARK_GRAY));
@@ -460,20 +474,20 @@ public final class GuideGui implements InventoryHolder {
             renderProcessingInputs(recipe);
             MachineType machine = plugin.machineManager().type(recipe.machine()).orElse(null);
             if (machine != null) {
-                inventory.setItem(31, named(Material.CRAFTING_TABLE, machine.display(),
+                inventory.setItem(31, named(Material.STONECUTTER, machine.display(),
                         List.of(line("Click for machine details.", NamedTextColor.GRAY))));
                 actions.put(31, clicker -> go(new Page(View.MACHINE, machine.id(), 0)));
             }
         } else {
-            Recipe craft = findCraftingRecipe(key);
-            if (craft instanceof ShapedRecipe shaped) {
-                renderShaped(shaped);
-                inventory.setItem(31, named(Material.CRAFTING_TABLE, "Crafting table",
+            WorkbenchRecipe craft = plugin.craftingService().forResult(key.id()).orElse(null);
+            if (craft != null && craft.shapeless()) {
+                renderShapeless(craft);
+                inventory.setItem(31, named(Material.CARTOGRAPHY_TABLE, "Circuit Workbench",
+                        List.of(line("Combine these items in the workbench.", NamedTextColor.GRAY))));
+            } else if (craft != null) {
+                renderShaped(craft);
+                inventory.setItem(31, named(Material.CARTOGRAPHY_TABLE, "Circuit Workbench",
                         List.of(line("Arrange these items in a 3x3 grid.", NamedTextColor.GRAY))));
-            } else if (craft instanceof ShapelessRecipe shapeless) {
-                renderShapeless(shapeless);
-                inventory.setItem(31, named(Material.CRAFTING_TABLE, "Crafting table",
-                        List.of(line("Combine these items anywhere.", NamedTextColor.GRAY))));
             } else {
                 inventory.setItem(22, named(Material.BARRIER, "No recipe yet",
                         List.of(line("Use /cc give " + key.id(), NamedTextColor.DARK_GRAY))));
@@ -499,15 +513,15 @@ public final class GuideGui implements InventoryHolder {
         }
     }
 
-    private void renderShaped(@NotNull ShapedRecipe recipe) {
+    private void renderShaped(@NotNull WorkbenchRecipe recipe) {
         for (int slot : GRID) {
             inventory.setItem(slot, null);
         }
 
-        String[] shape = recipe.getShape();
-        Map<Character, ItemStack> ingredients = recipe.getIngredientMap();
+        List<String> shape = recipe.shape();
+        Map<Character, ItemStack> ingredients = recipe.ingredients();
         for (int row = 0; row < 3; row++) {
-            String line = row < shape.length ? shape[row] : "";
+            String line = row < shape.size() ? shape.get(row) : "";
             for (int column = 0; column < 3; column++) {
                 char symbol = column < line.length() ? line.charAt(column) : ' ';
                 ItemStack ingredient = ingredients.get(symbol);
@@ -518,11 +532,11 @@ public final class GuideGui implements InventoryHolder {
         }
     }
 
-    private void renderShapeless(@NotNull ShapelessRecipe recipe) {
+    private void renderShapeless(@NotNull WorkbenchRecipe recipe) {
         for (int slot : GRID) {
             inventory.setItem(slot, null);
         }
-        List<ItemStack> ingredients = recipe.getIngredientList();
+        List<ItemStack> ingredients = recipe.shapelessIngredients();
         for (int index = 0; index < ingredients.size() && index < GRID.length; index++) {
             inventory.setItem(GRID[index], ingredients.get(index));
         }
@@ -649,24 +663,6 @@ public final class GuideGui implements InventoryHolder {
         return found;
     }
 
-    private @Nullable Recipe findCraftingRecipe(@NotNull String itemId) {
-        ItemKey key = plugin.itemRegistry().byId(itemId).orElse(null);
-        return key == null ? null : findCraftingRecipe(key);
-    }
-
-    private @Nullable Recipe findCraftingRecipe(@NotNull ItemKey key) {
-        ItemStack result = plugin.itemRegistry().create(key, 1);
-        if (result == null) {
-            return null;
-        }
-        for (Recipe recipe : Bukkit.getRecipesFor(result)) {
-            if (recipe instanceof ShapedRecipe || recipe instanceof ShapelessRecipe) {
-                return recipe;
-            }
-        }
-        return null;
-    }
-
     private @NotNull String machineName(@NotNull String machineId) {
         return plugin.machineManager().type(machineId)
                 .map(MachineType::display)
@@ -687,17 +683,7 @@ public final class GuideGui implements InventoryHolder {
     }
 
     private @NotNull String deviceFunction(@NotNull String id) {
-        return switch (id) {
-            case "monitor" -> "Live server, factory and energy overview.";
-            case "tv" -> "Large display and status board.";
-            case "desktop_pc" -> "Factory control panel and network status.";
-            case "laptop", "smartphone", "tablet", "smartwatch" ->
-                    "Portable panel: right-click it in the inventory.";
-            case "server" -> "Network and infrastructure overview.";
-            case "router" -> "Network overview and link status.";
-            case "console" -> "Game console status panel.";
-            default -> "CircuitCore device.";
-        };
+        return DeviceService.functionOf(id);
     }
 
     private void pager(int total, int pageIndex) {

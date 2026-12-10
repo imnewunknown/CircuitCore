@@ -2,32 +2,31 @@ package com.circuitcore.core;
 
 import com.circuitcore.CircuitCore;
 import com.circuitcore.item.ItemRegistry;
-import org.bukkit.Bukkit;
+import com.circuitcore.recipe.CraftingMatcher;
+import com.circuitcore.recipe.WorkbenchMatch;
+import com.circuitcore.recipe.WorkbenchRecipe;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.RecipeChoice;
-import org.bukkit.inventory.ShapedRecipe;
-import org.bukkit.inventory.ShapelessRecipe;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
- * Registers the crafting-table recipes that bootstrap the technology tree.
+ * Catalog of Circuit Workbench recipes.
  *
- * <p>Machine recipes intentionally avoid circuit boards so the very first Compressor and
- * Wire Drawer can be built from iron, redstone and hand-drawn wire. The Wire Drawer then
- * makes wire four times cheaper than the manual shapeless recipe.</p>
+ * <p>These recipes are deliberately <strong>not</strong> registered with the server. They are
+ * matched by {@link CraftingMatcher} inside the Circuit Workbench GUI, so CircuitCore items
+ * never show up in the vanilla recipe book or on a normal crafting table.</p>
  */
 public final class CraftingService {
 
     private final CircuitCore plugin;
     private final ItemRegistry items;
-    private final List<NamespacedKey> keys = new ArrayList<>();
+    private final List<WorkbenchRecipe> recipes = new ArrayList<>();
 
     public CraftingService(@NotNull CircuitCore plugin, @NotNull ItemRegistry items) {
         this.plugin = plugin;
@@ -35,115 +34,136 @@ public final class CraftingService {
     }
 
     /**
-     * Adds every recipe. Called once on enable.
+     * Rebuilds the recipe catalog. Called once on enable and after a reload that changes items.
      */
     public void register() {
-        unregister();
+        recipes.clear();
 
         // Bootstrap: hand-drawn wire from ingots (four times worse than the Wire Drawer).
         shapeless("copper_wire_manual", result("copper_wire", 1),
-                choice(Material.COPPER_INGOT), choice(Material.COPPER_INGOT));
+                vanilla(Material.COPPER_INGOT, 1), vanilla(Material.COPPER_INGOT, 1));
 
         shaped("compressor", result("compressor", 1), List.of(
                 "IPI",
-                "W.W",
+                "WRW",
                 "IPI"), Map.of(
-                'I', choice(Material.IRON_INGOT),
-                'P', choice(Material.PISTON),
-                'W', custom("copper_wire")));
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'P', vanilla(Material.PISTON, 1),
+                'W', custom("copper_wire"),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
 
         shaped("smelter", result("smelter", 1), List.of(
-                "IWI",
+                "IPI",
                 "WFW",
-                "IWI"), Map.of(
-                'I', choice(Material.IRON_INGOT),
+                "IPI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'P', vanilla(Material.PISTON, 1),
                 'W', custom("copper_wire"),
-                'F', choice(Material.BLAST_FURNACE)));
+                'F', vanilla(Material.BLAST_FURNACE, 1)));
 
         shaped("wire_drawer", result("wire_drawer", 1), List.of(
-                "IWI",
-                ".R.",
-                "IWI"), Map.of(
-                'I', choice(Material.IRON_INGOT),
+                "IPI",
+                "WRW",
+                "IPI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'P', custom("copper_plate"),
                 'W', custom("copper_wire"),
-                'R', choice(Material.REDSTONE)));
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
 
         shaped("pcb_etcher", result("pcb_etcher", 1), List.of(
-                "IWI",
-                "ICI",
-                "IWI"), Map.of(
-                'I', choice(Material.IRON_INGOT),
+                "IPI",
+                "WCW",
+                "IPI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'P', custom("copper_plate"),
                 'W', custom("copper_wire"),
-                'C', choice(Material.CAULDRON)));
+                'C', vanilla(Material.CAULDRON, 1)));
 
         shaped("solder_station", result("solder_station", 1), List.of(
-                "IWI",
-                "ISI",
+                "IPI",
+                "WSW",
                 "IRI"), Map.of(
-                'I', choice(Material.IRON_INGOT),
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'P', custom("copper_plate"),
                 'W', custom("copper_wire"),
-                'S', choice(Material.SMITHING_TABLE),
-                'R', choice(Material.REDSTONE)));
+                'S', vanilla(Material.SMITHING_TABLE, 1),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
 
         shaped("printer_3d", result("printer_3d", 1), List.of(
                 "IPI",
-                "ILI",
+                "WLW",
                 "IPI"), Map.of(
-                'I', choice(Material.IRON_INGOT),
-                'P', choice(Material.PISTON),
-                'L', choice(Material.LOOM)));
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'P', custom("copper_plate"),
+                'W', custom("copper_wire"),
+                'L', vanilla(Material.LOOM, 1)));
 
         shaped("assembler", result("assembler", 1), List.of(
                 "IPI",
-                "PMA",
+                "AMG",
                 "IPI"), Map.of(
-                'I', choice(Material.IRON_INGOT),
-                'P', choice(Material.PISTON),
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'P', vanilla(Material.PISTON, 1),
+                'A', custom("advanced_circuit_board"),
                 'M', custom("motor"),
-                'A', custom("advanced_circuit_board")));
+                'G', custom("gold_foil")));
 
         shaped("charger", result("charger", 1), List.of(
-                "IWI",
-                "WLW",
+                "IPI",
+                "WLR",
                 "IBI"), Map.of(
-                'I', choice(Material.IRON_INGOT),
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'P', custom("copper_plate"),
                 'W', custom("copper_wire"),
                 'L', custom("li_cell"),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1),
                 'B', custom("basic_circuit_board")));
 
-        plugin.getLogger().info("Registered " + keys.size() + " crafting recipe(s).");
+        plugin.getLogger().info("Registered " + recipes.size()
+                + " Circuit Workbench recipe(s).");
     }
 
     /**
-     * Removes every recipe registered by this service.
+     * Removes every recipe. The catalog is in memory only, so this just clears the list.
      */
     public void unregister() {
-        for (NamespacedKey key : keys) {
-            Bukkit.removeRecipe(key);
+        recipes.clear();
+    }
+
+    /**
+     * @return every workbench recipe, in catalog order
+     */
+    public @NotNull List<WorkbenchRecipe> recipes() {
+        return List.copyOf(recipes);
+    }
+
+    /**
+     * @return the first recipe that produces the given item id, if any
+     */
+    public @NotNull Optional<WorkbenchRecipe> forResult(@NotNull String itemId) {
+        String id = itemId.toLowerCase(java.util.Locale.ROOT);
+        for (WorkbenchRecipe recipe : recipes) {
+            if (id.equals(items.idOf(recipe.result()))) {
+                return Optional.of(recipe);
+            }
         }
-        keys.clear();
+        return Optional.empty();
+    }
+
+    /**
+     * Matches a 3x3 grid against the catalog.
+     */
+    public @NotNull Optional<WorkbenchMatch> findMatch(@NotNull ItemStack[] grid) {
+        return CraftingMatcher.find(recipes, grid);
     }
 
     private void shaped(String id, ItemStack result, List<String> shape,
-                        Map<Character, RecipeChoice> ingredients) {
-        NamespacedKey key = new NamespacedKey(plugin, id);
-        ShapedRecipe recipe = new ShapedRecipe(key, result);
-        recipe.shape(shape.toArray(String[]::new));
-        for (Map.Entry<Character, RecipeChoice> entry : new LinkedHashMap<>(ingredients).entrySet()) {
-            recipe.setIngredient(entry.getKey(), entry.getValue());
-        }
-        Bukkit.addRecipe(recipe);
-        keys.add(key);
+                        Map<Character, ItemStack> ingredients) {
+        recipes.add(WorkbenchRecipe.shaped(id, result, shape, new LinkedHashMap<>(ingredients)));
     }
 
-    private void shapeless(String id, ItemStack result, RecipeChoice... ingredients) {
-        NamespacedKey key = new NamespacedKey(plugin, id);
-        ShapelessRecipe recipe = new ShapelessRecipe(key, result);
-        for (RecipeChoice ingredient : ingredients) {
-            recipe.addIngredient(ingredient);
-        }
-        Bukkit.addRecipe(recipe);
-        keys.add(key);
+    private void shapeless(String id, ItemStack result, ItemStack... ingredients) {
+        recipes.add(WorkbenchRecipe.shapeless(id, result, List.of(ingredients)));
     }
 
     private @NotNull ItemStack result(String id, int amount) {
@@ -154,15 +174,15 @@ public final class CraftingService {
         return stack;
     }
 
-    private static @NotNull RecipeChoice choice(Material material) {
-        return new RecipeChoice.MaterialChoice(material);
-    }
-
-    private @NotNull RecipeChoice custom(String id) {
+    private @NotNull ItemStack custom(String id) {
         ItemStack stack = items.create(id, 1);
         if (stack == null) {
             throw new IllegalStateException("Crafting ingredient is not a registered item: " + id);
         }
-        return new RecipeChoice.ExactChoice(stack);
+        return stack;
+    }
+
+    private static @NotNull ItemStack vanilla(@NotNull Material material, int amount) {
+        return new ItemStack(material, amount);
     }
 }

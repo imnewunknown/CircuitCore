@@ -19,6 +19,8 @@ messages:
   help-header: "<gray>Commands:</gray>"
   help:
     - "<gray>/cc guide [item] <dark_gray>-</dark_gray> <white>Open the in-game guide</white></gray>"
+    - "<gray>/cc guidebook <dark_gray>-</dark_gray> <white>Get another guide book</white></gray>"
+    - "<gray>/cc workbench <dark_gray>-</dark_gray> <white>Get another Circuit Workbench</white></gray>"
     - "<gray>/cc info <dark_gray>-</dark_gray> <white>Plugin information</white></gray>"
     - "<gray>/cc give <id> [n] <dark_gray>-</dark_gray> <white>Get a CircuitCore item</white></gray>"
     - "<gray>/cc debug energy <dark_gray>-</dark_gray> <white>Show cable networks</white></gray>"
@@ -27,7 +29,9 @@ messages:
 
   player-only: "<red>This command can only be used by a player.</red>"
   guide-unknown: "<red>Unknown guide entry: <white>%input%</white></red>"
-  guide-welcome: "<gray>New to CircuitCore? <click:run_command:'/cc guide'><aqua><bold>[Open Guide]</bold></aqua></click> <dark_gray>or</dark_gray> <white>/cc guide</white></gray>"
+  guidebook-success: "<green>You received a <white>CircuitCore Guide</white>. Right-click it to open.</green>"
+  workbench-success: "<green>You received a <white>Circuit Workbench</white>.</green>"
+  guide-welcome: "<gray>New to CircuitCore? <click:run_command:'/cc guide'><aqua><bold>[Open Guide]</bold></aqua></click> <dark_gray>or</dark_gray> <white>/cc guide</white></gray>\n<gray>You also received a <white>Circuit Workbench</white>; place it to craft machines.</gray>"
   give-usage: "<gray>Usage: <white>/cc give <id> [amount]</white></gray>"
   give-unknown-item: "<red>Unknown item: <white>%input%</white></red>"
   give-invalid-amount: "<red>Invalid amount: <white>%input%</white></red>"

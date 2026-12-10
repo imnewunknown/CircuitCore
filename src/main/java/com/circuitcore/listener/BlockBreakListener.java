@@ -64,6 +64,12 @@ public final class BlockBreakListener implements Listener {
             Inventory top = player.getOpenInventory().getTopInventory();
             if (top.getHolder() instanceof MachineGui gui && gui.instance() == instance) {
                 player.closeInventory();
+            } else if (top.getHolder() instanceof com.circuitcore.gui.WorkbenchGui gui
+                    && gui.instance() == instance) {
+                player.closeInventory();
+            } else if (top.getHolder() instanceof com.circuitcore.gui.DeviceGui gui
+                    && gui.instance() == instance) {
+                player.closeInventory();
             }
         }
     }

@@ -15,6 +15,7 @@ import com.circuitcore.listener.GuideListener;
 import com.circuitcore.listener.GuiListener;
 import com.circuitcore.listener.MachineInteractListener;
 import com.circuitcore.listener.PortableDeviceListener;
+import com.circuitcore.listener.WorkbenchListener;
 import com.circuitcore.machine.MachineManager;
 import com.circuitcore.storage.JsonStorage;
 import org.bukkit.command.PluginCommand;
@@ -123,6 +124,7 @@ public final class CircuitCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new GuiListener(), this);
         getServer().getPluginManager().registerEvents(new DeviceGuiListener(), this);
         getServer().getPluginManager().registerEvents(new GuideListener(this), this);
+        getServer().getPluginManager().registerEvents(new WorkbenchListener(), this);
     }
 
     /**
@@ -172,6 +174,13 @@ public final class CircuitCore extends JavaPlugin {
      */
     public @NotNull TickService tickService() {
         return tickService;
+    }
+
+    /**
+     * @return the Circuit Workbench recipe catalog
+     */
+    public @NotNull CraftingService craftingService() {
+        return craftingService;
     }
 
     /**

@@ -14,9 +14,8 @@ import java.util.Set;
  * Owns the behaviour that is unique to M5 devices.
  *
  * <p>Placeable devices are ordinary {@link MachineType machines} so that the existing
- * placement, persistence and energy-network code keeps working. This service adds two
- * things on top: a per-tick energy draw while a device is running, and the list of
- * portable device items that open the same information panel from the hand.</p>
+ * placement, persistence and energy-network code keeps working. This service adds a
+ * per-tick energy draw and turns every device into a remote terminal with its own range.</p>
  */
 public final class DeviceService {
 
@@ -36,21 +35,21 @@ public final class DeviceService {
      * @return {@code true} for device blocks registered as machines
      */
     public boolean isPlaceable(@NotNull String id) {
-        return PLACEABLE.contains(id.toLowerCase(Locale.ROOT));
+        return isPlaceableId(id);
     }
 
     /**
      * @return {@code true} for devices carried in the inventory
      */
     public boolean isPortable(@NotNull String id) {
-        return PORTABLE.contains(id.toLowerCase(Locale.ROOT));
+        return isPortableId(id);
     }
 
     /**
      * @return {@code true} for any M5 device id
      */
     public boolean isDevice(@NotNull String id) {
-        return isPlaceable(id) || isPortable(id);
+        return isPlaceableId(id) || isPortableId(id);
     }
 
     /**
@@ -70,17 +69,13 @@ public final class DeviceService {
     /**
      * Draws the idle power of every placed device.
      *
-     * <p>Charging happens first in {@code EnergyNetwork#tick}; this method then spends the
-     * energy again, so a device that is not connected to a cable network slowly runs dry
-     * and shows as offline in the panel.</p>
-     *
      * @param tickPeriod game ticks elapsed since the previous run
      */
     public void tick(int tickPeriod) {
         double ticks = Math.max(1, tickPeriod);
         for (MachineInstance instance : plugin.machineManager().all()) {
             MachineType type = plugin.machineManager().type(instance.typeId()).orElse(null);
-            if (type == null || !isPlaceable(type.id()) || type.energyPerTick() <= 0.0) {
+            if (type == null || !isPlaceableId(type.id()) || type.energyPerTick() <= 0.0) {
                 continue;
             }
             World world = Bukkit.getWorld(instance.location().world());
@@ -91,5 +86,56 @@ public final class DeviceService {
             double draw = type.energyPerTick() * ticks;
             instance.energy(Math.max(0.0, instance.energy() - draw));
         }
+    }
+
+    /**
+     * @return {@code true} for placeable device ids
+     */
+    public static boolean isPlaceableId(@NotNull String id) {
+        return PLACEABLE.contains(id.toLowerCase(Locale.ROOT));
+    }
+
+    /**
+     * @return {@code true} for portable device ids
+     */
+    public static boolean isPortableId(@NotNull String id) {
+        return PORTABLE.contains(id.toLowerCase(Locale.ROOT));
+    }
+
+    /**
+     * @return remote-terminal range in blocks, or {@code -1} for a global device
+     */
+    public static int rangeOf(@NotNull String id) {
+        return switch (id.toLowerCase(Locale.ROOT)) {
+            case "smartwatch" -> 16;
+            case "monitor" -> 24;
+            case "tv" -> 32;
+            case "smartphone" -> 32;
+            case "desktop_pc" -> 48;
+            case "tablet" -> 48;
+            case "router" -> 64;
+            case "laptop" -> 64;
+            case "server", "console" -> -1;
+            default -> 0;
+        };
+    }
+
+    /**
+     * @return a one-line description used by tooltips and the guide
+     */
+    public static @NotNull String functionOf(@NotNull String id) {
+        return switch (id.toLowerCase(Locale.ROOT)) {
+            case "monitor" -> "Remote terminal for nearby machines.";
+            case "tv" -> "Wall display and mid-range terminal.";
+            case "desktop_pc" -> "Factory control terminal.";
+            case "server" -> "Global remote terminal for every machine.";
+            case "router" -> "Long-range network terminal.";
+            case "console" -> "Global factory console.";
+            case "laptop" -> "Portable remote terminal.";
+            case "smartphone" -> "Pocket remote terminal.";
+            case "tablet" -> "Portable factory terminal.";
+            case "smartwatch" -> "Portable status terminal.";
+            default -> "CircuitCore device.";
+        };
     }
 }

@@ -4,21 +4,29 @@ import com.circuitcore.CircuitCore;
 import com.circuitcore.gui.DeviceGui;
 import com.circuitcore.item.ItemKey;
 import com.circuitcore.util.LocationKey;
+import org.bukkit.Bukkit;
 import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Opens the device panel when a portable device is right-clicked.
  *
  * <p>Clicks on placed machines are left to
- * {@link MachineInteractListener} so holding a laptop does not open two panels at once.</p>
+ * {@link MachineInteractListener} so holding a laptop does not open two panels at once.
+ * The panel is opened on the next tick because some device items (the laptop uses a
+ * writable book) trigger a vanilla item action in the same tick.</p>
  */
 public final class PortableDeviceListener implements Listener {
 
@@ -28,23 +36,57 @@ public final class PortableDeviceListener implements Listener {
         this.plugin = plugin;
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onInteract(@NotNull PlayerInteractEvent event) {
-        if (event.getHand() != EquipmentSlot.HAND) {
-            return;
-        }
         Action action = event.getAction();
         if (action != Action.RIGHT_CLICK_AIR && action != Action.RIGHT_CLICK_BLOCK) {
             return;
         }
 
-        Block block = event.getClickedBlock();
-        if (block != null && plugin.machineManager().isMachine(LocationKey.of(block.getLocation()))) {
+        Player player = event.getPlayer();
+        ItemStack held = heldItem(player, event.getHand());
+        if (held == null) {
+            held = event.getItem();
+        }
+        String id = plugin.itemRegistry().idOf(held);
+        if (id == null || !plugin.deviceService().isPortable(id)) {
             return;
         }
 
-        ItemStack item = event.getItem();
-        String id = plugin.itemRegistry().idOf(item);
+        Block block = event.getClickedBlock();
+        if (block != null) {
+            if (plugin.machineManager().isMachine(LocationKey.of(block.getLocation()))) {
+                return;
+            }
+            // Do not hijack a chest, furnace or other inventory block.
+            if (!player.isSneaking() && block.getState() instanceof InventoryHolder) {
+                return;
+            }
+        }
+
+        ItemKey key = plugin.itemRegistry().byId(id).orElse(null);
+        if (key == null) {
+            return;
+        }
+
+        event.setCancelled(true);
+        openNextTick(player, key);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onClick(@NotNull InventoryClickEvent event) {
+        if (!(event.getView().getTopInventory().getHolder() instanceof Player)
+                || !(event.getWhoClicked() instanceof Player player)
+                || event.getClickedInventory() != player.getInventory()
+                || event.getClick() != ClickType.RIGHT) {
+            return;
+        }
+        ItemStack cursor = event.getCursor();
+        if (cursor != null && !cursor.getType().isAir()) {
+            return;
+        }
+
+        String id = plugin.itemRegistry().idOf(event.getCurrentItem());
         if (id == null || !plugin.deviceService().isPortable(id)) {
             return;
         }
@@ -54,6 +96,25 @@ public final class PortableDeviceListener implements Listener {
         }
 
         event.setCancelled(true);
-        DeviceGui.openPortable(plugin, event.getPlayer(), key);
+        openNextTick(player, key);
+    }
+
+    private void openNextTick(@NotNull Player player, @NotNull ItemKey key) {
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (player.isOnline()) {
+                DeviceGui.openPortable(plugin, player, key);
+            }
+        });
+    }
+
+    private static @Nullable ItemStack heldItem(@NotNull Player player,
+                                                @Nullable EquipmentSlot hand) {
+        if (hand != null) {
+            ItemStack item = player.getInventory().getItem(hand);
+            if (item != null) {
+                return item;
+            }
+        }
+        return player.getInventory().getItemInMainHand();
     }
 }

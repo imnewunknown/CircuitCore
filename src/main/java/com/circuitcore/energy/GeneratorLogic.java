@@ -31,7 +31,7 @@ public final class GeneratorLogic {
     public static void produce(@NotNull MachineInstance instance, @NotNull MachineType type,
                                @NotNull LocationKey location, int ticks) {
         String id = type.id();
-        if (id.equals("coal_generator")) {
+        if (id.equals("coal_generator") || id.equals("reactor")) {
             produceCoal(instance, type, ticks);
         } else if (id.startsWith("solar_mk")) {
             produceSolar(instance, type, location, ticks);
