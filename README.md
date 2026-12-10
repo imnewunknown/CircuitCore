@@ -11,11 +11,11 @@ server, AI robot) and power everything with a real energy network.
 - **Minecraft:** Paper 1.21.4 (tested on 1.21.11)
 - **Java:** 21
 - **License:** MIT
-- **Status:** v0.6 (in development)
+- **Status:** v0.7 (in development)
 
 > Not affiliated with Mojang or SlimeFun.
 
-**Documentation:** <https://imnewunknown.github.io/CircuitCore/> · source in [`wiki/`](wiki/) · [فارسی](README.fa.md)
+**Documentation:** <https://imnewunknown.github.io/CircuitCore-wiki/>
 
 ## Build
 
@@ -25,7 +25,7 @@ Requires JDK 21 (Gradle can auto-download it through the toolchain resolver).
 ./gradlew build
 ```
 
-The plugin jar is written to `build/libs/CircuitCore-0.6.0.jar`.
+The plugin jar is written to `build/libs/CircuitCore-0.7.0.jar`.
 
 ## Install
 
@@ -39,6 +39,11 @@ Every CircuitCore item carries its id in the persistent data container under the
 `cc:item` key, so items keep their identity across restarts, shulker boxes and
 inventories. Item stacks are only created through the internal `ItemRegistry`.
 
+Every item tooltip includes a short SlimeFun-style stat block: machines show their CE
+draw or output, buffer, slot counts and usage hint, cables show throughput, and devices
+show their remote range and function. The values come from the same definitions that
+drive the machines, so the tooltip cannot drift away from the actual behaviour.
+
 Placed machines are tracked per block and saved to
 `plugins/CircuitCore/machines/<world>.json`:
 
@@ -49,6 +54,25 @@ Placed machines are tracked per block and saved to
 Saving runs every 5 minutes (configurable) and on shutdown; state is restored on the
 next start. An in-progress job keeps its recipe id and progress, so it resumes after a
 restart.
+
+## Circuit Workbench
+
+CircuitCore machines are **not** registered with the vanilla crafting table, so they never
+mix with vanilla recipes or appear in the recipe book. Instead:
+
+1. Every player receives a **Circuit Workbench** on their first join (and can get another
+   with `/cc workbench`).
+2. Place it like any block and right-click it to open a 3x3 recipe grid.
+3. Arrange the ingredients, then click the result to craft one item or shift-click it to
+   craft as many as the grid allows.
+
+The nine grid slots are stored in the placed workbench, so ingredients survive closing the
+panel, breaking the block and server restarts. Breaking the workbench drops everything in
+its grid together with the workbench item. The guide shows the exact workbench layout for
+every machine.
+
+To bootstrap the first machine, two copper ingots can be combined into one copper wire
+directly in the workbench; the Wire Drawer later turns one copper plate into four wires.
 
 ## PCB production chain
 
@@ -68,9 +92,8 @@ The whole basic circuit board chain runs inside machines:
 
 Drop inputs into the top row of a machine panel and take finished items from the second
 row. Working machines are served before battery banks, so a connected coal generator
-keeps the chain running. Machine recipes for the Compressor, Smelter, Wire Drawer, PCB
-Etcher, Solder Station and 3D Printer are registered in the crafting table; a manual
-shapeless recipe (2 copper ingots → 1 wire) bootstraps the first machines.
+keeps the chain running. Machine items themselves are built in the Circuit Workbench; the
+processing recipes above run inside the machines.
 
 ## Components and devices
 
@@ -82,33 +105,45 @@ The **Assembler** combines those parts into T4 hardware: LCD/OLED panels, coolin
 chassis, CPU MK II/III, GPU MK II, RAM 64GB, SSD 1TB/4TB, motherboards, PSU 750W and the
 finished devices:
 
-| Device | Type | What it does |
-|---|---|---|
-| Monitor / TV | Placeable | Live server, factory and energy overview |
-| Desktop PC | Placeable | Factory overview and network status |
-| Server / Router | Placeable | Network and infrastructure overview |
-| Game Console | Placeable | Status panel |
-| Laptop / Smartphone / Tablet / Smartwatch | Portable | Opens the same device panel from the hand |
-| AI Core | Component | Endgame part for the robotics milestone |
+| Device | Type | Range | What it does |
+|---|---|---|---|
+| Monitor | Placeable | 24 | Remote terminal for nearby machines |
+| TV | Placeable | 32 | Mid-range wall terminal |
+| Desktop PC | Placeable | 48 | Factory control terminal |
+| Router | Placeable | 64 | Long-range network terminal |
+| Server | Placeable | global | Remote terminal for every machine |
+| Game Console | Placeable | global | Global factory console |
+| Laptop | Portable | 64 | Portable factory terminal |
+| Tablet | Portable | 48 | Portable factory terminal |
+| Smartphone | Portable | 32 | Pocket remote terminal |
+| Smartwatch | Portable | 16 | Portable status terminal |
+| AI Core | Component | — | Endgame part for the robotics milestone |
 
-Placeable devices need CE from a cable network and drain a small idle draw; right-click
-opens the read-only **Device** panel. Portable devices open the same panel when
-right-clicked. Device panels never accept items, so nothing can be lost in them.
+Placeable devices need CE from a cable network and drain a small idle draw. Right-click a
+placed device to open its panel, then click **Remote Access** to list every machine in
+range; clicking an entry opens that machine's real panel. Portable devices open the same
+terminal from the hand, centred on the player, so a laptop or server becomes an actual
+control room instead of a static screen. Without power a placed device reports
+**Offline** until a powered cable reaches it.
+
+Every device panel and terminal is read-only, so nothing can be lost in them.
 
 ## In-game guide
 
-Every player receives a **CircuitCore Guide** book on their first join. Right-click it,
-or run `/cc guide`, to open a read-only guide with chapters for the quick start, every
-machine, the PCB chain, components, devices, energy and commands.
+Every player receives a **CircuitCore Guide** book and a **Circuit Workbench** on their
+first join. Right-click the book, or run `/cc guide`, to open a read-only guide with
+chapters for the quick start, every machine, the PCB chain, components, devices, energy
+and commands.
 
-- Machine pages show the crafting-table layout, tier, energy draw and every recipe the
+- Machine pages show the Circuit Workbench layout, tier, energy role and every recipe the
   machine can run.
 - Item pages show the producing machine, inputs, CE cost, duration, output amount and
   which recipes consume the item.
 - `/cc guide <item|machine>` jumps straight to one entry.
+- `/cc guidebook` and `/cc workbench` replace a lost starter item.
 
 The guide reads the live recipe catalogue, so it always matches the recipes that are
-actually registered on the server.
+actually available in the Circuit Workbench.
 
 ## Commands
 
@@ -116,6 +151,8 @@ actually registered on the server.
 |---|---|---|
 | `/cc help` | `circuitcore.use` | Show help |
 | `/cc guide [item\|machine]` | `circuitcore.guide` | Open the in-game guide |
+| `/cc guidebook` | `circuitcore.guide` | Get another guide book |
+| `/cc workbench` | `circuitcore.guide` | Get another Circuit Workbench |
 | `/cc info` | `circuitcore.use` | Plugin information and machine count |
 | `/cc give <id> [amount]` | `circuitcore.give` | Give a CircuitCore item (op) |
 | `/cc debug machine <list\|place\|break\|save\|energy\|fuel\|insert\|items>` | `circuitcore.admin` | Inspect and test machines |
@@ -147,6 +184,7 @@ loads/unloads. Use `/cc debug energy` to inspect them.
 - **M4** PCB production chain, machine crafting, interactive machine panels — done
 - **M5** Components, Assembler, monitors, PCs and portable devices — done
 - **0.6** In-game guide with live recipe pages — done
+- **0.7** Circuit Workbench, item stat tooltips, device remote terminals — done
 - **M6** Automation, AI robot, research tree, release
 
 Full design docs live in [`design/`](design/00_OVERVIEW.md).
