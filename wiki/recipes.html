@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes · CircuitCore</title>
+<meta name="description" content="All 58 processing recipes and 9 crafting-table recipes in CircuitCore 0.5, with CE costs and durations.">
+<meta name="theme-color" content="#060a12">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CircuitCore">
+<meta property="og:title" content="Recipes · CircuitCore">
+<meta property="og:description" content="All 58 processing recipes and 9 crafting-table recipes in CircuitCore 0.5, with CE costs and durations.">
+<meta property="og:url" content="https://imnewunknown.github.io/CircuitCore/recipes.html">
+<meta property="og:image" content="https://imnewunknown.github.io/CircuitCore/assets/img/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recipes · CircuitCore">
+<meta name="twitter:description" content="All 58 processing recipes and 9 crafting-table recipes in CircuitCore 0.5, with CE costs and durations.">
+<meta name="twitter:image" content="https://imnewunknown.github.io/CircuitCore/assets/img/icon-512.png">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-512.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="CircuitCore home">
+      <img class="brand-icon" src="assets/img/icon-64.png" alt="" width="36" height="36">
+      <span class="brand-name">Circuit<span>Core</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="install.html">Install</a>
+        <a class="nav-link" href="progression.html">Progression</a>
+        <a class="nav-link" href="machines.html">Machines</a>
+        <a class="nav-link" href="items.html">Items</a>
+        <a class="nav-link" href="recipes.html" aria-current="page">Recipes</a>
+        <a class="nav-link" href="energy.html">Energy</a>
+        <a class="nav-link" href="commands.html">Commands</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+      </div>
+      <a class="btn btn-ghost btn-small nav-github" href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.1-3.1-.1-.3-.5-1.5.1-3 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0C15.7 4.5 16.7 4.8 16.7 4.8c.6 1.5.2 2.7.1 3 .7.8 1.1 1.8 1.1 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.3 11.3 0 0 0 12 .7Z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Wiki / Recipes</p>
+    <h1>Recipes and costs</h1>
+    <p class="lede">Every processor recipe in 0.5.0, plus the nine crafting-table recipes that bootstrap the chain. CE is the total cost of one craft; time is the recipe duration.</p>
+    <div class="hero-meta"><span class="pill">58 processing</span><span class="pill">9 crafting-table</span><span class="pill">Total CE per craft</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="callout callout-info">
+      <span class="callout-icon"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.8 13.3h5.7L10 22l8.2-11.3h-5.7L13 2Z"/></svg></span>
+      <div>
+        <h3>How to read the numbers</h3>
+        <p>A processor consumes its recipe's total CE from its own buffer as the job progresses. If the buffer runs dry, progress pauses. Duration is in game ticks converted to seconds (20 ticks = 1 second). A machine must have the ingredients in input slots and room for the output before a job starts.</p>
+      </div>
+    </div>
+
+    <div class="section-head section-head-row">
+      <div>
+        <p class="eyebrow">Machine processing</p>
+        <h2>Production recipes</h2>
+      </div>
+      <p class="section-lede">58 recipes across 7 machines.</p>
+    </div>
+
+    <div class="toolbar" data-recipe-toolbar>
+      <div class="toolbar-row">
+        <label class="search-field">
+          <span class="sr-only">Search recipes</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <input type="search" id="recipe-search" placeholder="Search outputs or ingredients…" autocomplete="off">
+        </label>
+        <div class="selects">
+          <label class="select-field">
+            <span class="sr-only">Filter by machine</span>
+            <select id="recipe-machine">
+              <option value="all">All machines</option>
+              <option value="compressor">Compressor (3)</option><option value="wire_drawer">Wire Drawer (1)</option><option value="smelter">Smelter (4)</option><option value="printer_3d">3D Printer (2)</option><option value="solder_station">Solder Station (21)</option><option value="pcb_etcher">PCB Etcher (1)</option><option value="assembler">Assembler (26)</option>
+            </select>
+          </label>
+          <button class="btn btn-ghost btn-small" type="button" id="recipe-reset">Reset</button>
+        </div>
+        <p class="result-count" id="recipe-count" aria-live="polite">Showing 58 of 58 recipes</p>
+      </div>
+    </div>
+
+    <div class="recipe-grid" id="recipe-grid">
+      <article class="recipe-card" data-machine="compressor" data-search="copper_plate copper plate compressor copper ingot">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">CP</span>
+    <div class="recipe-title">
+      <h3>Copper Plate <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Compressor</span>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Copper Ingot</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>10 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>2 s</strong></span>
+    <code>copper_plate</code>
+  </div>
+</article><article class="recipe-card" data-machine="compressor" data-search="gold_foil gold foil compressor gold ingot">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">GF</span>
+    <div class="recipe-title">
+      <h3>Gold Foil <span class="output-amount">×2</span></h3>
+      <span class="recipe-machine">Compressor</span>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Gold Ingot</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>20 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>3 s</strong></span>
+    <code>gold_foil</code>
+  </div>
+</article><article class="recipe-card" data-machine="compressor" data-search="copper_clad_board copper-clad board compressor blank pcb copper plate">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">CC</span>
+    <div class="recipe-title">
+      <h3>Copper-Clad Board <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Compressor</span>
+    </div>
+    <span class="tier t2" title="Tier 2 · PCB">T2</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Blank PCB</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Plate</span><span class="ingredient-amount">×2</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>40 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>5 s</strong></span>
+    <code>copper_clad_board</code>
+  </div>
+</article><article class="recipe-card" data-machine="wire_drawer" data-search="copper_wire copper wire wire drawer copper plate">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">CW</span>
+    <div class="recipe-title">
+      <h3>Copper Wire <span class="output-amount">×4</span></h3>
+      <span class="recipe-machine">Wire Drawer</span>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Copper Plate</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>5 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>1 s</strong></span>
+    <code>copper_wire</code>
+  </div>
+</article><article class="recipe-card" data-machine="smelter" data-search="silicon_from_sand silicon chunk smelter sand coal">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">SC</span>
+    <div class="recipe-title">
+      <h3>Silicon Chunk <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Smelter</span>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Sand</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Coal</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>15 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>3 s</strong></span>
+    <code>silicon_from_sand</code>
+  </div>
+</article><article class="recipe-card" data-machine="smelter" data-search="silicon_from_quartz silicon chunk smelter quartz coal">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">SC</span>
+    <div class="recipe-title">
+      <h3>Silicon Chunk <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Smelter</span>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Quartz</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Coal</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>15 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>3 s</strong></span>
+    <code>silicon_from_quartz</code>
+  </div>
+</article><article class="recipe-card" data-machine="smelter" data-search="plastic_pellet plastic pellet smelter coal">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">PP</span>
+    <div class="recipe-title">
+      <h3>Plastic Pellet <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Smelter</span>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Coal</span><span class="ingredient-amount">×2</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>10 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>2 s</strong></span>
+    <code>plastic_pellet</code>
+  </div>
+</article><article class="recipe-card" data-machine="smelter" data-search="lithium_crystal lithium crystal smelter amethyst shard redstone">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">LC</span>
+    <div class="recipe-title">
+      <h3>Lithium Crystal <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Smelter</span>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Amethyst Shard</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Redstone</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>30 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>3 s</strong></span>
+    <code>lithium_crystal</code>
+  </div>
+</article><article class="recipe-card" data-machine="printer_3d" data-search="fiberglass_sheet fiberglass sheet 3d printer sand plastic pellet">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">FS</span>
+    <div class="recipe-title">
+      <h3>Fiberglass Sheet <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">3D Printer</span>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Sand</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>25 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>4 s</strong></span>
+    <code>fiberglass_sheet</code>
+  </div>
+</article><article class="recipe-card" data-machine="printer_3d" data-search="blank_pcb blank pcb 3d printer fiberglass sheet plastic pellet">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">BP</span>
+    <div class="recipe-title">
+      <h3>Blank PCB <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">3D Printer</span>
+    </div>
+    <span class="tier t2" title="Tier 2 · PCB">T2</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Fiberglass Sheet</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>40 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>5 s</strong></span>
+    <code>blank_pcb</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="etchant etchant solder station water bottle redstone">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">ET</span>
+    <div class="recipe-title">
+      <h3>Etchant <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Water Bottle</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Redstone</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>5 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>2 s</strong></span>
+    <code>etchant</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="basic_circuit_board basic circuit board solder station etched board copper wire redstone">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">BC</span>
+    <div class="recipe-title">
+      <h3>Basic Circuit Board <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t2" title="Tier 2 · PCB">T2</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Etched Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Redstone</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>30 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>4 s</strong></span>
+    <code>basic_circuit_board</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="advanced_circuit_board advanced circuit board solder station basic circuit board gold foil silicon chunk integrated circuit">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">AC</span>
+    <div class="recipe-title">
+      <h3>Advanced Circuit Board <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Basic Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Gold Foil</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Integrated Circuit</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>80 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>7 s</strong></span>
+    <code>advanced_circuit_board</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="master_circuit_board master circuit board solder station advanced circuit board silicon chunk quartz gold foil">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">MC</span>
+    <div class="recipe-title">
+      <h3>Master Circuit Board <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Advanced Circuit Board</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Quartz</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Gold Foil</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>150 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>10 s</strong></span>
+    <code>master_circuit_board</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="resistor resistor solder station copper wire coal">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">RE</span>
+    <div class="recipe-title">
+      <h3>Resistor <span class="output-amount">×2</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Coal</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>10 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>2 s</strong></span>
+    <code>resistor</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="capacitor capacitor solder station copper wire plastic pellet">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">CA</span>
+    <div class="recipe-title">
+      <h3>Capacitor <span class="output-amount">×2</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>10 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>2 s</strong></span>
+    <code>capacitor</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="transistor transistor solder station silicon chunk gold foil copper wire">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">TR</span>
+    <div class="recipe-title">
+      <h3>Transistor <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Gold Foil</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>25 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>4 s</strong></span>
+    <code>transistor</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="ic_chip integrated circuit solder station basic circuit board silicon chunk gold foil">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">IC</span>
+    <div class="recipe-title">
+      <h3>Integrated Circuit <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Basic Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Gold Foil</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>40 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>5 s</strong></span>
+    <code>ic_chip</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="cpu_mk1 cpu mk i solder station advanced circuit board integrated circuit silicon chunk gold foil">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">CM</span>
+    <div class="recipe-title">
+      <h3>CPU Mk I <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Advanced Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Integrated Circuit</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Gold Foil</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>120 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>10 s</strong></span>
+    <code>cpu_mk1</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="gpu_mk1 gpu mk i solder station advanced circuit board integrated circuit silicon chunk cooling fan">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">GM</span>
+    <div class="recipe-title">
+      <h3>GPU Mk I <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Advanced Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Integrated Circuit</span><span class="ingredient-amount">×6</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Cooling Fan</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>150 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>12 s</strong></span>
+    <code>gpu_mk1</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="ram_4gb ram 4gb solder station basic circuit board integrated circuit silicon chunk">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">R4</span>
+    <div class="recipe-title">
+      <h3>RAM 4GB <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Basic Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Integrated Circuit</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>60 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>6 s</strong></span>
+    <code>ram_4gb</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="ram_16gb ram 16gb solder station advanced circuit board integrated circuit silicon chunk">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">R1</span>
+    <div class="recipe-title">
+      <h3>RAM 16GB <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Advanced Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Integrated Circuit</span><span class="ingredient-amount">×8</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×2</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>100 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>8 s</strong></span>
+    <code>ram_16gb</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="ssd_256 ssd 256gb solder station advanced circuit board silicon chunk plastic pellet iron ingot">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">S2</span>
+    <div class="recipe-title">
+      <h3>SSD 256GB <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Advanced Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Iron Ingot</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>90 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>8 s</strong></span>
+    <code>ssd_256</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="psu_300w psu 300w solder station iron ingot copper wire capacitor redstone basic circuit board">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">P3</span>
+    <div class="recipe-title">
+      <h3>PSU 300W <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Iron Ingot</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Capacitor</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Redstone</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Basic Circuit Board</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>80 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>8 s</strong></span>
+    <code>psu_300w</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="li_cell lithium cell solder station lithium crystal copper wire plastic pellet">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">LC</span>
+    <div class="recipe-title">
+      <h3>Lithium Cell <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Lithium Crystal</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>40 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>4 s</strong></span>
+    <code>li_cell</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="keyboard keyboard solder station plastic pellet basic circuit board copper wire redstone">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">KE</span>
+    <div class="recipe-title">
+      <h3>Keyboard <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Basic Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Redstone</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>45 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>5 s</strong></span>
+    <code>keyboard</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="mouse mouse solder station plastic pellet basic circuit board redstone">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">MO</span>
+    <div class="recipe-title">
+      <h3>Mouse <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Basic Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Redstone</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>25 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>3 s</strong></span>
+    <code>mouse</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="camera_module camera module solder station glass silicon chunk basic circuit board copper wire">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">CM</span>
+    <div class="recipe-title">
+      <h3>Camera Module <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Glass</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Basic Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>50 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>5 s</strong></span>
+    <code>camera_module</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="motion_sensor motion sensor solder station silicon chunk basic circuit board redstone copper wire">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">MS</span>
+    <div class="recipe-title">
+      <h3>Motion Sensor <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Basic Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Redstone</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>40 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>4 s</strong></span>
+    <code>motion_sensor</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="wifi_module wi-fi module solder station advanced circuit board copper wire gold foil">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">WF</span>
+    <div class="recipe-title">
+      <h3>Wi-Fi Module <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Advanced Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Gold Foil</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>60 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>6 s</strong></span>
+    <code>wifi_module</code>
+  </div>
+</article><article class="recipe-card" data-machine="solder_station" data-search="motor motor solder station iron ingot copper wire redstone silicon chunk">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">MO</span>
+    <div class="recipe-title">
+      <h3>Motor <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Solder Station</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Iron Ingot</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×6</span></span><span class="ingredient"><span class="ingredient-name">Redstone</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>55 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>5 s</strong></span>
+    <code>motor</code>
+  </div>
+</article><article class="recipe-card" data-machine="pcb_etcher" data-search="etched_board etched board pcb etcher copper-clad board etchant">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">EB</span>
+    <div class="recipe-title">
+      <h3>Etched Board <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">PCB Etcher</span>
+    </div>
+    <span class="tier t2" title="Tier 2 · PCB">T2</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Copper-Clad Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Etchant</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>50 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>5 s</strong></span>
+    <code>etched_board</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="lcd_panel lcd panel assembler glass plastic pellet silicon chunk basic circuit board">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">LP</span>
+    <div class="recipe-title">
+      <h3>LCD Panel <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Glass</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Basic Circuit Board</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>70 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>7 s</strong></span>
+    <code>lcd_panel</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="oled_panel oled panel assembler lcd panel advanced circuit board gold foil">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">OP</span>
+    <div class="recipe-title">
+      <h3>OLED Panel <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">LCD Panel</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Advanced Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Gold Foil</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>130 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>9 s</strong></span>
+    <code>oled_panel</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="battery_pack battery pack assembler lithium cell plastic pellet copper plate">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">BP</span>
+    <div class="recipe-title">
+      <h3>Battery Pack <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Lithium Cell</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Plate</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>90 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>8 s</strong></span>
+    <code>battery_pack</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="cooling_fan cooling fan assembler motor plastic pellet copper wire">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">CF</span>
+    <div class="recipe-title">
+      <h3>Cooling Fan <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Motor</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>30 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>4 s</strong></span>
+    <code>cooling_fan</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="chassis chassis assembler iron ingot plastic pellet copper wire">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">CH</span>
+    <div class="recipe-title">
+      <h3>Chassis <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Iron Ingot</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×4</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>60 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>6 s</strong></span>
+    <code>chassis</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="compact_chassis compact chassis assembler iron ingot plastic pellet copper wire">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">CC</span>
+    <div class="recipe-title">
+      <h3>Compact Chassis <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Iron Ingot</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×2</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>45 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>5 s</strong></span>
+    <code>compact_chassis</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="cpu_mk2 cpu mk ii assembler cpu mk i master circuit board integrated circuit silicon chunk">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">CM</span>
+    <div class="recipe-title">
+      <h3>CPU Mk II <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">CPU Mk I</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Master Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Integrated Circuit</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>200 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>15 s</strong></span>
+    <code>cpu_mk2</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="cpu_mk3 cpu mk iii assembler cpu mk ii master circuit board integrated circuit diamond">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">CM</span>
+    <div class="recipe-title">
+      <h3>CPU Mk III <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">CPU Mk II</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Master Circuit Board</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Integrated Circuit</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Diamond</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>400 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>25 s</strong></span>
+    <code>cpu_mk3</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="gpu_mk2 gpu mk ii assembler gpu mk i master circuit board integrated circuit gold foil">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">GM</span>
+    <div class="recipe-title">
+      <h3>GPU Mk II <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">GPU Mk I</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Master Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Integrated Circuit</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Gold Foil</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>300 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>18 s</strong></span>
+    <code>gpu_mk2</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="ram_64gb ram 64gb assembler master circuit board integrated circuit silicon chunk">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">R6</span>
+    <div class="recipe-title">
+      <h3>RAM 64GB <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Master Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Integrated Circuit</span><span class="ingredient-amount">×16</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×4</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>180 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>12 s</strong></span>
+    <code>ram_64gb</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="ssd_1tb ssd 1tb assembler ssd 256gb silicon chunk advanced circuit board">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">S1</span>
+    <div class="recipe-title">
+      <h3>SSD 1TB <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">SSD 256GB</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Advanced Circuit Board</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>150 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>10 s</strong></span>
+    <code>ssd_1tb</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="ssd_4tb ssd 4tb assembler ssd 1tb master circuit board silicon chunk">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">S4</span>
+    <div class="recipe-title">
+      <h3>SSD 4TB <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">SSD 1TB</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Master Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Silicon Chunk</span><span class="ingredient-amount">×4</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>250 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>15 s</strong></span>
+    <code>ssd_4tb</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="motherboard motherboard assembler master circuit board integrated circuit copper wire gold foil plastic pellet">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">MO</span>
+    <div class="recipe-title">
+      <h3>Motherboard <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Master Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Integrated Circuit</span><span class="ingredient-amount">×8</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Gold Foil</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Plastic Pellet</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>350 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>20 s</strong></span>
+    <code>motherboard</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="server_motherboard server motherboard assembler motherboard integrated circuit gold foil">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">SM</span>
+    <div class="recipe-title">
+      <h3>Server Motherboard <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Motherboard</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Integrated Circuit</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Gold Foil</span><span class="ingredient-amount">×2</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>500 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>30 s</strong></span>
+    <code>server_motherboard</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="psu_750w psu 750w assembler psu 300w advanced circuit board copper wire capacitor gold foil">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">P7</span>
+    <div class="recipe-title">
+      <h3>PSU 750W <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">PSU 300W</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Advanced Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Capacitor</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Gold Foil</span><span class="ingredient-amount">×2</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>180 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>12 s</strong></span>
+    <code>psu_750w</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="monitor monitor assembler lcd panel chassis psu 300w basic circuit board copper wire">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">MO</span>
+    <div class="recipe-title">
+      <h3>Monitor <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">LCD Panel</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Chassis</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">PSU 300W</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Basic Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×2</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>200 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>18 s</strong></span>
+    <code>monitor</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="tv tv assembler lcd panel chassis psu 300w advanced circuit board wi-fi module">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">TV</span>
+    <div class="recipe-title">
+      <h3>TV <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">LCD Panel</span><span class="ingredient-amount">×3</span></span><span class="ingredient"><span class="ingredient-name">Chassis</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">PSU 300W</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Advanced Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Wi-Fi Module</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>320 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>25 s</strong></span>
+    <code>tv</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="desktop_pc desktop pc assembler motherboard cpu mk ii gpu mk i ram 16gb ssd 1tb psu 750w chassis cooling fan keyboard mouse">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">DP</span>
+    <div class="recipe-title">
+      <h3>Desktop PC <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Motherboard</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">CPU Mk II</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">GPU Mk I</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">RAM 16GB</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">SSD 1TB</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">PSU 750W</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Chassis</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Cooling Fan</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Keyboard</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Mouse</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>600 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>40 s</strong></span>
+    <code>desktop_pc</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="laptop laptop assembler motherboard cpu mk i ram 4gb ssd 256gb oled panel battery pack keyboard compact chassis cooling fan wi-fi module">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">LA</span>
+    <div class="recipe-title">
+      <h3>Laptop <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Motherboard</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">CPU Mk I</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">RAM 4GB</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">SSD 256GB</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">OLED Panel</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Battery Pack</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Keyboard</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Compact Chassis</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Cooling Fan</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Wi-Fi Module</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>450 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>35 s</strong></span>
+    <code>laptop</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="smartphone smartphone assembler cpu mk i gpu mk i ram 4gb oled panel battery pack camera module wi-fi module compact chassis basic circuit board">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">SM</span>
+    <div class="recipe-title">
+      <h3>Smartphone <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">CPU Mk I</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">GPU Mk I</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">RAM 4GB</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">OLED Panel</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Battery Pack</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Camera Module</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Wi-Fi Module</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Compact Chassis</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Basic Circuit Board</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>400 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>30 s</strong></span>
+    <code>smartphone</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="tablet tablet assembler cpu mk i gpu mk i ram 4gb oled panel battery pack wi-fi module compact chassis camera module">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">TA</span>
+    <div class="recipe-title">
+      <h3>Tablet <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">CPU Mk I</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">GPU Mk I</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">RAM 4GB</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">OLED Panel</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Battery Pack</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Wi-Fi Module</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Compact Chassis</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Camera Module</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>380 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>28 s</strong></span>
+    <code>tablet</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="smartwatch smartwatch assembler cpu mk i ram 4gb lcd panel lithium cell motion sensor wi-fi module compact chassis">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">SM</span>
+    <div class="recipe-title">
+      <h3>Smartwatch <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">CPU Mk I</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">RAM 4GB</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">LCD Panel</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Lithium Cell</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Motion Sensor</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Wi-Fi Module</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Compact Chassis</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>250 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>20 s</strong></span>
+    <code>smartwatch</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="server server assembler server motherboard cpu mk ii ram 16gb ssd 1tb psu 750w cooling fan chassis wi-fi module">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">SE</span>
+    <div class="recipe-title">
+      <h3>Server <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Server Motherboard</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">CPU Mk II</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">RAM 16GB</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">SSD 1TB</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">PSU 750W</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Cooling Fan</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Chassis</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Wi-Fi Module</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>900 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>60 s</strong></span>
+    <code>server</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="router router assembler advanced circuit board wi-fi module copper wire psu 300w compact chassis">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">RO</span>
+    <div class="recipe-title">
+      <h3>Router <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Advanced Circuit Board</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Wi-Fi Module</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Copper Wire</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">PSU 300W</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Compact Chassis</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>220 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>18 s</strong></span>
+    <code>router</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="console game console assembler cpu mk i gpu mk i ram 4gb ssd 256gb psu 300w compact chassis keyboard">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">GC</span>
+    <div class="recipe-title">
+      <h3>Game Console <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t4" title="Tier 4 · Devices">T4</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">CPU Mk I</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">GPU Mk I</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">RAM 4GB</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">SSD 256GB</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">PSU 300W</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Compact Chassis</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Keyboard</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>300 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>25 s</strong></span>
+    <code>console</code>
+  </div>
+</article><article class="recipe-card" data-machine="assembler" data-search="ai_core ai core assembler master circuit board cpu mk iii gpu mk ii ram 64gb ssd 4tb motion sensor camera module server motherboard">
+  <div class="recipe-top">
+    <span class="recipe-tile" aria-hidden="true">AC</span>
+    <div class="recipe-title">
+      <h3>AI Core <span class="output-amount">×1</span></h3>
+      <span class="recipe-machine">Assembler</span>
+    </div>
+    <span class="tier t6" title="Tier 6 · AI">T6</span>
+  </div>
+  <div class="recipe-ingredients">
+    <span class="ingredient"><span class="ingredient-name">Master Circuit Board</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">CPU Mk III</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">GPU Mk II</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">RAM 64GB</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">SSD 4TB</span><span class="ingredient-amount">×1</span></span><span class="ingredient"><span class="ingredient-name">Motion Sensor</span><span class="ingredient-amount">×4</span></span><span class="ingredient"><span class="ingredient-name">Camera Module</span><span class="ingredient-amount">×2</span></span><span class="ingredient"><span class="ingredient-name">Server Motherboard</span><span class="ingredient-amount">×1</span></span>
+  </div>
+  <div class="recipe-foot">
+    <span class="stat"><span class="stat-label">Energy</span><strong>2,000 CE</strong></span>
+    <span class="stat"><span class="stat-label">Time</span><strong>120 s</strong></span>
+    <code>ai_core</code>
+  </div>
+</article>
+    </div>
+    <p class="empty-state" id="recipe-empty" hidden>No recipes match those filters.</p>
+
+    <div class="section-head section-head-row" id="crafting">
+      <div>
+        <p class="eyebrow">Crafting table</p>
+        <h2>Bootstrap recipes</h2>
+      </div>
+      <p class="section-lede">No CE required. These make the first machines reachable in survival.</p>
+    </div>
+    <div class="craft-grid-wrap">
+      <article class="craft-card" id="craft-copper_wire_manual">
+  <div class="craft-head">
+    <div>
+      <h3>Copper Wire (manual) <span class="output-amount">×1</span></h3>
+      <code>copper_wire_manual</code>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="craft-body">
+    <div class="craft-grid shapeless-grid" aria-label="Shapeless recipe"><span class="craft-slot shapeless" title="Copper Ingot">Copper Ingot</span></div>
+    <div class="craft-result">
+      <span class="result-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="craft-result-tile" aria-hidden="true">CW</span>
+      <span>Copper Wire</span>
+    </div>
+  </div>
+  <p class="craft-note">Bootstrap recipe. The Wire Drawer turns one plate into four wire, so this is four times worse.</p>
+</article><article class="craft-card" id="craft-compressor">
+  <div class="craft-head">
+    <div>
+      <h3>Compressor <span class="output-amount">×1</span></h3>
+      <code>compressor</code>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="craft-body">
+    <div class="craft-grid" aria-label="3 by 3 crafting grid"><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Piston"><span>P</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot empty" aria-hidden="true"></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Piston"><span>P</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span></div>
+    <div class="craft-result">
+      <span class="result-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="craft-result-tile" aria-hidden="true">CO</span>
+      <span>Compressor</span>
+    </div>
+  </div>
+  <div class="craft-legend"><span class="legend-item"><b>I</b> Iron Ingot</span><span class="legend-item"><b>P</b> Piston</span><span class="legend-item"><b>W</b> Copper Wire</span></div>
+</article><article class="craft-card" id="craft-smelter">
+  <div class="craft-head">
+    <div>
+      <h3>Smelter <span class="output-amount">×1</span></h3>
+      <code>smelter</code>
+    </div>
+    <span class="tier t1" title="Tier 1 · Power">T1</span>
+  </div>
+  <div class="craft-body">
+    <div class="craft-grid" aria-label="3 by 3 crafting grid"><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Blast Furnace"><span>F</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span></div>
+    <div class="craft-result">
+      <span class="result-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="craft-result-tile" aria-hidden="true">SM</span>
+      <span>Smelter</span>
+    </div>
+  </div>
+  <div class="craft-legend"><span class="legend-item"><b>I</b> Iron Ingot</span><span class="legend-item"><b>W</b> Copper Wire</span><span class="legend-item"><b>F</b> Blast Furnace</span></div>
+</article><article class="craft-card" id="craft-wire_drawer">
+  <div class="craft-head">
+    <div>
+      <h3>Wire Drawer <span class="output-amount">×1</span></h3>
+      <code>wire_drawer</code>
+    </div>
+    <span class="tier t2" title="Tier 2 · PCB">T2</span>
+  </div>
+  <div class="craft-body">
+    <div class="craft-grid" aria-label="3 by 3 crafting grid"><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot empty" aria-hidden="true"></span><span class="craft-slot" title="Redstone Dust"><span>R</span></span><span class="craft-slot empty" aria-hidden="true"></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span></div>
+    <div class="craft-result">
+      <span class="result-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="craft-result-tile" aria-hidden="true">WD</span>
+      <span>Wire Drawer</span>
+    </div>
+  </div>
+  <div class="craft-legend"><span class="legend-item"><b>I</b> Iron Ingot</span><span class="legend-item"><b>W</b> Copper Wire</span><span class="legend-item"><b>R</b> Redstone Dust</span></div>
+</article><article class="craft-card" id="craft-pcb_etcher">
+  <div class="craft-head">
+    <div>
+      <h3>PCB Etcher <span class="output-amount">×1</span></h3>
+      <code>pcb_etcher</code>
+    </div>
+    <span class="tier t2" title="Tier 2 · PCB">T2</span>
+  </div>
+  <div class="craft-body">
+    <div class="craft-grid" aria-label="3 by 3 crafting grid"><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Cauldron"><span>C</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span></div>
+    <div class="craft-result">
+      <span class="result-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="craft-result-tile" aria-hidden="true">PE</span>
+      <span>PCB Etcher</span>
+    </div>
+  </div>
+  <div class="craft-legend"><span class="legend-item"><b>I</b> Iron Ingot</span><span class="legend-item"><b>W</b> Copper Wire</span><span class="legend-item"><b>C</b> Cauldron</span></div>
+</article><article class="craft-card" id="craft-solder_station">
+  <div class="craft-head">
+    <div>
+      <h3>Solder Station <span class="output-amount">×1</span></h3>
+      <code>solder_station</code>
+    </div>
+    <span class="tier t2" title="Tier 2 · PCB">T2</span>
+  </div>
+  <div class="craft-body">
+    <div class="craft-grid" aria-label="3 by 3 crafting grid"><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Smithing Table"><span>S</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Redstone Dust"><span>R</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span></div>
+    <div class="craft-result">
+      <span class="result-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="craft-result-tile" aria-hidden="true">SS</span>
+      <span>Solder Station</span>
+    </div>
+  </div>
+  <div class="craft-legend"><span class="legend-item"><b>I</b> Iron Ingot</span><span class="legend-item"><b>W</b> Copper Wire</span><span class="legend-item"><b>S</b> Smithing Table</span><span class="legend-item"><b>R</b> Redstone Dust</span></div>
+</article><article class="craft-card" id="craft-printer_3d">
+  <div class="craft-head">
+    <div>
+      <h3>3D Printer <span class="output-amount">×1</span></h3>
+      <code>printer_3d</code>
+    </div>
+    <span class="tier t2" title="Tier 2 · PCB">T2</span>
+  </div>
+  <div class="craft-body">
+    <div class="craft-grid" aria-label="3 by 3 crafting grid"><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Piston"><span>P</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Loom"><span>L</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Piston"><span>P</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span></div>
+    <div class="craft-result">
+      <span class="result-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="craft-result-tile" aria-hidden="true">3P</span>
+      <span>3D Printer</span>
+    </div>
+  </div>
+  <div class="craft-legend"><span class="legend-item"><b>I</b> Iron Ingot</span><span class="legend-item"><b>P</b> Piston</span><span class="legend-item"><b>L</b> Loom</span></div>
+</article><article class="craft-card" id="craft-assembler">
+  <div class="craft-head">
+    <div>
+      <h3>Assembler <span class="output-amount">×1</span></h3>
+      <code>assembler</code>
+    </div>
+    <span class="tier t3" title="Tier 3 · Electronics">T3</span>
+  </div>
+  <div class="craft-body">
+    <div class="craft-grid" aria-label="3 by 3 crafting grid"><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Piston"><span>P</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Piston"><span>P</span></span><span class="craft-slot" title="Motor"><span>M</span></span><span class="craft-slot" title="Advanced Circuit Board"><span>A</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Piston"><span>P</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span></div>
+    <div class="craft-result">
+      <span class="result-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="craft-result-tile" aria-hidden="true">AS</span>
+      <span>Assembler</span>
+    </div>
+  </div>
+  <div class="craft-legend"><span class="legend-item"><b>I</b> Iron Ingot</span><span class="legend-item"><b>P</b> Piston</span><span class="legend-item"><b>M</b> Motor</span><span class="legend-item"><b>A</b> Advanced Circuit Board</span></div>
+</article><article class="craft-card" id="craft-charger">
+  <div class="craft-head">
+    <div>
+      <h3>Charger <span class="output-amount">×1</span></h3>
+      <code>charger</code>
+    </div>
+    <span class="tier t2" title="Tier 2 · PCB">T2</span>
+  </div>
+  <div class="craft-body">
+    <div class="craft-grid" aria-label="3 by 3 crafting grid"><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Lithium Cell"><span>L</span></span><span class="craft-slot" title="Copper Wire"><span>W</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span><span class="craft-slot" title="Basic Circuit Board"><span>B</span></span><span class="craft-slot" title="Iron Ingot"><span>I</span></span></div>
+    <div class="craft-result">
+      <span class="result-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="craft-result-tile" aria-hidden="true">CH</span>
+      <span>Charger</span>
+    </div>
+  </div>
+  <div class="craft-legend"><span class="legend-item"><b>I</b> Iron Ingot</span><span class="legend-item"><b>W</b> Copper Wire</span><span class="legend-item"><b>L</b> Lithium Cell</span><span class="legend-item"><b>B</b> Basic Circuit Board</span></div>
+</article>
+    </div>
+    <div class="callout callout-warn">
+      <span class="callout-icon"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17.2v.1"/></svg></span>
+      <div>
+        <h3>Only nine crafting-table recipes exist in 0.5</h3>
+        <p>Generators, cables, battery banks, the Research Table and the Reactor do not have crafting-table recipes yet. Use <code>/cc give &lt;id&gt;</code> while testing; survival recipes for the rest of the catalogue are planned.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/img/icon-64.png" alt="" width="32" height="32" loading="lazy">
+        <span class="brand-name">Circuit<span>Core</span></span>
+      </a>
+      <p>Technology machines, energy and progression for Paper servers. Free and open source under the MIT license.</p>
+      <div class="footer-badges">
+        <span class="pill">v0.5.0</span>
+        <span class="pill">Paper 1.21.4</span>
+        <span class="pill">Java 21</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h2>Wiki</h2>
+      <a href="install.html">Install</a>
+      <a href="progression.html">Progression</a>
+      <a href="machines.html">Machines</a>
+      <a href="items.html">Items</a>
+    </div>
+    <div class="footer-col">
+      <h2>Reference</h2>
+      <a href="recipes.html">Recipes</a>
+      <a href="energy.html">Energy</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <a href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">GitHub source</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/issues" target="_blank" rel="noopener">Issue tracker</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 CircuitCore · MIT License</p>
+    <p>Not affiliated with Mojang or SlimeFun.</p>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

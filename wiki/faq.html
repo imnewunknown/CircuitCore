@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · CircuitCore</title>
+<meta name="description" content="Frequently asked questions about CircuitCore: requirements, resource packs, machines, energy and limitations.">
+<meta name="theme-color" content="#060a12">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CircuitCore">
+<meta property="og:title" content="FAQ · CircuitCore">
+<meta property="og:description" content="Frequently asked questions about CircuitCore: requirements, resource packs, machines, energy and limitations.">
+<meta property="og:url" content="https://imnewunknown.github.io/CircuitCore/faq.html">
+<meta property="og:image" content="https://imnewunknown.github.io/CircuitCore/assets/img/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQ · CircuitCore">
+<meta name="twitter:description" content="Frequently asked questions about CircuitCore: requirements, resource packs, machines, energy and limitations.">
+<meta name="twitter:image" content="https://imnewunknown.github.io/CircuitCore/assets/img/icon-512.png">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-512.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="CircuitCore home">
+      <img class="brand-icon" src="assets/img/icon-64.png" alt="" width="36" height="36">
+      <span class="brand-name">Circuit<span>Core</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="install.html">Install</a>
+        <a class="nav-link" href="progression.html">Progression</a>
+        <a class="nav-link" href="machines.html">Machines</a>
+        <a class="nav-link" href="items.html">Items</a>
+        <a class="nav-link" href="recipes.html">Recipes</a>
+        <a class="nav-link" href="energy.html">Energy</a>
+        <a class="nav-link" href="commands.html">Commands</a>
+        <a class="nav-link" href="faq.html" aria-current="page">FAQ</a>
+      </div>
+      <a class="btn btn-ghost btn-small nav-github" href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.1-3.1-.1-.3-.5-1.5.1-3 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0C15.7 4.5 16.7 4.8 16.7 4.8c.6 1.5.2 2.7.1 3 .7.8 1.1 1.8 1.1 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.3 11.3 0 0 0 12 .7Z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Wiki / FAQ</p>
+    <h1>Questions, answered</h1>
+    <p class="lede">The short version of the things players and server owners ask first.</p>
+    <div class="hero-meta"><span class="pill">14 answers</span><span class="pill">0.5.0</span><span class="pill">Paper 1.21.4</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="faq-list">
+      <details class="faq-item">
+  <summary>Is CircuitCore free?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>Yes. The plugin is MIT licensed. There is no paid tier, no premium build and no external service. The source is on GitHub.</p></div>
+</details><details class="faq-item">
+  <summary>Which server software does it need?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>Paper 1.21.4 on Java 21. Purpur is expected to work. Folia is explicitly not supported; Spigot and older Paper versions are not targets.</p></div>
+</details><details class="faq-item">
+  <summary>Do players need a resource pack or mod?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>No. CircuitCore is server-side only. Custom items use vanilla materials with customModelData placeholders, so a vanilla client can join and use everything.</p></div>
+</details><details class="faq-item">
+  <summary>Is this SlimeFun?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>No. CircuitCore is SlimeFun-inspired but independent. It has its own items, recipes, energy network and persistence. It is not affiliated with SlimeFun or Mojang.</p></div>
+</details><details class="faq-item">
+  <summary>How do I get items in survival?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>Craft a Compressor and Smelter from the bootstrap recipes, then follow the processing chain. Eight machines and manual wire are craftable at a table; processing recipes cover materials, components and devices. Some 0.5 parts (generators, cables, batteries) still require an operator to run /cc give.</p></div>
+</details><details class="faq-item">
+  <summary>Why is my machine not running?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>Check four things: a matching recipe, the ingredients in input slots, free output space, and CE in the machine buffer. A processor never pulls power by itself — a cable network must touch it. Use /cc debug machine items &lt;x&gt; &lt;y&gt; &lt;z&gt; to see the actual state.</p></div>
+</details><details class="faq-item">
+  <summary>Why do solar panels produce nothing?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>Solar needs daytime and open sky. In 0.5, open sky means the block directly above the panel is air, cave air or void air. Storms halve output. Wind turbines work at night but still need open sky.</p></div>
+</details><details class="faq-item">
+  <summary>Do machines work in unloaded chunks?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>No. Only loaded chunks are ticked. Machine state is persisted, so nothing is lost, but production pauses while the chunk is unloaded. Devices also skip idle drain in unloaded chunks.</p></div>
+</details><details class="faq-item">
+  <summary>How often is state saved?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>Every five minutes by default (save-interval-minutes), plus on shutdown. /cc debug machine save forces a save. Back up plugins/CircuitCore/ before updating.</p></div>
+</details><details class="faq-item">
+  <summary>Can I move a machine?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>Yes. Break the block: the machine item and everything in its inventory drop at the block. It keeps its identity as a CircuitCore item, so you can place it again.</p></div>
+</details><details class="faq-item">
+  <summary>Why are the Research Table, Charger and Reactor idle?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>They are registered placeholders. Research gating and charging logic are scheduled for M6. The Reactor has a declared 500 CE/t output but no production wiring in 0.5. Do not build a power plan around them.</p></div>
+</details><details class="faq-item">
+  <summary>What is missing from 0.5?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>Portable devices open the panel but do not consume battery packs yet. Drones, robot arms and the AI robot are M6. Research gating, remote control and survival recipes for the remaining machines are also future work.</p></div>
+</details><details class="faq-item">
+  <summary>Can I use it on a public server?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>Yes. There is no external connection, no telemetry and no license fee. Review the MIT license, test on a staging server first, and keep /cc give and /cc debug behind circuitcore.admin.</p></div>
+</details><details class="faq-item">
+  <summary>How can I support the project?<span class="faq-plus" aria-hidden="true"></span></summary>
+  <div class="faq-answer"><p>Donations are not set up yet. For now the most useful support is testing, reporting issues with logs and reproduction steps, and sharing the plugin with server owners. A support page will be added when a payment method is available.</p></div>
+</details>
+    </div>
+
+    <div class="cta-panel">
+      <div class="cta-copy">
+        <p class="eyebrow">Still stuck?</p>
+        <h2>Open an issue with the details.</h2>
+        <p>Include the CircuitCore version, Paper version, Java version, relevant console errors and the steps that reproduce the problem. That is usually enough to diagnose it.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://github.com/imnewunknown/CircuitCore/issues" target="_blank" rel="noopener">Open an issue <svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-secondary" href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">Browse the source</a>
+      </div>
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-icon"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 0 4 23V5.5Z"/><path d="M8 7h8M8 11h8"/></svg></span>
+      <div>
+        <h3>In-game guide</h3>
+        <p><code>/cc guide</code> reads the live recipe catalogue, so it always matches what is registered on your server. Use it when the wiki and your config disagree.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/img/icon-64.png" alt="" width="32" height="32" loading="lazy">
+        <span class="brand-name">Circuit<span>Core</span></span>
+      </a>
+      <p>Technology machines, energy and progression for Paper servers. Free and open source under the MIT license.</p>
+      <div class="footer-badges">
+        <span class="pill">v0.5.0</span>
+        <span class="pill">Paper 1.21.4</span>
+        <span class="pill">Java 21</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h2>Wiki</h2>
+      <a href="install.html">Install</a>
+      <a href="progression.html">Progression</a>
+      <a href="machines.html">Machines</a>
+      <a href="items.html">Items</a>
+    </div>
+    <div class="footer-col">
+      <h2>Reference</h2>
+      <a href="recipes.html">Recipes</a>
+      <a href="energy.html">Energy</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <a href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">GitHub source</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/issues" target="_blank" rel="noopener">Issue tracker</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 CircuitCore · MIT License</p>
+    <p>Not affiliated with Mojang or SlimeFun.</p>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

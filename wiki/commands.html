@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands · CircuitCore</title>
+<meta name="description" content="CircuitCore commands, permissions and debug tools.">
+<meta name="theme-color" content="#060a12">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CircuitCore">
+<meta property="og:title" content="Commands · CircuitCore">
+<meta property="og:description" content="CircuitCore commands, permissions and debug tools.">
+<meta property="og:url" content="https://imnewunknown.github.io/CircuitCore/commands.html">
+<meta property="og:image" content="https://imnewunknown.github.io/CircuitCore/assets/img/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Commands · CircuitCore">
+<meta name="twitter:description" content="CircuitCore commands, permissions and debug tools.">
+<meta name="twitter:image" content="https://imnewunknown.github.io/CircuitCore/assets/img/icon-512.png">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-512.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="CircuitCore home">
+      <img class="brand-icon" src="assets/img/icon-64.png" alt="" width="36" height="36">
+      <span class="brand-name">Circuit<span>Core</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="install.html">Install</a>
+        <a class="nav-link" href="progression.html">Progression</a>
+        <a class="nav-link" href="machines.html">Machines</a>
+        <a class="nav-link" href="items.html">Items</a>
+        <a class="nav-link" href="recipes.html">Recipes</a>
+        <a class="nav-link" href="energy.html">Energy</a>
+        <a class="nav-link" href="commands.html" aria-current="page">Commands</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+      </div>
+      <a class="btn btn-ghost btn-small nav-github" href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.1-3.1-.1-.3-.5-1.5.1-3 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0C15.7 4.5 16.7 4.8 16.7 4.8c.6 1.5.2 2.7.1 3 .7.8 1.1 1.8 1.1 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.3 11.3 0 0 0 12 .7Z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Wiki / Commands</p>
+    <h1>Commands and permissions</h1>
+    <p class="lede">Players need very little. Operators get the debug tools used to inspect machines, energy networks and test builds.</p>
+    <div class="hero-meta"><span class="pill">/cc alias</span><span class="pill">5 permissions</span><span class="pill">Player + console</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container content-grid">
+    <div class="prose">
+      <h2>Player commands</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Command</th><th>Permission</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>/cc help</code></td><td><code>circuitcore.use</code></td><td>Show the configured command list.</td></tr>
+            <tr><td><code>/cc info</code></td><td><code>circuitcore.use</code></td><td>Version, item count, placed machines and network count.</td></tr>
+            <tr><td><code>/cc guide</code></td><td><code>circuitcore.guide</code></td><td>Open the in-game guide. Player only.</td></tr>
+            <tr><td><code>/cc guide &lt;item|machine&gt;</code></td><td><code>circuitcore.guide</code></td><td>Jump straight to an entry by id. Player only.</td></tr>
+            <tr><td><code>/cc give &lt;id&gt; [amount]</code></td><td><code>circuitcore.give</code></td><td>Give any registered item. Amount is clamped to 1–64. Player only.</td></tr>
+            <tr><td><code>/cc reload</code></td><td><code>circuitcore.admin</code></td><td>Reload configuration values, including the tick period.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The command root is <code>/circuitcore</code>, with <code>/cc</code> as the alias. Tab completion is provided for subcommands, items, machines, worlds and debug actions.</p>
+
+      <h2>Permissions</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Permission</th><th>Default</th><th>Grants</th></tr></thead>
+          <tbody>
+            <tr><td><code>circuitcore.use</code></td><td><span class="badge-true">true</span></td><td>Base command: <code>/cc help</code>, <code>/cc info</code>.</td></tr>
+            <tr><td><code>circuitcore.guide</code></td><td><span class="badge-true">true</span></td><td><code>/cc guide</code> and the guide book.</td></tr>
+            <tr><td><code>circuitcore.give</code></td><td><span class="badge-op">op</span></td><td><code>/cc give</code>.</td></tr>
+            <tr><td><code>circuitcore.research</code></td><td><span class="badge-true">true</span></td><td>Reserved for the research GUI; not active in 0.5.</td></tr>
+            <tr><td><code>circuitcore.admin</code></td><td><span class="badge-op">op</span></td><td><code>/cc reload</code> and every <code>/cc debug</code> action.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Operator and debug tools</h2>
+      <p>These commands exist for testing and inspection. They bypass normal survival progression and should be restricted to staff.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>/cc debug energy</code></td><td>List every cable network with members, stored CE and throughput.</td></tr>
+            <tr><td><code>/cc debug machine list</code></td><td>List all placed machines and their locations.</td></tr>
+            <tr><td><code>/cc debug machine save</code></td><td>Force an immediate save of machine state to disk.</td></tr>
+            <tr><td><code>/cc debug machine place &lt;type&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt; [world]</code></td><td>Place a machine at exact coordinates.</td></tr>
+            <tr><td><code>/cc debug machine break &lt;x&gt; &lt;y&gt; &lt;z&gt; [world]</code></td><td>Remove a machine at exact coordinates.</td></tr>
+            <tr><td><code>/cc debug machine energy &lt;x&gt; &lt;y&gt; &lt;z&gt; &lt;amount&gt; [world]</code></td><td>Set a machine's stored CE.</td></tr>
+            <tr><td><code>/cc debug machine fuel &lt;x&gt; &lt;y&gt; &lt;z&gt; &lt;amount&gt; [world]</code></td><td>Set a generator's fuel buffer.</td></tr>
+            <tr><td><code>/cc debug machine insert &lt;x&gt; &lt;y&gt; &lt;z&gt; &lt;item&gt; [amount] [world]</code></td><td>Insert an item into the first free input slot.</td></tr>
+            <tr><td><code>/cc debug machine items &lt;x&gt; &lt;y&gt; &lt;z&gt; [world]</code></td><td>Print a machine's slots, energy, progress and active recipe.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Common permission setups</h2>
+      <div class="code-block">
+        <div class="code-head"><span>LuckPerms examples</span><button class="copy-btn" type="button" data-copy="/lp group default permission set circuitcore.use true&#10;/lp group default permission set circuitcore.guide true&#10;/lp group admin permission set circuitcore.give true&#10;/lp group admin permission set circuitcore.admin true">Copy</button></div>
+        <pre><code>/lp group default permission set circuitcore.use true
+/lp group default permission set circuitcore.guide true
+/lp group admin permission set circuitcore.give true
+/lp group admin permission set circuitcore.admin true</code></pre>
+      </div>
+      <p class="muted">The base <code>circuitcore.use</code> permission is attached to the command in <code>plugin.yml</code>; denying it blocks every subcommand, including ones with their own permission.</p>
+
+      <div class="callout callout-info">
+        <span class="callout-icon"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 0 4 23V5.5Z"/><path d="M8 7h8M8 11h8"/></svg></span>
+        <div>
+          <h3>Guide ids match this wiki</h3>
+          <p><code>/cc guide compressor</code> and <code>/cc give compressor</code> use the same stable ids shown on the items and machines pages. Every item card has a Copy ID button.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="side-card">
+        <h2>Most used</h2>
+        <div class="mini-code"><code>/cc guide</code></div>
+        <div class="mini-code"><code>/cc info</code></div>
+        <div class="mini-code"><code>/cc debug energy</code></div>
+        <p class="muted">Right-click a machine for its panel. Shift-right-click a Coal Generator with fuel to insert it.</p>
+      </div>
+      <div class="side-card side-card-accent">
+        <h2>Need an item id?</h2>
+        <p>Browse the catalogue and copy the exact id from any card.</p>
+        <a class="btn btn-secondary btn-small" href="items.html">Open item browser</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/img/icon-64.png" alt="" width="32" height="32" loading="lazy">
+        <span class="brand-name">Circuit<span>Core</span></span>
+      </a>
+      <p>Technology machines, energy and progression for Paper servers. Free and open source under the MIT license.</p>
+      <div class="footer-badges">
+        <span class="pill">v0.5.0</span>
+        <span class="pill">Paper 1.21.4</span>
+        <span class="pill">Java 21</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h2>Wiki</h2>
+      <a href="install.html">Install</a>
+      <a href="progression.html">Progression</a>
+      <a href="machines.html">Machines</a>
+      <a href="items.html">Items</a>
+    </div>
+    <div class="footer-col">
+      <h2>Reference</h2>
+      <a href="recipes.html">Recipes</a>
+      <a href="energy.html">Energy</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <a href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">GitHub source</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/issues" target="_blank" rel="noopener">Issue tracker</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 CircuitCore · MIT License</p>
+    <p>Not affiliated with Mojang or SlimeFun.</p>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

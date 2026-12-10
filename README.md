@@ -15,6 +15,8 @@ server, AI robot) and power everything with a real energy network.
 
 > Not affiliated with Mojang or SlimeFun.
 
+**Documentation:** <https://imnewunknown.github.io/CircuitCore/> · source in [`wiki/`](wiki/) · [فارسی](README.fa.md)
+
 ## Build
 
 Requires JDK 21 (Gradle can auto-download it through the toolchain resolver).

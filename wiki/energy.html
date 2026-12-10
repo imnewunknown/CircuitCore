@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy · CircuitCore</title>
+<meta name="description" content="How Circuit Energy works: generators, fuels, cable throughput, battery banks and device idle draw.">
+<meta name="theme-color" content="#060a12">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CircuitCore">
+<meta property="og:title" content="Energy · CircuitCore">
+<meta property="og:description" content="How Circuit Energy works: generators, fuels, cable throughput, battery banks and device idle draw.">
+<meta property="og:url" content="https://imnewunknown.github.io/CircuitCore/energy.html">
+<meta property="og:image" content="https://imnewunknown.github.io/CircuitCore/assets/img/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Energy · CircuitCore">
+<meta name="twitter:description" content="How Circuit Energy works: generators, fuels, cable throughput, battery banks and device idle draw.">
+<meta name="twitter:image" content="https://imnewunknown.github.io/CircuitCore/assets/img/icon-512.png">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-512.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="CircuitCore home">
+      <img class="brand-icon" src="assets/img/icon-64.png" alt="" width="36" height="36">
+      <span class="brand-name">Circuit<span>Core</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="install.html">Install</a>
+        <a class="nav-link" href="progression.html">Progression</a>
+        <a class="nav-link" href="machines.html">Machines</a>
+        <a class="nav-link" href="items.html">Items</a>
+        <a class="nav-link" href="recipes.html">Recipes</a>
+        <a class="nav-link" href="energy.html" aria-current="page">Energy</a>
+        <a class="nav-link" href="commands.html">Commands</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+      </div>
+      <a class="btn btn-ghost btn-small nav-github" href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.1-3.1-.1-.3-.5-1.5.1-3 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0C15.7 4.5 16.7 4.8 16.7 4.8c.6 1.5.2 2.7.1 3 .7.8 1.1 1.8 1.1 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.3 11.3 0 0 0 12 .7Z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Wiki / Energy</p>
+    <h1>Circuit Energy, end to end</h1>
+    <p class="lede">CE is a simple buffer-based energy system. The interesting part is how the network moves it: weakest cable wins, working machines first, batteries for the surplus.</p>
+    <div class="hero-meta"><span class="pill">CE per game tick</span><span class="pill">10-tick loop</span><span class="pill">4 cable tiers</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container content-grid">
+    <div class="prose">
+      <h2>What a CE is</h2>
+      <p><strong>Circuit Energy (CE)</strong> is the plugin's energy unit. It is not Forge Energy, not Redstone Flux and not a vanilla mechanic. Every machine that uses power has its own CE buffer. Generators fill their buffer; the cable network moves CE from generators to whatever needs it.</p>
+      <div class="stat-strip">
+        <div><strong>10</strong><span>game ticks per energy run</span></div>
+        <div><strong>2×</strong><span>per second by default</span></div>
+        <div><strong>128–8192</strong><span>CE/t cable throughput</span></div>
+        <div><strong>100k–500k</strong><span>CE battery capacity</span></div>
+      </div>
+
+      <h2>The tick loop</h2>
+      <p>One global task runs every <code>settings.tick-period</code> ticks — 10 by default, so twice per second. Each run does the same things in order:</p>
+      <ol class="steps compact">
+        <li><div class="step-body"><h3>Generate</h3><p>Every generator adds its output to its own buffer, capped by the buffer and (for coal) available fuel.</p></div></li>
+        <li><div class="step-body"><h3>Move</h3><p>The network drains generator buffers and moves CE through the cables, limited by the weakest cable's throughput multiplied by the elapsed ticks.</p></div></li>
+        <li><div class="step-body"><h3>Fill</h3><p>Working machine buffers are served before battery banks. Surplus energy ends up in storage.</p></div></li>
+        <li><div class="step-body"><h3>Spend</h3><p>Processors spend CE on their active recipe. Placeable devices spend their idle draw from their own buffer.</p></div></li>
+      </ol>
+
+      <h2>Network rules</h2>
+      <ul class="bullets">
+        <li><strong>Cables connect on all six faces.</strong> A cable touching a machine joins that machine to the network.</li>
+        <li><strong>One connected cable component = one network.</strong> Networks are rebuilt when a machine is placed, broken, or a chunk loads or unloads.</li>
+        <li><strong>Throughput is the weakest cable.</strong> Copper 128, iron 512, gold 2,048, diamond 8,192 CE per game tick. Mixing tiers never exceeds the slowest segment.</li>
+        <li><strong>A network is capped at 4,096 cable blocks.</strong> Split extremely large builds into separate networks.</li>
+        <li><strong>Generators do not push directly into machines.</strong> They fill their own buffer first, then the network moves energy out.</li>
+        <li><strong>Energy is not lost when sinks are full.</strong> Unaccepted CE is pushed back into the source's buffer.</li>
+      </ul>
+
+      <h2>Cable throughput</h2>
+      <p>The per-energy-tick column assumes the default 10-tick loop. If you lower <code>tick-period</code>, the per-run amount scales with the elapsed ticks while the CE/t rating stays the same.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Cable</th><th>Id</th><th>Throughput</th><th>Per energy run</th></tr></thead>
+          <tbody><tr><td><a href="machines.html#machine-cable_copper">Copper Cable</a></td><td><code>cable_copper</code></td><td>128 CE/t</td><td>1,280 CE</td></tr><tr><td><a href="machines.html#machine-cable_iron">Iron Cable</a></td><td><code>cable_iron</code></td><td>512 CE/t</td><td>5,120 CE</td></tr><tr><td><a href="machines.html#machine-cable_gold">Gold Cable</a></td><td><code>cable_gold</code></td><td>2,048 CE/t</td><td>20,480 CE</td></tr><tr><td><a href="machines.html#machine-cable_diamond">Diamond Cable</a></td><td><code>cable_diamond</code></td><td>8,192 CE/t</td><td>81,920 CE</td></tr></tbody>
+        </table>
+      </div>
+
+      <h2>Generators</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Generator</th><th>Output</th><th>Buffer</th><th>Condition</th></tr></thead>
+          <tbody><tr><td><a href="machines.html#machine-hand_crank">Hand Crank</a></td><td>+8 CE / click</td><td>64 CE</td><td>Player interaction</td></tr><tr><td><a href="machines.html#machine-coal_generator">Coal Generator</a></td><td>20 CE/t</td><td>4,000 CE</td><td>Coal, charcoal or coal block in slot 0</td></tr><tr><td><a href="machines.html#machine-solar_mk1">Solar Panel Mk I</a></td><td>10 CE/t</td><td>1,000 CE</td><td>Daytime + open sky; storm ×0.5</td></tr><tr><td><a href="machines.html#machine-solar_mk2">Solar Panel Mk II</a></td><td>25 CE/t</td><td>2,500 CE</td><td>Daytime + open sky; storm ×0.5</td></tr><tr><td><a href="machines.html#machine-solar_mk3">Solar Panel Mk III</a></td><td>60 CE/t</td><td>6,000 CE</td><td>Daytime + open sky; storm ×0.5</td></tr><tr><td><a href="machines.html#machine-wind_turbine">Wind Turbine</a></td><td>15 CE/t</td><td>3,000 CE</td><td>Open sky; night OK; storm ×2</td></tr><tr><td><a href="machines.html#machine-reactor">Reactor</a></td><td>Not enabled</td><td>50,000 CE</td><td>Placeholder in 0.5</td></tr></tbody>
+        </table>
+      </div>
+      <div class="callout callout-warn">
+        <span class="callout-icon"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17.2v.1"/></svg></span>
+        <div>
+          <h3>Reactor output is declarative only</h3>
+          <p>The Reactor machine definition carries a 500 CE/t output and a 50,000 CE buffer, but <code>GeneratorLogic</code> does not produce for it in 0.5. Do not build a power plan around it yet.</p>
+        </div>
+      </div>
+
+      <h2>Fuels</h2>
+      <p>The Coal Generator accepts three vanilla fuels. Fuel is loaded from slot 0 and burned into the generator's internal fuel buffer.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Fuel</th><th>Energy</th><th>Compared to coal</th></tr></thead>
+          <tbody><tr><td>Coal</td><td>1,600 CE</td><td>1 coal equivalent</td></tr><tr><td>Charcoal</td><td>1,600 CE</td><td>1 coal equivalent</td></tr><tr><td>Block of Coal</td><td>16,000 CE</td><td>10 coal equivalent</td></tr></tbody>
+        </table>
+      </div>
+
+      <h2>Device idle draw</h2>
+      <p>Placeable devices spend CE every energy run while their chunk is loaded. If the buffer empties, the device panel shows offline. Portable devices do not draw power in 0.5.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Device</th><th>Idle draw</th><th>Buffer</th><th>Buffer lasts</th></tr></thead>
+          <tbody><tr><td><a href="machines.html#machine-monitor">Monitor</a></td><td>2 CE/t</td><td>2,000 CE</td><td>50 s</td></tr><tr><td><a href="machines.html#machine-tv">TV</a></td><td>4 CE/t</td><td>4,000 CE</td><td>50 s</td></tr><tr><td><a href="machines.html#machine-desktop_pc">Desktop PC</a></td><td>20 CE/t</td><td>10,000 CE</td><td>25 s</td></tr><tr><td><a href="machines.html#machine-server">Server</a></td><td>100 CE/t</td><td>20,000 CE</td><td>10 s</td></tr><tr><td><a href="machines.html#machine-router">Router</a></td><td>5 CE/t</td><td>3,000 CE</td><td>30 s</td></tr><tr><td><a href="machines.html#machine-console">Game Console</a></td><td>10 CE/t</td><td>5,000 CE</td><td>25 s</td></tr></tbody>
+        </table>
+      </div>
+      <p class="muted">"Buffer lasts" ignores network refills and assumes a full buffer with no generation — useful for sizing storage, not a guarantee.</p>
+
+      <h2>Battery banks</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Storage</th><th>Capacity</th><th>Runtime example</th></tr></thead>
+          <tbody><tr><td><a href="machines.html#machine-battery_bank">Battery Bank</a></td><td>100,000 CE</td><td>50 s at 100 CE/t</td></tr><tr><td><a href="machines.html#machine-battery_bank_large">Large Battery Bank</a></td><td>500,000 CE</td><td>250 s at 100 CE/t</td></tr></tbody>
+        </table>
+      </div>
+
+      <h2>Sizing examples</h2>
+      <div class="grid-2">
+        <article class="info-card">
+          <h3>One Desktop PC</h3>
+          <p>Draws 20 CE/t. A single Coal Generator also produces 20 CE/t, so one generator can keep one PC running while it burns fuel. Add a battery bank to cover the gap while the generator is between fuel items.</p>
+        </article>
+        <article class="info-card">
+          <h3>One Server</h3>
+          <p>Draws 100 CE/t. That is five Coal Generators, or two Solar Mk III panels during the day (120 CE/t). Copper cable at 128 CE/t is enough; you do not need a higher cable tier for a single server.</p>
+        </article>
+        <article class="info-card">
+          <h3>A Server on a Battery Bank</h3>
+          <p>100,000 CE ÷ 100 CE/t = 1,000 game ticks, or 50 seconds of runtime. A Large Battery Bank lasts five minutes. Neither is long-term generation; treat storage as a buffer, not a source.</p>
+        </article>
+        <article class="info-card">
+          <h3>Board production</h3>
+          <p>A basic board costs 30 CE over 4 seconds. Ten boards per minute is 300 CE, well within one coal generator. The limiting factor is usually etchant and board machine throughput, not raw CE.</p>
+        </article>
+      </div>
+
+      <h2>Power checklist</h2>
+      <ul class="checklist">
+        <li><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Generator buffer is filling — right-click it and check the energy bar.</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span>A cable touches the generator and the consumer (any face).</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span>The consumer's buffer has CE; processors pause when it reaches zero.</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Throughput is enough: weakest cable ≥ total simultaneous draw.</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Solar has open sky and daytime; wind has open sky.</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Coal Generator has fuel in slot 0; shift-right-click inserts it.</span></li>
+        <li><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span>For a stubborn network, run <code>/cc debug energy</code> and check the reported throughput.</span></li>
+      </ul>
+    </div>
+
+    <aside class="side-panel">
+      <div class="side-card">
+        <h2>Quick numbers</h2>
+        <dl class="side-stats">
+          <div><dt>Coal</dt><dd>1,600 CE</dd></div>
+          <div><dt>Coal block</dt><dd>16,000 CE</dd></div>
+          <div><dt>Copper cable</dt><dd>128 CE/t</dd></div>
+          <div><dt>Diamond cable</dt><dd>8,192 CE/t</dd></div>
+          <div><dt>Battery Bank</dt><dd>100,000 CE</dd></div>
+          <div><dt>Large Bank</dt><dd>500,000 CE</dd></div>
+        </dl>
+      </div>
+      <div class="side-card side-card-accent">
+        <h2>Debug a network</h2>
+        <p>List every network, its members, stored CE and throughput:</p>
+        <div class="mini-code"><code>/cc debug energy</code></div>
+        <p class="muted">Inspect one machine with <code>/cc debug machine items &lt;x&gt; &lt;y&gt; &lt;z&gt;</code>.</p>
+        <a class="btn btn-secondary btn-small" href="commands.html">All commands</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/img/icon-64.png" alt="" width="32" height="32" loading="lazy">
+        <span class="brand-name">Circuit<span>Core</span></span>
+      </a>
+      <p>Technology machines, energy and progression for Paper servers. Free and open source under the MIT license.</p>
+      <div class="footer-badges">
+        <span class="pill">v0.5.0</span>
+        <span class="pill">Paper 1.21.4</span>
+        <span class="pill">Java 21</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h2>Wiki</h2>
+      <a href="install.html">Install</a>
+      <a href="progression.html">Progression</a>
+      <a href="machines.html">Machines</a>
+      <a href="items.html">Items</a>
+    </div>
+    <div class="footer-col">
+      <h2>Reference</h2>
+      <a href="recipes.html">Recipes</a>
+      <a href="energy.html">Energy</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <a href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">GitHub source</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/issues" target="_blank" rel="noopener">Issue tracker</a>
+      <a href="https://github.com/imnewunknown/CircuitCore/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 CircuitCore · MIT License</p>
+    <p>Not affiliated with Mojang or SlimeFun.</p>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
