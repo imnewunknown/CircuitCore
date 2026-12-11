@@ -31,6 +31,8 @@ settings:
     interval-ticks: 20
     # Height of the label above the machine block, in blocks.
     height: 1.35
+    # Text scale. 1.0 is vanilla size; 0.5 is compact and easier to read up close.
+    scale: 0.5
     # Maximum distance a player can see the label from.
     view-range: 16.0
 

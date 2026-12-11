@@ -494,6 +494,8 @@ public final class GuideGui implements InventoryHolder {
                                 + " ticks", NamedTextColor.GRAY),
                         line("Height: " + decimal(plugin.configManager().hologramHeight())
                                 + " blocks", NamedTextColor.GRAY),
+                        line("Scale: " + decimal(plugin.configManager().hologramScale()),
+                                NamedTextColor.GRAY),
                         line("View range: " + decimal(
                                 plugin.configManager().hologramViewRange()) + " blocks",
                                 NamedTextColor.GRAY),

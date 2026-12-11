@@ -17,6 +17,7 @@ public final class ConfigManager {
     private static final double DEFAULT_CONSUMPTION_MULTIPLIER = 1.0;
     private static final int DEFAULT_HOLOGRAM_INTERVAL = 20;
     private static final double DEFAULT_HOLOGRAM_HEIGHT = 1.35;
+    private static final double DEFAULT_HOLOGRAM_SCALE = 0.5;
     private static final double DEFAULT_HOLOGRAM_VIEW_RANGE = 16.0;
 
     private final CircuitCore plugin;
@@ -29,6 +30,7 @@ public final class ConfigManager {
     private boolean hologramsEnabled = true;
     private int hologramIntervalTicks = DEFAULT_HOLOGRAM_INTERVAL;
     private double hologramHeight = DEFAULT_HOLOGRAM_HEIGHT;
+    private double hologramScale = DEFAULT_HOLOGRAM_SCALE;
     private double hologramViewRange = DEFAULT_HOLOGRAM_VIEW_RANGE;
 
     public ConfigManager(@NotNull CircuitCore plugin) {
@@ -57,6 +59,8 @@ public final class ConfigManager {
                 "settings.holograms.interval-ticks", DEFAULT_HOLOGRAM_INTERVAL));
         hologramHeight = clamp(plugin.getConfig().getDouble(
                 "settings.holograms.height", DEFAULT_HOLOGRAM_HEIGHT), 0.5, 4.0);
+        hologramScale = clamp(plugin.getConfig().getDouble(
+                "settings.holograms.scale", DEFAULT_HOLOGRAM_SCALE), 0.2, 1.5);
         hologramViewRange = clamp(plugin.getConfig().getDouble(
                 "settings.holograms.view-range", DEFAULT_HOLOGRAM_VIEW_RANGE), 1.0, 64.0);
     }
@@ -122,6 +126,13 @@ public final class ConfigManager {
      */
     public double hologramHeight() {
         return hologramHeight;
+    }
+
+    /**
+     * @return text scale of the floating label ({@code 1.0} = vanilla size)
+     */
+    public double hologramScale() {
+        return hologramScale;
     }
 
     /**

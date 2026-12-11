@@ -14,8 +14,11 @@ import org.bukkit.World;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.entity.TextDisplay.TextAlignment;
+import org.bukkit.util.Transformation;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.AxisAngle4f;
+import org.joml.Vector3f;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -65,9 +68,9 @@ public final class HologramService {
      * Applies a config change. Disabling holograms removes every label immediately.
      */
     public void reload() {
-        if (!plugin.configManager().hologramsEnabled()) {
-            clear();
-        } else {
+        // Labels are cheap to rebuild; clearing them applies height, scale and range changes.
+        clear();
+        if (plugin.configManager().hologramsEnabled()) {
             elapsed = plugin.configManager().hologramIntervalTicks();
         }
     }
@@ -159,6 +162,10 @@ public final class HologramService {
                 entity.setBackgroundColor(Color.fromARGB(110, 0, 0, 0));
                 entity.setViewRange((float) plugin.configManager().hologramViewRange());
                 entity.setLineWidth(220);
+                float scale = (float) plugin.configManager().hologramScale();
+                entity.setTransformation(new Transformation(
+                        new Vector3f(), new AxisAngle4f(),
+                        new Vector3f(scale, scale, scale), new AxisAngle4f()));
             });
         } catch (RuntimeException exception) {
             if (plugin.configManager().debug()) {

@@ -19,7 +19,7 @@ uses [Semantic Versioning](https://semver.org/).
   toggle holograms and guide sounds from the page.
 - New `settings.energy`, `settings.holograms` and `settings.guide` configuration blocks:
   `generator-multiplier`, `consumption-multiplier`, hologram `enabled`, `interval-ticks`,
-  `height`, `view-range` and guide `sounds`.
+  `height`, `scale`, `view-range` and guide `sounds`.
 
 ### Changed
 

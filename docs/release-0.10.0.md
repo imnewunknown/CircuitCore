@@ -34,6 +34,7 @@ settings:
     enabled: true
     interval-ticks: 20
     height: 1.35
+    scale: 0.5
     view-range: 16.0
 ```
 
@@ -43,7 +44,9 @@ All values are clamped to safe ranges and reloaded by `/cc reload`.
 - `consumption-multiplier` scales recipe energy costs and device idle draw.
 - `holograms.enabled: false` removes every label immediately.
 - `holograms.interval-ticks` controls how often labels refresh (20 = once per second).
-- `holograms.height` and `holograms.view-range` control placement and visibility.
+- `holograms.height`, `holograms.scale` and `holograms.view-range` control placement,
+  text size and visibility. The default scale of `0.5` keeps the label compact above
+  the machine instead of dominating the screen.
 
 ## Generator balance
 

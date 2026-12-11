@@ -131,8 +131,10 @@ Every device panel and terminal is read-only, so nothing can be lost in them.
 Placed machines and devices show a SlimeFun-style floating label above the block with
 their name, current CE buffer and a live status such as **Working 45%**, **Charging**,
 **Generating**, **Online** or **No power**. Labels are non-persistent, refresh once per
-second and disappear automatically when the machine is broken or its chunk unloads. They
-can be turned off in `settings.holograms.enabled` or from the guide's **Settings** page.
+second and disappear automatically when the machine is broken or its chunk unloads. The
+text is rendered at half size (`settings.holograms.scale`, default `0.5`) so it stays
+readable without covering the machine. They can be turned off in
+`settings.holograms.enabled` or from the guide's **Settings** page.
 
 The **Settings** page (bottom bar of the guide, or `/cc guide settings`) shows the live
 `config.yml` values for energy tuning, hologram refresh, storage and guide sounds. Admins

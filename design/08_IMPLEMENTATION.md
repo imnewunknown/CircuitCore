@@ -237,7 +237,8 @@ public interface EnergyStorage {
   نام، `used / capacity CE` و وضعیت زنده (`Working 45%`، `Charging`، `Generating`،
   `Online`، `No power`)
 - برچسب‌ها هر ۲۰ تیک (۱ ثانیه) به‌روز می‌شوند، با شکستن ماشین یا آنلود چانک حذف
-  می‌شوند و با `settings.holograms` قابل خاموش‌کردن‌اند
+  می‌شوند و با `settings.holograms` قابل خاموش‌کردن‌اند؛ اندازه متن با
+  `settings.holograms.scale` (پیش‌فرض ۰.۵) و ارتفاع/برد دید هم قابل تنظیم است
 - صفحه **Settings** راهنما (`/cc guide settings`) مقادیر زنده config را نشان می‌دهد و
   ادمین می‌تواند هولوگرام و صدای راهنما را از همان‌جا تغییر دهد
 - فصل **Commands** به نوار پایین منتقل شد و **Back** یک ردیف بالاتر (اسلات ۴۰) رفت؛
