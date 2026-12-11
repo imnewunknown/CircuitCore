@@ -607,7 +607,8 @@ public final class GuideGui implements InventoryHolder {
                 lore.add(line(" - " + machineName(recipe.machine()), NamedTextColor.WHITE));
             }
             ProcessingRecipe first = recipes.get(0);
-            lore.add(line("Energy: " + money(first.energy()) + " CE", NamedTextColor.YELLOW));
+            lore.add(line("Energy: " + money(recipeEnergy(first)) + " CE",
+                    NamedTextColor.YELLOW));
             lore.add(line("Time: " + duration(first.seconds()), NamedTextColor.YELLOW));
             lore.add(line("Output: " + first.outputAmount() + "x", NamedTextColor.GRAY));
             if (recipes.size() > 1) {
@@ -763,7 +764,7 @@ public final class GuideGui implements InventoryHolder {
             icon = new ItemStack(recipe.output().material());
         }
         List<Component> lore = new ArrayList<>();
-        lore.add(line("Energy: " + money(recipe.energy()) + " CE", NamedTextColor.YELLOW));
+        lore.add(line("Energy: " + money(recipeEnergy(recipe)) + " CE", NamedTextColor.YELLOW));
         lore.add(line("Time: " + duration(recipe.seconds()), NamedTextColor.YELLOW));
         lore.add(line("Inputs:", NamedTextColor.GRAY));
         for (Ingredient ingredient : recipe.inputs()) {
@@ -857,6 +858,10 @@ public final class GuideGui implements InventoryHolder {
             return "0";
         }
         return money(type.energyPerTick() * plugin.configManager().generatorMultiplier());
+    }
+
+    private double recipeEnergy(@NotNull ProcessingRecipe recipe) {
+        return recipe.energy() * plugin.configManager().consumptionMultiplier();
     }
 
     private static @NotNull String multiplier(double value) {
