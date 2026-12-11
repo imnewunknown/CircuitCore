@@ -18,12 +18,13 @@ messages:
   info-stats: "<dark_gray>Items: <white>%items%</white> <dark_gray>|</dark_gray> <gray>Machines placed: <white>%machines%</white> <dark_gray>|</dark_gray> <gray>Energy networks: <white>%networks%</white></dark_gray>"
   help-header: "<gray>Commands:</gray>"
   help:
-    - "<gray>/cc guide [item] <dark_gray>-</dark_gray> <white>Open the in-game guide</white></gray>"
+    - "<gray>/cc guide [item|machine|elements] <dark_gray>-</dark_gray> <white>Open the in-game guide</white></gray>"
     - "<gray>/cc guidebook <dark_gray>-</dark_gray> <white>Get another guide book</white></gray>"
     - "<gray>/cc workbench <dark_gray>-</dark_gray> <white>Get another Circuit Workbench</white></gray>"
     - "<gray>/cc info <dark_gray>-</dark_gray> <white>Plugin information</white></gray>"
     - "<gray>/cc give <id> [n] <dark_gray>-</dark_gray> <white>Get a CircuitCore item</white></gray>"
     - "<gray>/cc debug energy <dark_gray>-</dark_gray> <white>Show cable networks</white></gray>"
+    - "<gray>/cc debug item <id|all> <dark_gray>-</dark_gray> <white>Test item creation</white></gray>"
     - "<gray>/cc debug machine <list|place|break|save|energy|fuel|insert|items> <dark_gray>-</dark_gray> <white>Machine tools</white></gray>"
     - "<gray>/cc reload <dark_gray>-</dark_gray> <white>Reload configuration</white></gray>"
 
@@ -37,7 +38,7 @@ messages:
   give-invalid-amount: "<red>Invalid amount: <white>%input%</white></red>"
   give-success: "<green>Gave <white>%amount%x</white> <white>%item%</white><green>.</green>"
 
-  debug-usage: "<gray>Usage: <white>/cc debug machine <list|place|break|save></white></gray>"
+  debug-usage: "<gray>Usage: <white>/cc debug <machine|energy|item></white></gray>"
   debug-energy-header: "<gray>Energy networks: <white>%count%</white></gray>"
   debug-list-header: "<gray>Placed machines: <white>%count%</white></gray>"
   debug-saved: "<green>Machines saved to disk.</green>"

@@ -5,6 +5,7 @@ import com.circuitcore.device.DeviceService;
 import com.circuitcore.energy.CableTier;
 import com.circuitcore.energy.GeneratorLogic;
 import com.circuitcore.guide.GuideCatalog;
+import com.circuitcore.item.Element;
 import com.circuitcore.item.ItemKey;
 import com.circuitcore.machine.MachineType;
 import com.circuitcore.recipe.Ingredient;
@@ -55,7 +56,7 @@ public final class GuideGui implements InventoryHolder {
 
     private enum View {
         MAIN, START, MACHINES, MACHINE, MACHINE_RECIPES,
-        CHAIN, COMPONENTS, DEVICES, ENERGY, HELP, ITEM
+        CHAIN, COMPONENTS, ELEMENTS, DEVICES, ENERGY, HELP, ITEM
     }
 
     private record Page(@NotNull View view, @Nullable String id, int index) {
@@ -110,6 +111,14 @@ public final class GuideGui implements InventoryHolder {
     }
 
     /**
+     * Opens the guide directly on the periodic table.
+     */
+    public static void openElements(@NotNull CircuitCore plugin, @NotNull Player player) {
+        player.openInventory(new GuideGui(plugin, player, Page.of(View.ELEMENTS)).inventory);
+        player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.6f, 1.3f);
+    }
+
+    /**
      * Opens the guide directly on one machine page.
      */
     public static void openMachine(@NotNull CircuitCore plugin, @NotNull Player player,
@@ -152,6 +161,7 @@ public final class GuideGui implements InventoryHolder {
             case MACHINE_RECIPES -> renderMachineRecipes();
             case CHAIN -> renderChain();
             case COMPONENTS -> renderComponents();
+            case ELEMENTS -> renderElements();
             case DEVICES -> renderDevices();
             case ENERGY -> renderEnergy();
             case HELP -> renderHelp();
@@ -180,13 +190,16 @@ public final class GuideGui implements InventoryHolder {
         addEntry(22, Material.REDSTONE, "Components",
                 List.of(line("T3 and T4 electronics and their recipes.", NamedTextColor.GRAY)),
                 Page.of(View.COMPONENTS));
-        addEntry(23, Material.OBSERVER, "Devices",
+        addEntry(23, Material.BREWING_STAND, "Elements",
+                List.of(line("The periodic table: 118 raw materials.", NamedTextColor.GRAY)),
+                Page.of(View.ELEMENTS));
+        addEntry(24, Material.OBSERVER, "Devices",
                 List.of(line("Monitors, PCs, phones, servers and consoles.", NamedTextColor.GRAY)),
                 Page.of(View.DEVICES));
-        addEntry(24, Material.REDSTONE_BLOCK, "Energy",
+        addEntry(25, Material.REDSTONE_BLOCK, "Energy",
                 List.of(line("Generators, cables, batteries and CE.", NamedTextColor.GRAY)),
                 Page.of(View.ENERGY));
-        addEntry(25, Material.COMMAND_BLOCK, "Commands",
+        addEntry(26, Material.COMMAND_BLOCK, "Commands",
                 List.of(line("Every command and debug tool.", NamedTextColor.GRAY)),
                 Page.of(View.HELP));
 
@@ -332,6 +345,27 @@ public final class GuideGui implements InventoryHolder {
         renderEntries(itemEntries(COMPONENTS));
     }
 
+    private void renderElements() {
+        inventory.setItem(4, named(Material.BREWING_STAND, "Periodic Table",
+                List.of(line("118 chemical elements, sorted by atomic number.", NamedTextColor.GRAY),
+                        line("Click an element for its details.", NamedTextColor.GRAY))));
+
+        List<Entry> entries = new ArrayList<>();
+        for (Element element : Element.all()) {
+            ItemStack icon = custom(element.id());
+            if (icon == null) {
+                icon = new ItemStack(element.key().material());
+            }
+            appendLore(icon, List.of(
+                    line(element.symbol() + "  ·  atomic number " + element.number(),
+                            NamedTextColor.AQUA),
+                    line(element.category().display(), NamedTextColor.GRAY),
+                    line("Click for details.", NamedTextColor.DARK_GRAY)));
+            entries.add(new Entry(icon, new Page(View.ITEM, element.id(), 0)));
+        }
+        renderEntries(entries);
+    }
+
     private void renderDevices() {
         inventory.setItem(4, named(Material.OBSERVER, "Devices",
                 List.of(line("Devices consume CE and open a remote terminal.", NamedTextColor.GRAY),
@@ -434,6 +468,15 @@ public final class GuideGui implements InventoryHolder {
 
         List<Component> lore = new ArrayList<>();
         lore.add(line("Tier " + key.tier(), NamedTextColor.AQUA));
+        Element element = Element.byId(key.id()).orElse(null);
+        if (element != null) {
+            lore.add(line("Element " + element.symbol() + "  ·  atomic number "
+                    + element.number(), NamedTextColor.AQUA));
+            lore.add(line(element.category().display(), NamedTextColor.GRAY));
+            if (!element.hint().isBlank()) {
+                lore.add(line(element.hint(), NamedTextColor.DARK_GRAY));
+            }
+        }
         if (!recipes.isEmpty()) {
             lore.add(line("Produced in:", NamedTextColor.GRAY));
             for (ProcessingRecipe recipe : recipes) {

@@ -7,6 +7,7 @@ import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
 import com.circuitcore.util.LocationKey;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -33,7 +34,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
     private static final List<String> SUBCOMMANDS =
             List.of("help", "guide", "guidebook", "workbench", "info", "reload", "give", "debug");
-    private static final List<String> DEBUG_TARGETS = List.of("machine", "energy");
+    private static final List<String> DEBUG_TARGETS = List.of("machine", "energy", "item");
     private static final List<String> DEBUG_ACTIONS =
             List.of("list", "place", "break", "save", "energy", "fuel", "insert", "items");
 
@@ -107,6 +108,10 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
         if (args.length >= 2) {
             String id = args[1].toLowerCase(Locale.ROOT);
+            if (id.equals("elements") || id.equals("periodic")) {
+                GuideGui.openElements(plugin, player);
+                return;
+            }
             if (plugin.machineManager().type(id).isPresent()) {
                 GuideGui.openMachine(plugin, player, id);
                 return;
@@ -224,9 +229,52 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         switch (args[1].toLowerCase(Locale.ROOT)) {
             case "machine" -> debugMachine(sender, args);
             case "energy" -> debugEnergy(sender);
+            case "item" -> debugItem(sender, args);
             default -> sender.sendMessage(prefix().append(message("messages.debug-usage",
-                    "<gray>Usage: <white>/cc debug <machine|energy></white></gray>")));
+                    "<gray>Usage: <white>/cc debug <machine|energy|item></white></gray>")));
         }
+    }
+
+    private void debugItem(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage(prefix().append(message("messages.debug-usage",
+                    "<gray>Usage: <white>/cc debug item <id|all></white></gray>")));
+            return;
+        }
+
+        if (args[2].equalsIgnoreCase("all")) {
+            int built = 0;
+            List<String> failed = new ArrayList<>();
+            for (ItemKey key : ItemKey.CATALOG) {
+                try {
+                    if (plugin.itemRegistry().create(key, 1) != null) {
+                        built++;
+                    } else {
+                        failed.add(key.id());
+                    }
+                } catch (RuntimeException exception) {
+                    failed.add(key.id());
+                }
+            }
+            sender.sendMessage(prefix().append(Component.text(
+                    "Built " + built + "/" + ItemKey.CATALOG.size() + " items"
+                            + (failed.isEmpty() ? "." : ", failed: " + String.join(", ", failed)),
+                    failed.isEmpty() ? NamedTextColor.GREEN : NamedTextColor.RED)));
+            return;
+        }
+
+        ItemStack stack = plugin.itemRegistry().create(args[2], 1);
+        if (stack == null) {
+            sender.sendMessage(prefix().append(message("messages.guide-unknown",
+                    "<red>Unknown item: <white>%input%</white></red>", "%input%", args[2])));
+            return;
+        }
+        var meta = stack.getItemMeta();
+        int model = meta != null && meta.hasCustomModelData() ? meta.getCustomModelData() : 0;
+        int lore = meta != null && meta.lore() != null ? meta.lore().size() : 0;
+        sender.sendMessage(prefix().append(Component.text(
+                args[2] + " -> " + stack.getType() + " model=" + model + " lore=" + lore,
+                NamedTextColor.GREEN)));
     }
 
     private void debugMachine(CommandSender sender, String[] args) {
@@ -700,7 +748,9 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                 return filter(plugin.itemRegistry().ids(), args[1]);
             }
             if (sub.equals("guide") && sender.hasPermission("circuitcore.guide")) {
-                List<String> entries = new ArrayList<>(plugin.itemRegistry().ids());
+                List<String> entries = new ArrayList<>();
+                entries.add("elements");
+                entries.addAll(plugin.itemRegistry().ids());
                 for (MachineType type : plugin.machineManager().types()) {
                     entries.add(type.id());
                 }
@@ -714,6 +764,12 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         if (sub.equals("debug") && sender.hasPermission("circuitcore.admin")) {
             if (args.length == 3 && args[1].equalsIgnoreCase("machine")) {
                 return filter(DEBUG_ACTIONS, args[2]);
+            }
+            if (args.length == 3 && args[1].equalsIgnoreCase("item")) {
+                List<String> items = new ArrayList<>();
+                items.add("all");
+                items.addAll(plugin.itemRegistry().ids());
+                return filter(items, args[2]);
             }
             if (args.length == 4 && args[1].equalsIgnoreCase("machine")
                     && args[2].equalsIgnoreCase("place")) {

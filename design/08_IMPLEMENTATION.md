@@ -128,7 +128,7 @@ public interface EnergyStorage {
 | `/cc` , `/cc help` | راهنما | `circuitcore.use` (default true) |
 | `/cc info` | نسخه/آمار | `circuitcore.use` |
 | `/cc give <id> [n]` | گرفتن آیتم | `circuitcore.give` (op) |
-| `/cc guide [item\|machine]` | راهنمای درون‌بازی | `circuitcore.guide` (default true) |
+| `/cc guide [item\|machine\|elements]` | راهنمای درون‌بازی | `circuitcore.guide` (default true) |
 | `/cc guidebook` | دریافت دوباره کتاب راهنما | `circuitcore.guide` |
 | `/cc workbench` | دریافت دوباره میز کار | `circuitcore.guide` |
 | `/cc research` | باز کردن درخت تحقیق | `circuitcore.research` |
@@ -206,6 +206,16 @@ public interface EnergyStorage {
 - راست‌کلیک کتاب راهنما از هر دو دست و از داخل اینونتوری کار می‌کند و پنل در
   تیک بعد باز می‌شود تا با بسته‌شدن اینونتوری تداخل نکند
 - رسپی‌های پردازش کمی سخت‌تر شدند (طلا، سیم، IC، سیلیکون و فویل بیشتر)
+
+### 0.8 — جدول تناوبی ✅
+- هر ۱۱۸ عنصر به‌صورت `ItemKey` تیر ۰ ثبت می‌شوند و از `Element` تولید می‌شوند تا
+  فهرست آیتم‌ها و جدول تناوبی هرگز از هم جدا نشوند
+- شناسه هر عنصر نام انگلیسی آن است (`uranium`، `oxygen`، `iridium`) و CMD آن
+  `500 + عدد اتمی` است
+- تولتیپ: نماد، عدد اتمی، دسته (فلز قلیایی، نافلز، گاز نجیب و…) و راهنمای کاربردی
+- فصل **Elements** راهنما به ترتیب عدد اتمی؛ `/cc guide elements` و تکمیل خودکار
+- `ElementCatalogTest` تعداد ۱۱۸، ترتیب عدد اتمی و یکتا بودن شناسه/نماد/CMD را
+  تضمین می‌کند
 
 ### M6 — اتوماسیون + AI + انتشار
 - نوار نقاله، اسمبلر خودکار، پهپاد، ربات AI، پژوهش، مستندات، bStats

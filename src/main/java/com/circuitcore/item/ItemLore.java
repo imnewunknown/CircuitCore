@@ -56,6 +56,17 @@ public final class ItemLore {
             return lore;
         }
 
+        Element element = Element.byId(id).orElse(null);
+        if (element != null) {
+            lore.add(line("Element " + element.symbol() + "  ·  atomic number "
+                    + element.number(), NamedTextColor.AQUA));
+            lore.add(line(element.category().display(), NamedTextColor.GRAY));
+            if (!element.hint().isBlank()) {
+                lore.add(line(element.hint(), NamedTextColor.DARK_GRAY));
+            }
+            return lore;
+        }
+
         if (id.equals("guide_book")) {
             lore.add(line("Type: Guide", NamedTextColor.GRAY));
             lore.add(line("Right-click to open the guide.", NamedTextColor.DARK_GRAY));

@@ -6,6 +6,24 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-11
+
+### Added
+
+- All **118 chemical elements** as tier-0 items, from hydrogen to oganesson. Every
+  element has a stable id, custom model data and can be obtained with
+  `/cc give <element>` (for example `/cc give uranium`).
+- Element tooltips show the atomic symbol, atomic number, periodic-table category and a
+  gameplay hint for important elements such as silicon, uranium and iridium.
+- **Elements** chapter in the guide lists the table by atomic number; clicking an element
+  opens its item page.
+- `/cc guide elements` opens the periodic table directly, with tab completion.
+
+### Changed
+
+- The item catalogue now registers 199 definitions: the 81 previous items plus 118
+  elements.
+
 ## [0.7.0] - 2026-12-10
 
 ### Added

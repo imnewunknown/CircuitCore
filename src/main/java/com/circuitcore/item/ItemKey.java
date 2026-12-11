@@ -3,6 +3,7 @@ package com.circuitcore.item;
 import org.bukkit.Material;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -245,26 +246,35 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
 
     /**
      * All registered item definitions, in progression order.
+     *
+     * <p>The 118 chemical elements are appended from {@link Element}, so the periodic
+     * table and the item catalogue can never drift apart.</p>
      */
-    public static final List<ItemKey> CATALOG = List.of(
-            GUIDE_BOOK, WORKBENCH,
-            COPPER_PLATE, GOLD_FOIL, COPPER_WIRE, SILICON_CHUNK, PLASTIC_PELLET,
-            FIBERGLASS_SHEET, LITHIUM_CRYSTAL, ETCHANT,
-            BLANK_PCB, COPPER_CLAD_BOARD, ETCHED_BOARD, BASIC_CIRCUIT_BOARD,
-            ADVANCED_CIRCUIT_BOARD, MASTER_CIRCUIT_BOARD,
-            RESISTOR, CAPACITOR, TRANSISTOR, IC_CHIP,
-            CPU_MK1, CPU_MK2, CPU_MK3, GPU_MK1, GPU_MK2,
-            RAM_4GB, RAM_16GB, RAM_64GB, SSD_256, SSD_1TB, SSD_4TB,
-            MOTHERBOARD, SERVER_MOTHERBOARD, PSU_300W, PSU_750W,
-            LCD_PANEL, OLED_PANEL, LI_CELL, BATTERY_PACK,
-            COOLING_FAN, CHASSIS, COMPACT_CHASSIS, KEYBOARD, MOUSE,
-            CAMERA_MODULE, MOTION_SENSOR, WIFI_MODULE, MOTOR, AI_CORE,
-            MONITOR, TV, DESKTOP_PC, LAPTOP, SMARTPHONE, TABLET, SMARTWATCH,
-            SERVER, ROUTER, CONSOLE,
-            RESEARCH_TABLE, COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER,
-            SOLDER_STATION, PRINTER_3D, ASSEMBLER, CHARGER,
-            HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3,
-            WIND_TURBINE, CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,
-            BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR
-    );
+    public static final List<ItemKey> CATALOG = catalog();
+
+    private static List<ItemKey> catalog() {
+        List<ItemKey> items = new ArrayList<>(List.of(
+                GUIDE_BOOK, WORKBENCH,
+                COPPER_PLATE, GOLD_FOIL, COPPER_WIRE, SILICON_CHUNK, PLASTIC_PELLET,
+                FIBERGLASS_SHEET, LITHIUM_CRYSTAL, ETCHANT,
+                BLANK_PCB, COPPER_CLAD_BOARD, ETCHED_BOARD, BASIC_CIRCUIT_BOARD,
+                ADVANCED_CIRCUIT_BOARD, MASTER_CIRCUIT_BOARD,
+                RESISTOR, CAPACITOR, TRANSISTOR, IC_CHIP,
+                CPU_MK1, CPU_MK2, CPU_MK3, GPU_MK1, GPU_MK2,
+                RAM_4GB, RAM_16GB, RAM_64GB, SSD_256, SSD_1TB, SSD_4TB,
+                MOTHERBOARD, SERVER_MOTHERBOARD, PSU_300W, PSU_750W,
+                LCD_PANEL, OLED_PANEL, LI_CELL, BATTERY_PACK,
+                COOLING_FAN, CHASSIS, COMPACT_CHASSIS, KEYBOARD, MOUSE,
+                CAMERA_MODULE, MOTION_SENSOR, WIFI_MODULE, MOTOR, AI_CORE,
+                MONITOR, TV, DESKTOP_PC, LAPTOP, SMARTPHONE, TABLET, SMARTWATCH,
+                SERVER, ROUTER, CONSOLE,
+                RESEARCH_TABLE, COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER,
+                SOLDER_STATION, PRINTER_3D, ASSEMBLER, CHARGER,
+                HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3,
+                WIND_TURBINE, CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,
+                BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR
+        ));
+        items.addAll(Element.keys());
+        return List.copyOf(items);
+    }
 }
