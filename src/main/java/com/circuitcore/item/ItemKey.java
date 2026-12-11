@@ -75,6 +75,8 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
             new ItemKey("lithium_crystal", 1, Material.AMETHYST_SHARD, "Lithium Crystal", 7);
     public static final ItemKey ETCHANT =
             new ItemKey("etchant", 1, Material.GLASS_BOTTLE, "Etchant", 8);
+    public static final ItemKey AIR_CANISTER =
+            new ItemKey("air_canister", 1, Material.GLASS_BOTTLE, "Air Canister", 9);
 
     // ---------------------------------------------------------------------
     // Circuit boards (T2)
@@ -212,6 +214,8 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
             ItemKey.of("assembler", 3, Material.CRAFTING_TABLE, "Assembler");
     public static final ItemKey CHARGER =
             ItemKey.of("charger", 2, Material.RESPAWN_ANCHOR, "Charger");
+    public static final ItemKey CHEMICAL_EXTRACTOR =
+            ItemKey.of("chemical_extractor", 2, Material.BREWING_STAND, "Chemical Extractor");
 
     // ---------------------------------------------------------------------
     // Energy (T1-T4)
@@ -247,8 +251,8 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     /**
      * All registered item definitions, in progression order.
      *
-     * <p>The 118 chemical elements are appended from {@link Element}, so the periodic
-     * table and the item catalogue can never drift apart.</p>
+     * <p>The 25 famous chemical elements are appended from {@link Element}, so the
+     * periodic table and the item catalogue can never drift apart.</p>
      */
     public static final List<ItemKey> CATALOG = catalog();
 
@@ -256,7 +260,7 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
         List<ItemKey> items = new ArrayList<>(List.of(
                 GUIDE_BOOK, WORKBENCH,
                 COPPER_PLATE, GOLD_FOIL, COPPER_WIRE, SILICON_CHUNK, PLASTIC_PELLET,
-                FIBERGLASS_SHEET, LITHIUM_CRYSTAL, ETCHANT,
+                FIBERGLASS_SHEET, LITHIUM_CRYSTAL, ETCHANT, AIR_CANISTER,
                 BLANK_PCB, COPPER_CLAD_BOARD, ETCHED_BOARD, BASIC_CIRCUIT_BOARD,
                 ADVANCED_CIRCUIT_BOARD, MASTER_CIRCUIT_BOARD,
                 RESISTOR, CAPACITOR, TRANSISTOR, IC_CHIP,
@@ -269,7 +273,7 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 MONITOR, TV, DESKTOP_PC, LAPTOP, SMARTPHONE, TABLET, SMARTWATCH,
                 SERVER, ROUTER, CONSOLE,
                 RESEARCH_TABLE, COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER,
-                SOLDER_STATION, PRINTER_3D, ASSEMBLER, CHARGER,
+                SOLDER_STATION, PRINTER_3D, ASSEMBLER, CHARGER, CHEMICAL_EXTRACTOR,
                 HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3,
                 WIND_TURBINE, CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,
                 BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR

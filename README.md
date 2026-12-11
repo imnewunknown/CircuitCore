@@ -11,7 +11,7 @@ server, AI robot) and power everything with a real energy network.
 - **Minecraft:** Paper 1.21.4 (tested on 1.21.11)
 - **Java:** 21
 - **License:** MIT
-- **Status:** v0.8 (in development)
+- **Status:** v0.9 (in development)
 
 > Not affiliated with Mojang or SlimeFun.
 
@@ -23,7 +23,7 @@ Requires JDK 21 (Gradle can auto-download it through the toolchain resolver).
 ./gradlew build
 ```
 
-The plugin jar is written to `build/libs/CircuitCore-0.8.0.jar`.
+The plugin jar is written to `build/libs/CircuitCore-0.9.0.jar`.
 
 ## Install
 
@@ -130,8 +130,8 @@ Every device panel and terminal is read-only, so nothing can be lost in them.
 
 Every player receives a **CircuitCore Guide** book and a **Circuit Workbench** on their
 first join. Right-click the book, or run `/cc guide`, to open a read-only guide with
-chapters for the quick start, every machine, the PCB chain, components, the periodic
-table, devices, energy and commands.
+chapters for the quick start, every machine, the PCB chain, components, the chemistry
+chain, devices, energy and commands.
 
 - Machine pages show the Circuit Workbench layout, tier, energy role and every recipe the
   machine can run.
@@ -144,19 +144,37 @@ table, devices, energy and commands.
 The guide reads the live recipe catalogue, so it always matches the recipes that are
 actually available in the Circuit Workbench.
 
-## Periodic table
+## Periodic table and chemistry
 
-CircuitCore registers all **118 chemical elements** as tier-0 items: hydrogen and helium
-through oganesson. Every element has its own id, custom model data, tooltip and guide
-entry, and can be obtained with `/cc give <element>`; for example `/cc give uranium`,
-`/cc give oxygen` or `/cc give iridium`.
+CircuitCore registers the **25 most familiar chemical elements** as tier-0 items:
 
-- Tooltips show the atomic symbol, atomic number and periodic-table category, plus a
-  gameplay hint for important elements (silicon, uranium, iridium, tungsten and so on).
-- The guide's **Elements** chapter lists the table by atomic number. Clicking an element
-  opens its item page.
-- Elements are plain materials today. Chemistry machines and element-based recipes are
-  the next step, so the table is ready before the processing chain lands.
+| | | | | |
+|---|---|---|---|---|
+| H Hydrogen | He Helium | C Carbon | N Nitrogen | O Oxygen |
+| Na Sodium | Mg Magnesium | Al Aluminium | Si Silicon | P Phosphorus |
+| S Sulfur | Cl Chlorine | Ca Calcium | Ti Titanium | Cr Chromium |
+| Fe Iron | Ni Nickel | Cu Copper | Zn Zinc | Ag Silver |
+| Sn Tin | W Tungsten | Ir Iridium | Au Gold | U Uranium |
+
+Every element has its own id, custom model data, tooltip and guide entry. The chemistry
+chain runs through the **Chemical Extractor**, a tier-2 machine built in the Circuit
+Workbench:
+
+1. The **Compressor** turns a glass bottle and an iron ingot into **2 Air Canisters**.
+2. The **Chemical Extractor** splits air canisters into oxygen and nitrogen, electrolyses
+   water into hydrogen, chlorine and sulfur, and refines raw ore into metals:
+   raw copper gives copper, zinc and tin; raw iron gives iron, chromium, nickel and
+   titanium; raw gold gives gold and silver. Carbon comes from charcoal, silicon from
+   sand and carbon, and the rare elements come from glowstone, calcite, clay, diorite,
+   bone meal, ancient debris and amethyst.
+3. Elements feed back into the existing chain: one copper element makes **2 copper
+   plates**, one gold element makes **2 gold foil**, and one silicon element plus coal
+   makes **2 silicon chunks**. CPU Mk III needs iridium, the AI Core needs tungsten and
+   iridium, and the Reactor needs uranium and tungsten.
+
+Tooltips show the atomic symbol, atomic number, periodic-table category and a gameplay
+hint. The guide's **Elements** chapter lists the curated table by atomic number and every
+entry links to its item page.
 
 ## Commands
 
@@ -169,6 +187,7 @@ entry, and can be obtained with `/cc give <element>`; for example `/cc give uran
 | `/cc info` | `circuitcore.use` | Plugin information and machine count |
 | `/cc give <id> [amount]` | `circuitcore.give` | Give a CircuitCore item (op) |
 | `/cc debug machine <list\|place\|break\|save\|energy\|fuel\|insert\|items>` | `circuitcore.admin` | Inspect and test machines |
+| `/cc debug item <id\|all>` | `circuitcore.admin` | Build one or every registered item |
 | `/cc debug energy` | `circuitcore.admin` | List cable networks and stored CE |
 | `/cc reload` | `circuitcore.admin` | Reload configuration |
 
@@ -199,6 +218,7 @@ loads/unloads. Use `/cc debug energy` to inspect them.
 - **0.6** In-game guide with live recipe pages — done
 - **0.7** Circuit Workbench, item stat tooltips, device remote terminals — done
 - **0.8** Full periodic table as items, guide chapter, element tooltips — done
+- **0.9** Curated 25-element table, Chemical Extractor chain, element upgrades — done
 - **M6** Automation, AI robot, research tree, release
 
 Full design docs live in [`design/`](design/00_OVERVIEW.md).

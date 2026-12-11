@@ -191,7 +191,7 @@ public final class GuideGui implements InventoryHolder {
                 List.of(line("T3 and T4 electronics and their recipes.", NamedTextColor.GRAY)),
                 Page.of(View.COMPONENTS));
         addEntry(23, Material.BREWING_STAND, "Elements",
-                List.of(line("The periodic table: 118 raw materials.", NamedTextColor.GRAY)),
+                List.of(line("25 famous elements and the chemistry chain.", NamedTextColor.GRAY)),
                 Page.of(View.ELEMENTS));
         addEntry(24, Material.OBSERVER, "Devices",
                 List.of(line("Monitors, PCs, phones, servers and consoles.", NamedTextColor.GRAY)),
@@ -242,6 +242,10 @@ public final class GuideGui implements InventoryHolder {
         addEntry(16, Material.COMMAND_BLOCK, "7. Commands",
                 List.of(line("/cc guide, /cc give, /cc info", NamedTextColor.GRAY)),
                 Page.of(View.HELP));
+        addEntry(19, Material.BREWING_STAND, "8. Refine elements",
+                List.of(line("Compressor makes Air Canisters.", NamedTextColor.GRAY),
+                        line("Chemical Extractor turns ore into elements.", NamedTextColor.GRAY)),
+                Page.of(View.ELEMENTS));
 
         addBackAndClose();
     }
@@ -347,8 +351,12 @@ public final class GuideGui implements InventoryHolder {
 
     private void renderElements() {
         inventory.setItem(4, named(Material.BREWING_STAND, "Periodic Table",
-                List.of(line("118 chemical elements, sorted by atomic number.", NamedTextColor.GRAY),
-                        line("Click an element for its details.", NamedTextColor.GRAY))));
+                List.of(line(Element.all().size() + " famous elements, sorted by atomic number.",
+                                NamedTextColor.GRAY),
+                        line("Refine ore and reagents in the Chemical Extractor.",
+                                NamedTextColor.GRAY),
+                        line("Click to open the Chemical Extractor.", NamedTextColor.DARK_GRAY))));
+        actions.put(4, clicker -> go(new Page(View.MACHINE, "chemical_extractor", 0)));
 
         List<Entry> entries = new ArrayList<>();
         for (Element element : Element.all()) {
@@ -356,11 +364,15 @@ public final class GuideGui implements InventoryHolder {
             if (icon == null) {
                 icon = new ItemStack(element.key().material());
             }
+            List<ProcessingRecipe> sources = recipesFor(element.key());
+            String source = sources.isEmpty() ? "No recipe yet."
+                    : "Source: " + machineName(sources.get(0).machine());
             appendLore(icon, List.of(
                     line(element.symbol() + "  ·  atomic number " + element.number(),
                             NamedTextColor.AQUA),
                     line(element.category().display(), NamedTextColor.GRAY),
-                    line("Click for details.", NamedTextColor.DARK_GRAY)));
+                    line(source, NamedTextColor.YELLOW),
+                    line(element.hint(), NamedTextColor.DARK_GRAY)));
             entries.add(new Entry(icon, new Page(View.ITEM, element.id(), 0)));
         }
         renderEntries(entries);
@@ -426,8 +438,8 @@ public final class GuideGui implements InventoryHolder {
         inventory.setItem(4, named(Material.COMMAND_BLOCK, "Commands",
                 List.of(line("Everything you can type.", NamedTextColor.GRAY))));
 
-        inventory.setItem(10, named(Material.PAPER, "/cc guide [item]",
-                List.of(line("Open this guide or jump to one item.", NamedTextColor.GRAY))));
+        inventory.setItem(10, named(Material.PAPER, "/cc guide [item|machine|elements]",
+                List.of(line("Open this guide or jump to one entry.", NamedTextColor.GRAY))));
         inventory.setItem(11, named(Material.BOOK, "/cc guidebook",
                 List.of(line("Get another CircuitCore Guide book.", NamedTextColor.GRAY),
                         line("Right-click the book to open this guide.", NamedTextColor.GRAY))));

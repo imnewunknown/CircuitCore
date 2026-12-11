@@ -1,5 +1,6 @@
 package com.circuitcore.recipe;
 
+import com.circuitcore.item.Element;
 import com.circuitcore.item.ItemKey;
 import com.circuitcore.machine.MachineType;
 import org.junit.jupiter.api.Test;
@@ -125,5 +126,40 @@ class RecipeRegistryTest {
             assertTrue(recipe.energy() >= 0.0, recipe.id());
             assertEquals(recipe.ticks() / 20.0, recipe.seconds(), 0.0001, recipe.id());
         }
+    }
+
+    @Test
+    void chemistryChainProducesEveryElement() {
+        Set<ItemKey> outputs = registry.forMachine("chemical_extractor").stream()
+                .map(ProcessingRecipe::output)
+                .collect(Collectors.toSet());
+
+        for (Element element : Element.all()) {
+            assertTrue(outputs.contains(element.key()),
+                    "missing chemical recipe for " + element.id());
+        }
+    }
+
+    @Test
+    void chemistryChainStartsWithAirAndEndsInHighTierParts() {
+        Set<ItemKey> compressorOutputs = registry.forMachine("compressor").stream()
+                .map(ProcessingRecipe::output)
+                .collect(Collectors.toSet());
+        assertTrue(compressorOutputs.contains(ItemKey.AIR_CANISTER),
+                "the compressor must make air canisters for the gas recipes");
+
+        assertTrue(requires("cpu_mk3", "iridium"), "CPU Mk III must require iridium");
+        assertTrue(requires("ai_core", "tungsten"), "AI Core must require tungsten");
+        assertTrue(requires("ai_core", "iridium"), "AI Core must require iridium");
+    }
+
+    private boolean requires(String recipeId, String itemId) {
+        ProcessingRecipe recipe = registry.byId(recipeId).orElse(null);
+        if (recipe == null) {
+            return false;
+        }
+        return recipe.inputs().stream()
+                .anyMatch(ingredient -> ingredient.item() != null
+                        && ingredient.item().id().equals(itemId));
     }
 }

@@ -84,6 +84,10 @@ public record MachineType(
             "assembler", "Assembler", 3,
             5000.0, 20.0, 12, 1, Material.CRAFTING_TABLE, List.of());
 
+    public static final MachineType CHEMICAL_EXTRACTOR = new MachineType(
+            "chemical_extractor", "Chemical Extractor", 2,
+            3000.0, 20.0, 3, 3, Material.BREWING_STAND, List.of());
+
     public static final MachineType CHARGER = new MachineType(
             "charger", "Charger", 2,
             2000.0, 100.0, 1, 1, Material.RESPAWN_ANCHOR, List.of());
@@ -178,7 +182,7 @@ public record MachineType(
     public static final List<MachineType> CATALOG = List.of(
             WORKBENCH, RESEARCH_TABLE,
             COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER, SOLDER_STATION, PRINTER_3D,
-            ASSEMBLER, CHARGER,
+            ASSEMBLER, CHEMICAL_EXTRACTOR, CHARGER,
             MONITOR, TV, DESKTOP_PC, SERVER, ROUTER, CONSOLE,
             HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3, WIND_TURBINE,
             CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,

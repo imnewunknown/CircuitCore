@@ -1,5 +1,7 @@
 package com.circuitcore.item;
 
+import com.circuitcore.recipe.ProcessingRecipe;
+import com.circuitcore.recipe.RecipeRegistry;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
@@ -10,21 +12,24 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Verifies that the periodic table is complete and wired into the item catalogue.
+ * Verifies that the curated periodic table is complete and wired into the item catalogue
+ * and the chemistry chain.
  */
 class ElementCatalogTest {
 
     @Test
-    void periodicTableHasAll118Elements() {
+    void periodicTableHasTheTwentyFiveFamousElements() {
         List<Element> elements = Element.all();
-        assertEquals(118, elements.size(), "periodic table must have 118 elements");
+        assertEquals(25, elements.size(), "the curated table must have 25 elements");
 
         Set<String> ids = new HashSet<>();
         Set<String> symbols = new HashSet<>();
         Set<Integer> models = new HashSet<>();
-        for (int index = 0; index < elements.size(); index++) {
-            Element element = elements.get(index);
-            assertEquals(index + 1, element.number(), "elements must be sorted by atomic number");
+        int previousNumber = 0;
+        for (Element element : elements) {
+            assertTrue(element.number() > previousNumber,
+                    "elements must be sorted by atomic number: " + element.id());
+            previousNumber = element.number();
             assertTrue(ids.add(element.id()), "duplicate element id: " + element.id());
             assertTrue(symbols.add(element.symbol()), "duplicate symbol: " + element.symbol());
             assertTrue(models.add(element.key().customModelData()),
@@ -39,7 +44,21 @@ class ElementCatalogTest {
         assertEquals("uranium", Element.bySymbol("U").orElseThrow().id());
         assertEquals("Iridium", Element.byId("iridium").orElseThrow().name());
         assertEquals(Element.Category.ACTINIDE, Element.bySymbol("U").orElseThrow().category());
+        assertEquals(92, Element.bySymbol("U").orElseThrow().number());
         assertTrue(Element.bySymbol("Xx").isEmpty());
         assertTrue(Element.byId("unobtainium").isEmpty());
+    }
+
+    @Test
+    void everyElementIsProducedByTheChemicalExtractor() {
+        RecipeRegistry registry = new RecipeRegistry();
+        Set<ItemKey> outputs = new HashSet<>();
+        for (ProcessingRecipe recipe : registry.forMachine("chemical_extractor")) {
+            outputs.add(recipe.output());
+        }
+        for (Element element : Element.all()) {
+            assertTrue(outputs.contains(element.key()),
+                    "no chemical extractor recipe for " + element.id());
+        }
     }
 }

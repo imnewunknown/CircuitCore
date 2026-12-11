@@ -6,6 +6,30 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-11
+
+### Added
+
+- **Chemical Extractor**, a tier-2 machine built in the Circuit Workbench, with 25
+  chemistry recipes that turn vanilla ore, water, air and minerals into elements.
+- **Air Canister** intermediate: the Compressor turns a glass bottle and an iron ingot
+  into two canisters, which the Chemical Extractor splits into oxygen and nitrogen.
+- Element upgrades for the existing chain: copper elements make two copper plates, gold
+  elements make two gold foil, and silicon elements make two silicon chunks. CPU Mk III
+  now needs iridium, the AI Core needs tungsten and iridium, and the Reactor is craftable
+  from uranium and tungsten.
+- The guide lists each element's source machine on the Elements page.
+
+### Changed
+
+- The periodic table is curated to the **25 most famous elements** instead of all 118:
+  hydrogen, helium, carbon, nitrogen, oxygen, sodium, magnesium, aluminium, silicon,
+  phosphorus, sulfur, chlorine, calcium, titanium, chromium, iron, nickel, copper, zinc,
+  silver, tin, tungsten, iridium, gold and uranium.
+- The catalogue now holds 108 item definitions, 30 machine types and 11 Circuit Workbench
+  recipes.
+- Element item pages now show their live Chemical Extractor recipe.
+
 ## [0.8.0] - 2026-12-11
 
 ### Added

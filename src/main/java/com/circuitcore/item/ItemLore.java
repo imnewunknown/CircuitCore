@@ -73,6 +73,12 @@ public final class ItemLore {
             return lore;
         }
 
+        if (id.equals("air_canister")) {
+            lore.add(line("Type: Compressed air", NamedTextColor.GRAY));
+            lore.add(line("Split into nitrogen and oxygen.", NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
         if (DeviceService.isPortableId(id)) {
             lore.add(line("Type: Portable device", NamedTextColor.GRAY));
             lore.add(line(DeviceService.functionOf(id), NamedTextColor.WHITE));

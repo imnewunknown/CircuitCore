@@ -119,6 +119,24 @@ public final class CraftingService {
                 'R', vanilla(Material.REDSTONE_BLOCK, 1),
                 'B', custom("basic_circuit_board")));
 
+        shaped("chemical_extractor", result("chemical_extractor", 1), List.of(
+                "IPI",
+                "BCB",
+                "IPI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'P', custom("copper_plate"),
+                'B', custom("basic_circuit_board"),
+                'C', vanilla(Material.BREWING_STAND, 1)));
+
+        shaped("reactor", result("reactor", 1), List.of(
+                "UWU",
+                "ACA",
+                "UWU"), Map.of(
+                'U', custom("uranium"),
+                'W', custom("tungsten"),
+                'A', custom("advanced_circuit_board"),
+                'C', custom("chassis")));
+
         plugin.getLogger().info("Registered " + recipes.size()
                 + " Circuit Workbench recipe(s).");
     }
