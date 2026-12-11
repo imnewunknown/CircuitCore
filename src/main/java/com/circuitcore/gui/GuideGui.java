@@ -47,6 +47,10 @@ import java.util.function.Consumer;
 public final class GuideGui implements InventoryHolder {
 
     private static final int SIZE = 54;
+    private static final int CLOSE_SLOT = 45;
+    private static final int BACK_SLOT = 40;
+    private static final int SETTINGS_SLOT = 48;
+    private static final int COMMANDS_SLOT = 49;
     private static final int[] CONTENT = {
             10, 11, 12, 13, 14, 15, 16,
             19, 20, 21, 22, 23, 24, 25,
@@ -56,7 +60,7 @@ public final class GuideGui implements InventoryHolder {
 
     private enum View {
         MAIN, START, MACHINES, MACHINE, MACHINE_RECIPES,
-        CHAIN, COMPONENTS, ELEMENTS, DEVICES, ENERGY, HELP, ITEM
+        CHAIN, COMPONENTS, ELEMENTS, DEVICES, ENERGY, SETTINGS, HELP, ITEM
     }
 
     private record Page(@NotNull View view, @Nullable String id, int index) {
@@ -97,7 +101,15 @@ public final class GuideGui implements InventoryHolder {
      */
     public static void open(@NotNull CircuitCore plugin, @NotNull Player player) {
         player.openInventory(new GuideGui(plugin, player, Page.of(View.MAIN)).inventory);
-        player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.6f, 1.3f);
+        playOpenSound(plugin, player);
+    }
+
+    /**
+     * Opens the guide directly on its settings page.
+     */
+    public static void openSettings(@NotNull CircuitCore plugin, @NotNull Player player) {
+        player.openInventory(new GuideGui(plugin, player, Page.of(View.SETTINGS)).inventory);
+        playOpenSound(plugin, player);
     }
 
     /**
@@ -107,7 +119,7 @@ public final class GuideGui implements InventoryHolder {
                                 @NotNull String itemId) {
         player.openInventory(new GuideGui(plugin, player,
                 new Page(View.ITEM, itemId, 0)).inventory);
-        player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.6f, 1.3f);
+        playOpenSound(plugin, player);
     }
 
     /**
@@ -115,7 +127,7 @@ public final class GuideGui implements InventoryHolder {
      */
     public static void openElements(@NotNull CircuitCore plugin, @NotNull Player player) {
         player.openInventory(new GuideGui(plugin, player, Page.of(View.ELEMENTS)).inventory);
-        player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.6f, 1.3f);
+        playOpenSound(plugin, player);
     }
 
     /**
@@ -125,7 +137,13 @@ public final class GuideGui implements InventoryHolder {
                                    @NotNull String machineId) {
         player.openInventory(new GuideGui(plugin, player,
                 new Page(View.MACHINE, machineId, 0)).inventory);
-        player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.6f, 1.3f);
+        playOpenSound(plugin, player);
+    }
+
+    private static void playOpenSound(@NotNull CircuitCore plugin, @NotNull Player player) {
+        if (plugin.configManager().guideSounds()) {
+            player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.6f, 1.3f);
+        }
     }
 
     @Override
@@ -139,7 +157,9 @@ public final class GuideGui implements InventoryHolder {
      */
     public void handleClick(int slot, @NotNull Player clicker) {
         Consumer<Player> action = actions.get(slot);
-        clicker.playSound(clicker.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1.6f);
+        if (plugin.configManager().guideSounds()) {
+            clicker.playSound(clicker.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1.6f);
+        }
         if (action != null) {
             action.accept(clicker);
         }
@@ -164,6 +184,7 @@ public final class GuideGui implements InventoryHolder {
             case ELEMENTS -> renderElements();
             case DEVICES -> renderDevices();
             case ENERGY -> renderEnergy();
+            case SETTINGS -> renderSettings();
             case HELP -> renderHelp();
             case ITEM -> renderItem();
         }
@@ -199,7 +220,12 @@ public final class GuideGui implements InventoryHolder {
         addEntry(25, Material.REDSTONE_BLOCK, "Energy",
                 List.of(line("Generators, cables, batteries and CE.", NamedTextColor.GRAY)),
                 Page.of(View.ENERGY));
-        addEntry(26, Material.COMMAND_BLOCK, "Commands",
+
+        // Utility chapters live in the bottom bar, like the SlimeFun guide.
+        addEntry(SETTINGS_SLOT, Material.COMPARATOR, "Settings",
+                List.of(line("Energy tuning, holograms and guide options.", NamedTextColor.GRAY)),
+                Page.of(View.SETTINGS));
+        addEntry(COMMANDS_SLOT, Material.COMMAND_BLOCK, "Commands",
                 List.of(line("Every command and debug tool.", NamedTextColor.GRAY)),
                 Page.of(View.HELP));
 
@@ -409,10 +435,18 @@ public final class GuideGui implements InventoryHolder {
                         line("A machine must touch a cable or battery.", NamedTextColor.GRAY))));
 
         inventory.setItem(10, named(Material.FURNACE, "Generators",
-                List.of(line("Coal Generator: 20 CE/t", NamedTextColor.WHITE),
-                        line("Put coal in its fuel slot.", NamedTextColor.GRAY),
-                        line("Solar Mk I/II/III: 10/25/60 CE/t", NamedTextColor.WHITE),
-                        line("Wind Turbine: 15 CE/t (needs open sky)", NamedTextColor.WHITE))));
+                List.of(line("Coal Generator: " + generatorRate("coal_generator") + " CE/t",
+                                NamedTextColor.WHITE),
+                        line("Put coal in its fuel slot; one coal = 800 CE.",
+                                NamedTextColor.GRAY),
+                        line("Solar Mk I/II/III: " + generatorRate("solar_mk1") + "/"
+                                        + generatorRate("solar_mk2") + "/"
+                                        + generatorRate("solar_mk3") + " CE/t",
+                                NamedTextColor.WHITE),
+                        line("Wind Turbine: " + generatorRate("wind_turbine")
+                                        + " CE/t (needs open sky)", NamedTextColor.WHITE),
+                        line("Holograms show each generator's live buffer.",
+                                NamedTextColor.DARK_GRAY))));
 
         List<Component> cableLore = new ArrayList<>();
         for (CableTier tier : CableTier.values()) {
@@ -434,11 +468,89 @@ public final class GuideGui implements InventoryHolder {
         addBackAndClose();
     }
 
+    private void renderSettings() {
+        inventory.setItem(4, named(Material.COMPARATOR, "Settings",
+                List.of(line("Live values from config.yml.", NamedTextColor.GRAY),
+                        line("Admins can toggle the switches below.", NamedTextColor.DARK_GRAY))));
+
+        List<Component> energy = new ArrayList<>();
+        energy.add(line("Tick period: " + plugin.configManager().tickPeriod() + " ticks",
+                NamedTextColor.WHITE));
+        energy.add(line("Generator output: "
+                + multiplier(plugin.configManager().generatorMultiplier()),
+                NamedTextColor.YELLOW));
+        energy.add(line("Recipe and device cost: "
+                + multiplier(plugin.configManager().consumptionMultiplier()),
+                NamedTextColor.YELLOW));
+        energy.add(line("Lower output or higher cost makes the factory slower.",
+                NamedTextColor.DARK_GRAY));
+        inventory.setItem(10, named(Material.REDSTONE, "Energy tuning", energy));
+
+        boolean holograms = plugin.configManager().hologramsEnabled();
+        inventory.setItem(12, named(holograms ? Material.NAME_TAG : Material.BARRIER, "Holograms",
+                List.of(line("Floating labels: " + (holograms ? "On" : "Off"),
+                                NamedTextColor.WHITE),
+                        line("Refresh: " + plugin.configManager().hologramIntervalTicks()
+                                + " ticks", NamedTextColor.GRAY),
+                        line("Height: " + decimal(plugin.configManager().hologramHeight())
+                                + " blocks", NamedTextColor.GRAY),
+                        line("View range: " + decimal(
+                                plugin.configManager().hologramViewRange()) + " blocks",
+                                NamedTextColor.GRAY),
+                        line(adminHint(), NamedTextColor.DARK_GRAY))));
+        actions.put(12, clicker -> toggleSetting(clicker, "settings.holograms.enabled",
+                holograms));
+
+        boolean sounds = plugin.configManager().guideSounds();
+        inventory.setItem(14, named(sounds ? Material.NOTE_BLOCK : Material.BARRIER, "Guide",
+                List.of(line("Navigation sounds: " + (sounds ? "On" : "Off"),
+                                NamedTextColor.WHITE),
+                        line("Sounds make page changes easier to follow.",
+                                NamedTextColor.GRAY),
+                        line(adminHint(), NamedTextColor.DARK_GRAY))));
+        actions.put(14, clicker -> toggleSetting(clicker, "settings.guide.sounds", sounds));
+
+        inventory.setItem(16, named(Material.CLOCK, "Storage",
+                List.of(line("Auto-save: " + plugin.configManager().saveIntervalMinutes()
+                                + " min", NamedTextColor.WHITE),
+                        line("Debug output: "
+                                + (plugin.configManager().debug() ? "On" : "Off"),
+                                NamedTextColor.GRAY),
+                        line("Run /cc reload after editing config.yml.",
+                                NamedTextColor.DARK_GRAY))));
+
+        inventory.setItem(22, named(Material.PAPER, "config.yml",
+                List.of(line("Path: plugins/CircuitCore/config.yml",
+                                NamedTextColor.GRAY),
+                        line("/cc reload applies energy, hologram and guide changes.",
+                                NamedTextColor.GRAY))));
+
+        addBackAndClose();
+    }
+
+    private void toggleSetting(@NotNull Player clicker, @NotNull String path,
+                               boolean current) {
+        if (!clicker.hasPermission("circuitcore.admin")) {
+            clicker.sendActionBar(Component.text("You need circuitcore.admin for that.",
+                    NamedTextColor.RED));
+            return;
+        }
+        plugin.getConfig().set(path, !current);
+        plugin.saveConfig();
+        plugin.reloadSettings();
+        clicker.sendActionBar(Component.text("Setting updated.", NamedTextColor.GREEN));
+        render();
+    }
+
+    private @NotNull String adminHint() {
+        return "Admins can click to toggle this.";
+    }
+
     private void renderHelp() {
         inventory.setItem(4, named(Material.COMMAND_BLOCK, "Commands",
                 List.of(line("Everything you can type.", NamedTextColor.GRAY))));
 
-        inventory.setItem(10, named(Material.PAPER, "/cc guide [item|machine|elements]",
+        inventory.setItem(10, named(Material.PAPER, "/cc guide [item|machine|elements|settings]",
                 List.of(line("Open this guide or jump to one entry.", NamedTextColor.GRAY))));
         inventory.setItem(11, named(Material.BOOK, "/cc guidebook",
                 List.of(line("Get another CircuitCore Guide book.", NamedTextColor.GRAY),
@@ -726,15 +838,33 @@ public final class GuideGui implements InventoryHolder {
 
     private @NotNull String energySummary(@NotNull MachineType type) {
         if (GeneratorLogic.isGenerator(type)) {
-            return "Produces " + money(type.energyPerTick()) + " CE/t";
+            return "Produces " + money(type.energyPerTick()
+                    * plugin.configManager().generatorMultiplier()) + " CE/t";
         }
         if (GeneratorLogic.isBattery(type)) {
             return "Stores up to " + money(type.maxEnergy()) + " CE";
         }
         if (type.maxEnergy() > 0.0) {
-            return "Draws " + money(type.energyPerTick()) + " CE/t";
+            return "Draws " + money(type.energyPerTick()
+                    * plugin.configManager().consumptionMultiplier()) + " CE/t";
         }
         return "No energy buffer";
+    }
+
+    private @NotNull String generatorRate(@NotNull String id) {
+        MachineType type = plugin.machineManager().type(id).orElse(null);
+        if (type == null) {
+            return "0";
+        }
+        return money(type.energyPerTick() * plugin.configManager().generatorMultiplier());
+    }
+
+    private static @NotNull String multiplier(double value) {
+        return String.format(Locale.ROOT, "%.2fx", value);
+    }
+
+    private static @NotNull String decimal(double value) {
+        return String.format(Locale.ROOT, "%.2f", value);
     }
 
     private @NotNull String deviceFunction(@NotNull String id) {
@@ -758,16 +888,16 @@ public final class GuideGui implements InventoryHolder {
     }
 
     private void addBackAndClose() {
-        inventory.setItem(49, named(Material.ARROW, "Back",
+        inventory.setItem(BACK_SLOT, named(Material.ARROW, "Back",
                 List.of(line("Return to the previous page.", NamedTextColor.GRAY))));
-        actions.put(49, this::goBack);
+        actions.put(BACK_SLOT, this::goBack);
         closeButton();
     }
 
     private void closeButton() {
-        inventory.setItem(45, named(Material.BARRIER, "Close",
+        inventory.setItem(CLOSE_SLOT, named(Material.BARRIER, "Close",
                 List.of(line("Close the guide.", NamedTextColor.GRAY))));
-        actions.put(45, Player::closeInventory);
+        actions.put(CLOSE_SLOT, Player::closeInventory);
     }
 
     private void addEntry(int slot, @NotNull Material material, @NotNull String name,

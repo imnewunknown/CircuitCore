@@ -162,11 +162,13 @@ public final class MachineManager {
             Material actual = world.getBlockAt(key.x(), key.y(), key.z()).getType();
             if (type == null || actual != type.block()) {
                 machines.remove(key);
+                plugin.holograms().remove(key);
                 ghosts++;
                 continue;
             }
 
-            processor.tick(instance, type, plugin.configManager().tickPeriod());
+            processor.tick(instance, type, plugin.configManager().tickPeriod(),
+                    plugin.configManager().consumptionMultiplier());
         }
         if (ghosts > 0) {
             plugin.getLogger().info("Removed " + ghosts + " machine(s) whose block no longer exists.");

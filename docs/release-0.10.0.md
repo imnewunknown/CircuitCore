@@ -1,0 +1,84 @@
+# CircuitCore 0.10.0 — Labels, Settings and a Slower Factory
+
+Release channel: **Beta**
+Game version: **1.21.4** (tested on 1.21.11)
+Loaders: **Paper**, **Purpur**
+Java: **21**
+
+This release makes the factory readable at a glance and a little harder to run. Every
+machine now carries a floating SlimeFun-style label, the guide has a Settings page, and
+generator output was rebalanced so solar panels no longer fill a buffer in seconds.
+
+## Highlights
+
+- **Floating labels** above every placed machine and device: name, `used / capacity CE`
+  and a live status (`Working 45%`, `Charging`, `Generating`, `Online`, `No power`).
+  Labels are non-persistent, refresh once per second and vanish when the block breaks.
+- **Settings page** in the guide: `/cc guide settings` or the bottom-bar button. It shows
+  the live config values and lets admins toggle holograms and guide sounds.
+- **Guide layout:** Commands moved to the bottom bar, Back moved one row up to slot 40,
+  and Settings sits next to Commands.
+- **Harder energy:** coal generator 8 CE/t, solar Mk I/II/III 1/3/8 CE/t, wind 2 CE/t,
+  reactor 150 CE/t, and one coal now burns for 800 CE.
+
+## New configuration
+
+```yaml
+settings:
+  guide:
+    sounds: true
+  energy:
+    generator-multiplier: 1.0
+    consumption-multiplier: 1.0
+  holograms:
+    enabled: true
+    interval-ticks: 20
+    height: 1.35
+    view-range: 16.0
+```
+
+All values are clamped to safe ranges and reloaded by `/cc reload`.
+
+- `generator-multiplier` scales the output of every generator.
+- `consumption-multiplier` scales recipe energy costs and device idle draw.
+- `holograms.enabled: false` removes every label immediately.
+- `holograms.interval-ticks` controls how often labels refresh (20 = once per second).
+- `holograms.height` and `holograms.view-range` control placement and visibility.
+
+## Generator balance
+
+| Generator | Before | Now |
+|---|---|---|
+| Coal Generator | 20 CE/t | 8 CE/t |
+| Solar Mk I | 10 CE/t | 1 CE/t |
+| Solar Mk II | 25 CE/t | 3 CE/t |
+| Solar Mk III | 60 CE/t | 8 CE/t |
+| Wind Turbine | 15 CE/t | 2 CE/t |
+| Reactor | 500 CE/t | 150 CE/t |
+| One coal | 1,600 CE | 800 CE |
+
+Buffers were reduced to match: coal generator 2,000 CE, solar 500/1,200/3,000 CE, wind
+1,200 CE and reactor 25,000 CE. The goal is a factory that needs several generators and a
+battery bank instead of a single solar panel that fills everything instantly.
+
+## Guide navigation
+
+- **Back** moved from slot 49 to slot 40 (one row above the bottom).
+- **Close** stays in the bottom-left at slot 45.
+- **Settings** is at slot 48 and **Commands** at slot 49 in the main menu.
+- Paging still uses slots 48 and 50 on list pages.
+
+## Upgrade notes
+
+Existing worlds, machine files and items are compatible. The new config keys are optional;
+servers that keep an old `config.yml` get the documented defaults. Machines keep their
+stored CE, but the lower generator output means buffers will drain faster during long
+jobs — add a battery bank or a second generator if a line stalls.
+
+## Install
+
+1. Stop the server.
+2. Put `CircuitCore-0.10.0.jar` in `plugins/`.
+3. Start the server and run `/cc info` (expect 108 items and 30 machine types).
+4. Place a machine and look above it: the label should show the buffer and status.
+5. Run `/cc guide settings` and toggle **Holograms** to confirm the config round-trip.

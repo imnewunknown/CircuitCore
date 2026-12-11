@@ -11,7 +11,7 @@ server, AI robot) and power everything with a real energy network.
 - **Minecraft:** Paper 1.21.4 (tested on 1.21.11)
 - **Java:** 21
 - **License:** MIT
-- **Status:** v0.9 (in development)
+- **Status:** v0.10 (in development)
 
 > Not affiliated with Mojang or SlimeFun.
 
@@ -23,7 +23,7 @@ Requires JDK 21 (Gradle can auto-download it through the toolchain resolver).
 ./gradlew build
 ```
 
-The plugin jar is written to `build/libs/CircuitCore-0.9.0.jar`.
+The plugin jar is written to `build/libs/CircuitCore-0.10.0.jar`.
 
 ## Install
 
@@ -126,12 +126,26 @@ control room instead of a static screen. Without power a placed device reports
 
 Every device panel and terminal is read-only, so nothing can be lost in them.
 
+## Floating labels and settings
+
+Placed machines and devices show a SlimeFun-style floating label above the block with
+their name, current CE buffer and a live status such as **Working 45%**, **Charging**,
+**Generating**, **Online** or **No power**. Labels are non-persistent, refresh once per
+second and disappear automatically when the machine is broken or its chunk unloads. They
+can be turned off in `settings.holograms.enabled` or from the guide's **Settings** page.
+
+The **Settings** page (bottom bar of the guide, or `/cc guide settings`) shows the live
+`config.yml` values for energy tuning, hologram refresh, storage and guide sounds. Admins
+can click the hologram or guide-sound switches to toggle them without editing the file.
+
 ## In-game guide
 
 Every player receives a **CircuitCore Guide** book and a **Circuit Workbench** on their
 first join. Right-click the book, or run `/cc guide`, to open a read-only guide with
 chapters for the quick start, every machine, the PCB chain, components, the chemistry
-chain, devices, energy and commands.
+chain, devices, energy, settings and commands. The **Settings** and **Commands** chapters
+sit in the bottom bar; the **Back** button is one row above the bottom, like the SlimeFun
+guide.
 
 - Machine pages show the Circuit Workbench layout, tier, energy role and every recipe the
   machine can run.
@@ -139,6 +153,7 @@ chain, devices, energy and commands.
   which recipes consume the item.
 - `/cc guide <item|machine>` jumps straight to one entry.
 - `/cc guide elements` opens the periodic table.
+- `/cc guide settings` opens the settings page.
 - `/cc guidebook` and `/cc workbench` replace a lost starter item.
 
 The guide reads the live recipe catalogue, so it always matches the recipes that are
@@ -181,7 +196,7 @@ entry links to its item page.
 | Command | Permission | Description |
 |---|---|---|
 | `/cc help` | `circuitcore.use` | Show help |
-| `/cc guide [item\|machine\|elements]` | `circuitcore.guide` | Open the in-game guide |
+| `/cc guide [item\|machine\|elements\|settings]` | `circuitcore.guide` | Open the in-game guide |
 | `/cc guidebook` | `circuitcore.guide` | Get another guide book |
 | `/cc workbench` | `circuitcore.guide` | Get another Circuit Workbench |
 | `/cc info` | `circuitcore.use` | Plugin information and machine count |
@@ -197,13 +212,18 @@ Every machine works with **Circuit Energy (CE)**. A single task ticks the energy
 every 10 game ticks (twice per second).
 
 - **Generators** fill their own buffer: hand crank (right-click, +8 CE), coal generator
-  (burns coal, charcoal and coal blocks), solar panels and wind turbines.
+  (8 CE/t, burns coal, charcoal and coal blocks — one coal is 800 CE), solar panels
+  (1 / 3 / 8 CE/t for Mk I / II / III) and wind turbines (2 CE/t, doubled in storms).
 - **Cables** connect machines from any of their six faces. A network's throughput is the
   throughput of its weakest cable: copper 128, iron 512, gold 2048, diamond 8192 CE/t.
 - **Battery banks** receive leftover energy and keep it for later.
 - **Machine panel:** normal right-click opens the machine panel with the energy bar, input
   and output slots, job progress and network size. Shift-right-click a coal generator with
   fuel to insert it. Right-click a hand crank to generate CE.
+
+The difficulty can be tuned without rebuilding: `settings.energy.generator-multiplier`
+scales every generator, and `settings.energy.consumption-multiplier` scales recipe costs
+and device draw. The defaults are deliberately slower than the first beta.
 
 Networks are cached and rebuilt lazily when a machine is placed/broken or a chunk
 loads/unloads. Use `/cc debug energy` to inspect them.
@@ -219,6 +239,7 @@ loads/unloads. Use `/cc debug energy` to inspect them.
 - **0.7** Circuit Workbench, item stat tooltips, device remote terminals — done
 - **0.8** Full periodic table as items, guide chapter, element tooltips — done
 - **0.9** Curated 25-element table, Chemical Extractor chain, element upgrades — done
+- **0.10** Floating machine labels, guide settings, config-tuned energy and harder generators — done
 - **M6** Automation, AI robot, research tree, release
 
 Full design docs live in [`design/`](design/00_OVERVIEW.md).

@@ -30,13 +30,24 @@ public final class GeneratorLogic {
      */
     public static void produce(@NotNull MachineInstance instance, @NotNull MachineType type,
                                @NotNull LocationKey location, int ticks) {
+        produce(instance, type, location, ticks, 1.0);
+    }
+
+    /**
+     * Applies one energy tick to a machine when it is a generator.
+     *
+     * @param multiplier server-wide output multiplier from {@code config.yml}
+     */
+    public static void produce(@NotNull MachineInstance instance, @NotNull MachineType type,
+                               @NotNull LocationKey location, int ticks, double multiplier) {
+        double factor = Math.max(0.0, multiplier);
         String id = type.id();
         if (id.equals("coal_generator") || id.equals("reactor")) {
-            produceCoal(instance, type, ticks);
+            produceCoal(instance, type, ticks, factor);
         } else if (id.startsWith("solar_mk")) {
-            produceSolar(instance, type, location, ticks);
+            produceSolar(instance, type, location, ticks, factor);
         } else if (id.equals("wind_turbine")) {
-            produceWind(instance, type, location, ticks);
+            produceWind(instance, type, location, ticks, factor);
         }
     }
 
@@ -59,7 +70,8 @@ public final class GeneratorLogic {
         return type.id().startsWith("battery_bank");
     }
 
-    private static void produceCoal(MachineInstance instance, MachineType type, int ticks) {
+    private static void produceCoal(MachineInstance instance, MachineType type, int ticks,
+                                    double multiplier) {
         double free = type.maxEnergy() - instance.energy();
         if (free <= 0.0) {
             return;
@@ -69,7 +81,8 @@ public final class GeneratorLogic {
             return;
         }
 
-        double produced = Math.min(type.energyPerTick() * ticks, Math.min(instance.fuel(), free));
+        double produced = Math.min(type.energyPerTick() * ticks * multiplier,
+                Math.min(instance.fuel(), free));
         if (produced <= 0.0) {
             return;
         }
@@ -104,7 +117,7 @@ public final class GeneratorLogic {
     }
 
     private static void produceSolar(MachineInstance instance, MachineType type,
-                                     LocationKey location, int ticks) {
+                                     LocationKey location, int ticks, double multiplier) {
         var placed = location.toLocation();
         World world = placed == null ? null : placed.getWorld();
         if (world == null) {
@@ -115,18 +128,18 @@ public final class GeneratorLogic {
         if (world.isDayTime() && hasOpenSky(world, location)) {
             factor = world.hasStorm() ? 0.5 : 1.0;
         }
-        addEnergy(instance, type, type.energyPerTick() * ticks * factor);
+        addEnergy(instance, type, type.energyPerTick() * ticks * factor * multiplier);
     }
 
     private static void produceWind(MachineInstance instance, MachineType type,
-                                    LocationKey location, int ticks) {
+                                    LocationKey location, int ticks, double multiplier) {
         var placed = location.toLocation();
         World world = placed == null ? null : placed.getWorld();
         if (world == null || !hasOpenSky(world, location)) {
             return;
         }
 
-        double base = type.energyPerTick() * ticks;
+        double base = type.energyPerTick() * ticks * multiplier;
         if (world.hasStorm()) {
             base *= 2.0;
         }
@@ -141,7 +154,10 @@ public final class GeneratorLogic {
         instance.energy(instance.energy() + Math.min(amount, free));
     }
 
-    private static boolean hasOpenSky(World world, LocationKey location) {
+    /**
+     * @return {@code true} when the block above the machine is air, so solar/wind can see the sky
+     */
+    public static boolean hasOpenSky(@NotNull World world, @NotNull LocationKey location) {
         Block above = world.getBlockAt(location.x(), location.y() + 1, location.z());
         return above.getType() == Material.AIR
                 || above.getType() == Material.CAVE_AIR

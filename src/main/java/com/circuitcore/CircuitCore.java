@@ -17,6 +17,7 @@ import com.circuitcore.listener.MachineInteractListener;
 import com.circuitcore.listener.PortableDeviceListener;
 import com.circuitcore.listener.WorkbenchListener;
 import com.circuitcore.machine.MachineManager;
+import com.circuitcore.machine.HologramService;
 import com.circuitcore.storage.JsonStorage;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -35,6 +36,7 @@ public final class CircuitCore extends JavaPlugin {
     private ConfigManager configManager;
     private ItemRegistry itemRegistry;
     private MachineManager machineManager;
+    private HologramService holograms;
     private EnergyNetworkManager energyManager;
     private DeviceService deviceService;
     private JsonStorage storage;
@@ -56,6 +58,7 @@ public final class CircuitCore extends JavaPlugin {
         configManager = new ConfigManager(this);
         itemRegistry = new ItemRegistry(this);
         machineManager = new MachineManager(this, itemRegistry);
+        holograms = new HologramService(this);
         energyManager = new EnergyNetworkManager(this, machineManager);
         deviceService = new DeviceService(this);
 
@@ -80,6 +83,9 @@ public final class CircuitCore extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (holograms != null) {
+            holograms.clear();
+        }
         if (tickService != null) {
             tickService.stop();
         }
@@ -101,6 +107,7 @@ public final class CircuitCore extends JavaPlugin {
         configManager.reload();
         tickService.restart(configManager.tickPeriod());
         storage.startAutoSave(configManager.saveIntervalMinutes());
+        holograms.reload();
     }
 
     private void registerCommands() {
@@ -142,10 +149,17 @@ public final class CircuitCore extends JavaPlugin {
     }
 
     /**
-     * @return the placed machine registry
+     * @return placed machine registry
      */
     public @NotNull MachineManager machineManager() {
         return machineManager;
+    }
+
+    /**
+     * @return floating machine labels
+     */
+    public @NotNull HologramService holograms() {
+        return holograms;
     }
 
     /**

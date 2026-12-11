@@ -138,7 +138,8 @@ public final class MachineInteractListener implements Listener {
         }
         instance.lastCrankMillis(now);
 
-        double added = Math.min(CRANK_CHARGE, type.maxEnergy() - instance.energy());
+        double charge = CRANK_CHARGE * plugin.configManager().generatorMultiplier();
+        double added = Math.min(charge, type.maxEnergy() - instance.energy());
         if (added <= 0.0) {
             player.sendActionBar(Text.message(plugin, "messages.hand-crank-full",
                     "<gray>Hand Crank buffer is full.</gray>"));

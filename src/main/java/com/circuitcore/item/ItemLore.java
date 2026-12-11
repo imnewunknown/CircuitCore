@@ -44,15 +44,27 @@ public final class ItemLore {
     }
 
     /**
-     * @return extra lore for an item, never {@code null}
+     * @return extra lore for an item using the base machine values, never {@code null}
      */
     public static @NotNull List<Component> describe(@NotNull ItemKey key) {
+        return describe(key, 1.0, 1.0);
+    }
+
+    /**
+     * @param key                  item definition
+     * @param generatorMultiplier  server generator output multiplier
+     * @param consumptionMultiplier server recipe/device cost multiplier
+     * @return extra lore for an item, never {@code null}
+     */
+    public static @NotNull List<Component> describe(@NotNull ItemKey key,
+                                                    double generatorMultiplier,
+                                                    double consumptionMultiplier) {
         List<Component> lore = new ArrayList<>();
         String id = key.id();
 
         MachineType machine = machine(id);
         if (machine != null) {
-            describeMachine(lore, machine);
+            describeMachine(lore, machine, generatorMultiplier, consumptionMultiplier);
             return lore;
         }
 
@@ -102,7 +114,9 @@ public final class ItemLore {
         return lore;
     }
 
-    private static void describeMachine(List<Component> lore, MachineType machine) {
+    private static void describeMachine(List<Component> lore, MachineType machine,
+                                        double generatorMultiplier,
+                                        double consumptionMultiplier) {
         String id = machine.id();
         lore.add(line("Type: Machine", NamedTextColor.GRAY));
 
@@ -131,8 +145,8 @@ public final class ItemLore {
             lore.add(line(DeviceService.functionOf(id), NamedTextColor.WHITE));
             lore.add(line("Remote range: " + range(DeviceService.rangeOf(id)),
                     NamedTextColor.DARK_GRAY));
-            lore.add(line("Draws: " + money(machine.energyPerTick()) + " CE/t",
-                    NamedTextColor.YELLOW));
+            lore.add(line("Draws: " + money(machine.energyPerTick()
+                    * consumptionMultiplier) + " CE/t", NamedTextColor.YELLOW));
             lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
             return;
@@ -146,14 +160,15 @@ public final class ItemLore {
 
         if (GeneratorLogic.isGenerator(machine)) {
             if (id.equals("hand_crank")) {
-                lore.add(line("Generates: 8 CE per crank", NamedTextColor.YELLOW));
+                lore.add(line("Generates: " + money(8.0 * generatorMultiplier)
+                        + " CE per crank", NamedTextColor.YELLOW));
                 lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE",
                         NamedTextColor.YELLOW));
                 lore.add(line("Right-click to crank.", NamedTextColor.DARK_GRAY));
                 return;
             }
-            lore.add(line("Generates: " + money(machine.energyPerTick()) + " CE/t",
-                    NamedTextColor.YELLOW));
+            lore.add(line("Generates: " + money(machine.energyPerTick()
+                    * generatorMultiplier) + " CE/t", NamedTextColor.YELLOW));
             lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             if (id.startsWith("solar_mk")) {
                 lore.add(line("Needs daylight and open sky.", NamedTextColor.DARK_GRAY));
@@ -165,8 +180,8 @@ public final class ItemLore {
             return;
         }
 
-        lore.add(line("Draws: " + money(machine.energyPerTick()) + " CE/t",
-                NamedTextColor.YELLOW));
+        lore.add(line("Draws: " + money(machine.energyPerTick()
+                * consumptionMultiplier) + " CE/t", NamedTextColor.YELLOW));
         lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
         if (machine.inputSlots() > 0 || machine.outputSlots() > 0) {
             lore.add(line("Slots: " + machine.inputSlots() + " in / "

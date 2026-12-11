@@ -130,23 +130,23 @@ public record MachineType(
 
     public static final MachineType COAL_GENERATOR = new MachineType(
             "coal_generator", "Coal Generator", 1,
-            4000.0, 20.0, 1, 0, Material.FURNACE, List.of());
+            2000.0, 8.0, 1, 0, Material.FURNACE, List.of());
 
     public static final MachineType SOLAR_MK1 = new MachineType(
             "solar_mk1", "Solar Panel Mk I", 1,
-            1000.0, 10.0, 0, 0, Material.DAYLIGHT_DETECTOR, List.of());
+            500.0, 1.0, 0, 0, Material.DAYLIGHT_DETECTOR, List.of());
 
     public static final MachineType SOLAR_MK2 = new MachineType(
             "solar_mk2", "Solar Panel Mk II", 2,
-            2500.0, 25.0, 0, 0, Material.DAYLIGHT_DETECTOR, List.of());
+            1200.0, 3.0, 0, 0, Material.DAYLIGHT_DETECTOR, List.of());
 
     public static final MachineType SOLAR_MK3 = new MachineType(
             "solar_mk3", "Solar Panel Mk III", 3,
-            6000.0, 60.0, 0, 0, Material.DAYLIGHT_DETECTOR, List.of());
+            3000.0, 8.0, 0, 0, Material.DAYLIGHT_DETECTOR, List.of());
 
     public static final MachineType WIND_TURBINE = new MachineType(
             "wind_turbine", "Wind Turbine", 3,
-            3000.0, 15.0, 0, 0, Material.LIGHTNING_ROD, List.of());
+            1200.0, 2.0, 0, 0, Material.LIGHTNING_ROD, List.of());
 
     public static final MachineType CABLE_COPPER = new MachineType(
             "cable_copper", "Copper Cable", 1,
@@ -174,7 +174,7 @@ public record MachineType(
 
     public static final MachineType REACTOR = new MachineType(
             "reactor", "Reactor", 4,
-            50_000.0, 500.0, 1, 0, Material.CONDUIT, List.of());
+            25_000.0, 150.0, 1, 0, Material.CONDUIT, List.of());
 
     /**
      * Every built-in machine definition.

@@ -9,6 +9,31 @@ settings:
   # How often machine state is written to disk, in minutes. 0 disables auto-save.
   save-interval-minutes: 5
 
+  # Guide preferences (shared by every player on the server).
+  guide:
+    # Play a click sound while navigating the guide.
+    sounds: true
+
+  # Difficulty tuning. Values above 1.0 make the factory stronger/faster,
+  # values below 1.0 make it slower.
+  energy:
+    # Multiplies the CE produced by coal generators, solar panels, wind turbines,
+    # reactors and the hand crank. 1.0 = the base machine values.
+    generator-multiplier: 1.0
+    # Multiplies every processing recipe's CE cost and the idle draw of devices.
+    # Increase this to make production slower and more expensive.
+    consumption-multiplier: 1.0
+
+  # Floating labels above machines and devices, showing their CE buffer and status.
+  holograms:
+    enabled: true
+    # How often labels refresh, in ticks. 20 = once per second.
+    interval-ticks: 20
+    # Height of the label above the machine block, in blocks.
+    height: 1.35
+    # Maximum distance a player can see the label from.
+    view-range: 16.0
+
 messages:
   prefix: "<gradient:#00e5ff:#7c4dff><bold>CircuitCore</bold></gradient> <dark_gray>»</dark_gray> "
   no-permission: "<red>You don't have permission to do that.</red>"
@@ -18,7 +43,7 @@ messages:
   info-stats: "<dark_gray>Items: <white>%items%</white> <dark_gray>|</dark_gray> <gray>Machines placed: <white>%machines%</white> <dark_gray>|</dark_gray> <gray>Energy networks: <white>%networks%</white></dark_gray>"
   help-header: "<gray>Commands:</gray>"
   help:
-    - "<gray>/cc guide [item|machine|elements] <dark_gray>-</dark_gray> <white>Open the in-game guide</white></gray>"
+    - "<gray>/cc guide [item|machine|elements|settings] <dark_gray>-</dark_gray> <white>Open the in-game guide</white></gray>"
     - "<gray>/cc guidebook <dark_gray>-</dark_gray> <white>Get another guide book</white></gray>"
     - "<gray>/cc workbench <dark_gray>-</dark_gray> <white>Get another Circuit Workbench</white></gray>"
     - "<gray>/cc info <dark_gray>-</dark_gray> <white>Plugin information</white></gray>"

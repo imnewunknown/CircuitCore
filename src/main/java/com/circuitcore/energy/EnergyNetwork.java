@@ -21,13 +21,21 @@ public final class EnergyNetwork {
     private final List<LocationKey> cables;
     private final List<MachineEnergy> members;
     private final double throughputPerTick;
+    private final double productionMultiplier;
 
     public EnergyNetwork(@NotNull String world, @NotNull List<LocationKey> cables,
                          @NotNull List<MachineEnergy> members, double throughputPerTick) {
+        this(world, cables, members, throughputPerTick, 1.0);
+    }
+
+    public EnergyNetwork(@NotNull String world, @NotNull List<LocationKey> cables,
+                         @NotNull List<MachineEnergy> members, double throughputPerTick,
+                         double productionMultiplier) {
         this.world = world;
         this.cables = List.copyOf(cables);
         this.members = List.copyOf(members);
         this.throughputPerTick = Math.max(0.0, throughputPerTick);
+        this.productionMultiplier = Math.max(0.0, productionMultiplier);
     }
 
     /**
@@ -77,7 +85,7 @@ public final class EnergyNetwork {
 
         for (MachineEnergy member : members) {
             GeneratorLogic.produce(member.instance(), member.type(),
-                    member.instance().location(), ticks);
+                    member.instance().location(), ticks, productionMultiplier);
         }
 
         moveToSinks(ticks);

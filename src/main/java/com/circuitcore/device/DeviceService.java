@@ -83,7 +83,8 @@ public final class DeviceService {
                     instance.location().chunkZ())) {
                 continue;
             }
-            double draw = type.energyPerTick() * ticks;
+            double draw = type.energyPerTick() * ticks
+                    * plugin.configManager().consumptionMultiplier();
             instance.energy(Math.max(0.0, instance.energy() - draw));
         }
     }

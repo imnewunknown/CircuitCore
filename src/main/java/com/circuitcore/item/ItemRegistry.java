@@ -1,7 +1,8 @@
 package com.circuitcore.item;
 
+import com.circuitcore.CircuitCore;
+import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -24,8 +25,9 @@ public final class ItemRegistry {
     private final ItemBuilder builder;
     private final Map<String, ItemKey> byId = new LinkedHashMap<>();
 
-    public ItemRegistry(@NotNull Plugin plugin) {
-        this.builder = new ItemBuilder(plugin);
+    public ItemRegistry(@NotNull CircuitCore plugin) {
+        this.builder = new ItemBuilder(plugin.configManager(),
+                new NamespacedKey(plugin, "item"), new NamespacedKey(plugin, "tier"));
         for (ItemKey key : ItemKey.CATALOG) {
             ItemKey previous = byId.putIfAbsent(key.id(), key);
             if (previous != null) {

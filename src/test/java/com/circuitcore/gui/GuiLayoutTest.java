@@ -28,6 +28,24 @@ class GuiLayoutTest {
         }
     }
 
+    @Test
+    void guideNavigationSlotsFitInventory() throws Exception {
+        int size = staticInt(GuideGui.class, "SIZE");
+        for (String name : new String[]{"BACK_SLOT", "CLOSE_SLOT", "SETTINGS_SLOT",
+                "COMMANDS_SLOT"}) {
+            int slot = staticInt(GuideGui.class, name);
+            assertTrue(slot >= 0 && slot < size, name + " outside " + size);
+        }
+        int[] content = staticInts(GuideGui.class, "CONTENT");
+        int[] grid = staticInts(GuideGui.class, "GRID");
+        for (int slot : content) {
+            assertTrue(slot >= 0 && slot < size, "guide content slot " + slot + " outside " + size);
+        }
+        for (int slot : grid) {
+            assertTrue(slot >= 0 && slot < size, "guide grid slot " + slot + " outside " + size);
+        }
+    }
+
     private static int staticInt(Class<?> type, String name) throws Exception {
         Field field = type.getDeclaredField(name);
         field.setAccessible(true);

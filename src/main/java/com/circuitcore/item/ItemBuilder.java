@@ -1,5 +1,6 @@
 package com.circuitcore.item;
 
+import com.circuitcore.core.ConfigManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -25,10 +26,13 @@ public final class ItemBuilder {
 
     private final NamespacedKey itemKey;
     private final NamespacedKey tierKey;
+    private final ConfigManager config;
 
-    public ItemBuilder(@NotNull Plugin plugin) {
-        this.itemKey = new NamespacedKey(plugin, "item");
-        this.tierKey = new NamespacedKey(plugin, "tier");
+    public ItemBuilder(@NotNull ConfigManager config, @NotNull NamespacedKey itemKey,
+                       @NotNull NamespacedKey tierKey) {
+        this.config = config;
+        this.itemKey = itemKey;
+        this.tierKey = tierKey;
     }
 
     /**
@@ -56,7 +60,8 @@ public final class ItemBuilder {
                 .decoration(TextDecoration.ITALIC, false));
         lore.add(Component.text("ID: " + key.id(), NamedTextColor.DARK_GRAY)
                 .decoration(TextDecoration.ITALIC, false));
-        lore.addAll(ItemLore.describe(key));
+        lore.addAll(ItemLore.describe(key, config.generatorMultiplier(),
+                config.consumptionMultiplier()));
         meta.lore(lore);
 
         if (key.customModelData() > 0) {

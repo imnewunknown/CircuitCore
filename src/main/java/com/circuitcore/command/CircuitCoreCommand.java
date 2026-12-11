@@ -112,6 +112,10 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                 GuideGui.openElements(plugin, player);
                 return;
             }
+            if (id.equals("settings") || id.equals("config")) {
+                GuideGui.openSettings(plugin, player);
+                return;
+            }
             if (plugin.machineManager().type(id).isPresent()) {
                 GuideGui.openMachine(plugin, player, id);
                 return;
@@ -750,6 +754,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             if (sub.equals("guide") && sender.hasPermission("circuitcore.guide")) {
                 List<String> entries = new ArrayList<>();
                 entries.add("elements");
+                entries.add("settings");
                 entries.addAll(plugin.itemRegistry().ids());
                 for (MachineType type : plugin.machineManager().types()) {
                     entries.add(type.id());

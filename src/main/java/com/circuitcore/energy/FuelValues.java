@@ -8,8 +8,9 @@ import java.util.OptionalDouble;
 /**
  * CE values of the vanilla fuels accepted by CircuitCore generators.
  *
- * <p>Values come from the design docs: one coal burns for 1600 CE, a coal block for ten
- * times as much.</p>
+ * <p>Values come from the design docs: one coal burns for 800 CE, a coal block for ten
+ * times as much. The earlier 1600 CE value made generators fill their buffers too
+ * quickly, so fuel now lasts half as long.</p>
  */
 public final class FuelValues {
 
@@ -21,9 +22,9 @@ public final class FuelValues {
      */
     public static @NotNull OptionalDouble of(@NotNull Material material) {
         return switch (material) {
-            case COAL -> OptionalDouble.of(1600.0);
-            case CHARCOAL -> OptionalDouble.of(1600.0);
-            case COAL_BLOCK -> OptionalDouble.of(16_000.0);
+            case COAL -> OptionalDouble.of(800.0);
+            case CHARCOAL -> OptionalDouble.of(800.0);
+            case COAL_BLOCK -> OptionalDouble.of(8_000.0);
             default -> OptionalDouble.empty();
         };
     }

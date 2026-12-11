@@ -6,6 +6,37 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-11
+
+### Added
+
+- **Floating machine labels** above every placed machine and device, showing the machine
+  name, live CE buffer and a SlimeFun-style status such as `Working 45%`, `Charging`,
+  `Generating`, `Online` or `No power`. Labels are non-persistent and refresh once per
+  second.
+- **Settings page** in the guide (bottom bar, or `/cc guide settings`) showing the live
+  `config.yml` values for energy tuning, holograms, storage and guide sounds. Admins can
+  toggle holograms and guide sounds from the page.
+- New `settings.energy`, `settings.holograms` and `settings.guide` configuration blocks:
+  `generator-multiplier`, `consumption-multiplier`, hologram `enabled`, `interval-ticks`,
+  `height`, `view-range` and guide `sounds`.
+
+### Changed
+
+- The guide's **Commands** chapter moved to the bottom bar like the SlimeFun guide, and
+  the **Back** button moved one row up to slot 40.
+- Generator output is slower and fuel is worth less: coal generator 8 CE/t (was 20), solar
+  Mk I/II/III 1/3/8 CE/t (was 10/25/60), wind turbine 2 CE/t (was 15), reactor 150 CE/t
+  (was 500). One coal is now 800 CE (was 1600).
+- Recipe energy costs and device idle draw are scaled by
+  `settings.energy.consumption-multiplier`, so servers can tune difficulty without a
+  rebuild.
+- Guide navigation respects `settings.guide.sounds`.
+
+### Fixed
+
+- The guide no longer plays click sounds when sounds are disabled.
+
 ## [0.9.0] - 2026-12-11
 
 ### Added

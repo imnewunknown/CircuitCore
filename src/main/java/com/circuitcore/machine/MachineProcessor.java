@@ -39,6 +39,19 @@ public final class MachineProcessor {
      * @param tickPeriod game ticks elapsed since the previous run
      */
     public void tick(@NotNull MachineInstance instance, @NotNull MachineType type, int tickPeriod) {
+        tick(instance, type, tickPeriod, 1.0);
+    }
+
+    /**
+     * Advances one processor machine by one energy tick.
+     *
+     * @param instance   live machine state
+     * @param type       machine definition
+     * @param tickPeriod game ticks elapsed since the previous run
+     * @param costMultiplier server-wide recipe cost multiplier from {@code config.yml}
+     */
+    public void tick(@NotNull MachineInstance instance, @NotNull MachineType type, int tickPeriod,
+                     double costMultiplier) {
         List<ProcessingRecipe> available = recipes.forMachine(type.id());
         if (available.isEmpty()) {
             return;
@@ -79,7 +92,7 @@ public final class MachineProcessor {
 
         double step = Math.max(1, tickPeriod) / (double) active.ticks();
         double next = Math.min(1.0, instance.progress() + step);
-        double cost = (next - instance.progress()) * active.energy();
+        double cost = (next - instance.progress()) * active.energy() * Math.max(0.0, costMultiplier);
         if (cost > instance.energy() + 1.0e-9) {
             if (changed) {
                 write(instance, slots);

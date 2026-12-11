@@ -191,7 +191,8 @@ public final class EnergyNetworkManager {
         }
 
         return new EnergyNetwork(start.world(), new ArrayList<>(cables), members,
-                throughput == Double.MAX_VALUE ? 0.0 : throughput);
+                throughput == Double.MAX_VALUE ? 0.0 : throughput,
+                plugin.configManager().generatorMultiplier());
     }
 
     private boolean isLoaded(LocationKey key) {

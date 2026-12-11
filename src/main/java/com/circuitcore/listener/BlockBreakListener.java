@@ -38,6 +38,7 @@ public final class BlockBreakListener implements Listener {
 
         event.setDropItems(false);
         machines.remove(key);
+        plugin.holograms().remove(key);
         plugin.energyManager().invalidate();
         closePanels(instance);
 
