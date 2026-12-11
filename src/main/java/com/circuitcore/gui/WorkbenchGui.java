@@ -39,7 +39,7 @@ import java.util.Optional;
  */
 public final class WorkbenchGui implements InventoryHolder {
 
-    private static final int SIZE = 27;
+    private static final int SIZE = 45;
     private static final int RESULT_SLOT = 24;
     private static final int HELP_SLOT = 22;
     private static final int[] GRID_SLOTS = {10, 11, 12, 19, 20, 21, 28, 29, 30};
