@@ -70,7 +70,9 @@ battery bank instead of a single solar panel that fills everything instantly.
 
 ## Guide navigation
 
-- **Back** moved from slot 49 to slot 40 (one row above the bottom).
+- **Back** moved from slot 49 to slot 40 (one row above the bottom) and now goes up one
+  level — item pages return to their chapter, machine pages to the machine list — like the
+  SlimeFun guide.
 - **Close** stays in the bottom-left at slot 45.
 - **Settings** is at slot 48 and **Commands** at slot 49 in the main menu.
 - Paging still uses slots 48 and 50 on list pages.

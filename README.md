@@ -160,8 +160,8 @@ Every player receives a **CircuitCore Guide** book and a **Circuit Workbench** o
 first join. Right-click the book, or run `/cc guide`, to open a read-only guide with
 chapters for the quick start, every machine, the PCB chain, components, the chemistry
 chain, devices, energy, settings and commands. The **Settings** and **Commands** chapters
-sit in the bottom bar; the **Back** button is one row above the bottom, like the SlimeFun
-guide.
+sit in the bottom bar; the **Back** button is one row above the bottom and goes up one
+level (item → chapter, machine → machine list), like the SlimeFun guide.
 
 - Machine pages show the Circuit Workbench layout, tier, energy role and every recipe the
   machine can run.

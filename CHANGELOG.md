@@ -40,6 +40,8 @@ uses [Semantic Versioning](https://semver.org/).
   `settings.energy.consumption-multiplier`, so servers can tune difficulty without a
   rebuild.
 - Guide navigation respects `settings.guide.sounds`.
+- The guide's **Back** button now moves one level up (item → its chapter, machine →
+  machine list) instead of replaying the visit history, matching the SlimeFun guide.
 - `/cc give`, `/cc reload` and `/cc debug` are hidden from help and tab completion for
   senders without `circuitcore.give` or `circuitcore.admin`, and the Settings page is
   hidden from players without `circuitcore.settings`.
