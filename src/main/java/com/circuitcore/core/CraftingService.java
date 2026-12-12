@@ -355,10 +355,9 @@ public final class CraftingService {
     }
 
     /**
-     * Technology gear, per-resource quarries and the tiered resource generators.
+     * Technology gear, per-resource miners and the tiered resource generators.
      */
-    private void registerTechItems() {
-        ItemStack master = custom("master_circuit_board");
+    private void registerTechItems() {        ItemStack master = custom("master_circuit_board");
         ItemStack advanced = custom("advanced_circuit_board");
         ItemStack basic = custom("basic_circuit_board");
         ItemStack iridium = custom("iridium");
@@ -380,17 +379,21 @@ public final class CraftingService {
         shaped("kotlin_hoe", result("kotlin_hoe", 1), List.of("BM ", " H ", " H "),
                 Map.of('B', basic, 'M', copperPlate, 'H', stick));
 
-        // One quarry per resource, so the output is never a lottery.
-        quarry("stone_quarry", Material.STONE, Material.IRON_PICKAXE, basic);
-        quarry("coal_quarry", Material.COAL_BLOCK, Material.IRON_PICKAXE, basic);
-        quarry("copper_quarry", Material.RAW_COPPER_BLOCK, Material.IRON_PICKAXE, advanced);
-        quarry("iron_quarry", Material.IRON_BLOCK, Material.IRON_PICKAXE, advanced);
-        quarry("quartz_quarry", Material.QUARTZ_BLOCK, Material.DIAMOND_PICKAXE, advanced);
-        quarry("redstone_quarry", Material.REDSTONE_BLOCK, Material.DIAMOND_PICKAXE, advanced);
-        quarry("lapis_quarry", Material.LAPIS_BLOCK, Material.DIAMOND_PICKAXE, advanced);
-        quarry("gold_quarry", Material.RAW_GOLD_BLOCK, Material.DIAMOND_PICKAXE, advanced);
-        quarry("diamond_quarry", Material.DIAMOND_BLOCK, Material.NETHERITE_PICKAXE, master);
-        quarry("emerald_quarry", Material.EMERALD_BLOCK, Material.NETHERITE_PICKAXE, master);
+        // Developer-themed armour sets.
+        techArmourSet("cyber", master, iridium, true);
+        techArmourSet("servo", advanced, titanium, false);
+
+        // One miner per resource; higher tiers also roll every lower resource.
+        miner("stone_miner", Material.STONE, Material.IRON_PICKAXE, basic);
+        miner("coal_miner", Material.COAL_BLOCK, Material.IRON_PICKAXE, basic);
+        miner("copper_miner", Material.RAW_COPPER_BLOCK, Material.IRON_PICKAXE, advanced);
+        miner("iron_miner", Material.IRON_BLOCK, Material.IRON_PICKAXE, advanced);
+        miner("quartz_miner", Material.QUARTZ_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        miner("redstone_miner", Material.REDSTONE_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        miner("lapis_miner", Material.LAPIS_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        miner("gold_miner", Material.RAW_GOLD_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        miner("diamond_miner", Material.DIAMOND_BLOCK, Material.NETHERITE_PICKAXE, master);
+        miner("emerald_miner", Material.EMERALD_BLOCK, Material.NETHERITE_PICKAXE, master);
 
         // All three generator tiers produce every resource; higher tiers are faster and rarer.
         generator("resource_generator_mk1", vanilla(Material.IRON_INGOT, 1), basic);
@@ -418,7 +421,19 @@ public final class CraftingService {
                 'B', board, 'M', metal, 'H', handle));
     }
 
-    private void quarry(String id, Material frame, Material pickaxe, ItemStack board) {
+    private void techArmourSet(String prefix, ItemStack board, ItemStack metal, boolean netherite) {
+        Material base = netherite ? Material.NETHERITE_INGOT : Material.DIAMOND;
+        shaped(prefix + "_helmet", result(prefix + "_helmet", 1),
+                List.of("MMM", "M M", " B "), Map.of('M', metal, 'B', board));
+        shaped(prefix + "_chestplate", result(prefix + "_chestplate", 1),
+                List.of("M M", "MBM", "MMM"), Map.of('M', metal, 'B', board));
+        shaped(prefix + "_leggings", result(prefix + "_leggings", 1),
+                List.of("MMM", "M M", "M M"), Map.of('M', metal));
+        shaped(prefix + "_boots", result(prefix + "_boots", 1),
+                List.of("   ", "M M", "B B"), Map.of('M', vanilla(base, 1), 'B', board));
+    }
+
+    private void miner(String id, Material frame, Material pickaxe, ItemStack board) {
         shaped(id, result(id, 1), List.of(
                 "IFI",
                 "MPM",

@@ -4,10 +4,16 @@ import com.circuitcore.CircuitCore;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -15,7 +21,9 @@ import java.util.Set;
  *
  * <p>Placeable devices are ordinary {@link MachineType machines} so that the existing
  * placement, persistence and energy-network code keeps working. This service adds a
- * per-tick energy draw and turns every device into a remote terminal with its own range.</p>
+ * per-tick energy draw, turns every device into a remote terminal with its own range and
+ * projects a small support field that makes devices worth powering in survival and
+ * skyblock worlds.</p>
  */
 public final class DeviceService {
 
@@ -24,6 +32,22 @@ public final class DeviceService {
 
     private static final Set<String> PORTABLE = Set.of(
             "laptop", "smartphone", "tablet", "smartwatch");
+
+    /**
+     * Support fields: devices grant one potion effect to players inside their range.
+     */
+    private static final Map<String, Aura> AURAS = Map.of(
+            "monitor", new Aura(PotionEffectType.NIGHT_VISION, 0, 24),
+            "tv", new Aura(PotionEffectType.NIGHT_VISION, 0, 32),
+            "desktop_pc", new Aura(PotionEffectType.HASTE, 0, 48),
+            "server", new Aura(PotionEffectType.REGENERATION, 0, -1),
+            "router", new Aura(PotionEffectType.SPEED, 0, 64),
+            "console", new Aura(PotionEffectType.HASTE, 1, -1),
+            "laptop", new Aura(PotionEffectType.HASTE, 0, 64),
+            "smartphone", new Aura(PotionEffectType.NIGHT_VISION, 0, 32),
+            "tablet", new Aura(PotionEffectType.HASTE, 0, 48),
+            "smartwatch", new Aura(PotionEffectType.SPEED, 0, 16)
+    );
 
     private final CircuitCore plugin;
 
@@ -67,12 +91,13 @@ public final class DeviceService {
     }
 
     /**
-     * Draws the idle power of every placed device.
+     * Draws the idle power of every placed device and refreshes its support field.
      *
      * @param tickPeriod game ticks elapsed since the previous run
      */
     public void tick(int tickPeriod) {
         double ticks = Math.max(1, tickPeriod);
+        int duration = effectDuration(tickPeriod);
         for (MachineInstance instance : plugin.machineManager().all()) {
             MachineType type = plugin.machineManager().type(instance.typeId()).orElse(null);
             if (type == null || !isPlaceableId(type.id()) || type.energyPerTick() <= 0.0) {
@@ -86,7 +111,53 @@ public final class DeviceService {
             double draw = type.energyPerTick() * ticks
                     * plugin.configManager().consumptionMultiplier();
             instance.energy(Math.max(0.0, instance.energy() - draw));
+            if (instance.energy() > 0.0) {
+                applyAura(type.id(), instance.location().toLocation(), world, duration);
+            }
         }
+        applyPortableAuras(duration);
+    }
+
+    /**
+     * Applies a powered device's support effect to every player inside its range.
+     */
+    private void applyAura(@NotNull String id, Location center, @NotNull World world,
+                           int duration) {
+        Aura aura = AURAS.get(id.toLowerCase(Locale.ROOT));
+        if (aura == null || center == null || center.getWorld() == null) {
+            return;
+        }
+        double radius = aura.radius() < 0 ? 256.0 : aura.radius();
+        for (Player player : world.getNearbyPlayers(center, radius)) {
+            player.addPotionEffect(new PotionEffect(aura.effect(), duration,
+                    aura.amplifier(), true, false, true));
+        }
+    }
+
+    /**
+     * Held portable devices project their own support field, so a laptop or tablet keeps
+     * working while the player travels.
+     */
+    private void applyPortableAuras(int duration) {
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            ItemStack main = player.getInventory().getItemInMainHand();
+            String id = plugin.itemRegistry().idOf(main);
+            if (id == null || !isPortableId(id)) {
+                id = plugin.itemRegistry().idOf(player.getInventory().getItemInOffHand());
+            }
+            if (id == null || !isPortableId(id)) {
+                continue;
+            }
+            Aura aura = AURAS.get(id.toLowerCase(Locale.ROOT));
+            if (aura != null) {
+                player.addPotionEffect(new PotionEffect(aura.effect(), duration,
+                        aura.amplifier(), true, false, true));
+            }
+        }
+    }
+
+    private static int effectDuration(int tickPeriod) {
+        return Math.max(60, Math.max(1, tickPeriod) * 2 + 40);
     }
 
     /**
@@ -126,17 +197,20 @@ public final class DeviceService {
      */
     public static @NotNull String functionOf(@NotNull String id) {
         return switch (id.toLowerCase(Locale.ROOT)) {
-            case "monitor" -> "Remote terminal for nearby machines.";
-            case "tv" -> "Wall display and mid-range terminal.";
-            case "desktop_pc" -> "Factory control terminal.";
-            case "server" -> "Global remote terminal for every machine.";
-            case "router" -> "Long-range network terminal.";
-            case "console" -> "Global factory console.";
-            case "laptop" -> "Portable remote terminal.";
-            case "smartphone" -> "Pocket remote terminal.";
-            case "tablet" -> "Portable factory terminal.";
-            case "smartwatch" -> "Portable status terminal.";
+            case "monitor" -> "Remote terminal + Night Vision field.";
+            case "tv" -> "Wall display + wide Night Vision field.";
+            case "desktop_pc" -> "Factory terminal + Haste field.";
+            case "server" -> "Global terminal + Regeneration field.";
+            case "router" -> "Long-range terminal + Speed field.";
+            case "console" -> "Global console + Haste II field.";
+            case "laptop" -> "Portable terminal + Haste while held.";
+            case "smartphone" -> "Pocket terminal + Night Vision while held.";
+            case "tablet" -> "Portable terminal + Haste while held.";
+            case "smartwatch" -> "Status terminal + Speed while held.";
             default -> "CircuitCore device.";
         };
+    }
+
+    private record Aura(@NotNull PotionEffectType effect, int amplifier, int radius) {
     }
 }

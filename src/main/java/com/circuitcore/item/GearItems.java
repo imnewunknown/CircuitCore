@@ -44,6 +44,17 @@ public final class GearItems {
             "kotlin_hoe", new TechSpec(3.0, 0.5, 2800)
     );
 
+    private static final Map<String, TechArmour> TECH_ARMOUR = Map.of(
+            "cyber_helmet", new TechArmour(4.5, 0.10, 0.0, 3800, EquipmentSlotGroup.HEAD),
+            "cyber_chestplate", new TechArmour(4.5, 0.10, 4.0, 4800, EquipmentSlotGroup.CHEST),
+            "cyber_leggings", new TechArmour(4.5, 0.10, 0.0, 4500, EquipmentSlotGroup.LEGS),
+            "cyber_boots", new TechArmour(4.5, 0.10, 0.0, 3900, EquipmentSlotGroup.FEET),
+            "servo_helmet", new TechArmour(2.5, 0.05, 0.0, 2300, EquipmentSlotGroup.HEAD),
+            "servo_chestplate", new TechArmour(2.5, 0.05, 2.0, 3000, EquipmentSlotGroup.CHEST),
+            "servo_leggings", new TechArmour(2.5, 0.05, 0.0, 2800, EquipmentSlotGroup.LEGS),
+            "servo_boots", new TechArmour(2.5, 0.05, 0.0, 2400, EquipmentSlotGroup.FEET)
+    );
+
     private GearItems() {
     }
 
@@ -51,7 +62,7 @@ public final class GearItems {
      * @return {@code true} for an id such as {@code titanium_pickaxe}
      */
     public static boolean isGear(@NotNull String id) {
-        if (TECH.containsKey(id)) {
+        if (TECH.containsKey(id) || TECH_ARMOUR.containsKey(id)) {
             return true;
         }
         Parts parts = parts(id);
@@ -66,6 +77,11 @@ public final class GearItems {
         TechSpec tech = TECH.get(key.id());
         if (tech != null) {
             applyTech(meta, key, itemKey, tech);
+            return;
+        }
+        TechArmour techArmour = TECH_ARMOUR.get(key.id());
+        if (techArmour != null) {
+            applyTechArmour(meta, key, itemKey, techArmour);
             return;
         }
         Parts parts = parts(key.id());
@@ -181,6 +197,39 @@ public final class GearItems {
         meta.lore(lore);
     }
 
+    private static void applyTechArmour(ItemMeta meta, ItemKey key, NamespacedKey itemKey,
+                                        TechArmour armour) {
+        String namespace = itemKey.getNamespace();
+        add(meta, namespace, key.id(), "toughness", Attribute.ARMOR_TOUGHNESS,
+                armour.toughness(), armour.slot());
+        if (armour.knockback() > 0.0) {
+            add(meta, namespace, key.id(), "knockback",
+                    Attribute.KNOCKBACK_RESISTANCE, armour.knockback(), armour.slot());
+        }
+        if (armour.health() > 0.0) {
+            add(meta, namespace, key.id(), "health", Attribute.MAX_HEALTH,
+                    armour.health(), armour.slot());
+        }
+
+        if (meta instanceof Damageable damageable) {
+            damageable.setMaxDamage(armour.durability());
+        }
+
+        List<Component> lore = meta.lore() == null
+                ? new ArrayList<>() : new ArrayList<>(meta.lore());
+        lore.add(Component.text("Armour toughness +" + decimal(armour.toughness()),
+                        NamedTextColor.AQUA)
+                .decoration(TextDecoration.ITALIC, false));
+        if (armour.health() > 0.0) {
+            lore.add(Component.text("Max health +" + decimal(armour.health()),
+                            NamedTextColor.AQUA)
+                    .decoration(TextDecoration.ITALIC, false));
+        }
+        lore.add(Component.text("Durability: " + armour.durability(), NamedTextColor.DARK_GRAY)
+                .decoration(TextDecoration.ITALIC, false));
+        meta.lore(lore);
+    }
+
     private static void add(ItemMeta meta, String namespace, String id, String suffix,
                             Attribute attribute, double amount, EquipmentSlotGroup slot) {
         meta.addAttributeModifier(attribute, new AttributeModifier(
@@ -208,5 +257,9 @@ public final class GearItems {
     }
 
     private record TechSpec(double damage, double speed, int durability) {
+    }
+
+    private record TechArmour(double toughness, double knockback, double health,
+                              int durability, @NotNull EquipmentSlotGroup slot) {
     }
 }

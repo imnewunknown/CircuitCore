@@ -45,7 +45,11 @@ public final class GuideCatalog {
                 ItemKey.PYTHON_SWORD.id(), ItemKey.JAVA_BLADE.id(),
                 ItemKey.CSHARP_SABER.id(), ItemKey.CPP_CLEAVER.id(),
                 ItemKey.ASSEMBLY_AXE.id(), ItemKey.RUST_PICKAXE.id(),
-                ItemKey.JAVASCRIPT_SHOVEL.id(), ItemKey.KOTLIN_HOE.id()));
+                ItemKey.JAVASCRIPT_SHOVEL.id(), ItemKey.KOTLIN_HOE.id(),
+                ItemKey.CYBER_HELMET.id(), ItemKey.CYBER_CHESTPLATE.id(),
+                ItemKey.CYBER_LEGGINGS.id(), ItemKey.CYBER_BOOTS.id(),
+                ItemKey.SERVO_HELMET.id(), ItemKey.SERVO_CHESTPLATE.id(),
+                ItemKey.SERVO_LEGGINGS.id(), ItemKey.SERVO_BOOTS.id()));
         return List.copyOf(ids);
     }
 

@@ -269,26 +269,44 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     public static final ItemKey KOTLIN_HOE =
             ItemKey.of("kotlin_hoe", 3, Material.DIAMOND_HOE, "Kotlin Hoe");
 
-    public static final ItemKey STONE_QUARRY =
-            ItemKey.of("stone_quarry", 1, Material.STONE, "Stone Quarry");
-    public static final ItemKey COAL_QUARRY =
-            ItemKey.of("coal_quarry", 2, Material.COAL_BLOCK, "Coal Quarry");
-    public static final ItemKey COPPER_QUARRY =
-            ItemKey.of("copper_quarry", 2, Material.RAW_COPPER_BLOCK, "Copper Quarry");
-    public static final ItemKey IRON_QUARRY =
-            ItemKey.of("iron_quarry", 2, Material.IRON_BLOCK, "Iron Quarry");
-    public static final ItemKey QUARTZ_QUARRY =
-            ItemKey.of("quartz_quarry", 3, Material.QUARTZ_BLOCK, "Quartz Quarry");
-    public static final ItemKey REDSTONE_QUARRY =
-            ItemKey.of("redstone_quarry", 3, Material.REDSTONE_BLOCK, "Redstone Quarry");
-    public static final ItemKey LAPIS_QUARRY =
-            ItemKey.of("lapis_quarry", 3, Material.LAPIS_BLOCK, "Lapis Quarry");
-    public static final ItemKey GOLD_QUARRY =
-            ItemKey.of("gold_quarry", 3, Material.RAW_GOLD_BLOCK, "Gold Quarry");
-    public static final ItemKey DIAMOND_QUARRY =
-            ItemKey.of("diamond_quarry", 4, Material.DIAMOND_BLOCK, "Diamond Quarry");
-    public static final ItemKey EMERALD_QUARRY =
-            ItemKey.of("emerald_quarry", 4, Material.EMERALD_BLOCK, "Emerald Quarry");
+    public static final ItemKey CYBER_HELMET =
+            ItemKey.of("cyber_helmet", 4, Material.NETHERITE_HELMET, "Cyber Helmet");
+    public static final ItemKey CYBER_CHESTPLATE =
+            ItemKey.of("cyber_chestplate", 4, Material.NETHERITE_CHESTPLATE, "Cyber Chestplate");
+    public static final ItemKey CYBER_LEGGINGS =
+            ItemKey.of("cyber_leggings", 4, Material.NETHERITE_LEGGINGS, "Cyber Leggings");
+    public static final ItemKey CYBER_BOOTS =
+            ItemKey.of("cyber_boots", 4, Material.NETHERITE_BOOTS, "Cyber Boots");
+
+    public static final ItemKey SERVO_HELMET =
+            ItemKey.of("servo_helmet", 3, Material.DIAMOND_HELMET, "Servo Helmet");
+    public static final ItemKey SERVO_CHESTPLATE =
+            ItemKey.of("servo_chestplate", 3, Material.DIAMOND_CHESTPLATE, "Servo Chestplate");
+    public static final ItemKey SERVO_LEGGINGS =
+            ItemKey.of("servo_leggings", 3, Material.DIAMOND_LEGGINGS, "Servo Leggings");
+    public static final ItemKey SERVO_BOOTS =
+            ItemKey.of("servo_boots", 3, Material.DIAMOND_BOOTS, "Servo Boots");
+
+    public static final ItemKey STONE_MINER =
+            ItemKey.of("stone_miner", 1, Material.STONE, "Stone Miner");
+    public static final ItemKey COAL_MINER =
+            ItemKey.of("coal_miner", 2, Material.COAL_BLOCK, "Coal Miner");
+    public static final ItemKey COPPER_MINER =
+            ItemKey.of("copper_miner", 2, Material.RAW_COPPER_BLOCK, "Copper Miner");
+    public static final ItemKey IRON_MINER =
+            ItemKey.of("iron_miner", 2, Material.IRON_BLOCK, "Iron Miner");
+    public static final ItemKey QUARTZ_MINER =
+            ItemKey.of("quartz_miner", 3, Material.QUARTZ_BLOCK, "Quartz Miner");
+    public static final ItemKey REDSTONE_MINER =
+            ItemKey.of("redstone_miner", 3, Material.REDSTONE_BLOCK, "Redstone Miner");
+    public static final ItemKey LAPIS_MINER =
+            ItemKey.of("lapis_miner", 3, Material.LAPIS_BLOCK, "Lapis Miner");
+    public static final ItemKey GOLD_MINER =
+            ItemKey.of("gold_miner", 3, Material.RAW_GOLD_BLOCK, "Gold Miner");
+    public static final ItemKey DIAMOND_MINER =
+            ItemKey.of("diamond_miner", 4, Material.DIAMOND_BLOCK, "Diamond Miner");
+    public static final ItemKey EMERALD_MINER =
+            ItemKey.of("emerald_miner", 4, Material.EMERALD_BLOCK, "Emerald Miner");
 
     public static final ItemKey RESOURCE_GENERATOR_MK1 =
             ItemKey.of("resource_generator_mk1", 2, Material.DISPENSER, "Resource Generator Mk I");
@@ -383,8 +401,10 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR,
                 PYTHON_SWORD, JAVA_BLADE, CSHARP_SABER, CPP_CLEAVER, ASSEMBLY_AXE,
                 RUST_PICKAXE, JAVASCRIPT_SHOVEL, KOTLIN_HOE,
-                STONE_QUARRY, COAL_QUARRY, COPPER_QUARRY, IRON_QUARRY, QUARTZ_QUARRY,
-                REDSTONE_QUARRY, LAPIS_QUARRY, GOLD_QUARRY, DIAMOND_QUARRY, EMERALD_QUARRY,
+                CYBER_HELMET, CYBER_CHESTPLATE, CYBER_LEGGINGS, CYBER_BOOTS,
+                SERVO_HELMET, SERVO_CHESTPLATE, SERVO_LEGGINGS, SERVO_BOOTS,
+                STONE_MINER, COAL_MINER, COPPER_MINER, IRON_MINER, QUARTZ_MINER,
+                REDSTONE_MINER, LAPIS_MINER, GOLD_MINER, DIAMOND_MINER, EMERALD_MINER,
                 RESOURCE_GENERATOR_MK1, RESOURCE_GENERATOR_MK2, RESOURCE_GENERATOR_MK3,
                 AUTO_FARM
         ));
