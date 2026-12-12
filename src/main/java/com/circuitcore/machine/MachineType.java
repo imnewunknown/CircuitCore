@@ -92,9 +92,57 @@ public record MachineType(
             "charger", "Charger", 2,
             2000.0, 100.0, 1, 1, Material.RESPAWN_ANCHOR, List.of());
 
-    public static final MachineType QUARRY = new MachineType(
-            "quarry", "Quarry", 3,
-            6000.0, 30.0, 0, 9, Material.DEEPSLATE_BRICKS, List.of());
+    public static final MachineType STONE_QUARRY = new MachineType(
+            "stone_quarry", "Stone Quarry", 1,
+            2000.0, 5.0, 0, 9, Material.STONE, List.of());
+
+    public static final MachineType COAL_QUARRY = new MachineType(
+            "coal_quarry", "Coal Quarry", 2,
+            3000.0, 8.0, 0, 9, Material.COAL_BLOCK, List.of());
+
+    public static final MachineType COPPER_QUARRY = new MachineType(
+            "copper_quarry", "Copper Quarry", 2,
+            3000.0, 10.0, 0, 9, Material.RAW_COPPER_BLOCK, List.of());
+
+    public static final MachineType IRON_QUARRY = new MachineType(
+            "iron_quarry", "Iron Quarry", 2,
+            4000.0, 12.0, 0, 9, Material.IRON_BLOCK, List.of());
+
+    public static final MachineType QUARTZ_QUARRY = new MachineType(
+            "quartz_quarry", "Quartz Quarry", 3,
+            4000.0, 12.0, 0, 9, Material.QUARTZ_BLOCK, List.of());
+
+    public static final MachineType REDSTONE_QUARRY = new MachineType(
+            "redstone_quarry", "Redstone Quarry", 3,
+            5000.0, 15.0, 0, 9, Material.REDSTONE_BLOCK, List.of());
+
+    public static final MachineType LAPIS_QUARRY = new MachineType(
+            "lapis_quarry", "Lapis Quarry", 3,
+            5000.0, 15.0, 0, 9, Material.LAPIS_BLOCK, List.of());
+
+    public static final MachineType GOLD_QUARRY = new MachineType(
+            "gold_quarry", "Gold Quarry", 3,
+            5000.0, 15.0, 0, 9, Material.RAW_GOLD_BLOCK, List.of());
+
+    public static final MachineType DIAMOND_QUARRY = new MachineType(
+            "diamond_quarry", "Diamond Quarry", 4,
+            8000.0, 25.0, 0, 9, Material.DIAMOND_BLOCK, List.of());
+
+    public static final MachineType EMERALD_QUARRY = new MachineType(
+            "emerald_quarry", "Emerald Quarry", 4,
+            8000.0, 25.0, 0, 9, Material.EMERALD_BLOCK, List.of());
+
+    public static final MachineType RESOURCE_GENERATOR_MK1 = new MachineType(
+            "resource_generator_mk1", "Resource Generator Mk I", 2,
+            4000.0, 10.0, 0, 9, Material.DISPENSER, List.of());
+
+    public static final MachineType RESOURCE_GENERATOR_MK2 = new MachineType(
+            "resource_generator_mk2", "Resource Generator Mk II", 3,
+            6000.0, 15.0, 0, 9, Material.DROPPER, List.of());
+
+    public static final MachineType RESOURCE_GENERATOR_MK3 = new MachineType(
+            "resource_generator_mk3", "Resource Generator Mk III", 4,
+            10000.0, 25.0, 0, 9, Material.CRAFTER, List.of());
 
     public static final MachineType AUTO_FARM = new MachineType(
             "auto_farm", "Auto Farm", 2,
@@ -190,7 +238,11 @@ public record MachineType(
     public static final List<MachineType> CATALOG = List.of(
             WORKBENCH, RESEARCH_TABLE,
             COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER, SOLDER_STATION, PRINTER_3D,
-            ASSEMBLER, CHEMICAL_EXTRACTOR, CHARGER, QUARRY, AUTO_FARM,
+            ASSEMBLER, CHEMICAL_EXTRACTOR, CHARGER,
+            STONE_QUARRY, COAL_QUARRY, COPPER_QUARRY, IRON_QUARRY, QUARTZ_QUARRY,
+            REDSTONE_QUARRY, LAPIS_QUARRY, GOLD_QUARRY, DIAMOND_QUARRY, EMERALD_QUARRY,
+            RESOURCE_GENERATOR_MK1, RESOURCE_GENERATOR_MK2, RESOURCE_GENERATOR_MK3,
+            AUTO_FARM,
             MONITOR, TV, DESKTOP_PC, SERVER, ROUTER, CONSOLE,
             HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3, WIND_TURBINE,
             CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,

@@ -41,7 +41,11 @@ public final class GuideCatalog {
 
     private static List<String> gearList() {
         List<String> ids = new ArrayList<>(ItemKey.GEAR.stream().map(ItemKey::id).toList());
-        ids.add(ItemKey.PYTHON_SWORD.id());
+        ids.addAll(List.of(
+                ItemKey.PYTHON_SWORD.id(), ItemKey.JAVA_BLADE.id(),
+                ItemKey.CSHARP_SABER.id(), ItemKey.CPP_CLEAVER.id(),
+                ItemKey.ASSEMBLY_AXE.id(), ItemKey.RUST_PICKAXE.id(),
+                ItemKey.JAVASCRIPT_SHOVEL.id(), ItemKey.KOTLIN_HOE.id()));
         return List.copyOf(ids);
     }
 

@@ -219,7 +219,7 @@ public final class GuideGui implements InventoryHolder {
                 List.of(line("Generators, cables, batteries and CE.", NamedTextColor.GRAY)),
                 Page.of(View.ENERGY));
         addEntry(26, Material.NETHERITE_SWORD, "Gear",
-                List.of(line("Copper, titanium and iridium tools and armour.",
+                List.of(line("Metal sets plus developer-themed weapons and tools.",
                         NamedTextColor.GRAY)),
                 Page.of(View.GEAR));
         addEntry(33, Material.DIRT, "Resource Farms",
@@ -444,7 +444,7 @@ public final class GuideGui implements InventoryHolder {
 
     private void renderGear() {
         inventory.setItem(4, named(Material.NETHERITE_SWORD, "Gear",
-                List.of(line("Copper, titanium and iridium tools and armour.",
+                List.of(line("Metal sets plus developer-themed weapons and tools.",
                                 NamedTextColor.GRAY),
                         line("Every piece is crafted in the Circuit Workbench.",
                                 NamedTextColor.DARK_GRAY))));

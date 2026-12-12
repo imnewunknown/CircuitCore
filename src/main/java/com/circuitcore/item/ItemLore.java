@@ -153,11 +153,9 @@ public final class ItemLore {
             return;
         }
 
-        if (id.equals("quarry") || id.equals("auto_farm")) {
-            boolean quarry = id.equals("quarry");
-            lore.add(line(quarry ? "Mines stone, ores and gems while powered."
-                    : "Harvests crops while powered.", NamedTextColor.WHITE));
-            lore.add(line("Produces one drop per completed cycle.", NamedTextColor.GRAY));
+        if (ResourceMachine.supports(id)) {
+            lore.add(line("Produces: " + ResourceMachine.describe(id), NamedTextColor.WHITE));
+            lore.add(line("Fully automatic; no input items needed.", NamedTextColor.GRAY));
             lore.add(line("Cost: " + money(ResourceMachine.costOf(id) * consumptionMultiplier)
                     + " CE per drop", NamedTextColor.YELLOW));
             lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));

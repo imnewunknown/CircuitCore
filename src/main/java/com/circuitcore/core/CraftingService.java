@@ -355,26 +355,47 @@ public final class CraftingService {
     }
 
     /**
-     * Technology gear and the two automatic resource machines.
+     * Technology gear, per-resource quarries and the tiered resource generators.
      */
     private void registerTechItems() {
-        shaped("python_sword", result("python_sword", 1), List.of(
-                " C ",
-                " I ",
-                " H "), Map.of(
-                'C', custom("master_circuit_board"),
-                'I', custom("iridium"),
-                'H', custom("tungsten")));
+        ItemStack master = custom("master_circuit_board");
+        ItemStack advanced = custom("advanced_circuit_board");
+        ItemStack basic = custom("basic_circuit_board");
+        ItemStack iridium = custom("iridium");
+        ItemStack titanium = custom("titanium");
+        ItemStack copperPlate = custom("copper_plate");
+        ItemStack tungsten = custom("tungsten");
+        ItemStack stick = vanilla(Material.STICK, 1);
 
-        shaped("quarry", result("quarry", 1), List.of(
-                "IPI",
-                "MDM",
-                "ICI"), Map.of(
-                'I', vanilla(Material.IRON_BLOCK, 1),
-                'P', vanilla(Material.PISTON, 1),
-                'M', custom("motor"),
-                'D', vanilla(Material.DIAMOND_PICKAXE, 1),
-                'C', custom("advanced_circuit_board")));
+        // Developer-themed weapons and tools.
+        techSword("python_sword", master, iridium, tungsten);
+        techSword("java_blade", master, titanium, tungsten);
+        techSword("csharp_saber", advanced, titanium, stick);
+        techAxe("cpp_cleaver", master, iridium, tungsten);
+        techAxe("assembly_axe", advanced, titanium, stick);
+        shaped("rust_pickaxe", result("rust_pickaxe", 1), List.of("BMM", " H ", " H "),
+                Map.of('B', advanced, 'M', titanium, 'H', stick));
+        shaped("javascript_shovel", result("javascript_shovel", 1), List.of(" B ", " M ", " H "),
+                Map.of('B', advanced, 'M', titanium, 'H', stick));
+        shaped("kotlin_hoe", result("kotlin_hoe", 1), List.of("BM ", " H ", " H "),
+                Map.of('B', basic, 'M', copperPlate, 'H', stick));
+
+        // One quarry per resource, so the output is never a lottery.
+        quarry("stone_quarry", Material.STONE, Material.IRON_PICKAXE, basic);
+        quarry("coal_quarry", Material.COAL_BLOCK, Material.IRON_PICKAXE, basic);
+        quarry("copper_quarry", Material.RAW_COPPER_BLOCK, Material.IRON_PICKAXE, advanced);
+        quarry("iron_quarry", Material.IRON_BLOCK, Material.IRON_PICKAXE, advanced);
+        quarry("quartz_quarry", Material.QUARTZ_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        quarry("redstone_quarry", Material.REDSTONE_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        quarry("lapis_quarry", Material.LAPIS_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        quarry("gold_quarry", Material.RAW_GOLD_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        quarry("diamond_quarry", Material.DIAMOND_BLOCK, Material.NETHERITE_PICKAXE, master);
+        quarry("emerald_quarry", Material.EMERALD_BLOCK, Material.NETHERITE_PICKAXE, master);
+
+        // All three generator tiers produce every resource; higher tiers are faster and rarer.
+        generator("resource_generator_mk1", vanilla(Material.IRON_INGOT, 1), basic);
+        generator("resource_generator_mk2", vanilla(Material.GOLD_INGOT, 1), advanced);
+        generator("resource_generator_mk3", iridium, master);
 
         shaped("auto_farm", result("auto_farm", 1), List.of(
                 "IDI",
@@ -384,7 +405,40 @@ public final class CraftingService {
                 'D', vanilla(Material.DIAMOND_HOE, 1),
                 'M', custom("motor"),
                 'W', vanilla(Material.WHEAT, 1),
-                'C', custom("advanced_circuit_board")));
+                'C', advanced));
+    }
+
+    private void techSword(String id, ItemStack board, ItemStack metal, ItemStack handle) {
+        shaped(id, result(id, 1), List.of(" B ", " M ", " H "), Map.of(
+                'B', board, 'M', metal, 'H', handle));
+    }
+
+    private void techAxe(String id, ItemStack board, ItemStack metal, ItemStack handle) {
+        shaped(id, result(id, 1), List.of("BM ", "MH ", " H "), Map.of(
+                'B', board, 'M', metal, 'H', handle));
+    }
+
+    private void quarry(String id, Material frame, Material pickaxe, ItemStack board) {
+        shaped(id, result(id, 1), List.of(
+                "IFI",
+                "MPM",
+                "ICI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'F', vanilla(frame, 1),
+                'M', custom("motor"),
+                'P', vanilla(pickaxe, 1),
+                'C', board));
+    }
+
+    private void generator(String id, ItemStack metal, ItemStack board) {
+        shaped(id, result(id, 1), List.of(
+                "IMI",
+                "RCR",
+                "IMI"), Map.of(
+                'I', metal,
+                'M', custom("motor"),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1),
+                'C', board));
     }
 
     /**

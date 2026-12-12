@@ -15,10 +15,11 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 /**
- * Attribute and durability tuning for the copper, titanium and iridium gear sets.
+ * Attribute and durability tuning for the metal gear sets and the developer-themed tools.
  *
  * <p>The base vanilla material supplies the mining level; this class adds the extra
  * damage, toughness and durability that make each tier worth building.</p>
@@ -32,6 +33,17 @@ public final class GearItems {
     private static final Set<String> ARMOUR =
             Set.of("helmet", "chestplate", "leggings", "boots");
 
+    private static final Map<String, TechSpec> TECH = Map.of(
+            "python_sword", new TechSpec(6.0, 0.5, 5200),
+            "java_blade", new TechSpec(5.5, 0.7, 4800),
+            "csharp_saber", new TechSpec(5.0, 1.0, 4600),
+            "cpp_cleaver", new TechSpec(5.5, 0.3, 5000),
+            "assembly_axe", new TechSpec(3.5, 0.2, 3200),
+            "rust_pickaxe", new TechSpec(4.0, 0.4, 3600),
+            "javascript_shovel", new TechSpec(2.5, 0.3, 3000),
+            "kotlin_hoe", new TechSpec(3.0, 0.5, 2800)
+    );
+
     private GearItems() {
     }
 
@@ -39,7 +51,7 @@ public final class GearItems {
      * @return {@code true} for an id such as {@code titanium_pickaxe}
      */
     public static boolean isGear(@NotNull String id) {
-        if (id.equals("python_sword")) {
+        if (TECH.containsKey(id)) {
             return true;
         }
         Parts parts = parts(id);
@@ -51,8 +63,9 @@ public final class GearItems {
      */
     public static void apply(@NotNull ItemMeta meta, @NotNull ItemKey key,
                              @NotNull NamespacedKey itemKey) {
-        if (key.id().equals("python_sword")) {
-            applyPythonSword(meta, key, itemKey);
+        TechSpec tech = TECH.get(key.id());
+        if (tech != null) {
+            applyTech(meta, key, itemKey, tech);
             return;
         }
         Parts parts = parts(key.id());
@@ -145,24 +158,25 @@ public final class GearItems {
         };
     }
 
-    private static void applyPythonSword(ItemMeta meta, ItemKey key, NamespacedKey itemKey) {
+    private static void applyTech(ItemMeta meta, ItemKey key, NamespacedKey itemKey,
+                                  TechSpec tech) {
         String namespace = itemKey.getNamespace();
-        add(meta, namespace, key.id(), "attack", Attribute.ATTACK_DAMAGE, 6.0,
+        add(meta, namespace, key.id(), "attack", Attribute.ATTACK_DAMAGE, tech.damage(),
                 EquipmentSlotGroup.MAINHAND);
-        add(meta, namespace, key.id(), "speed", Attribute.ATTACK_SPEED, 0.5,
+        add(meta, namespace, key.id(), "speed", Attribute.ATTACK_SPEED, tech.speed(),
                 EquipmentSlotGroup.MAINHAND);
 
         if (meta instanceof Damageable damageable) {
-            damageable.setMaxDamage(5200);
+            damageable.setMaxDamage(tech.durability());
         }
 
         List<Component> lore = meta.lore() == null
                 ? new ArrayList<>() : new ArrayList<>(meta.lore());
-        lore.add(Component.text("Attack damage +6.00", NamedTextColor.AQUA)
+        lore.add(Component.text("Attack damage +" + decimal(tech.damage()), NamedTextColor.AQUA)
                 .decoration(TextDecoration.ITALIC, false));
-        lore.add(Component.text("Attack speed +0.50", NamedTextColor.AQUA)
+        lore.add(Component.text("Attack speed +" + decimal(tech.speed()), NamedTextColor.AQUA)
                 .decoration(TextDecoration.ITALIC, false));
-        lore.add(Component.text("Durability: 5200", NamedTextColor.DARK_GRAY)
+        lore.add(Component.text("Durability: " + tech.durability(), NamedTextColor.DARK_GRAY)
                 .decoration(TextDecoration.ITALIC, false));
         meta.lore(lore);
     }
@@ -191,5 +205,8 @@ public final class GearItems {
     }
 
     private record Parts(@NotNull String tier, @NotNull String piece) {
+    }
+
+    private record TechSpec(double damage, double speed, int durability) {
     }
 }

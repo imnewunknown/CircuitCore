@@ -4,6 +4,7 @@ import com.circuitcore.CircuitCore;
 import com.circuitcore.energy.GeneratorLogic;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
+import com.circuitcore.machine.ResourceMachine;
 import com.circuitcore.recipe.ProcessingRecipe;
 import com.circuitcore.util.ItemSerializer;
 import net.kyori.adventure.text.Component;
@@ -227,7 +228,7 @@ public final class MachineGui implements InventoryHolder {
         List<Component> lore = new ArrayList<>();
 
         if (recipes.isEmpty()) {
-            if (type.id().equals("quarry") || type.id().equals("auto_farm")) {
+            if (ResourceMachine.supports(type.id())) {
                 lore.add(line(String.format(Locale.ROOT, "Cycle: %.0f%%",
                         instance.progress() * 100.0), NamedTextColor.WHITE));
                 lore.add(line(bar(instance.progress()), NamedTextColor.AQUA));
@@ -290,11 +291,11 @@ public final class MachineGui implements InventoryHolder {
         if (GeneratorLogic.isBattery(type)) {
             return instance.energy() >= type.maxEnergy() ? "Charged" : "Storing";
         }
-        if (id.equals("quarry") || id.equals("auto_farm")) {
+        if (ResourceMachine.supports(id)) {
             if (instance.energy() <= 0.0) {
                 return "No power";
             }
-            return (id.equals("quarry") ? "Mining " : "Harvesting ")
+            return ResourceMachine.verb(id) + " "
                     + Math.round(instance.progress() * 100.0) + "%";
         }
         if (!plugin.machineManager().recipes().forMachine(type.id()).isEmpty()) {

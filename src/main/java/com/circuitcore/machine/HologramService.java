@@ -246,11 +246,11 @@ public final class HologramService {
             return plugin.deviceService().isPowered(instance, type) ? "Online" : "Offline";
         }
 
-        if (id.equals("quarry") || id.equals("auto_farm")) {
+        if (ResourceMachine.supports(id)) {
             if (instance.energy() <= 0.0) {
                 return "No power";
             }
-            return (id.equals("quarry") ? "Mining " : "Harvesting ")
+            return ResourceMachine.verb(id) + " "
                     + Math.round(instance.progress() * 100.0) + "%";
         }
 
