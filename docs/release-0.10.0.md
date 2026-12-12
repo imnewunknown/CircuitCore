@@ -77,11 +77,12 @@ battery bank instead of a single solar panel that fills everything instantly.
 
 ## Crafting and permissions
 
-The Circuit Workbench now has 24 recipes. In addition to the processing machines and the
+The Circuit Workbench now has 25 recipes. In addition to the processing machines and the
 reactor, you can craft the research table, hand crank, coal generator, solar Mk I/II/III,
-wind turbine, all four cable tiers and both battery banks. The only item outside the
-workbench is the workbench itself, which every player receives on first join and can
-restore with `/cc workbench`.
+wind turbine, all four cable tiers, both battery banks and the workbench itself. The
+workbench is also registered in the vanilla crafting table (4 iron ingots, 4 copper ingots
+and a crafting table), so a player who lost every workbench can always start again; every
+new player still receives one automatically.
 
 Administrative surfaces are permission-gated:
 

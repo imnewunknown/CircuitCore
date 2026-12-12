@@ -69,9 +69,19 @@ panel, breaking the block and server restarts. Breaking the workbench drops ever
 its grid together with the workbench item. The guide shows the exact workbench layout for
 every machine.
 
-The workbench holds 24 recipes: every processing machine, the reactor, the research table,
-hand crank, coal generator, solar Mk I/II/III, wind turbine, all four cable tiers and both
-battery banks. `/cc give` is only needed for testing, never for progression.
+The workbench holds 25 recipes: every processing machine, the reactor, the research table,
+hand crank, coal generator, solar Mk I/II/III, wind turbine, all four cable tiers, both
+battery banks and the workbench itself. `/cc give` is only needed for testing, never for
+progression.
+
+If a player has no workbench at all, one can be crafted in a normal crafting table from
+4 iron ingots, 4 copper ingots and a crafting table:
+
+```text
+I C I
+C T C
+I C I      I = iron ingot, C = copper ingot, T = crafting table
+```
 
 To bootstrap the first machine, two copper ingots can be combined into one copper wire
 directly in the workbench; the Wire Drawer later turns one copper plate into four wires.

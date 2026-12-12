@@ -23,6 +23,9 @@ uses [Semantic Versioning](https://semver.org/).
 - **Craftable energy machines:** 13 new Circuit Workbench recipes for the research table,
   hand crank, coal generator, solar Mk I/II/III, wind turbine, all four cable tiers and
   both battery banks, so every machine can be built without `/cc give`.
+- The **Circuit Workbench itself** is now craftable both in a vanilla crafting table and
+  inside the workbench (4 iron ingots, 4 copper ingots, 1 crafting table), so progression
+  can restart even if a player loses every workbench.
 - New `circuitcore.settings` permission (default `op`) guarding `/cc guide settings`, the
   guide's Settings page and both setting toggles.
 
