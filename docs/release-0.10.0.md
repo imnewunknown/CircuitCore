@@ -22,6 +22,10 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
   reactor 150 CE/t, and one coal now burns for 800 CE.
 - **Craftable machines:** every energy machine, cable tier and battery bank now has a
   Circuit Workbench recipe, so nothing requires `/cc give` any more.
+- **Gear:** copper, titanium and iridium tools and full armour sets with tiered combat
+  stats and durability, all built in the workbench.
+- **Resource farms:** renewable stone, gravel, sand, netherrack and nether quartz recipes,
+  with a new Resource Farms guide chapter.
 - **Locked-down admin:** the Settings page and the give/reload/debug commands are now
   permission-gated and hidden from players who cannot use them.
 
@@ -79,12 +83,29 @@ battery bank instead of a single solar panel that fills everything instantly.
 
 ## Crafting and permissions
 
-The Circuit Workbench now has 25 recipes. In addition to the processing machines and the
+The Circuit Workbench now has 57 recipes. In addition to the processing machines and the
 reactor, you can craft the research table, hand crank, coal generator, solar Mk I/II/III,
-wind turbine, all four cable tiers, both battery banks and the workbench itself. The
-workbench is also registered in the vanilla crafting table (4 iron ingots, 4 copper ingots
-and a crafting table), so a player who lost every workbench can always start again; every
-new player still receives one automatically.
+wind turbine, all four cable tiers, both battery banks, the workbench itself, 27 gear
+pieces and 5 renewable resource recipes. The workbench is also registered in the vanilla
+crafting table (4 iron ingots, 4 copper ingots and a crafting table), so a player who lost
+every workbench can always start again; every new player still receives one automatically.
+
+## Gear and resource farms
+
+Three gear tiers build on the existing metals:
+
+| Tier | Base | Bonus | Durability |
+|---|---|---|---|
+| Copper | iron | +1.0 attack, +0.5 toughness | 700-800 |
+| Titanium | diamond | +2.5 attack, +2.0 toughness, +2 HP chestplate | 2,600-2,900 |
+| Iridium | netherite | +4.0 attack, +4.0 toughness, +4 HP chestplate | 4,200-4,600 |
+
+Each tier includes a sword, pickaxe, axe, shovel, hoe and a full armour set. Swords get
+the full damage bonus, pickaxes and axes 75%, and shovels and hoes 50%.
+
+The new **Resource Farms** chapter documents five renewable recipes: 2 stone from
+cobblestone + coal, 2 gravel from cobblestone, 2 sand from gravel, 2 netherrack from
+cobblestone + redstone and 2 nether quartz from netherrack + redstone.
 
 Administrative surfaces are permission-gated:
 
@@ -112,7 +133,7 @@ jobs — add a battery bank or a second generator if a line stalls.
 
 1. Stop the server.
 2. Put `CircuitCore-0.10.0.jar` in `plugins/`.
-3. Start the server and run `/cc info` (expect 108 items and 30 machine types).
+3. Start the server and run `/cc info` (expect 135 items and 30 machine types).
 4. Place a machine and look above it: the label should show the buffer and status.
 5. Run `/cc guide settings` and toggle **Holograms** to confirm the config round-trip.
 6. Craft a solar panel or cable in the Circuit Workbench to confirm the new recipes.

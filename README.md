@@ -69,10 +69,10 @@ panel, breaking the block and server restarts. Breaking the workbench drops ever
 its grid together with the workbench item. The guide shows the exact workbench layout for
 every machine.
 
-The workbench holds 25 recipes: every processing machine, the reactor, the research table,
+The workbench holds 57 recipes: every processing machine, the reactor, the research table,
 hand crank, coal generator, solar Mk I/II/III, wind turbine, all four cable tiers, both
-battery banks and the workbench itself. `/cc give` is only needed for testing, never for
-progression.
+battery banks, the workbench itself, 27 gear pieces and 5 renewable resource recipes.
+`/cc give` is only needed for testing, never for progression.
 
 If a player has no workbench at all, one can be crafted in a normal crafting table from
 4 iron ingots, 4 copper ingots and a crafting table:
@@ -140,6 +140,37 @@ control room instead of a static screen. Without power a placed device reports
 
 Every device panel and terminal is read-only, so nothing can be lost in them.
 
+## Gear
+
+Three tiers of tools and armour are built in the Circuit Workbench. Each tier uses a
+different metal and supplies both tools (sword, pickaxe, axe, shovel, hoe) and a full
+armour set (helmet, chestplate, leggings, boots):
+
+| Tier | Base material | Crafting metal | Bonus | Durability |
+|---|---|---|---|---|
+| Copper | iron | copper plate | +1.00 attack, +0.50 toughness | 700-800 |
+| Titanium | diamond | titanium | +2.50 attack, +2.00 toughness, +2 HP chestplate | 2,600-2,900 |
+| Iridium | netherite | iridium + tungsten handle | +4.00 attack, +4.00 toughness, +4 HP chestplate | 4,200-4,600 |
+
+Swords get the full damage bonus, pickaxes and axes 75%, shovels and hoes 50%. Every piece
+also shows its bonus and durability in the tooltip.
+
+## Resource farms
+
+The workbench closes the resource loop with renewable crafting recipes, so a factory never
+needs to strip-mine for bulk blocks:
+
+| Output | Recipe |
+|---|---|
+| 2 Stone | 2 cobblestone + 1 coal |
+| 2 Gravel | 2 cobblestone |
+| 2 Sand | 2 gravel |
+| 2 Netherrack | 2 cobblestone + 1 redstone |
+| 2 Nether Quartz | 2 netherrack + 1 redstone |
+
+Redstone is the catalyst for the nether side of the chain. The same recipes are listed in
+the guide's **Resource Farms** chapter.
+
 ## Floating labels and settings
 
 Placed machines and devices show a SlimeFun-style floating label above the block with
@@ -159,7 +190,7 @@ can click the hologram or guide-sound switches to toggle them without editing th
 Every player receives a **CircuitCore Guide** book and a **Circuit Workbench** on their
 first join. Right-click the book, or run `/cc guide`, to open a read-only guide with
 chapters for the quick start, every machine, the PCB chain, components, the chemistry
-chain, devices, energy, settings and commands. The **Settings** and **Commands** chapters
+chain, devices, gear, resource farms, energy, settings and commands. The **Settings** and **Commands** chapters
 sit in the bottom bar; the **Back** button is one row above the bottom and goes up one
 level (item → chapter, machine → machine list), like the SlimeFun guide.
 

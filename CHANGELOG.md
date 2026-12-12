@@ -26,6 +26,11 @@ uses [Semantic Versioning](https://semver.org/).
 - The **Circuit Workbench itself** is now craftable both in a vanilla crafting table and
   inside the workbench (4 iron ingots, 4 copper ingots, 1 crafting table), so progression
   can restart even if a player loses every workbench.
+- **Gear sets:** copper, titanium and iridium tools and armour (sword, pickaxe, axe,
+  shovel, hoe, helmet, chestplate, leggings, boots) with tiered attack, toughness,
+  durability and chestplate health bonuses, all crafted in the workbench.
+- **Resource farms:** five renewable workbench recipes for stone, gravel, sand,
+  netherrack and nether quartz, plus a Resource Farms chapter in the guide.
 - New `circuitcore.settings` permission (default `op`) guarding `/cc guide settings`, the
   guide's Settings page and both setting toggles.
 
