@@ -20,6 +20,10 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
   and Settings sits next to Commands.
 - **Harder energy:** coal generator 8 CE/t, solar Mk I/II/III 1/3/8 CE/t, wind 2 CE/t,
   reactor 150 CE/t, and one coal now burns for 800 CE.
+- **Craftable machines:** every energy machine, cable tier and battery bank now has a
+  Circuit Workbench recipe, so nothing requires `/cc give` any more.
+- **Locked-down admin:** the Settings page and the give/reload/debug commands are now
+  permission-gated and hidden from players who cannot use them.
 
 ## New configuration
 
@@ -71,6 +75,22 @@ battery bank instead of a single solar panel that fills everything instantly.
 - **Settings** is at slot 48 and **Commands** at slot 49 in the main menu.
 - Paging still uses slots 48 and 50 on list pages.
 
+## Crafting and permissions
+
+The Circuit Workbench now has 24 recipes. In addition to the processing machines and the
+reactor, you can craft the research table, hand crank, coal generator, solar Mk I/II/III,
+wind turbine, all four cable tiers and both battery banks. The only item outside the
+workbench is the workbench itself, which every player receives on first join and can
+restore with `/cc workbench`.
+
+Administrative surfaces are permission-gated:
+
+- `circuitcore.give` — `/cc give`, hidden from help and tab completion otherwise.
+- `circuitcore.admin` — `/cc reload` and `/cc debug`, also hidden from help and completion
+  for unauthorised senders.
+- `circuitcore.settings` — `/cc guide settings`, the Settings button and both toggles.
+  Players without it do not see the page or its help entry.
+
 ## Upgrade notes
 
 Existing worlds, machine files and items are compatible. The new config keys are optional;
@@ -85,3 +105,4 @@ jobs — add a battery bank or a second generator if a line stalls.
 3. Start the server and run `/cc info` (expect 108 items and 30 machine types).
 4. Place a machine and look above it: the label should show the buffer and status.
 5. Run `/cc guide settings` and toggle **Holograms** to confirm the config round-trip.
+6. Craft a solar panel or cable in the Circuit Workbench to confirm the new recipes.

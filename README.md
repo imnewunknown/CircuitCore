@@ -69,6 +69,10 @@ panel, breaking the block and server restarts. Breaking the workbench drops ever
 its grid together with the workbench item. The guide shows the exact workbench layout for
 every machine.
 
+The workbench holds 24 recipes: every processing machine, the reactor, the research table,
+hand crank, coal generator, solar Mk I/II/III, wind turbine, all four cable tiers and both
+battery banks. `/cc give` is only needed for testing, never for progression.
+
 To bootstrap the first machine, two copper ingots can be combined into one copper wire
 directly in the workbench; the Wire Drawer later turns one copper plate into four wires.
 
@@ -207,6 +211,10 @@ entry links to its item page.
 | `/cc debug item <id\|all>` | `circuitcore.admin` | Build one or every registered item |
 | `/cc debug energy` | `circuitcore.admin` | List cable networks and stored CE |
 | `/cc reload` | `circuitcore.admin` | Reload configuration |
+
+Help and tab completion hide `give`, `reload` and `debug` from senders who lack the
+matching permission. The guide's Settings page additionally requires `circuitcore.settings`
+(default `op`); players without it never see the button or `/cc guide settings` entry.
 
 ## Energy (CE)
 

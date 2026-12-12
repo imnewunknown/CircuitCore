@@ -20,6 +20,11 @@ uses [Semantic Versioning](https://semver.org/).
 - New `settings.energy`, `settings.holograms` and `settings.guide` configuration blocks:
   `generator-multiplier`, `consumption-multiplier`, hologram `enabled`, `interval-ticks`,
   `height`, `scale`, `view-range` and guide `sounds`.
+- **Craftable energy machines:** 13 new Circuit Workbench recipes for the research table,
+  hand crank, coal generator, solar Mk I/II/III, wind turbine, all four cable tiers and
+  both battery banks, so every machine can be built without `/cc give`.
+- New `circuitcore.settings` permission (default `op`) guarding `/cc guide settings`, the
+  guide's Settings page and both setting toggles.
 
 ### Changed
 
@@ -32,6 +37,9 @@ uses [Semantic Versioning](https://semver.org/).
   `settings.energy.consumption-multiplier`, so servers can tune difficulty without a
   rebuild.
 - Guide navigation respects `settings.guide.sounds`.
+- `/cc give`, `/cc reload` and `/cc debug` are hidden from help and tab completion for
+  senders without `circuitcore.give` or `circuitcore.admin`, and the Settings page is
+  hidden from players without `circuitcore.settings`.
 
 ### Fixed
 
