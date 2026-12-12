@@ -69,10 +69,10 @@ panel, breaking the block and server restarts. Breaking the workbench drops ever
 its grid together with the workbench item. The guide shows the exact workbench layout for
 every machine.
 
-The workbench holds 57 recipes: every processing machine, the reactor, the research table,
-hand crank, coal generator, solar Mk I/II/III, wind turbine, all four cable tiers, both
-battery banks, the workbench itself, 27 gear pieces and 5 renewable resource recipes.
-`/cc give` is only needed for testing, never for progression.
+The workbench holds 60 recipes: every processing machine, the quarry, the auto farm, the
+reactor, the research table, hand crank, coal generator, solar Mk I/II/III, wind turbine,
+all four cable tiers, both battery banks, the workbench itself, 28 gear pieces and 5
+renewable resource recipes. `/cc give` is only needed for testing, never for progression.
 
 If a player has no workbench at all, one can be crafted in a normal crafting table from
 4 iron ingots, 4 copper ingots and a crafting table:
@@ -170,6 +170,23 @@ needs to strip-mine for bulk blocks:
 
 Redstone is the catalyst for the nether side of the chain. The same recipes are listed in
 the guide's **Resource Farms** chapter.
+
+## Automatic quarry and farm
+
+Two powered machines turn energy into bulk resources without touching the world:
+
+| Machine | Cost | Cycle | Drops |
+|---|---|---|---|
+| Quarry | 120 CE | 3 s | cobblestone, gravel, sand, clay, coal, raw iron/copper/gold, redstone, lapis, quartz, diamond |
+| Auto Farm | 60 CE | 2 s | wheat, carrots, potatoes, beetroot, sugar cane, pumpkin, melon, cocoa, sweet berries, bamboo |
+
+Both have no input slots: connect them to the energy network and take the finished items
+from the second row of the panel. The quarry never breaks real blocks, so it cannot damage
+the terrain.
+
+The **Python Sword** is a T4 weapon with +6 attack damage, +0.5 attack speed and 5,200
+durability. It is crafted in the workbench from a master circuit board, iridium and a
+tungsten handle.
 
 ## Floating labels and settings
 

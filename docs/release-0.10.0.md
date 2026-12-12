@@ -83,12 +83,13 @@ battery bank instead of a single solar panel that fills everything instantly.
 
 ## Crafting and permissions
 
-The Circuit Workbench now has 57 recipes. In addition to the processing machines and the
-reactor, you can craft the research table, hand crank, coal generator, solar Mk I/II/III,
-wind turbine, all four cable tiers, both battery banks, the workbench itself, 27 gear
-pieces and 5 renewable resource recipes. The workbench is also registered in the vanilla
-crafting table (4 iron ingots, 4 copper ingots and a crafting table), so a player who lost
-every workbench can always start again; every new player still receives one automatically.
+The Circuit Workbench now has 60 recipes. In addition to the processing machines, the
+quarry, the auto farm and the reactor, you can craft the research table, hand crank, coal
+generator, solar Mk I/II/III, wind turbine, all four cable tiers, both battery banks, the
+workbench itself, 28 gear pieces and 5 renewable resource recipes. The workbench is also
+registered in the vanilla crafting table (4 iron ingots, 4 copper ingots and a crafting
+table), so a player who lost every workbench can always start again; every new player still
+receives one automatically.
 
 ## Gear and resource farms
 
@@ -106,6 +107,18 @@ the full damage bonus, pickaxes and axes 75%, and shovels and hoes 50%.
 The new **Resource Farms** chapter documents five renewable recipes: 2 stone from
 cobblestone + coal, 2 gravel from cobblestone, 2 sand from gravel, 2 netherrack from
 cobblestone + redstone and 2 nether quartz from netherrack + redstone.
+
+The **Python Sword** adds a T4 technology weapon: +6 attack damage, +0.5 attack speed and
+5,200 durability, crafted from a master circuit board, iridium and a tungsten handle.
+
+## Automatic quarry and farm
+
+Two input-free machines turn energy into bulk resources. The **Quarry** costs 120 CE per
+drop and produces cobblestone, gravel, sand, clay, coal, raw iron/copper/gold, redstone,
+lapis, quartz and (rarely) diamonds over a 3-second cycle. The **Auto Farm** costs 60 CE
+per drop and produces wheat, carrots, potatoes, beetroot, sugar cane, pumpkin, melon,
+cocoa, sweet berries and bamboo over a 2-second cycle. Both write into the second row of
+their panel and never modify real blocks.
 
 Administrative surfaces are permission-gated:
 
@@ -133,7 +146,7 @@ jobs — add a battery bank or a second generator if a line stalls.
 
 1. Stop the server.
 2. Put `CircuitCore-0.10.0.jar` in `plugins/`.
-3. Start the server and run `/cc info` (expect 135 items and 30 machine types).
+3. Start the server and run `/cc info` (expect 138 items, 32 machine types).
 4. Place a machine and look above it: the label should show the buffer and status.
 5. Run `/cc guide settings` and toggle **Holograms** to confirm the config round-trip.
 6. Craft a solar panel or cable in the Circuit Workbench to confirm the new recipes.
