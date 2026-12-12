@@ -72,6 +72,10 @@ public final class ItemBuilder {
         pdc.set(itemKey, PersistentDataType.STRING, key.id());
         pdc.set(tierKey, PersistentDataType.INTEGER, key.tier());
 
+        if (GearItems.isGear(key.id())) {
+            GearItems.apply(meta, key, itemKey);
+        }
+
         stack.setItemMeta(meta);
         return stack;
     }

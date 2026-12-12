@@ -248,6 +248,58 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     public static final ItemKey REACTOR =
             ItemKey.of("reactor", 4, Material.CONDUIT, "Reactor");
 
+    private static final String[][] GEAR_TIERS = {
+            {"copper", "2"},
+            {"titanium", "3"},
+            {"iridium", "4"}
+    };
+
+    private static final String[] GEAR_PIECES = {
+            "sword", "pickaxe", "axe", "shovel", "hoe",
+            "helmet", "chestplate", "leggings", "boots"
+    };
+
+    /** Copper, titanium and iridium tools and armour. */
+    public static final List<ItemKey> GEAR = gearCatalog();
+
+    private static List<ItemKey> gearCatalog() {
+        List<ItemKey> gear = new ArrayList<>();
+        for (String[] tier : GEAR_TIERS) {
+            String prefix = tier[0];
+            int level = Integer.parseInt(tier[1]);
+            for (String piece : GEAR_PIECES) {
+                gear.add(ItemKey.of(prefix + "_" + piece, level,
+                        gearMaterial(prefix, piece), gearName(prefix, piece)));
+            }
+        }
+        return List.copyOf(gear);
+    }
+
+    private static Material gearMaterial(String prefix, String piece) {
+        String metal = switch (prefix) {
+            case "copper" -> "IRON";
+            case "titanium" -> "DIAMOND";
+            default -> "NETHERITE";
+        };
+        String kind = switch (piece) {
+            case "sword" -> "SWORD";
+            case "pickaxe" -> "PICKAXE";
+            case "axe" -> "AXE";
+            case "shovel" -> "SHOVEL";
+            case "hoe" -> "HOE";
+            case "helmet" -> "HELMET";
+            case "chestplate" -> "CHESTPLATE";
+            case "leggings" -> "LEGGINGS";
+            default -> "BOOTS";
+        };
+        return Material.valueOf(metal + "_" + kind);
+    }
+
+    private static String gearName(String prefix, String piece) {
+        return Character.toUpperCase(prefix.charAt(0)) + prefix.substring(1)
+                + " " + Character.toUpperCase(piece.charAt(0)) + piece.substring(1);
+    }
+
     /**
      * All registered item definitions, in progression order.
      *
@@ -278,6 +330,7 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 WIND_TURBINE, CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,
                 BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR
         ));
+        items.addAll(GEAR);
         items.addAll(Element.keys());
         return List.copyOf(items);
     }

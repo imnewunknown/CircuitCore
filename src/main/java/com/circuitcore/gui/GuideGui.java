@@ -58,7 +58,7 @@ public final class GuideGui implements InventoryHolder {
 
     private enum View {
         MAIN, START, MACHINES, MACHINE, MACHINE_RECIPES,
-        CHAIN, COMPONENTS, ELEMENTS, DEVICES, ENERGY, SETTINGS, HELP, ITEM
+        CHAIN, COMPONENTS, ELEMENTS, DEVICES, GEAR, RESOURCES, ENERGY, SETTINGS, HELP, ITEM
     }
 
     private record Page(@NotNull View view, @Nullable String id, int index) {
@@ -75,6 +75,8 @@ public final class GuideGui implements InventoryHolder {
     private static final List<String> COMPONENTS = GuideCatalog.COMPONENTS;
 
     private static final List<String> DEVICES = GuideCatalog.DEVICES;
+
+    private static final List<String> GEAR = GuideCatalog.GEAR;
 
     private final CircuitCore plugin;
     private final Player player;
@@ -177,6 +179,8 @@ public final class GuideGui implements InventoryHolder {
             case COMPONENTS -> renderComponents();
             case ELEMENTS -> renderElements();
             case DEVICES -> renderDevices();
+            case GEAR -> renderGear();
+            case RESOURCES -> renderResources();
             case ENERGY -> renderEnergy();
             case SETTINGS -> renderSettings();
             case HELP -> renderHelp();
@@ -214,6 +218,14 @@ public final class GuideGui implements InventoryHolder {
         addEntry(25, Material.REDSTONE_BLOCK, "Energy",
                 List.of(line("Generators, cables, batteries and CE.", NamedTextColor.GRAY)),
                 Page.of(View.ENERGY));
+        addEntry(26, Material.NETHERITE_SWORD, "Gear",
+                List.of(line("Copper, titanium and iridium tools and armour.",
+                        NamedTextColor.GRAY)),
+                Page.of(View.GEAR));
+        addEntry(33, Material.DIRT, "Resource Farms",
+                List.of(line("Renewable stone, sand, netherrack and quartz.",
+                        NamedTextColor.GRAY)),
+                Page.of(View.RESOURCES));
 
         // Utility chapters live in the bottom bar, like the SlimeFun guide.
         // Settings exposes live config values, so only authorised staff see it.
@@ -428,6 +440,44 @@ public final class GuideGui implements InventoryHolder {
             entries.add(new Entry(icon, new Page(View.ITEM, id, 0)));
         }
         renderEntries(entries);
+    }
+
+    private void renderGear() {
+        inventory.setItem(4, named(Material.NETHERITE_SWORD, "Gear",
+                List.of(line("Copper, titanium and iridium tools and armour.",
+                                NamedTextColor.GRAY),
+                        line("Every piece is crafted in the Circuit Workbench.",
+                                NamedTextColor.DARK_GRAY))));
+        List<Entry> entries = new ArrayList<>();
+        for (String id : GEAR) {
+            ItemStack icon = custom(id);
+            if (icon == null) {
+                continue;
+            }
+            entries.add(new Entry(icon, new Page(View.ITEM, id, 0)));
+        }
+        renderEntries(entries);
+    }
+
+    private void renderResources() {
+        inventory.setItem(4, named(Material.DIRT, "Resource Farms",
+                List.of(line("Renewable blocks, crafted in the Circuit Workbench.",
+                                NamedTextColor.GRAY),
+                        line("Redstone is the catalyst for nether materials.",
+                                NamedTextColor.DARK_GRAY))));
+        inventory.setItem(10, named(Material.STONE, "Stone",
+                List.of(line("2 cobblestone + 1 coal -> 2 stone", NamedTextColor.GRAY))));
+        inventory.setItem(11, named(Material.GRAVEL, "Gravel",
+                List.of(line("2 cobblestone -> 2 gravel", NamedTextColor.GRAY))));
+        inventory.setItem(12, named(Material.SAND, "Sand",
+                List.of(line("2 gravel -> 2 sand", NamedTextColor.GRAY))));
+        inventory.setItem(19, named(Material.NETHERRACK, "Netherrack",
+                List.of(line("2 cobblestone + 1 redstone -> 2 netherrack",
+                        NamedTextColor.GRAY))));
+        inventory.setItem(20, named(Material.QUARTZ, "Nether Quartz",
+                List.of(line("2 netherrack + 1 redstone -> 2 quartz",
+                        NamedTextColor.GRAY))));
+        addBackAndClose();
     }
 
     private void renderEnergy() {
@@ -969,6 +1019,9 @@ public final class GuideGui implements InventoryHolder {
         }
         if (CHAIN.contains(id)) {
             return View.CHAIN;
+        }
+        if (GEAR.contains(id)) {
+            return View.GEAR;
         }
         if (Element.byId(id).isPresent()) {
             return View.ELEMENTS;

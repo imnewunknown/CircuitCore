@@ -33,6 +33,11 @@ class GuideCatalogTest {
     }
 
     @Test
+    void gearItemsExist() {
+        assertItemsExist(GuideCatalog.GEAR);
+    }
+
+    @Test
     void chainStartsAtRawCopperAndEndsAtTheMasterBoard() {
         List<String> chain = GuideCatalog.CHAIN;
         assertTrue(chain.contains("copper_plate"), "chain must refine copper");

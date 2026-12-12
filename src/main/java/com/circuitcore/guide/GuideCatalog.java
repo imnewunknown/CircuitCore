@@ -35,6 +35,9 @@ public final class GuideCatalog {
             "monitor", "tv", "desktop_pc", "laptop", "smartphone",
             "tablet", "smartwatch", "server", "router", "console");
 
+    /** Copper, titanium and iridium tools and armour. */
+    public static final List<String> GEAR = ItemKey.GEAR.stream().map(ItemKey::id).toList();
+
     private GuideCatalog() {
     }
 }

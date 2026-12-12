@@ -299,8 +299,11 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         var meta = stack.getItemMeta();
         int model = meta != null && meta.hasCustomModelData() ? meta.getCustomModelData() : 0;
         int lore = meta != null && meta.lore() != null ? meta.lore().size() : 0;
+        int attrs = meta != null && meta.hasAttributeModifiers()
+                ? meta.getAttributeModifiers().size() : 0;
         sender.sendMessage(prefix().append(Component.text(
-                args[2] + " -> " + stack.getType() + " model=" + model + " lore=" + lore,
+                args[2] + " -> " + stack.getType() + " model=" + model + " lore=" + lore
+                        + " attrs=" + attrs,
                 NamedTextColor.GREEN)));
     }
 

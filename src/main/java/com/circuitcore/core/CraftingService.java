@@ -58,6 +58,9 @@ public final class CraftingService {
                 'C', vanilla(Material.COPPER_INGOT, 1),
                 'T', vanilla(Material.CRAFTING_TABLE, 1)));
 
+        registerGear();
+        registerResourceRecipes();
+
         shaped("compressor", result("compressor", 1), List.of(
                 "IPI",
                 "WRW",
@@ -311,6 +314,63 @@ public final class CraftingService {
      */
     public @NotNull Optional<WorkbenchMatch> findMatch(@NotNull ItemStack[] grid) {
         return CraftingMatcher.find(recipes, grid);
+    }
+
+    /**
+     * Builds the three gear tiers from tier metals: 9 pieces each, all in the workbench.
+     */
+    private void registerGear() {
+        String[][] tiers = {
+                {"copper", "copper_plate"},
+                {"titanium", "titanium"},
+                {"iridium", "iridium"}
+        };
+        for (String[] tier : tiers) {
+            String prefix = tier[0];
+            ItemStack metal = custom(tier[1]);
+            ItemStack handle = prefix.equals("iridium")
+                    ? custom("tungsten") : vanilla(Material.STICK, 1);
+            Map<Character, ItemStack> parts = Map.of('M', metal, 'H', handle);
+
+            shaped(prefix + "_sword", result(prefix + "_sword", 1),
+                    List.of("M", "M", "H"), parts);
+            shaped(prefix + "_pickaxe", result(prefix + "_pickaxe", 1),
+                    List.of("MMM", " H ", " H "), parts);
+            shaped(prefix + "_axe", result(prefix + "_axe", 1),
+                    List.of("MM ", "MH ", " H "), parts);
+            shaped(prefix + "_shovel", result(prefix + "_shovel", 1),
+                    List.of(" M ", " H ", " H "), parts);
+            shaped(prefix + "_hoe", result(prefix + "_hoe", 1),
+                    List.of("MM ", " H ", " H "), parts);
+            shaped(prefix + "_helmet", result(prefix + "_helmet", 1),
+                    List.of("MMM", "M M"), parts);
+            shaped(prefix + "_chestplate", result(prefix + "_chestplate", 1),
+                    List.of("M M", "MMM", "MMM"), parts);
+            shaped(prefix + "_leggings", result(prefix + "_leggings", 1),
+                    List.of("MMM", "M M", "M M"), parts);
+            shaped(prefix + "_boots", result(prefix + "_boots", 1),
+                    List.of("M M", "M M"), parts);
+        }
+    }
+
+    /**
+     * Renewable vanilla resources: the loop turns cobblestone into gravel, sand, stone,
+     * netherrack and finally nether quartz with redstone as the catalyst.
+     */
+    private void registerResourceRecipes() {
+        shapeless("resource_stone", new ItemStack(Material.STONE, 2),
+                vanilla(Material.COBBLESTONE, 1), vanilla(Material.COBBLESTONE, 1),
+                vanilla(Material.COAL, 1));
+        shapeless("resource_gravel", new ItemStack(Material.GRAVEL, 2),
+                vanilla(Material.COBBLESTONE, 1), vanilla(Material.COBBLESTONE, 1));
+        shapeless("resource_sand", new ItemStack(Material.SAND, 2),
+                vanilla(Material.GRAVEL, 1), vanilla(Material.GRAVEL, 1));
+        shapeless("resource_netherrack", new ItemStack(Material.NETHERRACK, 2),
+                vanilla(Material.COBBLESTONE, 1), vanilla(Material.COBBLESTONE, 1),
+                vanilla(Material.REDSTONE, 1));
+        shapeless("resource_quartz", new ItemStack(Material.QUARTZ, 2),
+                vanilla(Material.NETHERRACK, 1), vanilla(Material.NETHERRACK, 1),
+                vanilla(Material.REDSTONE, 1));
     }
 
     private void shaped(String id, ItemStack result, List<String> shape,
