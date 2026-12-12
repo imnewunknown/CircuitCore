@@ -27,10 +27,8 @@ import org.bukkit.potion.PotionType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -81,7 +79,6 @@ public final class GuideGui implements InventoryHolder {
     private final CircuitCore plugin;
     private final Player player;
     private final Inventory inventory;
-    private final Deque<Page> history = new ArrayDeque<>();
     private final Map<Integer, Consumer<Player>> actions = new HashMap<>();
     private Page page;
 
@@ -89,9 +86,6 @@ public final class GuideGui implements InventoryHolder {
         this.plugin = plugin;
         this.player = player;
         this.page = first;
-        if (first.view() != View.MAIN) {
-            history.push(Page.of(View.MAIN));
-        }
         this.inventory = Bukkit.createInventory(this, SIZE, title());
         render();
     }
@@ -916,7 +910,7 @@ public final class GuideGui implements InventoryHolder {
 
     private void addBackAndClose() {
         inventory.setItem(BACK_SLOT, named(Material.ARROW, "Back",
-                List.of(line("Return to the previous page.", NamedTextColor.GRAY))));
+                List.of(line("Go up one level.", NamedTextColor.GRAY))));
         actions.put(BACK_SLOT, this::goBack);
         closeButton();
     }
@@ -934,21 +928,55 @@ public final class GuideGui implements InventoryHolder {
     }
 
     private void go(@NotNull Page next) {
-        if (history.size() >= 32) {
-            history.removeLast();
-        }
-        history.push(page);
         page = next;
         render();
     }
 
     private void goBack(@NotNull Player clicker) {
-        if (history.isEmpty()) {
+        Page parent = parentOf(page);
+        if (parent == null) {
             clicker.closeInventory();
             return;
         }
-        page = history.pop();
+        page = parent;
         render();
+    }
+
+    /**
+     * @return the page one level above {@code current}, or {@code null} at the main menu
+     */
+    private @Nullable Page parentOf(@NotNull Page current) {
+        return switch (current.view()) {
+            case MAIN -> null;
+            case START -> Page.of(View.MAIN);
+            case MACHINES -> Page.of(View.START);
+            case MACHINE -> Page.of(View.MACHINES);
+            case MACHINE_RECIPES -> new Page(View.MACHINE, current.id(), 0);
+            case ITEM -> Page.of(categoryOfItem(current.id()));
+            default -> Page.of(View.MAIN);
+        };
+    }
+
+    private @NotNull View categoryOfItem(@Nullable String id) {
+        if (id == null) {
+            return View.MAIN;
+        }
+        if (DEVICES.contains(id)) {
+            return View.DEVICES;
+        }
+        if (COMPONENTS.contains(id)) {
+            return View.COMPONENTS;
+        }
+        if (CHAIN.contains(id)) {
+            return View.CHAIN;
+        }
+        if (Element.byId(id).isPresent()) {
+            return View.ELEMENTS;
+        }
+        if (plugin.machineManager().type(id).isPresent()) {
+            return View.MACHINES;
+        }
+        return View.MAIN;
     }
 
     private void unknownPage(@NotNull String message) {
