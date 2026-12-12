@@ -72,6 +72,7 @@ public final class CircuitCore extends JavaPlugin {
 
         craftingService = new CraftingService(this, itemRegistry);
         craftingService.register();
+        craftingService.registerVanillaRecipes();
 
         tickService.start();
         storage.startAutoSave(configManager.saveIntervalMinutes());

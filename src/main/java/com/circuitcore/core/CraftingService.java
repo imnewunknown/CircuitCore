@@ -1,12 +1,16 @@
 package com.circuitcore.core;
 
 import com.circuitcore.CircuitCore;
+import com.circuitcore.item.ItemKey;
 import com.circuitcore.item.ItemRegistry;
 import com.circuitcore.recipe.CraftingMatcher;
 import com.circuitcore.recipe.WorkbenchMatch;
 import com.circuitcore.recipe.WorkbenchRecipe;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ShapedRecipe;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -27,10 +31,12 @@ public final class CraftingService {
     private final CircuitCore plugin;
     private final ItemRegistry items;
     private final List<WorkbenchRecipe> recipes = new ArrayList<>();
+    private final NamespacedKey vanillaWorkbenchKey;
 
     public CraftingService(@NotNull CircuitCore plugin, @NotNull ItemRegistry items) {
         this.plugin = plugin;
         this.items = items;
+        this.vanillaWorkbenchKey = new NamespacedKey(plugin, "workbench");
     }
 
     /**
@@ -42,6 +48,15 @@ public final class CraftingService {
         // Bootstrap: hand-drawn wire from ingots (four times worse than the Wire Drawer).
         shapeless("copper_wire_manual", result("copper_wire", 1),
                 vanilla(Material.COPPER_INGOT, 1), vanilla(Material.COPPER_INGOT, 1));
+
+        // The workbench is also a vanilla crafting-table recipe so new players can bootstrap.
+        shaped("workbench", result("workbench", 1), List.of(
+                "ICI",
+                "CTC",
+                "ICI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'C', vanilla(Material.COPPER_INGOT, 1),
+                'T', vanilla(Material.CRAFTING_TABLE, 1)));
 
         shaped("compressor", result("compressor", 1), List.of(
                 "IPI",
@@ -246,10 +261,29 @@ public final class CraftingService {
     }
 
     /**
-     * Removes every recipe. The catalog is in memory only, so this just clears the list.
+     * Removes the in-memory catalog and the vanilla bootstrap recipe.
      */
     public void unregister() {
         recipes.clear();
+        Bukkit.removeRecipe(vanillaWorkbenchKey);
+    }
+
+    /**
+     * Registers the Circuit Workbench in the vanilla crafting table so players can restart
+     * progression even without a workbench item.
+     */
+    public void registerVanillaRecipes() {
+        if (Bukkit.getRecipe(vanillaWorkbenchKey) != null) {
+            return;
+        }
+        ShapedRecipe recipe = new ShapedRecipe(vanillaWorkbenchKey,
+                items.create(ItemKey.WORKBENCH, 1));
+        recipe.shape("ICI", "CTC", "ICI");
+        recipe.setIngredient('I', Material.IRON_INGOT);
+        recipe.setIngredient('C', Material.COPPER_INGOT);
+        recipe.setIngredient('T', Material.CRAFTING_TABLE);
+        Bukkit.addRecipe(recipe);
+        plugin.getLogger().info("Registered vanilla Circuit Workbench recipe.");
     }
 
     /**

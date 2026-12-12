@@ -326,8 +326,12 @@ public final class GuideGui implements InventoryHolder {
                     List.of(line("Combine these items in the Circuit Workbench.", NamedTextColor.GRAY))));
         } else if (craft != null) {
             renderShaped(craft);
-            inventory.setItem(22, named(Material.CARTOGRAPHY_TABLE, "Circuit Workbench recipe",
-                    List.of(line("Arrange these items in the Circuit Workbench.", NamedTextColor.GRAY))));
+            boolean bootstrap = type.id().equals("workbench");
+            inventory.setItem(22, named(Material.CARTOGRAPHY_TABLE,
+                    bootstrap ? "Vanilla crafting table recipe" : "Circuit Workbench recipe",
+                    List.of(line(bootstrap
+                            ? "Craft this in a normal crafting table, or in the workbench."
+                            : "Arrange these items in the Circuit Workbench.", NamedTextColor.GRAY))));
         } else if (type.id().equals("workbench")) {
             inventory.setItem(22, named(Material.BARRIER, "Starter item",
                     List.of(line("Given to every player with the guide.", NamedTextColor.GRAY),
@@ -668,8 +672,12 @@ public final class GuideGui implements InventoryHolder {
                         List.of(line("Combine these items in the workbench.", NamedTextColor.GRAY))));
             } else if (craft != null) {
                 renderShaped(craft);
-                inventory.setItem(31, named(Material.CARTOGRAPHY_TABLE, "Circuit Workbench",
-                        List.of(line("Arrange these items in a 3x3 grid.", NamedTextColor.GRAY))));
+                boolean bootstrap = key.id().equals("workbench");
+                inventory.setItem(31, named(Material.CARTOGRAPHY_TABLE,
+                        bootstrap ? "Vanilla crafting table" : "Circuit Workbench",
+                        List.of(line(bootstrap
+                                ? "4 iron, 4 copper and a crafting table."
+                                : "Arrange these items in a 3x3 grid.", NamedTextColor.GRAY))));
             } else {
                 inventory.setItem(22, named(Material.BARRIER, "No recipe yet",
                         List.of(line("Use /cc give " + key.id(), NamedTextColor.DARK_GRAY))));
