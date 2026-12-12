@@ -83,13 +83,13 @@ battery bank instead of a single solar panel that fills everything instantly.
 
 ## Crafting and permissions
 
-The Circuit Workbench now has 60 recipes. In addition to the processing machines, the
-quarry, the auto farm and the reactor, you can craft the research table, hand crank, coal
-generator, solar Mk I/II/III, wind turbine, all four cable tiers, both battery banks, the
-workbench itself, 28 gear pieces and 5 renewable resource recipes. The workbench is also
-registered in the vanilla crafting table (4 iron ingots, 4 copper ingots and a crafting
-table), so a player who lost every workbench can always start again; every new player still
-receives one automatically.
+The Circuit Workbench now has 79 recipes. In addition to the processing machines, the ten
+per-resource quarries, the three Resource Generator tiers, the auto farm and the reactor,
+you can craft the research table, hand crank, coal generator, solar Mk I/II/III, wind
+turbine, all four cable tiers, both battery banks, the workbench itself, 35 gear pieces and
+5 renewable resource recipes. The workbench is also registered in the vanilla crafting
+table (4 iron ingots, 4 copper ingots and a crafting table), so a player who lost every
+workbench can always start again; every new player still receives one automatically.
 
 ## Gear and resource farms
 
@@ -108,17 +108,26 @@ The new **Resource Farms** chapter documents five renewable recipes: 2 stone fro
 cobblestone + coal, 2 gravel from cobblestone, 2 sand from gravel, 2 netherrack from
 cobblestone + redstone and 2 nether quartz from netherrack + redstone.
 
-The **Python Sword** adds a T4 technology weapon: +6 attack damage, +0.5 attack speed and
-5,200 durability, crafted from a master circuit board, iridium and a tungsten handle.
+The **Python Sword** and seven more developer-themed tools add a T3/T4 alternative for
+every role: Java Blade and C# Saber (swords), C++ Cleaver and Assembly Axe (axes), Rust
+Pickaxe, JavaScript Shovel and Kotlin Hoe. Attack bonuses range from +2.5 to +6.0, attack
+speed from +0.2 to +1.0, and durability from 2,800 to 5,200.
 
-## Automatic quarry and farm
+## Automatic quarries, generators and farms
 
-Two input-free machines turn energy into bulk resources. The **Quarry** costs 120 CE per
-drop and produces cobblestone, gravel, sand, clay, coal, raw iron/copper/gold, redstone,
-lapis, quartz and (rarely) diamonds over a 3-second cycle. The **Auto Farm** costs 60 CE
-per drop and produces wheat, carrots, potatoes, beetroot, sugar cane, pumpkin, melon,
-cocoa, sweet berries and bamboo over a 2-second cycle. Both write into the second row of
-their panel and never modify real blocks.
+Each resource has a dedicated input-free quarry: Stone (25 CE, 2 s), Coal (45 CE, 2.5 s),
+Copper (65 CE, 3 s), Iron (85 CE, 4 s), Quartz (80 CE, 3.5 s), Redstone (100 CE, 4.5 s),
+Lapis (120 CE, 5.5 s), Gold (140 CE, 6 s), Diamond (300 CE, 10 s) and Emerald (320 CE,
+11 s). The output is deterministic, so factories no longer gamble on a mixed loot table.
+
+The **Resource Generator Mk I/II/III** produces every resource from one machine. Mk I costs
+100 CE per drop on a 5-second cycle, Mk II 150 CE on 4 seconds, and Mk III 220 CE on
+3 seconds with the best rare-drop odds. All tiers write into the second row of their panel
+and never modify real blocks.
+
+The **Auto Farm** remains the crop equivalent: 60 CE per drop on a 2-second cycle for
+wheat, carrots, potatoes, beetroot, sugar cane, pumpkin, melon, cocoa, sweet berries and
+bamboo.
 
 Administrative surfaces are permission-gated:
 
@@ -146,7 +155,7 @@ jobs — add a battery bank or a second generator if a line stalls.
 
 1. Stop the server.
 2. Put `CircuitCore-0.10.0.jar` in `plugins/`.
-3. Start the server and run `/cc info` (expect 138 items, 32 machine types).
+3. Start the server and run `/cc info` (expect 157 items, 44 machine types).
 4. Place a machine and look above it: the label should show the buffer and status.
 5. Run `/cc guide settings` and toggle **Holograms** to confirm the config round-trip.
 6. Craft a solar panel or cable in the Circuit Workbench to confirm the new recipes.

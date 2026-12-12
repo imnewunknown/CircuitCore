@@ -69,10 +69,11 @@ panel, breaking the block and server restarts. Breaking the workbench drops ever
 its grid together with the workbench item. The guide shows the exact workbench layout for
 every machine.
 
-The workbench holds 60 recipes: every processing machine, the quarry, the auto farm, the
-reactor, the research table, hand crank, coal generator, solar Mk I/II/III, wind turbine,
-all four cable tiers, both battery banks, the workbench itself, 28 gear pieces and 5
-renewable resource recipes. `/cc give` is only needed for testing, never for progression.
+The workbench holds 79 recipes: every processing machine, ten per-resource quarries, the
+three Resource Generator tiers, the auto farm, the reactor, the research table, hand crank,
+coal generator, solar Mk I/II/III, wind turbine, all four cable tiers, both battery banks,
+the workbench itself, 35 gear pieces and 5 renewable resource recipes. `/cc give` is only
+needed for testing, never for progression.
 
 If a player has no workbench at all, one can be crafted in a normal crafting table from
 4 iron ingots, 4 copper ingots and a crafting table:
@@ -155,6 +156,22 @@ armour set (helmet, chestplate, leggings, boots):
 Swords get the full damage bonus, pickaxes and axes 75%, shovels and hoes 50%. Every piece
 also shows its bonus and durability in the tooltip.
 
+Eight developer-themed tools add a stronger, faster alternative for each role:
+
+| Item | Type | Attack | Speed | Durability |
+|---|---|---|---|---|
+| Python Sword | sword | +6.00 | +0.50 | 5,200 |
+| Java Blade | sword | +5.50 | +0.70 | 4,800 |
+| C# Saber | sword | +5.00 | +1.00 | 4,600 |
+| C++ Cleaver | axe | +5.50 | +0.30 | 5,000 |
+| Assembly Axe | axe | +3.50 | +0.20 | 3,200 |
+| Rust Pickaxe | pickaxe | +4.00 | +0.40 | 3,600 |
+| JavaScript Shovel | shovel | +2.50 | +0.30 | 3,000 |
+| Kotlin Hoe | hoe | +3.00 | +0.50 | 2,800 |
+
+The T4 tools use a master circuit board and iridium (with a tungsten handle); the T3 tools
+use an advanced or basic board and titanium or copper.
+
 ## Resource farms
 
 The workbench closes the resource loop with renewable crafting recipes, so a factory never
@@ -171,22 +188,39 @@ needs to strip-mine for bulk blocks:
 Redstone is the catalyst for the nether side of the chain. The same recipes are listed in
 the guide's **Resource Farms** chapter.
 
-## Automatic quarry and farm
+## Automatic quarries, generators and farms
 
-Two powered machines turn energy into bulk resources without touching the world:
+Each ore has its own quarry, so the output is predictable. All quarries are input-free and
+only need CE from a cable network:
 
-| Machine | Cost | Cycle | Drops |
+| Machine | Tier | Cost | Cycle | Produces |
+|---|---|---|---|---|
+| Stone Quarry | 1 | 25 CE | 2 s | cobblestone |
+| Coal Quarry | 2 | 45 CE | 2.5 s | coal |
+| Copper Quarry | 2 | 65 CE | 3 s | raw copper |
+| Iron Quarry | 2 | 85 CE | 4 s | raw iron |
+| Quartz Quarry | 3 | 80 CE | 3.5 s | nether quartz |
+| Redstone Quarry | 3 | 100 CE | 4.5 s | redstone |
+| Lapis Quarry | 3 | 120 CE | 5.5 s | lapis lazuli |
+| Gold Quarry | 3 | 140 CE | 6 s | raw gold |
+| Diamond Quarry | 4 | 300 CE | 10 s | diamond |
+| Emerald Quarry | 4 | 320 CE | 11 s | emerald |
+
+The **Resource Generator Mk I/II/III** produces every resource in the table (plus rare
+gems) from a single machine. Higher tiers are faster and have better rare-drop odds:
+
+| Machine | Tier | Cost | Cycle |
 |---|---|---|---|
-| Quarry | 120 CE | 3 s | cobblestone, gravel, sand, clay, coal, raw iron/copper/gold, redstone, lapis, quartz, diamond |
-| Auto Farm | 60 CE | 2 s | wheat, carrots, potatoes, beetroot, sugar cane, pumpkin, melon, cocoa, sweet berries, bamboo |
+| Resource Generator Mk I | 2 | 100 CE | 5 s |
+| Resource Generator Mk II | 3 | 150 CE | 4 s |
+| Resource Generator Mk III | 4 | 220 CE | 3 s |
 
-Both have no input slots: connect them to the energy network and take the finished items
-from the second row of the panel. The quarry never breaks real blocks, so it cannot damage
-the terrain.
+The **Auto Farm** costs 60 CE per drop and produces wheat, carrots, potatoes, beetroot,
+sugar cane, pumpkin, melon, cocoa, sweet berries and bamboo on a 2-second cycle.
 
-The **Python Sword** is a T4 weapon with +6 attack damage, +0.5 attack speed and 5,200
-durability. It is crafted in the workbench from a master circuit board, iridium and a
-tungsten handle.
+Every automatic machine has no input slots: connect it to the energy network and take the
+finished items from the second row of the panel. Nothing breaks real blocks, so terrain is
+never damaged.
 
 ## Floating labels and settings
 

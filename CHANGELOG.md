@@ -31,11 +31,14 @@ uses [Semantic Versioning](https://semver.org/).
   durability and chestplate health bonuses, all crafted in the workbench.
 - **Resource farms:** five renewable workbench recipes for stone, gravel, sand,
   netherrack and nether quartz, plus a Resource Farms chapter in the guide.
-- **Technology gear:** a **Python Sword** (T4, +6 attack damage, +0.5 attack speed,
-  5,200 durability) crafted from a master circuit board, iridium and a tungsten handle.
-- **Automatic resource machines:** the **Quarry** (120 CE per drop: stone, ores, gems) and
-  the **Auto Farm** (60 CE per drop: crops), both input-free and powered by the energy
-  network.
+- **Technology gear:** eight developer-themed tools — Python Sword, Java Blade, C# Saber,
+  C++ Cleaver, Assembly Axe, Rust Pickaxe, JavaScript Shovel and Kotlin Hoe — each with
+  its own attack, attack-speed and durability profile and a workbench recipe.
+- **Per-resource quarries:** Stone, Coal, Copper, Iron, Quartz, Redstone, Lapis, Gold,
+  Diamond and Emerald Quarries, so every ore has a dedicated input-free machine.
+- **Resource Generators Mk I/II/III:** three tiers of a single machine that produces every
+  resource; higher tiers cycle faster and roll rarer drops more often.
+- **Auto Farm:** an input-free crop machine (60 CE per drop) alongside the quarries.
 - New `circuitcore.settings` permission (default `op`) guarding `/cc guide settings`, the
   guide's Settings page and both setting toggles.
 
