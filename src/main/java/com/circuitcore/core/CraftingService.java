@@ -137,6 +137,110 @@ public final class CraftingService {
                 'A', custom("advanced_circuit_board"),
                 'C', custom("chassis")));
 
+        // -----------------------------------------------------------------
+        // Energy machines: every one is craftable, so nothing requires /cc give.
+        // -----------------------------------------------------------------
+
+        shaped("research_table", result("research_table", 1), List.of(
+                "BQB",
+                "ICI",
+                "IRI"), Map.of(
+                'B', vanilla(Material.BOOK, 1),
+                'Q', vanilla(Material.QUARTZ, 1),
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'C', vanilla(Material.COPPER_INGOT, 1),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
+        shapeless("hand_crank", result("hand_crank", 1),
+                vanilla(Material.LEVER, 1),
+                vanilla(Material.IRON_INGOT, 1),
+                custom("copper_wire"));
+
+        shaped("coal_generator", result("coal_generator", 1), List.of(
+                "IPI",
+                "WFW",
+                "IRI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'P', vanilla(Material.PISTON, 1),
+                'W', custom("copper_wire"),
+                'F', vanilla(Material.FURNACE, 1),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
+        shaped("solar_mk1", result("solar_mk1", 1), List.of(
+                "GGG",
+                "PWP",
+                "IRI"), Map.of(
+                'G', vanilla(Material.GLASS, 1),
+                'P', custom("copper_plate"),
+                'W', custom("copper_wire"),
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
+        shaped("solar_mk2", result("solar_mk2", 1), List.of(
+                "GPG",
+                "PSP",
+                "IAI"), Map.of(
+                'G', vanilla(Material.GLASS, 1),
+                'P', custom("copper_plate"),
+                'S', custom("solar_mk1"),
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'A', custom("advanced_circuit_board")));
+
+        shaped("solar_mk3", result("solar_mk3", 1), List.of(
+                "GPG",
+                "PSP",
+                "AMA"), Map.of(
+                'G', vanilla(Material.GLASS, 1),
+                'P', custom("gold_foil"),
+                'S', custom("solar_mk2"),
+                'A', custom("advanced_circuit_board"),
+                'M', custom("silicon_chunk")));
+
+        shaped("wind_turbine", result("wind_turbine", 1), List.of(
+                "IWI",
+                "WMW",
+                "ABA"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'W', custom("copper_wire"),
+                'M', custom("motor"),
+                'A', custom("advanced_circuit_board"),
+                'B', vanilla(Material.REDSTONE_BLOCK, 1)));
+
+        shapeless("cable_copper", result("cable_copper", 4),
+                custom("copper_wire"), custom("copper_wire"),
+                vanilla(Material.REDSTONE, 1));
+        shapeless("cable_iron", result("cable_iron", 4),
+                custom("cable_copper"), custom("cable_copper"),
+                custom("cable_copper"), custom("cable_copper"),
+                vanilla(Material.IRON_INGOT, 1));
+        shapeless("cable_gold", result("cable_gold", 4),
+                custom("cable_iron"), custom("cable_iron"),
+                custom("cable_iron"), custom("cable_iron"),
+                vanilla(Material.GOLD_INGOT, 1));
+        shapeless("cable_diamond", result("cable_diamond", 4),
+                custom("cable_gold"), custom("cable_gold"),
+                custom("cable_gold"), custom("cable_gold"),
+                vanilla(Material.DIAMOND, 1));
+
+        shaped("battery_bank", result("battery_bank", 1), List.of(
+                "IWI",
+                "LCL",
+                "IRI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'W', custom("copper_wire"),
+                'L', custom("li_cell"),
+                'C', custom("basic_circuit_board"),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
+        shaped("battery_bank_large", result("battery_bank_large", 1), List.of(
+                "GAG",
+                "BBB",
+                "GLG"), Map.of(
+                'G', custom("gold_foil"),
+                'A', custom("advanced_circuit_board"),
+                'B', custom("battery_bank"),
+                'L', custom("li_cell")));
+
         plugin.getLogger().info("Registered " + recipes.size()
                 + " Circuit Workbench recipe(s).");
     }

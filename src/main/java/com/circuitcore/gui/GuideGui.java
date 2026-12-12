@@ -222,9 +222,13 @@ public final class GuideGui implements InventoryHolder {
                 Page.of(View.ENERGY));
 
         // Utility chapters live in the bottom bar, like the SlimeFun guide.
-        addEntry(SETTINGS_SLOT, Material.COMPARATOR, "Settings",
-                List.of(line("Energy tuning, holograms and guide options.", NamedTextColor.GRAY)),
-                Page.of(View.SETTINGS));
+        // Settings exposes live config values, so only authorised staff see it.
+        if (player.hasPermission("circuitcore.settings")) {
+            addEntry(SETTINGS_SLOT, Material.COMPARATOR, "Settings",
+                    List.of(line("Energy tuning, holograms and guide options.",
+                            NamedTextColor.GRAY)),
+                    Page.of(View.SETTINGS));
+        }
         addEntry(COMMANDS_SLOT, Material.COMMAND_BLOCK, "Commands",
                 List.of(line("Every command and debug tool.", NamedTextColor.GRAY)),
                 Page.of(View.HELP));
@@ -469,9 +473,17 @@ public final class GuideGui implements InventoryHolder {
     }
 
     private void renderSettings() {
+        if (!player.hasPermission("circuitcore.settings")) {
+            inventory.setItem(4, named(Material.BARRIER, "Admins only",
+                    List.of(line("You need circuitcore.settings to view the config.",
+                            NamedTextColor.RED))));
+            addBackAndClose();
+            return;
+        }
+
         inventory.setItem(4, named(Material.COMPARATOR, "Settings",
                 List.of(line("Live values from config.yml.", NamedTextColor.GRAY),
-                        line("Admins can toggle the switches below.", NamedTextColor.DARK_GRAY))));
+                        line("Staff can toggle the switches below.", NamedTextColor.DARK_GRAY))));
 
         List<Component> energy = new ArrayList<>();
         energy.add(line("Tick period: " + plugin.configManager().tickPeriod() + " ticks",
@@ -532,8 +544,8 @@ public final class GuideGui implements InventoryHolder {
 
     private void toggleSetting(@NotNull Player clicker, @NotNull String path,
                                boolean current) {
-        if (!clicker.hasPermission("circuitcore.admin")) {
-            clicker.sendActionBar(Component.text("You need circuitcore.admin for that.",
+        if (!clicker.hasPermission("circuitcore.settings")) {
+            clicker.sendActionBar(Component.text("You need circuitcore.settings for that.",
                     NamedTextColor.RED));
             return;
         }

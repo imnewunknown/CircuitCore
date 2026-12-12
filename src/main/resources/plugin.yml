@@ -30,3 +30,6 @@ permissions:
   circuitcore.admin:
     description: Allows administrative commands such as reload.
     default: op
+  circuitcore.settings:
+    description: Allows opening the guide settings and changing config values.
+    default: op

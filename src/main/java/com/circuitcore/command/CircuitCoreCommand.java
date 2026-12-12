@@ -91,8 +91,27 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                     + "<white>Get another Circuit Workbench</white></gray>");
         }
         for (String line : lines) {
-            sender.sendMessage(miniMessage.deserialize(line));
+            if (!canSeeHelpLine(sender, line)) {
+                continue;
+            }
+            String visible = sender.hasPermission("circuitcore.settings")
+                    ? line : line.replace("|settings", "");
+            sender.sendMessage(miniMessage.deserialize(visible));
         }
+    }
+
+    /**
+     * Hides admin-only command lines from players who cannot use them.
+     */
+    private boolean canSeeHelpLine(@NotNull CommandSender sender, @NotNull String line) {
+        String lower = line.toLowerCase(Locale.ROOT);
+        if (lower.contains("/cc give")) {
+            return sender.hasPermission("circuitcore.give");
+        }
+        if (lower.contains("/cc reload") || lower.contains("/cc debug")) {
+            return sender.hasPermission("circuitcore.admin");
+        }
+        return true;
     }
 
     private void guide(CommandSender sender, String[] args) {
@@ -113,6 +132,10 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                 return;
             }
             if (id.equals("settings") || id.equals("config")) {
+                if (!sender.hasPermission("circuitcore.settings")) {
+                    sendNoPermission(sender);
+                    return;
+                }
                 GuideGui.openSettings(plugin, player);
                 return;
             }
@@ -754,7 +777,9 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             if (sub.equals("guide") && sender.hasPermission("circuitcore.guide")) {
                 List<String> entries = new ArrayList<>();
                 entries.add("elements");
-                entries.add("settings");
+                if (sender.hasPermission("circuitcore.settings")) {
+                    entries.add("settings");
+                }
                 entries.addAll(plugin.itemRegistry().ids());
                 for (MachineType type : plugin.machineManager().types()) {
                     entries.add(type.id());
