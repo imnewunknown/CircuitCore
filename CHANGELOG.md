@@ -34,11 +34,17 @@ uses [Semantic Versioning](https://semver.org/).
 - **Technology gear:** eight developer-themed tools — Python Sword, Java Blade, C# Saber,
   C++ Cleaver, Assembly Axe, Rust Pickaxe, JavaScript Shovel and Kotlin Hoe — each with
   its own attack, attack-speed and durability profile and a workbench recipe.
-- **Per-resource quarries:** Stone, Coal, Copper, Iron, Quartz, Redstone, Lapis, Gold,
-  Diamond and Emerald Quarries, so every ore has a dedicated input-free machine.
+- **Technology armour:** Servo (T3) and Cyber (T4) helmet, chestplate, leggings and boots
+  with toughness, knockback resistance and chestplate health bonuses.
+- **Per-resource miners:** Stone, Coal, Copper, Iron, Quartz, Redstone, Lapis, Gold,
+  Diamond and Emerald Miners, so every ore has a dedicated input-free machine. Higher
+  tiers also roll every lower resource.
 - **Resource Generators Mk I/II/III:** three tiers of a single machine that produces every
   resource; higher tiers cycle faster and roll rarer drops more often.
-- **Auto Farm:** an input-free crop machine (60 CE per drop) alongside the quarries.
+- **Auto Farm:** an input-free crop machine (60 CE per drop) alongside the miners.
+- **Device support fields:** powered devices now grant survival effects — Night Vision,
+  Haste, Regeneration or Speed depending on the device — and portable devices apply their
+  field while held.
 - New `circuitcore.settings` permission (default `op`) guarding `/cc guide settings`, the
   guide's Settings page and both setting toggles.
 

@@ -69,10 +69,10 @@ panel, breaking the block and server restarts. Breaking the workbench drops ever
 its grid together with the workbench item. The guide shows the exact workbench layout for
 every machine.
 
-The workbench holds 79 recipes: every processing machine, ten per-resource quarries, the
+The workbench holds 87 recipes: every processing machine, ten per-resource miners, the
 three Resource Generator tiers, the auto farm, the reactor, the research table, hand crank,
 coal generator, solar Mk I/II/III, wind turbine, all four cable tiers, both battery banks,
-the workbench itself, 35 gear pieces and 5 renewable resource recipes. `/cc give` is only
+the workbench itself, 43 gear pieces and 5 renewable resource recipes. `/cc give` is only
 needed for testing, never for progression.
 
 If a player has no workbench at all, one can be crafted in a normal crafting table from
@@ -139,6 +139,12 @@ terminal from the hand, centred on the player, so a laptop or server becomes an 
 control room instead of a static screen. Without power a placed device reports
 **Offline** until a powered cable reaches it.
 
+Devices are not just terminals: a powered device projects a **support field** to keep it
+worth building in survival and skyblock. Monitors and TVs grant Night Vision, Desktop PCs
+and Tablets grant Haste, the Server grants Regeneration, the Router and Smartwatch grant
+Speed, and the Console grants Haste II. Portable devices project their field while held in
+either hand, so a laptop or tablet is a travelling mining boost.
+
 Every device panel and terminal is read-only, so nothing can be lost in them.
 
 ## Gear
@@ -172,6 +178,16 @@ Eight developer-themed tools add a stronger, faster alternative for each role:
 The T4 tools use a master circuit board and iridium (with a tungsten handle); the T3 tools
 use an advanced or basic board and titanium or copper.
 
+Two developer-themed armour sets complete the technology kit:
+
+| Set | Pieces | Toughness | Knockback resist | Max health | Durability |
+|---|---|---|---|---|---|
+| Servo (T3) | helmet, chestplate, leggings, boots | +2.50 | +0.05 | +2 (chestplate) | 2,300-3,000 |
+| Cyber (T4) | helmet, chestplate, leggings, boots | +4.50 | +0.10 | +4 (chestplate) | 3,800-4,800 |
+
+Servo armour uses titanium and an advanced board; Cyber armour uses iridium and a master
+board.
+
 ## Resource farms
 
 The workbench closes the resource loop with renewable crafting recipes, so a factory never
@@ -188,23 +204,24 @@ needs to strip-mine for bulk blocks:
 Redstone is the catalyst for the nether side of the chain. The same recipes are listed in
 the guide's **Resource Farms** chapter.
 
-## Automatic quarries, generators and farms
+## Automatic miners, generators and farms
 
-Each ore has its own quarry, so the output is predictable. All quarries are input-free and
-only need CE from a cable network:
+Each ore has its own **Miner**, so the output is predictable. All miners are input-free and
+only need CE from a cable network. Higher tiers also roll every lower resource, so a
+Diamond Miner still supplies iron, copper, quartz and lapis while it produces diamonds:
 
 | Machine | Tier | Cost | Cycle | Produces |
 |---|---|---|---|---|
-| Stone Quarry | 1 | 25 CE | 2 s | cobblestone |
-| Coal Quarry | 2 | 45 CE | 2.5 s | coal |
-| Copper Quarry | 2 | 65 CE | 3 s | raw copper |
-| Iron Quarry | 2 | 85 CE | 4 s | raw iron |
-| Quartz Quarry | 3 | 80 CE | 3.5 s | nether quartz |
-| Redstone Quarry | 3 | 100 CE | 4.5 s | redstone |
-| Lapis Quarry | 3 | 120 CE | 5.5 s | lapis lazuli |
-| Gold Quarry | 3 | 140 CE | 6 s | raw gold |
-| Diamond Quarry | 4 | 300 CE | 10 s | diamond |
-| Emerald Quarry | 4 | 320 CE | 11 s | emerald |
+| Stone Miner | 1 | 25 CE | 2 s | cobblestone |
+| Coal Miner | 2 | 45 CE | 2.5 s | coal, cobblestone |
+| Copper Miner | 2 | 65 CE | 3 s | copper + lower ores |
+| Iron Miner | 2 | 85 CE | 4 s | iron + lower ores |
+| Quartz Miner | 3 | 80 CE | 3.5 s | quartz + lower ores |
+| Redstone Miner | 3 | 100 CE | 4.5 s | redstone + lower ores |
+| Lapis Miner | 3 | 120 CE | 5.5 s | lapis + lower ores |
+| Gold Miner | 3 | 140 CE | 6 s | gold + lower ores |
+| Diamond Miner | 4 | 300 CE | 10 s | diamond + lower ores |
+| Emerald Miner | 4 | 320 CE | 11 s | emerald + lower ores |
 
 The **Resource Generator Mk I/II/III** produces every resource in the table (plus rare
 gems) from a single machine. Higher tiers are faster and have better rare-drop odds:

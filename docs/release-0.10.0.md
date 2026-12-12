@@ -83,10 +83,10 @@ battery bank instead of a single solar panel that fills everything instantly.
 
 ## Crafting and permissions
 
-The Circuit Workbench now has 79 recipes. In addition to the processing machines, the ten
-per-resource quarries, the three Resource Generator tiers, the auto farm and the reactor,
+The Circuit Workbench now has 87 recipes. In addition to the processing machines, the ten
+per-resource miners, the three Resource Generator tiers, the auto farm and the reactor,
 you can craft the research table, hand crank, coal generator, solar Mk I/II/III, wind
-turbine, all four cable tiers, both battery banks, the workbench itself, 35 gear pieces and
+turbine, all four cable tiers, both battery banks, the workbench itself, 43 gear pieces and
 5 renewable resource recipes. The workbench is also registered in the vanilla crafting
 table (4 iron ingots, 4 copper ingots and a crafting table), so a player who lost every
 workbench can always start again; every new player still receives one automatically.
@@ -111,14 +111,25 @@ cobblestone + redstone and 2 nether quartz from netherrack + redstone.
 The **Python Sword** and seven more developer-themed tools add a T3/T4 alternative for
 every role: Java Blade and C# Saber (swords), C++ Cleaver and Assembly Axe (axes), Rust
 Pickaxe, JavaScript Shovel and Kotlin Hoe. Attack bonuses range from +2.5 to +6.0, attack
-speed from +0.2 to +1.0, and durability from 2,800 to 5,200.
+speed from +0.2 to +1.0, and durability from 2,800 to 5,200. Two matching armour sets
+follow: **Servo** (T3, +2.5 toughness, +2 HP chestplate) and **Cyber** (T4, +4.5
+toughness, +0.1 knockback resistance, +4 HP chestplate).
 
-## Automatic quarries, generators and farms
+## Automatic miners, generators and farms
 
-Each resource has a dedicated input-free quarry: Stone (25 CE, 2 s), Coal (45 CE, 2.5 s),
+Each resource has a dedicated input-free **Miner**: Stone (25 CE, 2 s), Coal (45 CE, 2.5 s),
 Copper (65 CE, 3 s), Iron (85 CE, 4 s), Quartz (80 CE, 3.5 s), Redstone (100 CE, 4.5 s),
 Lapis (120 CE, 5.5 s), Gold (140 CE, 6 s), Diamond (300 CE, 10 s) and Emerald (320 CE,
-11 s). The output is deterministic, so factories no longer gamble on a mixed loot table.
+11 s). Each miner guarantees its own resource, and every tier also rolls all lower
+resources, so a Diamond Miner still supplies iron, copper, quartz and lapis.
+
+## Device support fields
+
+Devices now do more than open panels. While powered, a placed device projects a support
+field: Monitors and TVs grant Night Vision, Desktop PCs and Tablets Haste, the Server
+Regeneration, the Router and Smartwatch Speed, and the Console Haste II. Portable devices
+apply their field while held, so a laptop is a travelling Haste boost. This keeps devices
+useful in survival and skyblock instead of being decorative terminals.
 
 The **Resource Generator Mk I/II/III** produces every resource from one machine. Mk I costs
 100 CE per drop on a 5-second cycle, Mk II 150 CE on 4 seconds, and Mk III 220 CE on
@@ -155,7 +166,7 @@ jobs — add a battery bank or a second generator if a line stalls.
 
 1. Stop the server.
 2. Put `CircuitCore-0.10.0.jar` in `plugins/`.
-3. Start the server and run `/cc info` (expect 157 items, 44 machine types).
+3. Start the server and run `/cc info` (expect 165 items, 44 machine types).
 4. Place a machine and look above it: the label should show the buffer and status.
 5. Run `/cc guide settings` and toggle **Holograms** to confirm the config round-trip.
 6. Craft a solar panel or cable in the Circuit Workbench to confirm the new recipes.
