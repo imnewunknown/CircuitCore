@@ -3,6 +3,7 @@ package com.circuitcore.listener;
 import com.circuitcore.CircuitCore;
 import com.circuitcore.machine.MachineManager;
 import com.circuitcore.machine.MachineType;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -38,10 +39,15 @@ public final class BlockPlaceListener implements Listener {
 
         Block block = event.getBlockPlaced();
         if (block.getType() != type.block()) {
-            plugin.getLogger().warning("Player " + event.getPlayer().getName()
-                    + " placed machine item '" + id + "' as " + block.getType()
-                    + " (expected " + type.block() + ").");
-            return;
+            // Cable items created before 0.10.0 are plain copper; upgrade them in place.
+            if (type.block() == Material.WAXED_COPPER_BLOCK && isPlainCopper(block.getType())) {
+                block.setType(type.block(), false);
+            } else {
+                plugin.getLogger().warning("Player " + event.getPlayer().getName()
+                        + " placed machine item '" + id + "' as " + block.getType()
+                        + " (expected " + type.block() + ").");
+                return;
+            }
         }
 
         machines.place(block.getLocation(), type, event.getPlayer().getUniqueId());
@@ -51,5 +57,12 @@ public final class BlockPlaceListener implements Listener {
                     + block.getLocation().getBlockX() + "," + block.getLocation().getBlockY()
                     + "," + block.getLocation().getBlockZ());
         }
+    }
+
+    private static boolean isPlainCopper(@NotNull Material material) {
+        return material == Material.COPPER_BLOCK
+                || material == Material.EXPOSED_COPPER
+                || material == Material.WEATHERED_COPPER
+                || material == Material.OXIDIZED_COPPER;
     }
 }

@@ -160,6 +160,12 @@ public final class MachineManager {
 
             MachineType type = type(instance.typeId()).orElse(null);
             Material actual = world.getBlockAt(key.x(), key.y(), key.z()).getType();
+            // Older versions placed cables as plain copper, which oxidised and ghosted.
+            if (type != null && actual != type.block()
+                    && type.block() == Material.WAXED_COPPER_BLOCK && isCopperFamily(actual)) {
+                world.getBlockAt(key.x(), key.y(), key.z()).setType(type.block(), false);
+                actual = type.block();
+            }
             if (type == null || actual != type.block()) {
                 machines.remove(key);
                 plugin.holograms().remove(key);
@@ -180,6 +186,13 @@ public final class MachineManager {
      */
     public @Nullable ItemStack itemFor(@NotNull MachineInstance instance) {
         return items.create(instance.typeId(), 1);
+    }
+
+    private static boolean isCopperFamily(@NotNull Material material) {
+        return material == Material.COPPER_BLOCK
+                || material == Material.EXPOSED_COPPER
+                || material == Material.WEATHERED_COPPER
+                || material == Material.OXIDIZED_COPPER;
     }
 
     private static double clamp(double value, double min, double max) {

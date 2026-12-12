@@ -150,19 +150,19 @@ public record MachineType(
 
     public static final MachineType CABLE_COPPER = new MachineType(
             "cable_copper", "Copper Cable", 1,
-            0.0, 0.0, 0, 0, Material.COPPER_BLOCK, List.of());
+            0.0, 0.0, 0, 0, Material.WAXED_COPPER_BLOCK, List.of());
 
     public static final MachineType CABLE_IRON = new MachineType(
             "cable_iron", "Iron Cable", 2,
-            0.0, 0.0, 0, 0, Material.COPPER_BLOCK, List.of());
+            0.0, 0.0, 0, 0, Material.WAXED_COPPER_BLOCK, List.of());
 
     public static final MachineType CABLE_GOLD = new MachineType(
             "cable_gold", "Gold Cable", 3,
-            0.0, 0.0, 0, 0, Material.COPPER_BLOCK, List.of());
+            0.0, 0.0, 0, 0, Material.WAXED_COPPER_BLOCK, List.of());
 
     public static final MachineType CABLE_DIAMOND = new MachineType(
             "cable_diamond", "Diamond Cable", 3,
-            0.0, 0.0, 0, 0, Material.COPPER_BLOCK, List.of());
+            0.0, 0.0, 0, 0, Material.WAXED_COPPER_BLOCK, List.of());
 
     public static final MachineType BATTERY_BANK = new MachineType(
             "battery_bank", "Battery Bank", 2,

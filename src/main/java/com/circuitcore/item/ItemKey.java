@@ -234,13 +234,13 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     public static final ItemKey WIND_TURBINE =
             ItemKey.of("wind_turbine", 3, Material.LIGHTNING_ROD, "Wind Turbine");
     public static final ItemKey CABLE_COPPER =
-            ItemKey.of("cable_copper", 1, Material.COPPER_BLOCK, "Copper Cable");
+            ItemKey.of("cable_copper", 1, Material.WAXED_COPPER_BLOCK, "Copper Cable");
     public static final ItemKey CABLE_IRON =
-            ItemKey.of("cable_iron", 2, Material.COPPER_BLOCK, "Iron Cable");
+            ItemKey.of("cable_iron", 2, Material.WAXED_COPPER_BLOCK, "Iron Cable");
     public static final ItemKey CABLE_GOLD =
-            ItemKey.of("cable_gold", 3, Material.COPPER_BLOCK, "Gold Cable");
+            ItemKey.of("cable_gold", 3, Material.WAXED_COPPER_BLOCK, "Gold Cable");
     public static final ItemKey CABLE_DIAMOND =
-            ItemKey.of("cable_diamond", 3, Material.COPPER_BLOCK, "Diamond Cable");
+            ItemKey.of("cable_diamond", 3, Material.WAXED_COPPER_BLOCK, "Diamond Cable");
     public static final ItemKey BATTERY_BANK =
             ItemKey.of("battery_bank", 2, Material.LODESTONE, "Battery Bank");
     public static final ItemKey BATTERY_BANK_LARGE =
