@@ -264,10 +264,12 @@ public interface EnergyStorage {
   بونوس حمله/سختی/جان و دوام پله‌ای در `GearItems` و رسپی‌های میز کار
 - پنج رسپی فارم منابع (Stone، Gravel، Sand، Netherrack، Nether Quartz) و فصل
   **Resource Farms** در راهنما
-- **Python Sword** به‌عنوان سلاح T4 (۶+ آسیب، ۰.۵+ سرعت حمله، ۵٬۲۰۰ دوام) از برد مدار
-  مستر، ایریدیوم و تنگستن
-- ماشین‌های **Quarry** و **Auto Farm** در `ResourceMachine` بدون اسلات ورودی: هر چرخه
-  به‌ترتیب ۱۲۰ و ۶۰ CE مصرف می‌کند و منبع/محصول تصادفی در ردیف خروجی می‌گذارد
+- هشت ابزار تکنولوژی‌محور (Python Sword، Java Blade، C# Saber، C++ Cleaver، Assembly Axe،
+  Rust Pickaxe، JavaScript Shovel، Kotlin Hoe) با آمار مستقل در `GearItems`
+- ده **Quarry** جداگانه برای Stone/Coal/Copper/Iron/Quartz/Redstone/Lapis/Gold/Diamond/
+  Emerald و سه سطح **Resource Generator** در `ResourceMachine`؛ همه بدون اسلات ورودی و
+  با مصرف CE در هر چرخه، خروجی مشخص (Quarry) یا ترکیب همه منابع (Generator) می‌دهند
+- **Auto Farm** با ۶۰ CE در هر برداشت برای محصولات کشاورزی
 
 ### M6 — اتوماسیون + AI + انتشار
 - نوار نقاله، اسمبلر خودکار، پهپاد، ربات AI، پژوهش، مستندات، bStats
