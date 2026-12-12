@@ -248,6 +248,17 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     public static final ItemKey REACTOR =
             ItemKey.of("reactor", 4, Material.CONDUIT, "Reactor");
 
+    // ---------------------------------------------------------------------
+    // Technology gear and resource machines
+    // ---------------------------------------------------------------------
+
+    public static final ItemKey PYTHON_SWORD =
+            ItemKey.of("python_sword", 4, Material.NETHERITE_SWORD, "Python Sword");
+    public static final ItemKey QUARRY =
+            ItemKey.of("quarry", 3, Material.DEEPSLATE_BRICKS, "Quarry");
+    public static final ItemKey AUTO_FARM =
+            ItemKey.of("auto_farm", 2, Material.COMPOSTER, "Auto Farm");
+
     private static final String[][] GEAR_TIERS = {
             {"copper", "2"},
             {"titanium", "3"},
@@ -328,7 +339,8 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 SOLDER_STATION, PRINTER_3D, ASSEMBLER, CHARGER, CHEMICAL_EXTRACTOR,
                 HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3,
                 WIND_TURBINE, CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,
-                BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR
+                BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR,
+                PYTHON_SWORD, QUARRY, AUTO_FARM
         ));
         items.addAll(GEAR);
         items.addAll(Element.keys());

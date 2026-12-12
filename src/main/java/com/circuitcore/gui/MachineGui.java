@@ -227,6 +227,15 @@ public final class MachineGui implements InventoryHolder {
         List<Component> lore = new ArrayList<>();
 
         if (recipes.isEmpty()) {
+            if (type.id().equals("quarry") || type.id().equals("auto_farm")) {
+                lore.add(line(String.format(Locale.ROOT, "Cycle: %.0f%%",
+                        instance.progress() * 100.0), NamedTextColor.WHITE));
+                lore.add(line(bar(instance.progress()), NamedTextColor.AQUA));
+                lore.add(line(status(), NamedTextColor.GRAY));
+                lore.add(line("No input needed; take items from the second row.",
+                        NamedTextColor.DARK_GRAY));
+                return named(Material.CLOCK, "Progress", lore);
+            }
             lore.add(line(status(), NamedTextColor.GRAY));
             if (type.id().equals("coal_generator") && instance.fuel() > 0.0) {
                 lore.add(line(String.format(Locale.ROOT, "Burn buffer: %,.0f CE", instance.fuel()),
@@ -280,6 +289,13 @@ public final class MachineGui implements InventoryHolder {
         }
         if (GeneratorLogic.isBattery(type)) {
             return instance.energy() >= type.maxEnergy() ? "Charged" : "Storing";
+        }
+        if (id.equals("quarry") || id.equals("auto_farm")) {
+            if (instance.energy() <= 0.0) {
+                return "No power";
+            }
+            return (id.equals("quarry") ? "Mining " : "Harvesting ")
+                    + Math.round(instance.progress() * 100.0) + "%";
         }
         if (!plugin.machineManager().recipes().forMachine(type.id()).isEmpty()) {
             if (instance.recipeId() != null) {

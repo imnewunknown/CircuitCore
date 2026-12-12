@@ -246,6 +246,14 @@ public final class HologramService {
             return plugin.deviceService().isPowered(instance, type) ? "Online" : "Offline";
         }
 
+        if (id.equals("quarry") || id.equals("auto_farm")) {
+            if (instance.energy() <= 0.0) {
+                return "No power";
+            }
+            return (id.equals("quarry") ? "Mining " : "Harvesting ")
+                    + Math.round(instance.progress() * 100.0) + "%";
+        }
+
         if (!plugin.machineManager().recipes().forMachine(id).isEmpty()) {
             if (instance.recipeId() != null) {
                 return "Working " + Math.round(instance.progress() * 100.0) + "%";

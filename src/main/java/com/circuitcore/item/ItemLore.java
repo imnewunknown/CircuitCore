@@ -4,6 +4,7 @@ import com.circuitcore.device.DeviceService;
 import com.circuitcore.energy.CableTier;
 import com.circuitcore.energy.GeneratorLogic;
 import com.circuitcore.machine.MachineType;
+import com.circuitcore.machine.ResourceMachine;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -152,8 +153,19 @@ public final class ItemLore {
             return;
         }
 
-        if (GeneratorLogic.isBattery(machine)) {
-            lore.add(line("Stores: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+        if (id.equals("quarry") || id.equals("auto_farm")) {
+            boolean quarry = id.equals("quarry");
+            lore.add(line(quarry ? "Mines stone, ores and gems while powered."
+                    : "Harvests crops while powered.", NamedTextColor.WHITE));
+            lore.add(line("Produces one drop per completed cycle.", NamedTextColor.GRAY));
+            lore.add(line("Cost: " + money(ResourceMachine.costOf(id) * consumptionMultiplier)
+                    + " CE per drop", NamedTextColor.YELLOW));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (GeneratorLogic.isBattery(machine)) {            lore.add(line("Stores: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             lore.add(line("Working machines are served first.", NamedTextColor.DARK_GRAY));
             return;
         }

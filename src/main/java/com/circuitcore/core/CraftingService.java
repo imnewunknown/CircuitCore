@@ -59,6 +59,7 @@ public final class CraftingService {
                 'T', vanilla(Material.CRAFTING_TABLE, 1)));
 
         registerGear();
+        registerTechItems();
         registerResourceRecipes();
 
         shaped("compressor", result("compressor", 1), List.of(
@@ -351,6 +352,39 @@ public final class CraftingService {
             shaped(prefix + "_boots", result(prefix + "_boots", 1),
                     List.of("M M", "M M"), parts);
         }
+    }
+
+    /**
+     * Technology gear and the two automatic resource machines.
+     */
+    private void registerTechItems() {
+        shaped("python_sword", result("python_sword", 1), List.of(
+                " C ",
+                " I ",
+                " H "), Map.of(
+                'C', custom("master_circuit_board"),
+                'I', custom("iridium"),
+                'H', custom("tungsten")));
+
+        shaped("quarry", result("quarry", 1), List.of(
+                "IPI",
+                "MDM",
+                "ICI"), Map.of(
+                'I', vanilla(Material.IRON_BLOCK, 1),
+                'P', vanilla(Material.PISTON, 1),
+                'M', custom("motor"),
+                'D', vanilla(Material.DIAMOND_PICKAXE, 1),
+                'C', custom("advanced_circuit_board")));
+
+        shaped("auto_farm", result("auto_farm", 1), List.of(
+                "IDI",
+                "MWM",
+                "ICI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'D', vanilla(Material.DIAMOND_HOE, 1),
+                'M', custom("motor"),
+                'W', vanilla(Material.WHEAT, 1),
+                'C', custom("advanced_circuit_board")));
     }
 
     /**

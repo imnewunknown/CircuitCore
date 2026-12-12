@@ -92,6 +92,14 @@ public record MachineType(
             "charger", "Charger", 2,
             2000.0, 100.0, 1, 1, Material.RESPAWN_ANCHOR, List.of());
 
+    public static final MachineType QUARRY = new MachineType(
+            "quarry", "Quarry", 3,
+            6000.0, 30.0, 0, 9, Material.DEEPSLATE_BRICKS, List.of());
+
+    public static final MachineType AUTO_FARM = new MachineType(
+            "auto_farm", "Auto Farm", 2,
+            4000.0, 12.0, 0, 9, Material.COMPOSTER, List.of());
+
     // ---------------------------------------------------------------------
     // Devices
     // ---------------------------------------------------------------------
@@ -182,7 +190,7 @@ public record MachineType(
     public static final List<MachineType> CATALOG = List.of(
             WORKBENCH, RESEARCH_TABLE,
             COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER, SOLDER_STATION, PRINTER_3D,
-            ASSEMBLER, CHEMICAL_EXTRACTOR, CHARGER,
+            ASSEMBLER, CHEMICAL_EXTRACTOR, CHARGER, QUARRY, AUTO_FARM,
             MONITOR, TV, DESKTOP_PC, SERVER, ROUTER, CONSOLE,
             HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3, WIND_TURBINE,
             CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,

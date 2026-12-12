@@ -39,6 +39,9 @@ public final class GearItems {
      * @return {@code true} for an id such as {@code titanium_pickaxe}
      */
     public static boolean isGear(@NotNull String id) {
+        if (id.equals("python_sword")) {
+            return true;
+        }
         Parts parts = parts(id);
         return parts != null && (TOOLS.contains(parts.piece()) || ARMOUR.contains(parts.piece()));
     }
@@ -48,6 +51,10 @@ public final class GearItems {
      */
     public static void apply(@NotNull ItemMeta meta, @NotNull ItemKey key,
                              @NotNull NamespacedKey itemKey) {
+        if (key.id().equals("python_sword")) {
+            applyPythonSword(meta, key, itemKey);
+            return;
+        }
         Parts parts = parts(key.id());
         if (parts == null) {
             return;
@@ -136,6 +143,28 @@ public final class GearItems {
             case "pickaxe", "axe" -> damage * 0.75;
             default -> damage * 0.5;
         };
+    }
+
+    private static void applyPythonSword(ItemMeta meta, ItemKey key, NamespacedKey itemKey) {
+        String namespace = itemKey.getNamespace();
+        add(meta, namespace, key.id(), "attack", Attribute.ATTACK_DAMAGE, 6.0,
+                EquipmentSlotGroup.MAINHAND);
+        add(meta, namespace, key.id(), "speed", Attribute.ATTACK_SPEED, 0.5,
+                EquipmentSlotGroup.MAINHAND);
+
+        if (meta instanceof Damageable damageable) {
+            damageable.setMaxDamage(5200);
+        }
+
+        List<Component> lore = meta.lore() == null
+                ? new ArrayList<>() : new ArrayList<>(meta.lore());
+        lore.add(Component.text("Attack damage +6.00", NamedTextColor.AQUA)
+                .decoration(TextDecoration.ITALIC, false));
+        lore.add(Component.text("Attack speed +0.50", NamedTextColor.AQUA)
+                .decoration(TextDecoration.ITALIC, false));
+        lore.add(Component.text("Durability: 5200", NamedTextColor.DARK_GRAY)
+                .decoration(TextDecoration.ITALIC, false));
+        meta.lore(lore);
     }
 
     private static void add(ItemMeta meta, String namespace, String id, String suffix,

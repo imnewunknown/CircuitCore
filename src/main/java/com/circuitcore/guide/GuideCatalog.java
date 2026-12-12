@@ -2,6 +2,7 @@ package com.circuitcore.guide;
 
 import com.circuitcore.item.ItemKey;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -35,8 +36,14 @@ public final class GuideCatalog {
             "monitor", "tv", "desktop_pc", "laptop", "smartphone",
             "tablet", "smartwatch", "server", "router", "console");
 
-    /** Copper, titanium and iridium tools and armour. */
-    public static final List<String> GEAR = ItemKey.GEAR.stream().map(ItemKey::id).toList();
+    /** Copper, titanium and iridium tools and armour, plus the Python Sword. */
+    public static final List<String> GEAR = gearList();
+
+    private static List<String> gearList() {
+        List<String> ids = new ArrayList<>(ItemKey.GEAR.stream().map(ItemKey::id).toList());
+        ids.add(ItemKey.PYTHON_SWORD.id());
+        return List.copyOf(ids);
+    }
 
     private GuideCatalog() {
     }
