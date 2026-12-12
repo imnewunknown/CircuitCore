@@ -47,6 +47,9 @@ uses [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - The guide no longer plays click sounds when sounds are disabled.
+- Cables are placed as waxed copper, so they no longer oxidise and vanish from the
+  energy network; existing copper cable blocks are converted automatically when their
+  chunk loads.
 
 ## [0.9.0] - 2026-12-11
 

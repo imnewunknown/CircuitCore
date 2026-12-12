@@ -92,6 +92,13 @@ Administrative surfaces are permission-gated:
 - `circuitcore.settings` — `/cc guide settings`, the Settings button and both toggles.
   Players without it do not see the page or its help entry.
 
+## Cable fix
+
+Cables used plain copper blocks, so random ticks could oxidise them; the plugin then saw a
+different block at the machine position and removed the cable from the network. Cables are
+now placed as waxed copper (visually identical, never oxidises), and any existing copper
+cable is converted on chunk load.
+
 ## Upgrade notes
 
 Existing worlds, machine files and items are compatible. The new config keys are optional;
