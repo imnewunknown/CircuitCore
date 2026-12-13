@@ -94,9 +94,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             if (!canSeeHelpLine(sender, line)) {
                 continue;
             }
-            String visible = sender.hasPermission("circuitcore.settings")
-                    ? line : line.replace("|settings", "");
-            sender.sendMessage(miniMessage.deserialize(visible));
+            sender.sendMessage(miniMessage.deserialize(line));
         }
     }
 
@@ -132,10 +130,6 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                 return;
             }
             if (id.equals("settings") || id.equals("config")) {
-                if (!sender.hasPermission("circuitcore.settings")) {
-                    sendNoPermission(sender);
-                    return;
-                }
                 GuideGui.openSettings(plugin, player);
                 return;
             }
@@ -780,9 +774,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             if (sub.equals("guide") && sender.hasPermission("circuitcore.guide")) {
                 List<String> entries = new ArrayList<>();
                 entries.add("elements");
-                if (sender.hasPermission("circuitcore.settings")) {
-                    entries.add("settings");
-                }
+                entries.add("settings");
                 entries.addAll(plugin.itemRegistry().ids());
                 for (MachineType type : plugin.machineManager().types()) {
                     entries.add(type.id());

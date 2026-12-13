@@ -31,5 +31,5 @@ permissions:
     description: Allows administrative commands such as reload.
     default: op
   circuitcore.settings:
-    description: Allows opening the guide settings and changing config values.
+    description: Allows changing server-wide guide settings such as holograms.
     default: op

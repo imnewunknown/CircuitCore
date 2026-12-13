@@ -9,9 +9,9 @@ settings:
   # How often machine state is written to disk, in minutes. 0 disables auto-save.
   save-interval-minutes: 5
 
-  # Guide preferences (shared by every player on the server).
+  # Guide preferences.
   guide:
-    # Play a click sound while navigating the guide.
+    # Default navigation sound for players who have not chosen in Settings.
     sounds: true
 
   # Difficulty tuning. Values above 1.0 make the factory stronger/faster,
