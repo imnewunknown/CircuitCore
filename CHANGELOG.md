@@ -14,12 +14,13 @@ uses [Semantic Versioning](https://semver.org/).
   name, live CE buffer and a SlimeFun-style status such as `Working 45%`, `Charging`,
   `Generating`, `Online` or `No power`. Labels are non-persistent and refresh once per
   second.
-- **Settings page** in the guide (bottom bar, or `/cc guide settings`) showing the live
-  `config.yml` values for energy tuning, holograms, storage and guide sounds. Admins can
-  toggle holograms and guide sounds from the page.
+- **Settings page** in the guide (bottom bar, or `/cc guide settings`), open to every
+  player. Everyone sees the live energy rates, their own guide-sound preference and an
+  About card; staff also see the server-wide hologram switch, storage details and config
+  path. Guide sounds are stored per player.
 - New `settings.energy`, `settings.holograms` and `settings.guide` configuration blocks:
   `generator-multiplier`, `consumption-multiplier`, hologram `enabled`, `interval-ticks`,
-  `height`, `scale`, `view-range` and guide `sounds`.
+  `height`, `scale`, `view-range` and guide `sounds` (the default for new players).
 - **Craftable energy machines:** 13 new Circuit Workbench recipes for the research table,
   hand crank, coal generator, solar Mk I/II/III, wind turbine, all four cable tiers and
   both battery banks, so every machine can be built without `/cc give`.
@@ -30,7 +31,7 @@ uses [Semantic Versioning](https://semver.org/).
   shovel, hoe, helmet, chestplate, leggings, boots) with tiered attack, toughness,
   durability and chestplate health bonuses, all crafted in the workbench.
 - **Resource farms:** five renewable workbench recipes for stone, gravel, sand,
-  netherrack and nether quartz, plus a Resource Farms chapter in the guide.
+  netherrack and nether quartz. They are listed with the machines that run them.
 - **Technology gear:** eight developer-themed tools — Python Sword, Java Blade, C# Saber,
   C++ Cleaver, Assembly Axe, Rust Pickaxe, JavaScript Shovel and Kotlin Hoe — each with
   its own attack, attack-speed and durability profile and a workbench recipe.
@@ -51,8 +52,8 @@ uses [Semantic Versioning](https://semver.org/).
   Haste, Regeneration or Speed depending on the device — and portable devices apply their
   field while held.
 - The **Auto Farm** was removed; finders and generators cover resource production.
-- New `circuitcore.settings` permission (default `op`) guarding `/cc guide settings`, the
-  guide's Settings page and both setting toggles.
+- New `circuitcore.settings` permission (default `op`) for the server-wide switches on the
+  Settings page. The page itself is visible to everyone.
 
 ### Changed
 
@@ -64,12 +65,16 @@ uses [Semantic Versioning](https://semver.org/).
 - Recipe energy costs and device idle draw are scaled by
   `settings.energy.consumption-multiplier`, so servers can tune difficulty without a
   rebuild.
-- Guide navigation respects `settings.guide.sounds`.
+- Guide navigation uses each player's own sound preference; `settings.guide.sounds` is
+  only the default for players who have not chosen yet.
+- The guide's **Resources** and **Energy** chapters were removed. Their recipes and rates
+  now live on the machine pages, so the main menu only lists chapters that lead somewhere
+  new.
 - The guide's **Back** button now moves one level up (item → its chapter, machine →
   machine list) instead of replaying the visit history, matching the SlimeFun guide.
 - `/cc give`, `/cc reload` and `/cc debug` are hidden from help and tab completion for
-  senders without `circuitcore.give` or `circuitcore.admin`, and the Settings page is
-  hidden from players without `circuitcore.settings`.
+  senders without `circuitcore.give` or `circuitcore.admin`; the Settings page is public,
+  but its server-wide switches are staff-only.
 
 ### Fixed
 

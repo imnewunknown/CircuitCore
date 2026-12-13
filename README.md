@@ -201,8 +201,8 @@ needs to strip-mine for bulk blocks:
 | 2 Netherrack | 2 cobblestone + 1 redstone |
 | 2 Nether Quartz | 2 netherrack + 1 redstone |
 
-Redstone is the catalyst for the nether side of the chain. The same recipes are listed in
-the guide's **Resource Farms** chapter.
+Redstone is the catalyst for the nether side of the chain. The same recipes are listed on
+the machine pages that run them.
 
 ## Automatic finders and generators
 
@@ -260,20 +260,22 @@ their name, current CE buffer and a live status such as **Working 45%**, **Charg
 second and disappear automatically when the machine is broken or its chunk unloads. The
 text is rendered at half size (`settings.holograms.scale`, default `0.5`) so it stays
 readable without covering the machine. They can be turned off in
-`settings.holograms.enabled` or from the guide's **Settings** page.
+`settings.holograms.enabled`, or by staff from the guide's **Settings** page.
 
-The **Settings** page (bottom bar of the guide, or `/cc guide settings`) shows the live
-`config.yml` values for energy tuning, hologram refresh, storage and guide sounds. Admins
-can click the hologram or guide-sound switches to toggle them without editing the file.
+The **Settings** page (bottom bar of the guide, or `/cc guide settings`) is open to every
+player. It shows the live server rates, an About card and a personal **Guide sounds**
+switch. Staff also see the hologram switch, storage details and config path; changes are
+applied without editing the file.
 
 ## In-game guide
 
 Every player receives a **CircuitCore Guide** book and a **Circuit Workbench** on their
 first join. Right-click the book, or run `/cc guide`, to open a read-only guide with
 chapters for the quick start, every machine, the PCB chain, components, the chemistry
-chain, devices, gear, resource farms, energy, settings and commands. The **Settings** and **Commands** chapters
-sit in the bottom bar; the **Back** button is one row above the bottom and goes up one
-level (item → chapter, machine → machine list), like the SlimeFun guide.
+chain, devices and gear. The **Settings** and **Commands** chapters sit in the bottom bar;
+the **Back** button is one row above the bottom and goes up one level (item → chapter,
+machine → machine list), like the SlimeFun guide. There is no separate Resources or Energy
+chapter: those recipes and rates appear on the machine pages.
 
 - Machine pages show the Circuit Workbench layout, tier, energy role and every recipe the
   machine can run.
@@ -335,8 +337,8 @@ entry links to its item page.
 | `/cc reload` | `circuitcore.admin` | Reload configuration |
 
 Help and tab completion hide `give`, `reload` and `debug` from senders who lack the
-matching permission. The guide's Settings page additionally requires `circuitcore.settings`
-(default `op`); players without it never see the button or `/cc guide settings` entry.
+matching permission. The guide's Settings page is public; its server-wide switches require
+`circuitcore.settings` (default `op`).
 
 ## Energy (CE)
 

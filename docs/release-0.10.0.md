@@ -14,20 +14,23 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 - **Floating labels** above every placed machine and device: name, `used / capacity CE`
   and a live status (`Working 45%`, `Charging`, `Generating`, `Online`, `No power`).
   Labels are non-persistent, refresh once per second and vanish when the block breaks.
-- **Settings page** in the guide: `/cc guide settings` or the bottom-bar button. It shows
-  the live config values and lets admins toggle holograms and guide sounds.
+- **Settings page** in the guide: `/cc guide settings` or the bottom-bar button. It is open
+  to every player and shows live rates, the player's own guide-sound switch and an About
+  card; staff also get the server-wide hologram switch, storage details and config path.
 - **Guide layout:** Commands moved to the bottom bar, Back moved one row up to slot 40,
-  and Settings sits next to Commands.
+  and Settings sits next to Commands. The old Resources and Energy chapters were removed
+  because their content now lives on the machine pages.
 - **Harder energy:** coal generator 8 CE/t, solar Mk I/II/III 1/3/8 CE/t, wind 2 CE/t,
   reactor 150 CE/t, and one coal now burns for 800 CE.
 - **Craftable machines:** every energy machine, cable tier and battery bank now has a
   Circuit Workbench recipe, so nothing requires `/cc give` any more.
 - **Gear:** copper, titanium and iridium tools and full armour sets with tiered combat
   stats and durability, all built in the workbench.
-- **Resource farms:** renewable stone, gravel, sand, netherrack and nether quartz recipes,
-  with a new Resource Farms guide chapter.
-- **Locked-down admin:** the Settings page and the give/reload/debug commands are now
-  permission-gated and hidden from players who cannot use them.
+- **Resource farms:** renewable stone, gravel, sand, netherrack and nether quartz recipes.
+  Their details sit on the machine pages instead of a separate guide chapter.
+- **Locked-down admin:** the give/reload/debug commands stay permission-gated and hidden
+  from players who cannot use them. The Settings page is public, but its server-wide
+  switches remain staff-only.
 
 ## New configuration
 
@@ -105,9 +108,10 @@ Three gear tiers build on the existing metals:
 Each tier includes a sword, pickaxe, axe, shovel, hoe and a full armour set. Swords get
 the full damage bonus, pickaxes and axes 75%, and shovels and hoes 50%.
 
-The new **Resource Farms** chapter documents five renewable recipes: 2 stone from
-cobblestone + coal, 2 gravel from cobblestone, 2 sand from gravel, 2 netherrack from
-cobblestone + redstone and 2 nether quartz from netherrack + redstone.
+Five renewable recipes cover the basics: 2 stone from cobblestone + coal, 2 gravel from
+cobblestone, 2 sand from gravel, 2 netherrack from cobblestone + redstone and 2 nether
+quartz from netherrack + redstone. The guide no longer gives them a separate chapter; the
+machine pages show the same recipes in context.
 
 The **Python Sword** and seven more developer-themed tools add a T3/T4 alternative for
 every role: Java Blade and C# Saber (swords), C++ Cleaver and Assembly Axe (axes), Rust
@@ -125,7 +129,8 @@ The pair costs 1 and 2 motors respectively and uses a basic or advanced circuit 
 
 The **Cargo Hub** joins the cable network and pulls finished output out of every machine on
 that network into nine slots, giving each factory a single pickup point. Cables are now
-player heads with per-tier colours (copper, iron, gold, diamond) instead of copper blocks.
+player heads wearing the real copper, iron, gold or diamond ore-block skin instead of
+plain copper blocks.
 
 ## Device support fields
 
@@ -148,8 +153,8 @@ Administrative surfaces are permission-gated:
 - `circuitcore.give` — `/cc give`, hidden from help and tab completion otherwise.
 - `circuitcore.admin` — `/cc reload` and `/cc debug`, also hidden from help and completion
   for unauthorised senders.
-- `circuitcore.settings` — `/cc guide settings`, the Settings button and both toggles.
-  Players without it do not see the page or its help entry.
+- `circuitcore.settings` — the server-wide switches on the Settings page. The page itself
+  is visible to everyone, and the guide-sound switch is personal.
 
 ## Cables are heads now
 
