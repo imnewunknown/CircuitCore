@@ -69,11 +69,11 @@ panel, breaking the block and server restarts. Breaking the workbench drops ever
 its grid together with the workbench item. The guide shows the exact workbench layout for
 every machine.
 
-The workbench holds 87 recipes: every processing machine, ten per-resource miners, the
-three Resource Generator tiers, the auto farm, the reactor, the research table, hand crank,
-coal generator, solar Mk I/II/III, wind turbine, all four cable tiers, both battery banks,
-the workbench itself, 43 gear pieces and 5 renewable resource recipes. `/cc give` is only
-needed for testing, never for progression.
+The workbench holds 97 recipes: every processing machine, twenty per-resource finders (Basic
+and Advanced), the Cargo Hub, the three Resource Generator tiers, the reactor, the research
+table, hand crank, coal generator, solar Mk I/II/III, wind turbine, all four cable tiers,
+both battery banks, the workbench itself, 43 gear pieces and 5 renewable resource recipes.
+`/cc give` is only needed for testing, never for progression.
 
 If a player has no workbench at all, one can be crafted in a normal crafting table from
 4 iron ingots, 4 copper ingots and a crafting table:
@@ -204,27 +204,27 @@ needs to strip-mine for bulk blocks:
 Redstone is the catalyst for the nether side of the chain. The same recipes are listed in
 the guide's **Resource Farms** chapter.
 
-## Automatic miners, generators and farms
+## Automatic finders and generators
 
-Each ore has its own **Miner**, so the output is predictable. All miners are input-free and
-only need CE from a cable network. Higher tiers also roll every lower resource, so a
-Diamond Miner still supplies iron, copper, quartz and lapis while it produces diamonds:
+Every ore has a **Basic** finder that guarantees its own resource and an **Advanced** finder
+that cycles faster, yields two items per cycle and also rolls every lower resource. All
+finders are input-free and only need CE from a cable network:
 
-| Machine | Tier | Cost | Cycle | Produces |
-|---|---|---|---|---|
-| Stone Miner | 1 | 25 CE | 2 s | cobblestone |
-| Coal Miner | 2 | 45 CE | 2.5 s | coal, cobblestone |
-| Copper Miner | 2 | 65 CE | 3 s | copper + lower ores |
-| Iron Miner | 2 | 85 CE | 4 s | iron + lower ores |
-| Quartz Miner | 3 | 80 CE | 3.5 s | quartz + lower ores |
-| Redstone Miner | 3 | 100 CE | 4.5 s | redstone + lower ores |
-| Lapis Miner | 3 | 120 CE | 5.5 s | lapis + lower ores |
-| Gold Miner | 3 | 140 CE | 6 s | gold + lower ores |
-| Diamond Miner | 4 | 300 CE | 10 s | diamond + lower ores |
-| Emerald Miner | 4 | 320 CE | 11 s | emerald + lower ores |
+| Resource | Basic cycle | Advanced cycle | Advanced bonus |
+|---|---|---|---|
+| Stone | 2 s | 1.6 s | 2 cobblestone |
+| Coal | 2.5 s | 2 s | coal + cobblestone |
+| Copper | 3 s | 2.5 s | copper + lower ores |
+| Iron | 4 s | 3.25 s | iron + lower ores |
+| Quartz | 3.5 s | 3 s | quartz + lower ores |
+| Redstone | 4.5 s | 3.75 s | redstone + lower ores |
+| Lapis | 5.5 s | 4.5 s | lapis + lower ores |
+| Gold | 6 s | 5 s | gold + lower ores |
+| Diamond | 10 s | 8.5 s | diamond + lower ores |
+| Emerald | 11 s | 9.5 s | emerald + lower ores |
 
-The **Resource Generator Mk I/II/III** produces every resource in the table (plus rare
-gems) from a single machine. Higher tiers are faster and have better rare-drop odds:
+The **Resource Generator Mk I/II/III** produces every resource from a single machine. Higher
+tiers are faster and have better rare-drop odds; Mk III yields two items per cycle:
 
 | Machine | Tier | Cost | Cycle |
 |---|---|---|---|
@@ -232,12 +232,25 @@ gems) from a single machine. Higher tiers are faster and have better rare-drop o
 | Resource Generator Mk II | 3 | 150 CE | 4 s |
 | Resource Generator Mk III | 4 | 220 CE | 3 s |
 
-The **Auto Farm** costs 60 CE per drop and produces wheat, carrots, potatoes, beetroot,
-sugar cane, pumpkin, melon, cocoa, sweet berries and bamboo on a 2-second cycle.
-
 Every automatic machine has no input slots: connect it to the energy network and take the
 finished items from the second row of the panel. Nothing breaks real blocks, so terrain is
 never damaged.
+
+## Cargo network
+
+The **Cargo Hub** is the item side of the cable network. Place it next to a cable and it
+joins the same network as the machines around it. Every tick it pulls finished output out
+of every machine on that network and pushes it into any chest, barrel or hopper touching
+the hub, falling back to its own nine slots. Each moved stack costs 4 CE, so a factory
+becomes one pickup point instead of a walk between machines. Without a cable connection the
+hub has no network to drain.
+
+Cables are player heads rather than plain blocks. Each tier wears a real skin of the ore
+block it carries — copper, iron, gold and diamond — and the item name, hologram and display
+colour match it, so a network is readable at a glance. The texture is embedded in the item,
+so it renders even if Mojang name lookup is slow. Cables also carry custom model data
+`1001`-`1004`, so a resource pack can give the inventory icon a true cable shape; the
+placed block keeps its ore face.
 
 ## Floating labels and settings
 

@@ -268,11 +268,16 @@ public interface EnergyStorage {
   Rust Pickaxe، JavaScript Shovel، Kotlin Hoe) با آمار مستقل در `GearItems`
 - دو ست زره تکنولوژی‌محور **Servo** (T3) و **Cyber** (T4) با سختی/مقاومت ضربه/جان و
   دوام پله‌ای در `GearItems`
-- ده **Miner** جداگانه برای Stone/Coal/Copper/Iron/Quartz/Redstone/Lapis/Gold/Diamond/
-  Emerald و سه سطح **Resource Generator** در `ResourceMachine`؛ همه بدون اسلات ورودی و
-  با مصرف CE در هر چرخه، خروجی تضمینی (Miner) یا ترکیب همه منابع (Generator) می‌دهند.
-  سطح بالاتر منابع سطح‌های پایین‌تر را هم رول می‌کند.
-- **Auto Farm** با ۶۰ CE در هر برداشت برای محصولات کشاورزی
+- بیست **Finder** (Basic/Advanced) برای Stone/Coal/Copper/Iron/Quartz/Redstone/Lapis/Gold/
+  Diamond/Emerald، سه سطح **Resource Generator** و **Cargo Hub** در `ResourceMachine` و
+  `CargoService`؛ همه بدون اسلات ورودی و با مصرف CE کار می‌کنند. Basic منبع خودش را
+  تضمین می‌کند، Advanced سریع‌تر است، دو آیتم در هر چرخه می‌دهد و سطح‌های پایین‌تر را هم
+  رول می‌کند. Cargo Hub خروجی ماشین‌های شبکه را به صندوق‌های مجاور یا ۹ اسلات خودش منتقل
+  می‌کند.
+- کابل‌ها Player Head با تکسچر واقعی بلاک همان سنگ معدن (مس/آهن/طلا/دایموند) هستند؛
+  تکسچر داخل پروفایل آیتم ذخیره می‌شود و Custom Model Data با شناسهٔ `1001` تا `1004`
+  برای ریسورس‌پک روی آیکون آیتم تنظیم شده است.
+- **Auto Farm** حذف شد؛ Finderها و Generatorها تولید منابع را پوشش می‌دهند.
 - میدان پشتیبانی دستگاه‌ها در `DeviceService`: دستگاه برق‌دار به بازیکن‌های داخل برد
   Night Vision/Haste/Regeneration/Speed می‌دهد و دستگاه قابل‌حمل تا وقتی در دست است
   همان اثر را اعمال می‌کند

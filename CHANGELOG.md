@@ -36,15 +36,21 @@ uses [Semantic Versioning](https://semver.org/).
   its own attack, attack-speed and durability profile and a workbench recipe.
 - **Technology armour:** Servo (T3) and Cyber (T4) helmet, chestplate, leggings and boots
   with toughness, knockback resistance and chestplate health bonuses.
-- **Per-resource miners:** Stone, Coal, Copper, Iron, Quartz, Redstone, Lapis, Gold,
-  Diamond and Emerald Miners, so every ore has a dedicated input-free machine. Higher
-  tiers also roll every lower resource.
+- **Per-resource finders:** every ore has a Basic Finder (guaranteed resource) and an
+  Advanced Finder (faster, two items per cycle, also rolls lower resources). All are
+  input-free and use player-head models.
+- **Cargo Hub:** joins the cable network and collects finished output from every machine on
+  it into nine slots, so a factory has one pickup point.
+- **Head cables:** copper, iron, gold and diamond cables are player heads wearing the real
+  ore-block skin of their tier instead of plain copper blocks, plus custom model data
+  `1001`-`1004` for resource packs.
 - **Resource Generators Mk I/II/III:** three tiers of a single machine that produces every
-  resource; higher tiers cycle faster and roll rarer drops more often.
-- **Auto Farm:** an input-free crop machine (60 CE per drop) alongside the miners.
+  resource; higher tiers cycle faster, roll rarer drops more often and Mk III yields two
+  items per cycle.
 - **Device support fields:** powered devices now grant survival effects — Night Vision,
   Haste, Regeneration or Speed depending on the device — and portable devices apply their
   field while held.
+- The **Auto Farm** was removed; finders and generators cover resource production.
 - New `circuitcore.settings` permission (default `op`) guarding `/cc guide settings`, the
   guide's Settings page and both setting toggles.
 

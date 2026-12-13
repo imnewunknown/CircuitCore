@@ -83,13 +83,14 @@ battery bank instead of a single solar panel that fills everything instantly.
 
 ## Crafting and permissions
 
-The Circuit Workbench now has 87 recipes. In addition to the processing machines, the ten
-per-resource miners, the three Resource Generator tiers, the auto farm and the reactor,
-you can craft the research table, hand crank, coal generator, solar Mk I/II/III, wind
-turbine, all four cable tiers, both battery banks, the workbench itself, 43 gear pieces and
-5 renewable resource recipes. The workbench is also registered in the vanilla crafting
-table (4 iron ingots, 4 copper ingots and a crafting table), so a player who lost every
-workbench can always start again; every new player still receives one automatically.
+The Circuit Workbench now has 97 recipes. In addition to the processing machines, the twenty
+per-resource finders (Basic and Advanced), the Cargo Hub, the three Resource Generator
+tiers and the reactor, you can craft the research table, hand crank, coal generator, solar
+Mk I/II/III, wind turbine, all four cable tiers, both battery banks, the workbench itself,
+43 gear pieces and 5 renewable resource recipes. The workbench is also registered in the
+vanilla crafting table (4 iron ingots, 4 copper ingots and a crafting table), so a player
+who lost every workbench can always start again; every new player still receives one
+automatically.
 
 ## Gear and resource farms
 
@@ -115,13 +116,16 @@ speed from +0.2 to +1.0, and durability from 2,800 to 5,200. Two matching armour
 follow: **Servo** (T3, +2.5 toughness, +2 HP chestplate) and **Cyber** (T4, +4.5
 toughness, +0.1 knockback resistance, +4 HP chestplate).
 
-## Automatic miners, generators and farms
+## Automatic finders, generators and cargo
 
-Each resource has a dedicated input-free **Miner**: Stone (25 CE, 2 s), Coal (45 CE, 2.5 s),
-Copper (65 CE, 3 s), Iron (85 CE, 4 s), Quartz (80 CE, 3.5 s), Redstone (100 CE, 4.5 s),
-Lapis (120 CE, 5.5 s), Gold (140 CE, 6 s), Diamond (300 CE, 10 s) and Emerald (320 CE,
-11 s). Each miner guarantees its own resource, and every tier also rolls all lower
-resources, so a Diamond Miner still supplies iron, copper, quartz and lapis.
+Each resource has two input-free finders. The **Basic** finder guarantees its own resource;
+the **Advanced** finder cycles faster, produces two items per cycle and also rolls every
+lower resource, so an Advanced Diamond Finder still supplies iron, copper, quartz and lapis.
+The pair costs 1 and 2 motors respectively and uses a basic or advanced circuit board.
+
+The **Cargo Hub** joins the cable network and pulls finished output out of every machine on
+that network into nine slots, giving each factory a single pickup point. Cables are now
+player heads with per-tier colours (copper, iron, gold, diamond) instead of copper blocks.
 
 ## Device support fields
 
@@ -136,9 +140,8 @@ The **Resource Generator Mk I/II/III** produces every resource from one machine.
 3 seconds with the best rare-drop odds. All tiers write into the second row of their panel
 and never modify real blocks.
 
-The **Auto Farm** remains the crop equivalent: 60 CE per drop on a 2-second cycle for
-wheat, carrots, potatoes, beetroot, sugar cane, pumpkin, melon, cocoa, sweet berries and
-bamboo.
+The **Auto Farm** has been removed. Crops stay ordinary farming: finders and generators now
+cover the resource loop, so a machine no longer plays the game for you.
 
 Administrative surfaces are permission-gated:
 
@@ -148,12 +151,16 @@ Administrative surfaces are permission-gated:
 - `circuitcore.settings` — `/cc guide settings`, the Settings button and both toggles.
   Players without it do not see the page or its help entry.
 
-## Cable fix
+## Cables are heads now
 
-Cables used plain copper blocks, so random ticks could oxidise them; the plugin then saw a
-different block at the machine position and removed the cable from the network. Cables are
-now placed as waxed copper (visually identical, never oxidises), and any existing copper
-cable is converted on chunk load.
+Cables used to be waxed copper blocks, and before that plain copper blocks that random ticks
+could oxidise. Both are replaced by player heads: each tier wears a real skin of its ore
+block (copper, iron, gold, diamond) while still being an ordinary block in the world, so
+networks are readable at a glance and never oxidise. The texture is embedded in the item,
+so it does not depend on a name lookup. Cables also carry custom model data
+`1001`-`1004`, so a resource pack can give the inventory icon a true cable shape; the
+placed block itself still shows the ore face. Machines and items placed before the update
+are converted in place on chunk load or placement.
 
 ## Upgrade notes
 
