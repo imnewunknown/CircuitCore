@@ -200,28 +200,28 @@ public final class GuideGui implements InventoryHolder {
         addEntry(19, Material.BOOK, "Quick Start",
                 List.of(line("Seven steps from raw materials to a device.", NamedTextColor.GRAY)),
                 Page.of(View.START));
-        addEntry(20, Material.STONECUTTER, "Machines",
-                List.of(line("Every machine, how to craft it and what it runs.", NamedTextColor.GRAY)),
-                Page.of(View.MACHINES));
-        addEntry(21, Material.PAPER, "PCB Chain",
-                List.of(line("Copper, plastic and sand to a circuit board.", NamedTextColor.GRAY)),
-                Page.of(View.CHAIN));
-        addEntry(22, Material.REDSTONE, "Components",
-                List.of(line("T3 and T4 electronics and their recipes.", NamedTextColor.GRAY)),
-                Page.of(View.COMPONENTS));
-        addEntry(23, Material.BREWING_STAND, "Elements",
-                List.of(line("25 famous elements and the chemistry chain.", NamedTextColor.GRAY)),
-                Page.of(View.ELEMENTS));
-        addEntry(24, Material.OBSERVER, "Devices",
-                List.of(line("Monitors, PCs, phones, servers and consoles.", NamedTextColor.GRAY)),
-                Page.of(View.DEVICES));
-        addEntry(25, Material.REDSTONE_BLOCK, "Energy",
-                List.of(line("Generators, cables, batteries and CE.", NamedTextColor.GRAY)),
-                Page.of(View.ENERGY));
-        addEntry(26, Material.NETHERITE_SWORD, "Gear",
-                List.of(line("Metal sets plus developer-themed weapons and tools.",
+        addEntry(20, Material.NETHERITE_SWORD, "Gear",
+                List.of(line("Metal sets plus developer-themed weapons, tools and armour.",
                         NamedTextColor.GRAY)),
                 Page.of(View.GEAR));
+        addEntry(21, Material.STONECUTTER, "Machines",
+                List.of(line("Every machine, how to craft it and what it runs.", NamedTextColor.GRAY)),
+                Page.of(View.MACHINES));
+        addEntry(22, Material.PAPER, "PCB Chain",
+                List.of(line("Copper, plastic and sand to a circuit board.", NamedTextColor.GRAY)),
+                Page.of(View.CHAIN));
+        addEntry(23, Material.REDSTONE, "Components",
+                List.of(line("T3 and T4 electronics and their recipes.", NamedTextColor.GRAY)),
+                Page.of(View.COMPONENTS));
+        addEntry(24, Material.BREWING_STAND, "Elements",
+                List.of(line("25 famous elements and the chemistry chain.", NamedTextColor.GRAY)),
+                Page.of(View.ELEMENTS));
+        addEntry(25, Material.OBSERVER, "Devices",
+                List.of(line("Monitors, PCs, phones, servers and consoles.", NamedTextColor.GRAY)),
+                Page.of(View.DEVICES));
+        addEntry(26, Material.REDSTONE_BLOCK, "Energy",
+                List.of(line("Generators, cables, batteries and CE.", NamedTextColor.GRAY)),
+                Page.of(View.ENERGY));
         addEntry(33, Material.DIRT, "Resource Farms",
                 List.of(line("Renewable stone, sand, netherrack and quartz.",
                         NamedTextColor.GRAY)),

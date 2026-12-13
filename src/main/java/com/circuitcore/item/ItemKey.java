@@ -234,13 +234,13 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     public static final ItemKey WIND_TURBINE =
             ItemKey.of("wind_turbine", 3, Material.LIGHTNING_ROD, "Wind Turbine");
     public static final ItemKey CABLE_COPPER =
-            ItemKey.of("cable_copper", 1, Material.WAXED_COPPER_BLOCK, "Copper Cable");
+            new ItemKey("cable_copper", 1, Material.PLAYER_HEAD, "Copper Cable", 1001);
     public static final ItemKey CABLE_IRON =
-            ItemKey.of("cable_iron", 2, Material.WAXED_COPPER_BLOCK, "Iron Cable");
+            new ItemKey("cable_iron", 2, Material.PLAYER_HEAD, "Iron Cable", 1002);
     public static final ItemKey CABLE_GOLD =
-            ItemKey.of("cable_gold", 3, Material.WAXED_COPPER_BLOCK, "Gold Cable");
+            new ItemKey("cable_gold", 3, Material.PLAYER_HEAD, "Gold Cable", 1003);
     public static final ItemKey CABLE_DIAMOND =
-            ItemKey.of("cable_diamond", 3, Material.WAXED_COPPER_BLOCK, "Diamond Cable");
+            new ItemKey("cable_diamond", 3, Material.PLAYER_HEAD, "Diamond Cable", 1004);
     public static final ItemKey BATTERY_BANK =
             ItemKey.of("battery_bank", 2, Material.LODESTONE, "Battery Bank");
     public static final ItemKey BATTERY_BANK_LARGE =
@@ -287,26 +287,49 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     public static final ItemKey SERVO_BOOTS =
             ItemKey.of("servo_boots", 3, Material.DIAMOND_BOOTS, "Servo Boots");
 
-    public static final ItemKey STONE_MINER =
-            ItemKey.of("stone_miner", 1, Material.STONE, "Stone Miner");
-    public static final ItemKey COAL_MINER =
-            ItemKey.of("coal_miner", 2, Material.COAL_BLOCK, "Coal Miner");
-    public static final ItemKey COPPER_MINER =
-            ItemKey.of("copper_miner", 2, Material.RAW_COPPER_BLOCK, "Copper Miner");
-    public static final ItemKey IRON_MINER =
-            ItemKey.of("iron_miner", 2, Material.IRON_BLOCK, "Iron Miner");
-    public static final ItemKey QUARTZ_MINER =
-            ItemKey.of("quartz_miner", 3, Material.QUARTZ_BLOCK, "Quartz Miner");
-    public static final ItemKey REDSTONE_MINER =
-            ItemKey.of("redstone_miner", 3, Material.REDSTONE_BLOCK, "Redstone Miner");
-    public static final ItemKey LAPIS_MINER =
-            ItemKey.of("lapis_miner", 3, Material.LAPIS_BLOCK, "Lapis Miner");
-    public static final ItemKey GOLD_MINER =
-            ItemKey.of("gold_miner", 3, Material.RAW_GOLD_BLOCK, "Gold Miner");
-    public static final ItemKey DIAMOND_MINER =
-            ItemKey.of("diamond_miner", 4, Material.DIAMOND_BLOCK, "Diamond Miner");
-    public static final ItemKey EMERALD_MINER =
-            ItemKey.of("emerald_miner", 4, Material.EMERALD_BLOCK, "Emerald Miner");
+    public static final ItemKey STONE_FINDER_BASIC =
+            ItemKey.of("stone_finder_basic", 1, Material.PLAYER_HEAD, "Basic Stone Finder");
+    public static final ItemKey STONE_FINDER_ADVANCED =
+            ItemKey.of("stone_finder_advanced", 2, Material.PLAYER_HEAD, "Advanced Stone Finder");
+    public static final ItemKey COAL_FINDER_BASIC =
+            ItemKey.of("coal_finder_basic", 2, Material.PLAYER_HEAD, "Basic Coal Finder");
+    public static final ItemKey COAL_FINDER_ADVANCED =
+            ItemKey.of("coal_finder_advanced", 2, Material.PLAYER_HEAD, "Advanced Coal Finder");
+    public static final ItemKey COPPER_FINDER_BASIC =
+            ItemKey.of("copper_finder_basic", 2, Material.PLAYER_HEAD, "Basic Copper Finder");
+    public static final ItemKey COPPER_FINDER_ADVANCED =
+            ItemKey.of("copper_finder_advanced", 3, Material.PLAYER_HEAD, "Advanced Copper Finder");
+    public static final ItemKey IRON_FINDER_BASIC =
+            ItemKey.of("iron_finder_basic", 2, Material.PLAYER_HEAD, "Basic Iron Finder");
+    public static final ItemKey IRON_FINDER_ADVANCED =
+            ItemKey.of("iron_finder_advanced", 3, Material.PLAYER_HEAD, "Advanced Iron Finder");
+    public static final ItemKey QUARTZ_FINDER_BASIC =
+            ItemKey.of("quartz_finder_basic", 3, Material.PLAYER_HEAD, "Basic Quartz Finder");
+    public static final ItemKey QUARTZ_FINDER_ADVANCED =
+            ItemKey.of("quartz_finder_advanced", 3, Material.PLAYER_HEAD, "Advanced Quartz Finder");
+    public static final ItemKey REDSTONE_FINDER_BASIC =
+            ItemKey.of("redstone_finder_basic", 3, Material.PLAYER_HEAD, "Basic Redstone Finder");
+    public static final ItemKey REDSTONE_FINDER_ADVANCED =
+            ItemKey.of("redstone_finder_advanced", 4, Material.PLAYER_HEAD, "Advanced Redstone Finder");
+    public static final ItemKey LAPIS_FINDER_BASIC =
+            ItemKey.of("lapis_finder_basic", 3, Material.PLAYER_HEAD, "Basic Lapis Finder");
+    public static final ItemKey LAPIS_FINDER_ADVANCED =
+            ItemKey.of("lapis_finder_advanced", 4, Material.PLAYER_HEAD, "Advanced Lapis Finder");
+    public static final ItemKey GOLD_FINDER_BASIC =
+            ItemKey.of("gold_finder_basic", 3, Material.PLAYER_HEAD, "Basic Gold Finder");
+    public static final ItemKey GOLD_FINDER_ADVANCED =
+            ItemKey.of("gold_finder_advanced", 4, Material.PLAYER_HEAD, "Advanced Gold Finder");
+    public static final ItemKey DIAMOND_FINDER_BASIC =
+            ItemKey.of("diamond_finder_basic", 4, Material.PLAYER_HEAD, "Basic Diamond Finder");
+    public static final ItemKey DIAMOND_FINDER_ADVANCED =
+            ItemKey.of("diamond_finder_advanced", 4, Material.PLAYER_HEAD, "Advanced Diamond Finder");
+    public static final ItemKey EMERALD_FINDER_BASIC =
+            ItemKey.of("emerald_finder_basic", 4, Material.PLAYER_HEAD, "Basic Emerald Finder");
+    public static final ItemKey EMERALD_FINDER_ADVANCED =
+            ItemKey.of("emerald_finder_advanced", 4, Material.PLAYER_HEAD, "Advanced Emerald Finder");
+
+    public static final ItemKey CARGO_HUB =
+            ItemKey.of("cargo_hub", 3, Material.PLAYER_HEAD, "Cargo Hub");
 
     public static final ItemKey RESOURCE_GENERATOR_MK1 =
             ItemKey.of("resource_generator_mk1", 2, Material.DISPENSER, "Resource Generator Mk I");
@@ -315,8 +338,6 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     public static final ItemKey RESOURCE_GENERATOR_MK3 =
             ItemKey.of("resource_generator_mk3", 4, Material.CRAFTER, "Resource Generator Mk III");
 
-    public static final ItemKey AUTO_FARM =
-            ItemKey.of("auto_farm", 2, Material.COMPOSTER, "Auto Farm");
 
     private static final String[][] GEAR_TIERS = {
             {"copper", "2"},
@@ -403,10 +424,18 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 RUST_PICKAXE, JAVASCRIPT_SHOVEL, KOTLIN_HOE,
                 CYBER_HELMET, CYBER_CHESTPLATE, CYBER_LEGGINGS, CYBER_BOOTS,
                 SERVO_HELMET, SERVO_CHESTPLATE, SERVO_LEGGINGS, SERVO_BOOTS,
-                STONE_MINER, COAL_MINER, COPPER_MINER, IRON_MINER, QUARTZ_MINER,
-                REDSTONE_MINER, LAPIS_MINER, GOLD_MINER, DIAMOND_MINER, EMERALD_MINER,
-                RESOURCE_GENERATOR_MK1, RESOURCE_GENERATOR_MK2, RESOURCE_GENERATOR_MK3,
-                AUTO_FARM
+                STONE_FINDER_BASIC, STONE_FINDER_ADVANCED,
+                COAL_FINDER_BASIC, COAL_FINDER_ADVANCED,
+                COPPER_FINDER_BASIC, COPPER_FINDER_ADVANCED,
+                IRON_FINDER_BASIC, IRON_FINDER_ADVANCED,
+                QUARTZ_FINDER_BASIC, QUARTZ_FINDER_ADVANCED,
+                REDSTONE_FINDER_BASIC, REDSTONE_FINDER_ADVANCED,
+                LAPIS_FINDER_BASIC, LAPIS_FINDER_ADVANCED,
+                GOLD_FINDER_BASIC, GOLD_FINDER_ADVANCED,
+                DIAMOND_FINDER_BASIC, DIAMOND_FINDER_ADVANCED,
+                EMERALD_FINDER_BASIC, EMERALD_FINDER_ADVANCED,
+                CARGO_HUB,
+                RESOURCE_GENERATOR_MK1, RESOURCE_GENERATOR_MK2, RESOURCE_GENERATOR_MK3
         ));
         items.addAll(GEAR);
         items.addAll(Element.keys());

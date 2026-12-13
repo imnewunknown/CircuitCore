@@ -1,6 +1,7 @@
 package com.circuitcore.gui;
 
 import com.circuitcore.CircuitCore;
+import com.circuitcore.cargo.CargoService;
 import com.circuitcore.energy.GeneratorLogic;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
@@ -297,6 +298,9 @@ public final class MachineGui implements InventoryHolder {
             }
             return ResourceMachine.verb(id) + " "
                     + Math.round(instance.progress() * 100.0) + "%";
+        }
+        if (CargoService.isCargo(id)) {
+            return instance.energy() > 0.0 ? "Collecting" : "No power";
         }
         if (!plugin.machineManager().recipes().forMachine(type.id()).isEmpty()) {
             if (instance.recipeId() != null) {

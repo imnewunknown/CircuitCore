@@ -159,12 +159,16 @@ public final class MachineManager {
             }
 
             MachineType type = type(instance.typeId()).orElse(null);
-            Material actual = world.getBlockAt(key.x(), key.y(), key.z()).getType();
+            org.bukkit.block.Block block = world.getBlockAt(key.x(), key.y(), key.z());
+            Material actual = block.getType();
             // Older versions placed cables as plain copper, which oxidised and ghosted.
-            if (type != null && actual != type.block()
-                    && type.block() == Material.WAXED_COPPER_BLOCK && isCopperFamily(actual)) {
-                world.getBlockAt(key.x(), key.y(), key.z()).setType(type.block(), false);
-                actual = type.block();
+            if (type != null && type.block() == Material.PLAYER_HEAD) {
+                boolean legacyCable = com.circuitcore.energy.CableTier.isCable(type.id())
+                        && isCopperFamily(actual);
+                if (legacyCable || actual == Material.PLAYER_HEAD) {
+                    com.circuitcore.item.Heads.ensureBlock(block, type.id());
+                    actual = block.getType();
+                }
             }
             if (type == null || actual != type.block()) {
                 machines.remove(key);

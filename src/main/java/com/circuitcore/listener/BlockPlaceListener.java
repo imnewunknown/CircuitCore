@@ -39,10 +39,11 @@ public final class BlockPlaceListener implements Listener {
 
         Block block = event.getBlockPlaced();
         if (block.getType() != type.block()) {
-            // Cable items created before 0.10.0 are plain copper; upgrade them in place.
-            if (type.block() == Material.WAXED_COPPER_BLOCK && isPlainCopper(block.getType())) {
-                block.setType(type.block(), false);
-            } else {
+            // Cable items created before the head update used plain copper; upgrade in place.
+            if (com.circuitcore.energy.CableTier.isCable(id) && isPlainCopper(block.getType())) {
+                com.circuitcore.item.Heads.ensureBlock(block, id);
+            }
+            if (block.getType() != type.block()) {
                 plugin.getLogger().warning("Player " + event.getPlayer().getName()
                         + " placed machine item '" + id + "' as " + block.getType()
                         + " (expected " + type.block() + ").");

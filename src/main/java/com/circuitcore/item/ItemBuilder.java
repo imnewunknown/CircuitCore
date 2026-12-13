@@ -1,12 +1,14 @@
 package com.circuitcore.item;
 
 import com.circuitcore.core.ConfigManager;
+import com.destroystokyo.paper.profile.PlayerProfile;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
@@ -50,7 +52,7 @@ public final class ItemBuilder {
             return stack;
         }
 
-        meta.displayName(Component.text(key.display(), tierColor(key.tier()))
+        meta.displayName(Component.text(key.display(), displayColor(key))
                 .decoration(TextDecoration.ITALIC, false));
 
         List<Component> lore = new ArrayList<>();
@@ -66,6 +68,14 @@ public final class ItemBuilder {
 
         if (key.customModelData() > 0) {
             meta.setCustomModelData(key.customModelData());
+        }
+
+        PlayerProfile profile = Heads.profileFor(key.id());
+        if (profile != null && meta instanceof SkullMeta skull) {
+            skull.setPlayerProfile(profile);
+        }
+        if (key.id().endsWith("_finder_advanced")) {
+            meta.setEnchantmentGlintOverride(true);
         }
 
         PersistentDataContainer pdc = meta.getPersistentDataContainer();
@@ -121,6 +131,34 @@ public final class ItemBuilder {
      */
     public @NotNull NamespacedKey tierKey() {
         return tierKey;
+    }
+
+    private static @NotNull NamedTextColor displayColor(@NotNull ItemKey key) {
+        String id = key.id();
+        if (id.startsWith("cable_") || id.contains("_finder_")) {
+            return switch (id) {
+                case "cable_copper", "copper_finder_basic", "copper_finder_advanced" ->
+                        NamedTextColor.GOLD;
+                case "cable_iron", "iron_finder_basic", "iron_finder_advanced" ->
+                        NamedTextColor.WHITE;
+                case "cable_gold", "gold_finder_basic", "gold_finder_advanced" ->
+                        NamedTextColor.YELLOW;
+                case "cable_diamond", "diamond_finder_basic", "diamond_finder_advanced" ->
+                        NamedTextColor.AQUA;
+                case "emerald_finder_basic", "emerald_finder_advanced" ->
+                        NamedTextColor.GREEN;
+                case "lapis_finder_basic", "lapis_finder_advanced" ->
+                        NamedTextColor.BLUE;
+                case "redstone_finder_basic", "redstone_finder_advanced" ->
+                        NamedTextColor.RED;
+                case "coal_finder_basic", "coal_finder_advanced" ->
+                        NamedTextColor.DARK_GRAY;
+                case "quartz_finder_basic", "quartz_finder_advanced" ->
+                        NamedTextColor.LIGHT_PURPLE;
+                default -> NamedTextColor.GRAY;
+            };
+        }
+        return tierColor(key.tier());
     }
 
     private static @NotNull NamedTextColor tierColor(int tier) {

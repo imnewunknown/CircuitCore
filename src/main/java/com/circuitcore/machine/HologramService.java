@@ -254,6 +254,10 @@ public final class HologramService {
                     + Math.round(instance.progress() * 100.0) + "%";
         }
 
+        if (com.circuitcore.cargo.CargoService.isCargo(id)) {
+            return instance.energy() > 0.0 ? "Collecting" : "No power";
+        }
+
         if (!plugin.machineManager().recipes().forMachine(id).isEmpty()) {
             if (instance.recipeId() != null) {
                 return "Working " + Math.round(instance.progress() * 100.0) + "%";

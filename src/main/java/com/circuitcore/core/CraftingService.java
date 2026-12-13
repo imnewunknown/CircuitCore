@@ -355,7 +355,7 @@ public final class CraftingService {
     }
 
     /**
-     * Technology gear, per-resource miners and the tiered resource generators.
+     * Technology gear, per-resource finders, cargo and the tiered resource generators.
      */
     private void registerTechItems() {        ItemStack master = custom("master_circuit_board");
         ItemStack advanced = custom("advanced_circuit_board");
@@ -383,32 +383,43 @@ public final class CraftingService {
         techArmourSet("cyber", master, iridium, true);
         techArmourSet("servo", advanced, titanium, false);
 
-        // One miner per resource; higher tiers also roll every lower resource.
-        miner("stone_miner", Material.STONE, Material.IRON_PICKAXE, basic);
-        miner("coal_miner", Material.COAL_BLOCK, Material.IRON_PICKAXE, basic);
-        miner("copper_miner", Material.RAW_COPPER_BLOCK, Material.IRON_PICKAXE, advanced);
-        miner("iron_miner", Material.IRON_BLOCK, Material.IRON_PICKAXE, advanced);
-        miner("quartz_miner", Material.QUARTZ_BLOCK, Material.DIAMOND_PICKAXE, advanced);
-        miner("redstone_miner", Material.REDSTONE_BLOCK, Material.DIAMOND_PICKAXE, advanced);
-        miner("lapis_miner", Material.LAPIS_BLOCK, Material.DIAMOND_PICKAXE, advanced);
-        miner("gold_miner", Material.RAW_GOLD_BLOCK, Material.DIAMOND_PICKAXE, advanced);
-        miner("diamond_miner", Material.DIAMOND_BLOCK, Material.NETHERITE_PICKAXE, master);
-        miner("emerald_miner", Material.EMERALD_BLOCK, Material.NETHERITE_PICKAXE, master);
+        // One Basic and one Advanced finder per resource.
+        finderBasic("stone_finder_basic", Material.STONE, Material.IRON_PICKAXE, basic);
+        finderBasic("coal_finder_basic", Material.COAL_BLOCK, Material.IRON_PICKAXE, basic);
+        finderBasic("copper_finder_basic", Material.RAW_COPPER_BLOCK, Material.IRON_PICKAXE, basic);
+        finderBasic("iron_finder_basic", Material.IRON_BLOCK, Material.IRON_PICKAXE, basic);
+        finderBasic("quartz_finder_basic", Material.QUARTZ_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        finderBasic("redstone_finder_basic", Material.REDSTONE_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        finderBasic("lapis_finder_basic", Material.LAPIS_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        finderBasic("gold_finder_basic", Material.RAW_GOLD_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        finderBasic("diamond_finder_basic", Material.DIAMOND_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+        finderBasic("emerald_finder_basic", Material.EMERALD_BLOCK, Material.DIAMOND_PICKAXE, advanced);
+
+        finderAdvanced("stone_finder_advanced", Material.STONE, basic);
+        finderAdvanced("coal_finder_advanced", Material.COAL_BLOCK, basic);
+        finderAdvanced("copper_finder_advanced", Material.RAW_COPPER_BLOCK, advanced);
+        finderAdvanced("iron_finder_advanced", Material.IRON_BLOCK, advanced);
+        finderAdvanced("quartz_finder_advanced", Material.QUARTZ_BLOCK, advanced);
+        finderAdvanced("redstone_finder_advanced", Material.REDSTONE_BLOCK, advanced);
+        finderAdvanced("lapis_finder_advanced", Material.LAPIS_BLOCK, advanced);
+        finderAdvanced("gold_finder_advanced", Material.RAW_GOLD_BLOCK, advanced);
+        finderAdvanced("diamond_finder_advanced", Material.DIAMOND_BLOCK, master);
+        finderAdvanced("emerald_finder_advanced", Material.EMERALD_BLOCK, master);
+
+        // Cargo Hub collects finished output from every machine on its cable network.
+        shaped("cargo_hub", result("cargo_hub", 1), List.of(
+                "ICI",
+                "MHM",
+                "ICI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'C', advanced,
+                'M', custom("motor"),
+                'H', vanilla(Material.HOPPER, 1)));
 
         // All three generator tiers produce every resource; higher tiers are faster and rarer.
         generator("resource_generator_mk1", vanilla(Material.IRON_INGOT, 1), basic);
         generator("resource_generator_mk2", vanilla(Material.GOLD_INGOT, 1), advanced);
         generator("resource_generator_mk3", iridium, master);
-
-        shaped("auto_farm", result("auto_farm", 1), List.of(
-                "IDI",
-                "MWM",
-                "ICI"), Map.of(
-                'I', vanilla(Material.IRON_INGOT, 1),
-                'D', vanilla(Material.DIAMOND_HOE, 1),
-                'M', custom("motor"),
-                'W', vanilla(Material.WHEAT, 1),
-                'C', advanced));
     }
 
     private void techSword(String id, ItemStack board, ItemStack metal, ItemStack handle) {
@@ -433,7 +444,7 @@ public final class CraftingService {
                 List.of("   ", "M M", "B B"), Map.of('M', vanilla(base, 1), 'B', board));
     }
 
-    private void miner(String id, Material frame, Material pickaxe, ItemStack board) {
+    private void finderBasic(String id, Material frame, Material pickaxe, ItemStack board) {
         shaped(id, result(id, 1), List.of(
                 "IFI",
                 "MPM",
@@ -442,6 +453,19 @@ public final class CraftingService {
                 'F', vanilla(frame, 1),
                 'M', custom("motor"),
                 'P', vanilla(pickaxe, 1),
+                'C', board));
+    }
+
+    private void finderAdvanced(String id, Material frame, ItemStack board) {
+        shaped(id, result(id, 1), List.of(
+                "IFI",
+                "MPM",
+                "RCR"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'F', vanilla(frame, 1),
+                'M', custom("motor"),
+                'P', vanilla(Material.NETHERITE_PICKAXE, 1),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1),
                 'C', board));
     }
 

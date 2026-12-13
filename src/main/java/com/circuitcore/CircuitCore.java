@@ -4,6 +4,7 @@ import com.circuitcore.command.CircuitCoreCommand;
 import com.circuitcore.core.ConfigManager;
 import com.circuitcore.core.CraftingService;
 import com.circuitcore.core.TickService;
+import com.circuitcore.cargo.CargoService;
 import com.circuitcore.device.DeviceService;
 import com.circuitcore.energy.EnergyNetworkManager;
 import com.circuitcore.item.ItemRegistry;
@@ -39,6 +40,7 @@ public final class CircuitCore extends JavaPlugin {
     private HologramService holograms;
     private EnergyNetworkManager energyManager;
     private DeviceService deviceService;
+    private CargoService cargoService;
     private JsonStorage storage;
     private TickService tickService;
     private CraftingService craftingService;
@@ -61,6 +63,7 @@ public final class CircuitCore extends JavaPlugin {
         holograms = new HologramService(this);
         energyManager = new EnergyNetworkManager(this, machineManager);
         deviceService = new DeviceService(this);
+        cargoService = new CargoService(this);
 
         storage = new JsonStorage(this, machineManager);
         storage.loadAll();
@@ -182,6 +185,13 @@ public final class CircuitCore extends JavaPlugin {
      */
     public @NotNull DeviceService deviceService() {
         return deviceService;
+    }
+
+    /**
+     * @return the cargo network that collects finished machine output
+     */
+    public @NotNull CargoService cargoService() {
+        return cargoService;
     }
 
     /**

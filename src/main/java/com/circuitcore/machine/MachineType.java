@@ -92,45 +92,89 @@ public record MachineType(
             "charger", "Charger", 2,
             2000.0, 100.0, 1, 1, Material.RESPAWN_ANCHOR, List.of());
 
-    public static final MachineType STONE_MINER = new MachineType(
-            "stone_miner", "Stone Miner", 1,
-            2000.0, 5.0, 0, 9, Material.STONE, List.of());
+    public static final MachineType STONE_FINDER_BASIC = new MachineType(
+            "stone_finder_basic", "Basic Stone Finder", 1,
+            2000.0, 5.0, 0, 9, Material.PLAYER_HEAD, List.of());
 
-    public static final MachineType COAL_MINER = new MachineType(
-            "coal_miner", "Coal Miner", 2,
-            3000.0, 8.0, 0, 9, Material.COAL_BLOCK, List.of());
+    public static final MachineType STONE_FINDER_ADVANCED = new MachineType(
+            "stone_finder_advanced", "Advanced Stone Finder", 2,
+            4000.0, 5.0, 0, 9, Material.PLAYER_HEAD, List.of());
 
-    public static final MachineType COPPER_MINER = new MachineType(
-            "copper_miner", "Copper Miner", 2,
-            3000.0, 10.0, 0, 9, Material.RAW_COPPER_BLOCK, List.of());
+    public static final MachineType COAL_FINDER_BASIC = new MachineType(
+            "coal_finder_basic", "Basic Coal Finder", 2,
+            3000.0, 8.0, 0, 9, Material.PLAYER_HEAD, List.of());
 
-    public static final MachineType IRON_MINER = new MachineType(
-            "iron_miner", "Iron Miner", 2,
-            4000.0, 12.0, 0, 9, Material.IRON_BLOCK, List.of());
+    public static final MachineType COAL_FINDER_ADVANCED = new MachineType(
+            "coal_finder_advanced", "Advanced Coal Finder", 2,
+            5000.0, 8.0, 0, 9, Material.PLAYER_HEAD, List.of());
 
-    public static final MachineType QUARTZ_MINER = new MachineType(
-            "quartz_miner", "Quartz Miner", 3,
-            4000.0, 12.0, 0, 9, Material.QUARTZ_BLOCK, List.of());
+    public static final MachineType COPPER_FINDER_BASIC = new MachineType(
+            "copper_finder_basic", "Basic Copper Finder", 2,
+            3000.0, 10.0, 0, 9, Material.PLAYER_HEAD, List.of());
 
-    public static final MachineType REDSTONE_MINER = new MachineType(
-            "redstone_miner", "Redstone Miner", 3,
-            5000.0, 15.0, 0, 9, Material.REDSTONE_BLOCK, List.of());
+    public static final MachineType COPPER_FINDER_ADVANCED = new MachineType(
+            "copper_finder_advanced", "Advanced Copper Finder", 3,
+            5000.0, 10.0, 0, 9, Material.PLAYER_HEAD, List.of());
 
-    public static final MachineType LAPIS_MINER = new MachineType(
-            "lapis_miner", "Lapis Miner", 3,
-            5000.0, 15.0, 0, 9, Material.LAPIS_BLOCK, List.of());
+    public static final MachineType IRON_FINDER_BASIC = new MachineType(
+            "iron_finder_basic", "Basic Iron Finder", 2,
+            4000.0, 12.0, 0, 9, Material.PLAYER_HEAD, List.of());
 
-    public static final MachineType GOLD_MINER = new MachineType(
-            "gold_miner", "Gold Miner", 3,
-            5000.0, 15.0, 0, 9, Material.RAW_GOLD_BLOCK, List.of());
+    public static final MachineType IRON_FINDER_ADVANCED = new MachineType(
+            "iron_finder_advanced", "Advanced Iron Finder", 3,
+            6000.0, 12.0, 0, 9, Material.PLAYER_HEAD, List.of());
 
-    public static final MachineType DIAMOND_MINER = new MachineType(
-            "diamond_miner", "Diamond Miner", 4,
-            8000.0, 25.0, 0, 9, Material.DIAMOND_BLOCK, List.of());
+    public static final MachineType QUARTZ_FINDER_BASIC = new MachineType(
+            "quartz_finder_basic", "Basic Quartz Finder", 3,
+            4000.0, 12.0, 0, 9, Material.PLAYER_HEAD, List.of());
 
-    public static final MachineType EMERALD_MINER = new MachineType(
-            "emerald_miner", "Emerald Miner", 4,
-            8000.0, 25.0, 0, 9, Material.EMERALD_BLOCK, List.of());
+    public static final MachineType QUARTZ_FINDER_ADVANCED = new MachineType(
+            "quartz_finder_advanced", "Advanced Quartz Finder", 3,
+            6000.0, 12.0, 0, 9, Material.PLAYER_HEAD, List.of());
+
+    public static final MachineType REDSTONE_FINDER_BASIC = new MachineType(
+            "redstone_finder_basic", "Basic Redstone Finder", 3,
+            5000.0, 15.0, 0, 9, Material.PLAYER_HEAD, List.of());
+
+    public static final MachineType REDSTONE_FINDER_ADVANCED = new MachineType(
+            "redstone_finder_advanced", "Advanced Redstone Finder", 4,
+            7000.0, 15.0, 0, 9, Material.PLAYER_HEAD, List.of());
+
+    public static final MachineType LAPIS_FINDER_BASIC = new MachineType(
+            "lapis_finder_basic", "Basic Lapis Finder", 3,
+            5000.0, 15.0, 0, 9, Material.PLAYER_HEAD, List.of());
+
+    public static final MachineType LAPIS_FINDER_ADVANCED = new MachineType(
+            "lapis_finder_advanced", "Advanced Lapis Finder", 4,
+            7000.0, 15.0, 0, 9, Material.PLAYER_HEAD, List.of());
+
+    public static final MachineType GOLD_FINDER_BASIC = new MachineType(
+            "gold_finder_basic", "Basic Gold Finder", 3,
+            5000.0, 15.0, 0, 9, Material.PLAYER_HEAD, List.of());
+
+    public static final MachineType GOLD_FINDER_ADVANCED = new MachineType(
+            "gold_finder_advanced", "Advanced Gold Finder", 4,
+            7000.0, 15.0, 0, 9, Material.PLAYER_HEAD, List.of());
+
+    public static final MachineType DIAMOND_FINDER_BASIC = new MachineType(
+            "diamond_finder_basic", "Basic Diamond Finder", 4,
+            8000.0, 25.0, 0, 9, Material.PLAYER_HEAD, List.of());
+
+    public static final MachineType DIAMOND_FINDER_ADVANCED = new MachineType(
+            "diamond_finder_advanced", "Advanced Diamond Finder", 4,
+            12000.0, 25.0, 0, 9, Material.PLAYER_HEAD, List.of());
+
+    public static final MachineType EMERALD_FINDER_BASIC = new MachineType(
+            "emerald_finder_basic", "Basic Emerald Finder", 4,
+            8000.0, 25.0, 0, 9, Material.PLAYER_HEAD, List.of());
+
+    public static final MachineType EMERALD_FINDER_ADVANCED = new MachineType(
+            "emerald_finder_advanced", "Advanced Emerald Finder", 4,
+            12000.0, 25.0, 0, 9, Material.PLAYER_HEAD, List.of());
+
+    public static final MachineType CARGO_HUB = new MachineType(
+            "cargo_hub", "Cargo Hub", 3,
+            2000.0, 1.0, 0, 9, Material.PLAYER_HEAD, List.of());
 
     public static final MachineType RESOURCE_GENERATOR_MK1 = new MachineType(
             "resource_generator_mk1", "Resource Generator Mk I", 2,
@@ -143,10 +187,6 @@ public record MachineType(
     public static final MachineType RESOURCE_GENERATOR_MK3 = new MachineType(
             "resource_generator_mk3", "Resource Generator Mk III", 4,
             10000.0, 25.0, 0, 9, Material.CRAFTER, List.of());
-
-    public static final MachineType AUTO_FARM = new MachineType(
-            "auto_farm", "Auto Farm", 2,
-            4000.0, 12.0, 0, 9, Material.COMPOSTER, List.of());
 
     // ---------------------------------------------------------------------
     // Devices
@@ -206,19 +246,19 @@ public record MachineType(
 
     public static final MachineType CABLE_COPPER = new MachineType(
             "cable_copper", "Copper Cable", 1,
-            0.0, 0.0, 0, 0, Material.WAXED_COPPER_BLOCK, List.of());
+            0.0, 0.0, 0, 0, Material.PLAYER_HEAD, List.of());
 
     public static final MachineType CABLE_IRON = new MachineType(
             "cable_iron", "Iron Cable", 2,
-            0.0, 0.0, 0, 0, Material.WAXED_COPPER_BLOCK, List.of());
+            0.0, 0.0, 0, 0, Material.PLAYER_HEAD, List.of());
 
     public static final MachineType CABLE_GOLD = new MachineType(
             "cable_gold", "Gold Cable", 3,
-            0.0, 0.0, 0, 0, Material.WAXED_COPPER_BLOCK, List.of());
+            0.0, 0.0, 0, 0, Material.PLAYER_HEAD, List.of());
 
     public static final MachineType CABLE_DIAMOND = new MachineType(
             "cable_diamond", "Diamond Cable", 3,
-            0.0, 0.0, 0, 0, Material.WAXED_COPPER_BLOCK, List.of());
+            0.0, 0.0, 0, 0, Material.PLAYER_HEAD, List.of());
 
     public static final MachineType BATTERY_BANK = new MachineType(
             "battery_bank", "Battery Bank", 2,
@@ -239,10 +279,18 @@ public record MachineType(
             WORKBENCH, RESEARCH_TABLE,
             COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER, SOLDER_STATION, PRINTER_3D,
             ASSEMBLER, CHEMICAL_EXTRACTOR, CHARGER,
-            STONE_MINER, COAL_MINER, COPPER_MINER, IRON_MINER, QUARTZ_MINER,
-            REDSTONE_MINER, LAPIS_MINER, GOLD_MINER, DIAMOND_MINER, EMERALD_MINER,
+            STONE_FINDER_BASIC, STONE_FINDER_ADVANCED,
+            COAL_FINDER_BASIC, COAL_FINDER_ADVANCED,
+            COPPER_FINDER_BASIC, COPPER_FINDER_ADVANCED,
+            IRON_FINDER_BASIC, IRON_FINDER_ADVANCED,
+            QUARTZ_FINDER_BASIC, QUARTZ_FINDER_ADVANCED,
+            REDSTONE_FINDER_BASIC, REDSTONE_FINDER_ADVANCED,
+            LAPIS_FINDER_BASIC, LAPIS_FINDER_ADVANCED,
+            GOLD_FINDER_BASIC, GOLD_FINDER_ADVANCED,
+            DIAMOND_FINDER_BASIC, DIAMOND_FINDER_ADVANCED,
+            EMERALD_FINDER_BASIC, EMERALD_FINDER_ADVANCED,
+            CARGO_HUB,
             RESOURCE_GENERATOR_MK1, RESOURCE_GENERATOR_MK2, RESOURCE_GENERATOR_MK3,
-            AUTO_FARM,
             MONITOR, TV, DESKTOP_PC, SERVER, ROUTER, CONSOLE,
             HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3, WIND_TURBINE,
             CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,

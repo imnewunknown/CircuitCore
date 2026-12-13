@@ -136,6 +136,8 @@ public final class ItemLore {
 
         CableTier cable = CableTier.of(id).orElse(null);
         if (cable != null) {
+            lore.add(line("Coloured player head, one skin per ore tier.",
+                    NamedTextColor.GRAY));
             lore.add(line("Throughput: " + money(cable.throughputPerTick()) + " CE/t",
                     NamedTextColor.YELLOW));
             lore.add(line("Network speed = weakest cable.", NamedTextColor.DARK_GRAY));
@@ -153,11 +155,21 @@ public final class ItemLore {
             return;
         }
 
+        if (id.equals("cargo_hub")) {
+            lore.add(line("Collects finished output from every machine on its cable network.",
+                    NamedTextColor.WHITE));
+            lore.add(line("9 storage slots; take items from the second row.", NamedTextColor.GRAY));
+            lore.add(line("Needs a cable connection to the network.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
         if (ResourceMachine.supports(id)) {
             lore.add(line("Produces: " + ResourceMachine.describe(id), NamedTextColor.WHITE));
+            lore.add(line("Yield: " + ResourceMachine.yieldOf(id) + " item(s) per cycle",
+                    NamedTextColor.GRAY));
             lore.add(line("Fully automatic; no input items needed.", NamedTextColor.GRAY));
             lore.add(line("Cost: " + money(ResourceMachine.costOf(id) * consumptionMultiplier)
-                    + " CE per drop", NamedTextColor.YELLOW));
+                    + " CE per cycle", NamedTextColor.YELLOW));
             lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
             return;
