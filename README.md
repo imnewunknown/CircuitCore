@@ -282,6 +282,12 @@ chapter: those recipes and rates appear on the machine pages.
 - Item pages show the producing machine, inputs, CE cost, duration, output amount and
   which recipes consume the item.
 - `/cc guide <item|machine>` jumps straight to one entry.
+- `/cc guide search <text>` lists matching items and machines in chat; click a result to
+  open its page. Matching looks at both display names and ids.
+- Sneak + right-click a placed machine, device or workbench with the guide book to open
+  its page; sneak + right-click a cable prints the live network stats.
+- Custom-item ingredients on recipe pages are clickable, so a recipe can be followed from
+  raw part to finished product without typing ids.
 - `/cc guide elements` opens the periodic table.
 - `/cc guide settings` opens the settings page.
 - `/cc guidebook` and `/cc workbench` replace a lost starter item.
@@ -327,6 +333,7 @@ entry links to its item page.
 |---|---|---|
 | `/cc help` | `circuitcore.use` | Show help |
 | `/cc guide [item\|machine\|elements\|settings]` | `circuitcore.guide` | Open the in-game guide |
+| `/cc guide search <text>` | `circuitcore.guide` | Find items and machines with clickable results |
 | `/cc guidebook` | `circuitcore.guide` | Get another guide book |
 | `/cc workbench` | `circuitcore.guide` | Get another Circuit Workbench |
 | `/cc info` | `circuitcore.use` | Plugin information and machine count |

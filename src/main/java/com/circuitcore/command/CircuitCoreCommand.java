@@ -7,6 +7,8 @@ import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
 import com.circuitcore.util.LocationKey;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
@@ -24,8 +26,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * Handles {@code /circuitcore} (alias {@code /cc}) and its subcommands.
@@ -125,6 +129,16 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
         if (args.length >= 2) {
             String id = args[1].toLowerCase(Locale.ROOT);
+            if (id.equals("search") || id.equals("find")) {
+                if (args.length < 3) {
+                    player.sendMessage(prefix().append(message("messages.guide-search-usage",
+                            "<gray>Usage: <white>/cc guide search <text></white></gray>")));
+                    return;
+                }
+                searchGuide(player, String.join(" ",
+                        java.util.Arrays.copyOfRange(args, 2, args.length)));
+                return;
+            }
             if (id.equals("elements") || id.equals("periodic")) {
                 GuideGui.openElements(plugin, player);
                 return;
@@ -732,6 +746,62 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         }
     }
 
+    private void searchGuide(@NotNull Player player, @NotNull String query) {
+        String needle = query.toLowerCase(Locale.ROOT).trim();
+        Map<String, String> hits = new LinkedHashMap<>();
+        for (MachineType type : plugin.machineManager().types()) {
+            if (matchesQuery(type.display(), type.id(), needle)) {
+                hits.put(type.id(), type.display());
+            }
+        }
+        for (String itemId : plugin.itemRegistry().ids()) {
+            if (hits.containsKey(itemId)) {
+                continue;
+            }
+            ItemKey key = plugin.itemRegistry().byId(itemId).orElse(null);
+            if (key != null && matchesQuery(key.display(), itemId, needle)) {
+                hits.put(itemId, key.display());
+            }
+        }
+
+        if (hits.isEmpty()) {
+            player.sendMessage(prefix().append(message("messages.guide-search-none",
+                    "<gray>No guide entries match <white>%input%</white>.</gray>",
+                    "%input%", query)));
+            return;
+        }
+
+        player.sendMessage(prefix().append(message("messages.guide-search-header",
+                "<gray>Guide matches for <white>%input%</white>: <white>%count%</white></gray>",
+                "%input%", query, "%count%", Integer.toString(hits.size()))));
+        int shown = 0;
+        for (Map.Entry<String, String> hit : hits.entrySet()) {
+            if (shown >= 12) {
+                player.sendMessage(Component.text(" ... and " + (hits.size() - shown)
+                        + " more; refine the search.", NamedTextColor.DARK_GRAY));
+                break;
+            }
+            player.sendMessage(Component.text(" - ", NamedTextColor.DARK_GRAY)
+                    .append(Component.text(hit.getValue(), NamedTextColor.WHITE)
+                            .clickEvent(ClickEvent.runCommand("/cc guide " + hit.getKey()))
+                            .hoverEvent(HoverEvent.showText(
+                                    Component.text("Open " + hit.getValue(), NamedTextColor.GRAY))))
+                    .append(Component.text("  " + hit.getKey(), NamedTextColor.DARK_GRAY)));
+            shown++;
+        }
+    }
+
+    private static boolean matchesQuery(@NotNull String display, @NotNull String id,
+                                        @NotNull String query) {
+        String haystack = (display + " " + id).toLowerCase(Locale.ROOT);
+        for (String token : query.split("\\s+")) {
+            if (!token.isEmpty() && !haystack.contains(token)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private void sendNoPermission(CommandSender sender) {
         sender.sendMessage(prefix().append(message("messages.no-permission",
                 "<red>You don't have permission to do that.</red>")));
@@ -774,6 +844,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
             if (sub.equals("guide") && sender.hasPermission("circuitcore.guide")) {
                 List<String> entries = new ArrayList<>();
                 entries.add("elements");
+                entries.add("search");
                 entries.add("settings");
                 entries.addAll(plugin.itemRegistry().ids());
                 for (MachineType type : plugin.machineManager().types()) {

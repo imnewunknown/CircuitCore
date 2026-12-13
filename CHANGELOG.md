@@ -10,6 +10,13 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Guide search:** `/cc guide search <text>` lists matching items and machines in chat
+  with clickable results, using display names and ids.
+- **Sneak-inspect:** sneak + right-click with the guide book opens the page of the placed
+  machine, device or workbench; on a cable it prints the live stored CE, capacity, cable
+  count, throughput and member count.
+- **Clickable ingredients:** custom-item ingredients on recipe pages now link to their own
+  item pages, so a recipe can be followed from raw parts to the finished product.
 - **Floating machine labels** above every placed machine and device, showing the machine
   name, live CE buffer and a SlimeFun-style status such as `Working 45%`, `Charging`,
   `Generating`, `Online` or `No power`. Labels are non-persistent and refresh once per

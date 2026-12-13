@@ -11,6 +11,9 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **Guide search and inspect:** `/cc guide search <text>` lists clickable item and machine
+  results, and sneak + right-click with the guide book opens the page of any placed block
+  (cables print live network stats). Custom ingredients in recipes are clickable too.
 - **Floating labels** above every placed machine and device: name, `used / capacity CE`
   and a live status (`Working 45%`, `Charging`, `Generating`, `Online`, `No power`).
   Labels are non-persistent, refresh once per second and vanish when the block breaks.

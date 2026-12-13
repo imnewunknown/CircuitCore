@@ -573,7 +573,7 @@ public final class GuideGui implements InventoryHolder {
                         line("Click one for a click-to-use link.", NamedTextColor.DARK_GRAY))));
 
         addCommand(10, Material.PAPER, "/cc guide", "Open this guide.",
-                "Use /cc guide <item|machine|elements|settings> to jump.");
+                "Use /cc guide search <text> to find any entry.");
         addCommand(11, Material.BOOK, "/cc guidebook", "Get another CircuitCore Guide book.",
                 "Right-click the book to open this guide.");
         addCommand(12, Material.CARTOGRAPHY_TABLE, "/cc workbench",
@@ -720,7 +720,14 @@ public final class GuideGui implements InventoryHolder {
                 break;
             }
             ItemStack icon = ingredientIcon(ingredient);
-            appendLore(icon, List.of(line("Needed: " + ingredient.amount(), NamedTextColor.DARK_GRAY)));
+            List<Component> extra = new ArrayList<>();
+            extra.add(line("Needed: " + ingredient.amount(), NamedTextColor.DARK_GRAY));
+            if (ingredient.item() != null) {
+                extra.add(line("Click for details.", NamedTextColor.DARK_GRAY));
+                String itemId = ingredient.item().id();
+                actions.put(CONTENT[index], clicker -> go(new Page(View.ITEM, itemId, 0)));
+            }
+            appendLore(icon, extra);
             inventory.setItem(CONTENT[index], icon);
             index++;
         }
@@ -739,7 +746,7 @@ public final class GuideGui implements InventoryHolder {
                 char symbol = column < line.length() ? line.charAt(column) : ' ';
                 ItemStack ingredient = ingredients.get(symbol);
                 if (ingredient != null && !ingredient.getType().isAir()) {
-                    inventory.setItem(GRID[row * 3 + column], ingredient);
+                    placeIngredient(GRID[row * 3 + column], ingredient);
                 }
             }
         }
@@ -751,8 +758,20 @@ public final class GuideGui implements InventoryHolder {
         }
         List<ItemStack> ingredients = recipe.shapelessIngredients();
         for (int index = 0; index < ingredients.size() && index < GRID.length; index++) {
-            inventory.setItem(GRID[index], ingredients.get(index));
+            placeIngredient(GRID[index], ingredients.get(index));
         }
+    }
+
+    private void placeIngredient(int slot, @NotNull ItemStack stack) {
+        String id = plugin.itemRegistry().idOf(stack);
+        if (id == null || plugin.itemRegistry().byId(id).isEmpty()) {
+            inventory.setItem(slot, stack);
+            return;
+        }
+        ItemStack icon = stack.clone();
+        appendLore(icon, List.of(line("Click for details.", NamedTextColor.DARK_GRAY)));
+        inventory.setItem(slot, icon);
+        actions.put(slot, clicker -> go(new Page(View.ITEM, id, 0)));
     }
 
     // ---------------------------------------------------------------------

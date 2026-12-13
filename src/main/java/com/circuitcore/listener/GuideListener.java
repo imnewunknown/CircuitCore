@@ -1,9 +1,13 @@
 package com.circuitcore.listener;
 
 import com.circuitcore.CircuitCore;
+import com.circuitcore.energy.CableTier;
 import com.circuitcore.gui.GuideGui;
 import com.circuitcore.item.ItemKey;
+import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.util.Text;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
@@ -22,6 +26,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Locale;
 
 /**
  * Opens the guide from the guide book and hands the starter kit to new players.
@@ -82,7 +88,7 @@ public final class GuideListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onUse(@NotNull PlayerInteractEvent event) {
         Action action = event.getAction();
         if (action != Action.RIGHT_CLICK_AIR && action != Action.RIGHT_CLICK_BLOCK) {
@@ -104,14 +110,52 @@ public final class GuideListener implements Listener {
             return;
         }
 
-        // Let placed machines and devices handle their own right-clicks.
+        // Sneak + right-click inspects a placed block, but a normal right-click belongs to
+        // the machine or device GUI.
         Block block = event.getClickedBlock();
-        if (block != null && plugin.machineManager().at(block.getLocation()).isPresent()) {
-            return;
+        if (block != null) {
+            var instance = plugin.machineManager().at(block.getLocation()).orElse(null);
+            if (instance != null) {
+                if (!player.isSneaking()) {
+                    return;
+                }
+                event.setCancelled(true);
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (player.isOnline()) {
+                        inspect(player, instance);
+                    }
+                });
+                return;
+            }
         }
 
         event.setCancelled(true);
         openNextTick(player);
+    }
+
+    /**
+     * Sneak + right-click: cables print their network stats, other blocks open their page.
+     */
+    private void inspect(@NotNull Player player, @NotNull MachineInstance instance) {
+        if (!CableTier.isCable(instance.typeId())) {
+            GuideGui.openMachine(plugin, player, instance.typeId());
+            return;
+        }
+
+        var network = plugin.energyManager().networkAt(instance.location()).orElse(null);
+        if (network == null) {
+            player.sendActionBar(Component.text("No energy network on this cable.",
+                    NamedTextColor.RED));
+            return;
+        }
+        player.sendMessage(Component.text("Energy network", NamedTextColor.AQUA)
+                .append(Component.text(" — ", NamedTextColor.DARK_GRAY))
+                .append(Component.text(String.format(Locale.ROOT,
+                                "%,.0f / %,.0f CE · %d cable(s) · %,.0f CE/t · %d member(s)",
+                                network.totalStored(), network.totalCapacity(),
+                                network.cables().size(), network.throughputPerTick(),
+                                network.members().size()),
+                        NamedTextColor.GRAY)));
     }
 
     @EventHandler
