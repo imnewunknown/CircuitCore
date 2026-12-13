@@ -336,9 +336,10 @@ entry links to its item page.
 | `/cc debug energy` | `circuitcore.admin` | List cable networks and stored CE |
 | `/cc reload` | `circuitcore.admin` | Reload configuration |
 
-Help and tab completion hide `give`, `reload` and `debug` from senders who lack the
-matching permission. The guide's Settings page is public; its server-wide switches require
-`circuitcore.settings` (default `op`).
+Help, tab completion and the guide's **Commands** page hide `give`, `reload` and `debug`
+from senders who lack the matching permission. Commands in the guide can be clicked to get
+a click-to-use link in chat. The guide's Settings page is public; its server-wide switches
+require `circuitcore.settings` (default `op`).
 
 ## Energy (CE)
 

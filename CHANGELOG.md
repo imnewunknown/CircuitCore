@@ -72,9 +72,12 @@ uses [Semantic Versioning](https://semver.org/).
   new.
 - The guide's **Back** button now moves one level up (item → its chapter, machine →
   machine list) instead of replaying the visit history, matching the SlimeFun guide.
-- `/cc give`, `/cc reload` and `/cc debug` are hidden from help and tab completion for
-  senders without `circuitcore.give` or `circuitcore.admin`; the Settings page is public,
-  but its server-wide switches are staff-only.
+- `/cc give`, `/cc reload` and `/cc debug` are hidden from help, tab completion and the
+  guide's **Commands** page for senders without `circuitcore.give` or
+  `circuitcore.admin`; the Settings page is public, but its server-wide switches are
+  staff-only.
+- Guide **Commands** entries now send a click-to-use link in chat instead of expecting the
+  player to retype them.
 
 ### Fixed
 

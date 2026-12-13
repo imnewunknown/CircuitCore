@@ -11,6 +11,7 @@ import com.circuitcore.recipe.Ingredient;
 import com.circuitcore.recipe.ProcessingRecipe;
 import com.circuitcore.recipe.WorkbenchRecipe;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
@@ -568,29 +569,49 @@ public final class GuideGui implements InventoryHolder {
 
     private void renderHelp() {
         inventory.setItem(4, named(Material.COMMAND_BLOCK, "Commands",
-                List.of(line("Everything you can type.", NamedTextColor.GRAY))));
+                List.of(line("Everything you can type.", NamedTextColor.GRAY),
+                        line("Click one for a click-to-use link.", NamedTextColor.DARK_GRAY))));
 
-        inventory.setItem(10, named(Material.PAPER, "/cc guide [item|machine|elements|settings]",
-                List.of(line("Open this guide or jump to one entry.", NamedTextColor.GRAY))));
-        inventory.setItem(11, named(Material.BOOK, "/cc guidebook",
-                List.of(line("Get another CircuitCore Guide book.", NamedTextColor.GRAY),
-                        line("Right-click the book to open this guide.", NamedTextColor.GRAY))));
-        inventory.setItem(12, named(Material.CARTOGRAPHY_TABLE, "/cc workbench",
-                List.of(line("Get another Circuit Workbench.", NamedTextColor.GRAY))));
-        inventory.setItem(13, named(Material.CHEST, "/cc give <id> [amount]",
-                List.of(line("Give yourself a CircuitCore item.", NamedTextColor.GRAY),
-                        line("Requires circuitcore.give.", NamedTextColor.DARK_GRAY))));
-        inventory.setItem(14, named(Material.COMPASS, "/cc info",
-                List.of(line("Plugin version, item count and placed machines.", NamedTextColor.GRAY))));
-        inventory.setItem(15, named(Material.REDSTONE_TORCH, "/cc debug machine ...",
-                List.of(line("Admin tools: list, place, break, energy,", NamedTextColor.GRAY),
-                        line("fuel, insert and items.", NamedTextColor.GRAY))));
+        addCommand(10, Material.PAPER, "/cc guide", "Open this guide.",
+                "Use /cc guide <item|machine|elements|settings> to jump.");
+        addCommand(11, Material.BOOK, "/cc guidebook", "Get another CircuitCore Guide book.",
+                "Right-click the book to open this guide.");
+        addCommand(12, Material.CARTOGRAPHY_TABLE, "/cc workbench",
+                "Get another Circuit Workbench.", null);
+        addCommand(14, Material.COMPASS, "/cc info",
+                "Plugin version, item count and placed machines.", null);
+        if (player.hasPermission("circuitcore.give")) {
+            addCommand(13, Material.CHEST, "/cc give ",
+                    "Give yourself a CircuitCore item.", "Requires circuitcore.give.");
+        }
+        if (player.hasPermission("circuitcore.admin")) {
+            addCommand(15, Material.REDSTONE_TORCH, "/cc debug machine ",
+                    "Admin tools: list, place, break, energy,", "fuel, insert and items.");
+            addCommand(16, Material.FURNACE, "/cc reload",
+                    "Reload config.yml.", "Requires circuitcore.admin.");
+        }
         inventory.setItem(22, named(Material.WRITABLE_BOOK, "Guide book",
                 List.of(line("Every player receives a guide and a", NamedTextColor.GRAY),
                         line("Circuit Workbench on first join.", NamedTextColor.GRAY),
                         line("Right-click the book to open this guide.", NamedTextColor.GRAY))));
 
         addBackAndClose();
+    }
+
+    private void addCommand(int slot, @NotNull Material icon, @NotNull String command,
+                            @NotNull String description, @Nullable String hint) {
+        List<Component> lore = new ArrayList<>();
+        lore.add(line(description, NamedTextColor.GRAY));
+        if (hint != null) {
+            lore.add(line(hint, NamedTextColor.GRAY));
+        }
+        lore.add(line("Click to copy it into chat.", NamedTextColor.DARK_GRAY));
+        ItemStack stack = named(icon, command, lore);
+        inventory.setItem(slot, stack);
+        actions.put(slot, clicker -> clicker.sendMessage(Component.text("Click to use ", NamedTextColor.GRAY)
+                .append(Component.text(command.stripTrailing(), NamedTextColor.AQUA)
+                        .clickEvent(ClickEvent.suggestCommand(command)))
+                .append(Component.text(" — or type it yourself.", NamedTextColor.DARK_GRAY))));
     }
 
     // ---------------------------------------------------------------------
