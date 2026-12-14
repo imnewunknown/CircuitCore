@@ -11,6 +11,8 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **Auto input/output:** machine panels now cycle Off, Push, Pull and Push-and-pull so a
+  factory can feed itself from adjacent chests and unload into them automatically.
 - **Machine upgrades:** the new Machine Upgrade item adds up to three levels to a placed
   machine (+25% speed, +50% CE buffer each), applied by right-click or from the machine panel
   and saved with the machine.

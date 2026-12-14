@@ -10,6 +10,9 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Auto input/output:** every machine panel has an Auto I/O button that cycles Off, Push,
+  Pull and Push-and-pull. Outputs move into adjacent containers and matching recipe inputs
+  are pulled from them, one stack per direction per tick; neighbouring machines are ignored.
 - **Machine upgrades:** the new Machine Upgrade item adds up to 3 levels to a placed machine.
   Apply it by right-clicking the machine or through the panel slot; take levels back from the
   panel. Each level gives +25% processing speed and +50% CE buffer, and is saved with the

@@ -380,6 +380,16 @@ of their recipe details.
   table cannot be upgraded.
 - Levels are saved with the machine and survive restarts.
 
+## Auto input/output
+
+- Every machine with item slots has an **Auto I/O** button in its panel. Click it to cycle
+  **Off → Push → Pull → Push and pull**.
+- **Push** sends finished outputs into adjacent chests, barrels or hoppers. **Pull** grabs
+  matching recipe inputs from them. Neighbouring CircuitCore machines are ignored, so items
+  never disappear into a machine block.
+- At most one stack moves per direction per energy tick; no input items are pulled into a
+  machine that has no matching recipe.
+
 ## Energy (CE)
 
 Every machine works with **Circuit Energy (CE)**. A single task ticks the energy network

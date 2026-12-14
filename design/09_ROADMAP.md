@@ -19,7 +19,7 @@ built stage by stage; each stage ships playable, documented and balanced before 
 - Upgrades raise processing speed and internal buffer (Mk I-III, capped per machine).
 - Persisted per machine, survives restarts; shown in the guide and machine lore.
 
-## Stage 2 - Auto Input/Output
+## Stage 2 - Auto Input/Output  ✅ shipped
 
 - Per-machine I/O mode: off / push / pull / both.
 - Push moves finished outputs into adjacent containers; pull grabs matching inputs.
