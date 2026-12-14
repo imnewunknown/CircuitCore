@@ -50,7 +50,7 @@ built stage by stage; each stage ships playable, documented and balanced before 
 - Robots work in a claimed area around their dock, consume CE and stop when the area is
   exhausted. Fully configurable radius and speed.
 
-## Stage 7 - Signal System
+## Stage 7 - Signal System  ✅ shipped
 
 - Signal Sender, Receiver and Signal Panel.
 - Sender/receiver pairs form a channel; the panel sends stacks between linked points.

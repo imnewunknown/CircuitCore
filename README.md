@@ -413,6 +413,15 @@ of their recipe details.
   up to three levels. Owner block-break events are fired for protection plugins.
 - Radius, interval, actions per cycle and cost live under `settings.robotics`.
 
+## Signal network
+
+- **Signal Sender** and **Signal Receiver** move item stacks between distant points. A sender
+  holds 9 input slots and pushes one stack per cycle into a matching receiver's 9 output slots.
+- **Signal Panel:** rename it in an anvil to choose a channel (unrenamed = `default`), then
+  right-click a sender and a receiver to write that channel into both. Only equal channels and
+  blocks inside the configured range link.
+- Each transferred stack costs CE. Range, interval and cost live under `settings.signals`.
+
 ## Portable energy and wireless links
 
 - **Portable Battery:** right-click a machine or cable to charge from its network; sneak-right-click

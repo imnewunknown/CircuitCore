@@ -11,6 +11,8 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **Signal network:** senders and receivers link by channel names written with a renameable
+  Signal Panel and move stacks across a configurable range for CE.
 - **Utility Robot:** one dock plus swappable farming, woodcutting, mining and sorting modules
   automate a work area with upgrade-driven radius, speed and CE cost.
 - **Auto Harvester:** an automatic farm machine that harvests and replants mature crops in a

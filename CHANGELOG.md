@@ -10,6 +10,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Signal network:** Signal Sender/Receiver pairs with channel names set by a renameable
+  Signal Panel, configurable range and a CE cost per transferred stack.
 - **Utility Robot:** a dock that takes one of four modules (farming, woodcutting, mining or
   sorting) and works a configurable area, with upgrade-driven radius and speed.
 - **Auto Harvester:** a powered machine that harvests mature crops in a radius, replants them
