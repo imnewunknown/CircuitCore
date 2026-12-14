@@ -276,6 +276,10 @@ public record MachineType(
             "reactor", "Reactor", 4,
             25_000.0, 150.0, 1, 0, Material.CONDUIT, List.of());
 
+    public static final MachineType AUTO_HARVESTER = new MachineType(
+            "auto_harvester", "Auto Harvester", 3,
+            2000.0, 0.0, 0, 9, Material.HAY_BLOCK, List.of());
+
     public static final MachineType WIRELESS_TRANSMITTER = new MachineType(
             "wireless_transmitter", "Wireless Transmitter", 4,
             500.0, 0.0, 0, 0, Material.BEACON, List.of());
@@ -308,7 +312,7 @@ public record MachineType(
             HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3, WIND_TURBINE,
             CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,
             BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR,
-            WIRELESS_TRANSMITTER, WIRELESS_RECEIVER
+            AUTO_HARVESTER, WIRELESS_TRANSMITTER, WIRELESS_RECEIVER
     );
 
     /**

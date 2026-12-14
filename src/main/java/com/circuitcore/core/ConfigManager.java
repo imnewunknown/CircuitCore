@@ -26,6 +26,10 @@ public final class ConfigManager {
     private static final double DEFAULT_WIRELESS_RANGE = 32.0;
     private static final double DEFAULT_WIRELESS_LOSS = 0.2;
     private static final double DEFAULT_WIRELESS_RATE = 256.0;
+    private static final int DEFAULT_HARVESTER_RADIUS = 4;
+    private static final int DEFAULT_HARVESTER_INTERVAL = 100;
+    private static final int DEFAULT_HARVESTER_BLOCKS = 8;
+    private static final double DEFAULT_HARVESTER_COST = 20.0;
 
     private final CircuitCore plugin;
     private int tickPeriod = DEFAULT_TICK_PERIOD;
@@ -46,6 +50,10 @@ public final class ConfigManager {
     private double wirelessRange = DEFAULT_WIRELESS_RANGE;
     private double wirelessLoss = DEFAULT_WIRELESS_LOSS;
     private double wirelessRate = DEFAULT_WIRELESS_RATE;
+    private int harvesterRadius = DEFAULT_HARVESTER_RADIUS;
+    private int harvesterIntervalTicks = DEFAULT_HARVESTER_INTERVAL;
+    private int harvesterBlocksPerCycle = DEFAULT_HARVESTER_BLOCKS;
+    private double harvesterCost = DEFAULT_HARVESTER_COST;
 
     public ConfigManager(@NotNull CircuitCore plugin) {
         this.plugin = plugin;
@@ -94,6 +102,14 @@ public final class ConfigManager {
                 "settings.energy.wireless-loss", DEFAULT_WIRELESS_LOSS), 0.0, 0.9);
         wirelessRate = clamp(plugin.getConfig().getDouble(
                 "settings.energy.wireless-rate", DEFAULT_WIRELESS_RATE), 1.0, 100_000.0);
+        harvesterRadius = Math.max(1, Math.min(8, plugin.getConfig().getInt(
+                "settings.farming.harvester-radius", DEFAULT_HARVESTER_RADIUS)));
+        harvesterIntervalTicks = Math.max(10, Math.min(1200, plugin.getConfig().getInt(
+                "settings.farming.harvester-interval-ticks", DEFAULT_HARVESTER_INTERVAL)));
+        harvesterBlocksPerCycle = Math.max(1, Math.min(64, plugin.getConfig().getInt(
+                "settings.farming.harvester-blocks-per-cycle", DEFAULT_HARVESTER_BLOCKS)));
+        harvesterCost = clamp(plugin.getConfig().getDouble(
+                "settings.farming.harvester-cost", DEFAULT_HARVESTER_COST), 0.0, 10_000.0);
     }
 
     /**
@@ -220,6 +236,34 @@ public final class ConfigManager {
      */
     public double wirelessRate() {
         return wirelessRate;
+    }
+
+    /**
+     * @return horizontal radius the Auto Harvester scans
+     */
+    public int harvesterRadius() {
+        return harvesterRadius;
+    }
+
+    /**
+     * @return ticks between harvest cycles
+     */
+    public int harvesterIntervalTicks() {
+        return harvesterIntervalTicks;
+    }
+
+    /**
+     * @return maximum crops harvested per cycle
+     */
+    public int harvesterBlocksPerCycle() {
+        return harvesterBlocksPerCycle;
+    }
+
+    /**
+     * @return CE cost of one harvested block
+     */
+    public double harvesterCost() {
+        return harvesterCost;
     }
 
     private static double clamp(double value, double min, double max) {

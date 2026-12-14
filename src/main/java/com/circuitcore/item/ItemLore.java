@@ -188,6 +188,15 @@ public final class ItemLore {
             return;
         }
 
+        if (id.equals("auto_harvester")) {
+            lore.add(line("Harvests mature crops in a radius and replants them.", NamedTextColor.WHITE));
+            lore.add(line("Stores the drops in its output row.", NamedTextColor.GRAY));
+            lore.add(line("Costs CE per harvested block; owner protection events are fired.",
+                    NamedTextColor.GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            return;
+        }
+
         if (id.equals("wireless_transmitter")) {
             lore.add(line("Sends CE from its network to the nearest receiver.", NamedTextColor.WHITE));
             lore.add(line("Configured range and loss; cables stay more efficient.",

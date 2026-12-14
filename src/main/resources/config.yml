@@ -38,6 +38,17 @@ settings:
     # Maximum CE moved per game tick by one wireless link.
     wireless-rate: 256.0
 
+  # Auto Harvester tuning.
+  farming:
+    # Radius around the machine that is scanned for mature crops.
+    harvester-radius: 4
+    # Ticks between harvest cycles. 100 = 5 seconds.
+    harvester-interval-ticks: 100
+    # Maximum mature crops harvested per cycle.
+    harvester-blocks-per-cycle: 8
+    # CE cost per harvested block (before consumption-multiplier).
+    harvester-cost: 20.0
+
   # Floating labels above machines and devices, showing their CE buffer and status.
   holograms:
     enabled: true

@@ -175,6 +175,8 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
             new ItemKey("energy_monitor", 3, Material.COMPARATOR, "Energy Monitor", 243);
     public static final ItemKey PORTABLE_CHARGER =
             new ItemKey("portable_charger", 4, Material.LIGHTNING_ROD, "Portable Charger", 244);
+    public static final ItemKey AUTO_HARVESTER =
+            new ItemKey("auto_harvester", 3, Material.HAY_BLOCK, "Auto Harvester", 247);
     public static final ItemKey WIRELESS_TRANSMITTER =
             new ItemKey("wireless_transmitter", 4, Material.BEACON,
                     "Wireless Transmitter", 245);
@@ -432,7 +434,7 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 COOLING_FAN, CHASSIS, COMPACT_CHASSIS, KEYBOARD, MOUSE,
                 CAMERA_MODULE, MOTION_SENSOR, WIFI_MODULE, MOTOR, AI_CORE,
                 MACHINE_UPGRADE, PORTABLE_BATTERY, ENERGY_MONITOR, PORTABLE_CHARGER,
-                WIRELESS_TRANSMITTER, WIRELESS_RECEIVER,
+                AUTO_HARVESTER, WIRELESS_TRANSMITTER, WIRELESS_RECEIVER,
                 MONITOR, TV, DESKTOP_PC, LAPTOP, SMARTPHONE, TABLET, SMARTWATCH,
                 SERVER, ROUTER, CONSOLE,
                 RESEARCH_TABLE, COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER,

@@ -464,6 +464,15 @@ public final class CraftingService {
                 'M', custom("motor"),
                 'L', custom("lithium_crystal")));
 
+        shaped("auto_harvester", result("auto_harvester", 1), List.of(
+                "IMI",
+                "CHC",
+                "IMI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'M', custom("motor"),
+                'C', advanced,
+                'H', vanilla(Material.HOPPER, 1)));
+
         shaped("wireless_transmitter", result("wireless_transmitter", 1), List.of(
                 " A ",
                 "CWC",
