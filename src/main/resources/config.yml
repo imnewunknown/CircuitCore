@@ -13,6 +13,9 @@ settings:
   guide:
     # Default navigation sound for players who have not chosen in Settings.
     sounds: true
+    # Items and machines at this tier or above stay locked in the guide until the player
+    # scans the item at a Research Table. Use a high value to disable research gating.
+    research-min-tier: 3
 
   # Difficulty tuning. Values above 1.0 make the factory stronger/faster,
   # values below 1.0 make it slower.
@@ -46,6 +49,7 @@ messages:
   help-header: "<gray>Commands:</gray>"
   help:
     - "<gray>/cc guide [item|machine|elements|settings|search <text>] <dark_gray>-</dark_gray> <white>Open the in-game guide</white></gray>"
+    - "<gray>/cc research <dark_gray>-</dark_gray> <white>Open the Research Table page</white></gray>"
     - "<gray>/cc guidebook <dark_gray>-</dark_gray> <white>Get another guide book</white></gray>"
     - "<gray>/cc workbench <dark_gray>-</dark_gray> <white>Get another Circuit Workbench</white></gray>"
     - "<gray>/cc info <dark_gray>-</dark_gray> <white>Plugin information</white></gray>"
@@ -60,6 +64,7 @@ messages:
   guide-search-usage: "<gray>Usage: <white>/cc guide search <text></white></gray>"
   guide-search-header: "<gray>Guide matches for <white>%input%</white>: <white>%count%</white></gray>"
   guide-search-none: "<gray>No guide entries match <white>%input%</white>.</gray>"
+  guide-search-locked: "<gray>No unlocked entries match <white>%input%</white> — <white>%count%</white> locked. Research them at a Research Table.</gray>"
   guidebook-success: "<green>You received a <white>CircuitCore Guide</white>. Right-click it to open.</green>"
   workbench-success: "<green>You received a <white>Circuit Workbench</white>.</green>"
   guide-welcome: "<gray>New to CircuitCore? <click:run_command:'/cc guide'><aqua><bold>[Open Guide]</bold></aqua></click> <dark_gray>or</dark_gray> <white>/cc guide</white></gray>\n<gray>You also received a <white>Circuit Workbench</white>; place it to craft machines.</gray>"

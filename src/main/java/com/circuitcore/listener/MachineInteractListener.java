@@ -69,6 +69,11 @@ public final class MachineInteractListener implements Listener {
             return;
         }
 
+        if (type.id().equals("research_table")) {
+            com.circuitcore.gui.ResearchGui.open(plugin, player);
+            return;
+        }
+
         if (plugin.deviceService().isPlaceable(type.id())) {
             com.circuitcore.gui.DeviceGui.openPlaceable(plugin, player, instance, type);
             return;

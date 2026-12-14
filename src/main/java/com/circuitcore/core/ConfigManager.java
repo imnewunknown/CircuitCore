@@ -19,12 +19,14 @@ public final class ConfigManager {
     private static final double DEFAULT_HOLOGRAM_HEIGHT = 1.35;
     private static final double DEFAULT_HOLOGRAM_SCALE = 0.5;
     private static final double DEFAULT_HOLOGRAM_VIEW_RANGE = 16.0;
+    private static final int DEFAULT_GUIDE_RESEARCH_MIN_TIER = 3;
 
     private final CircuitCore plugin;
     private int tickPeriod = DEFAULT_TICK_PERIOD;
     private int saveIntervalMinutes = DEFAULT_SAVE_INTERVAL_MINUTES;
     private boolean debug;
     private boolean guideSounds = true;
+    private int guideResearchMinTier = DEFAULT_GUIDE_RESEARCH_MIN_TIER;
     private double generatorMultiplier = DEFAULT_GENERATOR_MULTIPLIER;
     private double consumptionMultiplier = DEFAULT_CONSUMPTION_MULTIPLIER;
     private boolean hologramsEnabled = true;
@@ -49,6 +51,8 @@ public final class ConfigManager {
                 "settings.save-interval-minutes", DEFAULT_SAVE_INTERVAL_MINUTES));
         debug = plugin.getConfig().getBoolean("settings.debug", false);
         guideSounds = plugin.getConfig().getBoolean("settings.guide.sounds", true);
+        guideResearchMinTier = Math.max(0, plugin.getConfig().getInt(
+                "settings.guide.research-min-tier", DEFAULT_GUIDE_RESEARCH_MIN_TIER));
         generatorMultiplier = clamp(plugin.getConfig().getDouble(
                 "settings.energy.generator-multiplier", DEFAULT_GENERATOR_MULTIPLIER), 0.05, 10.0);
         consumptionMultiplier = clamp(plugin.getConfig().getDouble(
@@ -91,6 +95,13 @@ public final class ConfigManager {
      */
     public boolean guideSounds() {
         return guideSounds;
+    }
+
+    /**
+     * @return lowest item/machine tier that must be researched before the guide shows it
+     */
+    public int guideResearchMinTier() {
+        return guideResearchMinTier;
     }
 
     /**

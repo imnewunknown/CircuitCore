@@ -16,9 +16,11 @@ import com.circuitcore.listener.GuideListener;
 import com.circuitcore.listener.GuiListener;
 import com.circuitcore.listener.MachineInteractListener;
 import com.circuitcore.listener.PortableDeviceListener;
+import com.circuitcore.listener.ResearchListener;
 import com.circuitcore.listener.WorkbenchListener;
 import com.circuitcore.machine.MachineManager;
 import com.circuitcore.machine.HologramService;
+import com.circuitcore.research.ResearchService;
 import com.circuitcore.storage.JsonStorage;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -44,6 +46,7 @@ public final class CircuitCore extends JavaPlugin {
     private JsonStorage storage;
     private TickService tickService;
     private CraftingService craftingService;
+    private ResearchService researchService;
 
     /**
      * @return the active plugin instance, or {@code null} while disabled.
@@ -64,6 +67,7 @@ public final class CircuitCore extends JavaPlugin {
         energyManager = new EnergyNetworkManager(this, machineManager);
         deviceService = new DeviceService(this);
         cargoService = new CargoService(this);
+        researchService = new ResearchService(this);
 
         storage = new JsonStorage(this, machineManager);
         storage.loadAll();
@@ -136,6 +140,7 @@ public final class CircuitCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new DeviceGuiListener(), this);
         getServer().getPluginManager().registerEvents(new GuideListener(this), this);
         getServer().getPluginManager().registerEvents(new WorkbenchListener(), this);
+        getServer().getPluginManager().registerEvents(new ResearchListener(), this);
     }
 
     /**
@@ -206,6 +211,13 @@ public final class CircuitCore extends JavaPlugin {
      */
     public @NotNull CraftingService craftingService() {
         return craftingService;
+    }
+
+    /**
+     * @return per-player guide research state
+     */
+    public @NotNull ResearchService research() {
+        return researchService;
     }
 
     /**

@@ -129,8 +129,9 @@ public final class ItemLore {
         }
 
         if (id.equals("research_table")) {
-            lore.add(line("Tier 0 research station.", NamedTextColor.WHITE));
-            lore.add(line("Place it, then right-click to inspect.", NamedTextColor.DARK_GRAY));
+            lore.add(line("Unlocks locked guide entries.", NamedTextColor.WHITE));
+            lore.add(line("Hold an item, right-click, then research it.", NamedTextColor.GRAY));
+            lore.add(line("Research is per player and costs no item.", NamedTextColor.DARK_GRAY));
             return;
         }
 

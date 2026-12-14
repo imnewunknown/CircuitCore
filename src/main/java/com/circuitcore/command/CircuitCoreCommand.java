@@ -37,7 +37,8 @@ import java.util.Map;
 public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
 
     private static final List<String> SUBCOMMANDS =
-            List.of("help", "guide", "guidebook", "workbench", "info", "reload", "give", "debug");
+            List.of("help", "guide", "guidebook", "workbench", "info", "research", "reload",
+                    "give", "debug");
     private static final List<String> DEBUG_TARGETS = List.of("machine", "energy", "item");
     private static final List<String> DEBUG_ACTIONS =
             List.of("list", "place", "break", "save", "energy", "fuel", "insert", "items");
@@ -64,6 +65,7 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                     "messages.workbench-success",
                     "<green>You received a <white>Circuit Workbench</white>.</green>");
             case "info" -> sendInfo(sender);
+            case "research" -> research(sender);
             case "reload" -> reload(sender);
             case "give" -> give(sender, args);
             case "debug" -> debug(sender, args);
@@ -174,6 +176,19 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
                 "%items%", Integer.toString(plugin.itemRegistry().size()),
                 "%machines%", Integer.toString(plugin.machineManager().count()),
                 "%networks%", Integer.toString(plugin.energyManager().networkCount())));
+    }
+
+    private void research(CommandSender sender) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(prefix().append(message("messages.player-only",
+                    "<red>This command can only be used by a player.</red>")));
+            return;
+        }
+        if (!sender.hasPermission("circuitcore.research")) {
+            sendNoPermission(sender);
+            return;
+        }
+        GuideGui.openMachine(plugin, player, "research_table");
     }
 
     private void reload(CommandSender sender) {
@@ -749,13 +764,27 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
     private void searchGuide(@NotNull Player player, @NotNull String query) {
         String needle = query.toLowerCase(Locale.ROOT).trim();
         Map<String, String> hits = new LinkedHashMap<>();
+        int locked = 0;
         for (MachineType type : plugin.machineManager().types()) {
+            if (plugin.research().isLocked(player, type.id())) {
+                if (matchesQuery(type.display(), type.id(), needle)) {
+                    locked++;
+                }
+                continue;
+            }
             if (matchesQuery(type.display(), type.id(), needle)) {
                 hits.put(type.id(), type.display());
             }
         }
         for (String itemId : plugin.itemRegistry().ids()) {
             if (hits.containsKey(itemId)) {
+                continue;
+            }
+            if (plugin.research().isLocked(player, itemId)) {
+                ItemKey lockedKey = plugin.itemRegistry().byId(itemId).orElse(null);
+                if (lockedKey != null && matchesQuery(lockedKey.display(), itemId, needle)) {
+                    locked++;
+                }
                 continue;
             }
             ItemKey key = plugin.itemRegistry().byId(itemId).orElse(null);
@@ -765,6 +794,14 @@ public final class CircuitCoreCommand implements CommandExecutor, TabCompleter {
         }
 
         if (hits.isEmpty()) {
+            if (locked > 0) {
+                player.sendMessage(prefix().append(message("messages.guide-search-locked",
+                        "<gray>No unlocked entries match <white>%input%</white> — "
+                                + "<white>%count%</white> locked. Research them at a "
+                                + "Research Table.</gray>",
+                        "%input%", query, "%count%", Integer.toString(locked))));
+                return;
+            }
             player.sendMessage(prefix().append(message("messages.guide-search-none",
                     "<gray>No guide entries match <white>%input%</white>.</gray>",
                     "%input%", query)));

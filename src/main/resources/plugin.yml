@@ -25,7 +25,7 @@ permissions:
     description: Allows opening the in-game CircuitCore guide.
     default: true
   circuitcore.research:
-    description: Allows opening the research tree.
+    description: Allows opening the Research Table page and using research commands.
     default: true
   circuitcore.admin:
     description: Allows administrative commands such as reload.

@@ -312,6 +312,10 @@ public final class GuideGui implements InventoryHolder {
             unknownPage("Unknown machine");
             return;
         }
+        if (plugin.research().isLocked(player, type.id())) {
+            renderLocked(type.display());
+            return;
+        }
 
         List<ProcessingRecipe> recipes = plugin.machineManager().recipes().forMachine(type.id());
         ItemStack icon = custom(type.id());
@@ -364,6 +368,10 @@ public final class GuideGui implements InventoryHolder {
                 : plugin.machineManager().type(page.id()).orElse(null);
         if (type == null) {
             unknownPage("Unknown machine");
+            return;
+        }
+        if (plugin.research().isLocked(player, type.id())) {
+            renderLocked(type.display());
             return;
         }
 
@@ -481,6 +489,9 @@ public final class GuideGui implements InventoryHolder {
         energy.add(line("Recipe and device cost: "
                         + multiplier(plugin.configManager().consumptionMultiplier()),
                 NamedTextColor.YELLOW));
+        energy.add(line("Guide research: tier "
+                        + plugin.configManager().guideResearchMinTier() + " and above",
+                NamedTextColor.AQUA));
         energy.add(line("Lower output or higher cost makes the factory slower.",
                 NamedTextColor.DARK_GRAY));
         inventory.setItem(10, named(Material.REDSTONE, "Server rates", energy));
@@ -505,6 +516,10 @@ public final class GuideGui implements InventoryHolder {
                 List.of(line("Version " + plugin.pluginVersion(), NamedTextColor.WHITE),
                         line(plugin.itemRegistry().ids().size() + " items, "
                                         + plugin.machineManager().types().size() + " machines",
+                                NamedTextColor.GRAY),
+                        line("Researched " + plugin.research().unlockedCount(player)
+                                        + " / " + plugin.research().lockableCount()
+                                        + " guide entries",
                                 NamedTextColor.GRAY),
                         line("Use /cc info for live machines and networks.",
                                 NamedTextColor.DARK_GRAY))));
@@ -622,6 +637,10 @@ public final class GuideGui implements InventoryHolder {
         ItemKey key = page.id() == null ? null : plugin.itemRegistry().byId(page.id()).orElse(null);
         if (key == null) {
             unknownPage("Unknown item");
+            return;
+        }
+        if (plugin.research().isLocked(player, key.id())) {
+            renderLocked(key.display());
             return;
         }
 
@@ -801,10 +820,25 @@ public final class GuideGui implements InventoryHolder {
             if (icon == null) {
                 icon = new ItemStack(key.material());
             }
-            appendLore(icon, List.of(line("Click for the recipe.", NamedTextColor.DARK_GRAY)));
+            appendLore(icon, List.of(plugin.research().isLocked(player, id)
+                    ? line("Locked — research at the Research Table.", NamedTextColor.RED)
+                    : line("Click for the recipe.", NamedTextColor.DARK_GRAY)));
             entries.add(new Entry(icon, new Page(View.ITEM, id, 0)));
         }
         return entries;
+    }
+
+    private void renderLocked(@NotNull String display) {
+        inventory.setItem(4, named(Material.BARRIER, display + " (locked)",
+                List.of(line("This guide entry is locked for you.", NamedTextColor.GRAY),
+                        line("Hold the item and right-click a Research Table", NamedTextColor.GRAY),
+                        line("to research it permanently.", NamedTextColor.GRAY),
+                        line("The item is not consumed. Research is per player.",
+                                NamedTextColor.DARK_GRAY))));
+        inventory.setItem(22, named(Material.ENCHANTING_TABLE, "Research Table",
+                List.of(line("How research works.", NamedTextColor.GRAY))));
+        actions.put(22, clicker -> go(new Page(View.MACHINE, "research_table", 0)));
+        addBackAndClose();
     }
 
     private @NotNull ItemStack machineListIcon(@NotNull MachineType type) {
@@ -813,10 +847,14 @@ public final class GuideGui implements InventoryHolder {
             icon = new ItemStack(type.block());
         }
         List<Component> lore = new ArrayList<>();
-        lore.add(line("Tier " + type.tier(), NamedTextColor.AQUA));
-        lore.add(line(energySummary(type), NamedTextColor.YELLOW));
-        lore.add(line("Recipes: " + plugin.machineManager().recipes()
-                .forMachine(type.id()).size(), NamedTextColor.GRAY));
+        if (plugin.research().isLocked(player, type.id())) {
+            lore.add(line("Locked — research at the Research Table.", NamedTextColor.RED));
+        } else {
+            lore.add(line("Tier " + type.tier(), NamedTextColor.AQUA));
+            lore.add(line(energySummary(type), NamedTextColor.YELLOW));
+            lore.add(line("Recipes: " + plugin.machineManager().recipes()
+                    .forMachine(type.id()).size(), NamedTextColor.GRAY));
+        }
         lore.add(line("Click for details.", NamedTextColor.DARK_GRAY));
         appendLore(icon, lore);
         return icon;
@@ -828,12 +866,17 @@ public final class GuideGui implements InventoryHolder {
             icon = new ItemStack(recipe.output().material());
         }
         List<Component> lore = new ArrayList<>();
-        lore.add(line("Energy: " + money(recipeEnergy(recipe)) + " CE", NamedTextColor.YELLOW));
-        lore.add(line("Time: " + duration(recipe.seconds()), NamedTextColor.YELLOW));
-        lore.add(line("Inputs:", NamedTextColor.GRAY));
-        for (Ingredient ingredient : recipe.inputs()) {
-            lore.add(line(" - " + ingredient.amount() + "x " + ingredientName(ingredient),
-                    NamedTextColor.DARK_GRAY));
+        if (plugin.research().isLocked(player, recipe.output().id())) {
+            lore.add(line("Locked — research the item to reveal", NamedTextColor.RED));
+            lore.add(line("its inputs, energy and time.", NamedTextColor.RED));
+        } else {
+            lore.add(line("Energy: " + money(recipeEnergy(recipe)) + " CE", NamedTextColor.YELLOW));
+            lore.add(line("Time: " + duration(recipe.seconds()), NamedTextColor.YELLOW));
+            lore.add(line("Inputs:", NamedTextColor.GRAY));
+            for (Ingredient ingredient : recipe.inputs()) {
+                lore.add(line(" - " + ingredient.amount() + "x " + ingredientName(ingredient),
+                        NamedTextColor.DARK_GRAY));
+            }
         }
         lore.add(line("Click for the full recipe.", NamedTextColor.DARK_GRAY));
         appendLore(icon, lore);
