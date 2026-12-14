@@ -10,6 +10,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Digital Coin chain:** a slow Crypto Miner turns CE into coins and a Coin Converter pays out an
+  admin-configured bundle table; the whole chain can be disabled in config.
 - **Signal network:** Signal Sender/Receiver pairs with channel names set by a renameable
   Signal Panel, configurable range and a CE cost per transferred stack.
 - **Utility Robot:** a dock that takes one of four modules (farming, woodcutting, mining or

@@ -11,6 +11,8 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **Digital Coin chain:** a configurable Crypto Miner and Coin Converter turn surplus CE into
+  server-defined resource bundles, and the whole chain can be switched off.
 - **Signal network:** senders and receivers link by channel names written with a renameable
   Signal Panel and move stacks across a configurable range for CE.
 - **Utility Robot:** one dock plus swappable farming, woodcutting, mining and sorting modules

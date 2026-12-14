@@ -56,7 +56,7 @@ built stage by stage; each stage ships playable, documented and balanced before 
 - Sender/receiver pairs form a channel; the panel sends stacks between linked points.
 - Range, channel names and permissions are configurable.
 
-## Stage 8 - Crypto and Converter
+## Stage 8 - Crypto and Converter  ✅ shipped
 
 - Crypto Miner machine that produces `digital_coin` over time using CE.
 - Converter turns coins into configured resource bundles (server-configurable table, no hard

@@ -413,6 +413,15 @@ of their recipe details.
   up to three levels. Owner block-break events are fired for protection plugins.
 - Radius, interval, actions per cycle and cost live under `settings.robotics`.
 
+## Digital Coin chain
+
+- **Crypto Miner:** slowly converts CE into **Digital Coins**. It is intentionally slow and can be
+  switched off with `settings.crypto.enabled: false`.
+- **Coin Converter:** consumes one coin per cycle and pays out the bundles in
+  `settings.crypto.bundles` (written as `minecraft:material:amount`, cycled in order), so the
+  server owner owns the economy.
+- Interval, cost and payout table all live under `settings.crypto`.
+
 ## Signal network
 
 - **Signal Sender** and **Signal Receiver** move item stacks between distant points. A sender
