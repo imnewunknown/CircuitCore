@@ -27,6 +27,7 @@ public final class MachineInstance {
     private double fuel;
     private String recipeId;
     private long lastCrankMillis;
+    private int upgradeLevel;
 
     public MachineInstance(@NotNull UUID id, @NotNull String typeId, @NotNull LocationKey location,
                            @Nullable UUID owner) {
@@ -103,6 +104,17 @@ public final class MachineInstance {
 
     public void lastCrankMillis(long lastCrankMillis) {
         this.lastCrankMillis = lastCrankMillis;
+    }
+
+    /**
+     * @return applied Machine Upgrade levels, {@code 0} when unupgraded
+     */
+    public int upgradeLevel() {
+        return upgradeLevel;
+    }
+
+    public void upgradeLevel(int upgradeLevel) {
+        this.upgradeLevel = Math.max(0, Math.min(MachineUpgrades.MAX_LEVEL, upgradeLevel));
     }
 
     /**

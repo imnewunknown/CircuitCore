@@ -29,7 +29,8 @@ public final class GuideCatalog {
             "motherboard", "server_motherboard", "psu_300w", "psu_750w",
             "lcd_panel", "oled_panel", "li_cell", "battery_pack",
             "cooling_fan", "chassis", "compact_chassis", "keyboard", "mouse",
-            "camera_module", "motion_sensor", "wifi_module", "motor", "ai_core");
+            "camera_module", "motion_sensor", "wifi_module", "motor", "ai_core",
+            "machine_upgrade");
 
     /** Finished devices, portable and placeable. */
     public static final List<String> DEVICES = List.of(

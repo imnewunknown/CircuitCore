@@ -193,7 +193,8 @@ public final class DeviceGui implements InventoryHolder {
 
         if (instance != null && type != null) {
             double stored = instance.energy();
-            double capacity = Math.max(1.0, type.maxEnergy());
+            double capacity = Math.max(1.0,
+                    com.circuitcore.machine.MachineUpgrades.capacity(instance, type));
             boolean powered = plugin.deviceService().isPowered(instance, type);
             lore.add(line(powered ? "Status: Online" : "Status: Offline",
                     powered ? NamedTextColor.GREEN : NamedTextColor.RED));

@@ -39,6 +39,10 @@ public final class GuiListener implements Listener {
 
         event.setCancelled(true);
         int slot = event.getRawSlot();
+        if (gui.isUpgradeSlot(slot)) {
+            gui.handleUpgradeClick(event);
+            return;
+        }
         boolean input = gui.isInputSlot(slot);
         boolean output = gui.isOutputSlot(slot);
         if (!input && !output) {

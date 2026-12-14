@@ -3,6 +3,7 @@ package com.circuitcore.energy;
 import com.circuitcore.api.energy.EnergyStorage;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
+import com.circuitcore.machine.MachineUpgrades;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -40,7 +41,7 @@ public final class MachineEnergy implements EnergyStorage {
 
     @Override
     public double capacity() {
-        return type.maxEnergy();
+        return MachineUpgrades.capacity(instance, type);
     }
 
     @Override

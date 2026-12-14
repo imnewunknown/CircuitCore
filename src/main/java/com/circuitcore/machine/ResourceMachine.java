@@ -45,7 +45,8 @@ public final class ResourceMachine {
             return;
         }
 
-        double step = Math.max(1, tickPeriod) / (double) profile.ticks();
+        double step = Math.max(1, tickPeriod) * MachineUpgrades.speed(instance)
+                / (double) profile.ticks();
         double next = Math.min(1.0, instance.progress() + step);
         instance.progress(next);
         if (next < 1.0) {

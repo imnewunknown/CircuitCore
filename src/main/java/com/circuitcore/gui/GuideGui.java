@@ -7,6 +7,7 @@ import com.circuitcore.guide.GuideCatalog;
 import com.circuitcore.item.Element;
 import com.circuitcore.item.ItemKey;
 import com.circuitcore.machine.MachineType;
+import com.circuitcore.machine.MachineUpgrades;
 import com.circuitcore.recipe.Ingredient;
 import com.circuitcore.recipe.ProcessingRecipe;
 import com.circuitcore.recipe.WorkbenchRecipe;
@@ -328,6 +329,12 @@ public final class GuideGui implements InventoryHolder {
         lore.add(line("Input slots: " + type.inputSlots()
                 + "  Output slots: " + type.outputSlots(), NamedTextColor.GRAY));
         lore.add(line("Recipes: " + recipes.size(), NamedTextColor.GRAY));
+        if (MachineUpgrades.supports(type)) {
+            lore.add(line("Upgrades: " + MachineUpgrades.maxLevel()
+                    + " levels, +" + Math.round(MachineUpgrades.SPEED_PER_LEVEL * 100)
+                    + "% speed, +" + Math.round(MachineUpgrades.CAPACITY_PER_LEVEL * 100)
+                    + "% buffer each", NamedTextColor.GREEN));
+        }
         lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
         appendLore(icon, lore);
         inventory.setItem(4, icon);

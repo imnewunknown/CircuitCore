@@ -215,7 +215,8 @@ public final class RemoteTerminalGui implements InventoryHolder {
             lore.add(line("Draws " + money(type.energyPerTick()) + " CE/t",
                     NamedTextColor.YELLOW));
             lore.add(line("Buffer: " + money(instance.energy()) + " / "
-                    + money(type.maxEnergy()) + " CE", NamedTextColor.AQUA));
+                    + money(com.circuitcore.machine.MachineUpgrades.capacity(instance, type))
+                    + " CE", NamedTextColor.AQUA));
         }
         if (instance.recipeId() != null) {
             lore.add(line("Job: " + instance.recipeId(), NamedTextColor.WHITE));

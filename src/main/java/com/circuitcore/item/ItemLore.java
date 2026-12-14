@@ -80,6 +80,15 @@ public final class ItemLore {
             return lore;
         }
 
+        if (id.equals("machine_upgrade")) {
+            lore.add(line("Type: Machine upgrade", NamedTextColor.GRAY));
+            lore.add(line("Right-click a placed machine to add one level.", NamedTextColor.WHITE));
+            lore.add(line("Speed +25% and CE buffer +50% per level (max 3).",
+                    NamedTextColor.GRAY));
+            lore.add(line("Take levels back from the machine panel.", NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
         if (id.equals("guide_book")) {
             lore.add(line("Type: Guide", NamedTextColor.GRAY));
             lore.add(line("Right-click to open the guide.", NamedTextColor.DARK_GRAY));

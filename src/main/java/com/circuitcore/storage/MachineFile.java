@@ -13,7 +13,7 @@ import java.util.Map;
  */
 public final class MachineFile {
 
-    public static final int CURRENT_VERSION = 1;
+    public static final int CURRENT_VERSION = 2;
 
     public int version = CURRENT_VERSION;
     public List<MachineEntry> machines = new ArrayList<>();
@@ -42,6 +42,7 @@ public final class MachineFile {
         public String recipe;
         public Map<String, String> inv = new LinkedHashMap<>();
         public String owner;
+        public int upgrade;
 
         public MachineEntry() {
         }
@@ -55,6 +56,12 @@ public final class MachineFile {
         public MachineEntry(String id, String type, int x, int y, int z,
                             double energy, double progress, double fuel, String recipe,
                             Map<String, String> inv, String owner) {
+            this(id, type, x, y, z, energy, progress, fuel, recipe, inv, owner, 0);
+        }
+
+        public MachineEntry(String id, String type, int x, int y, int z,
+                            double energy, double progress, double fuel, String recipe,
+                            Map<String, String> inv, String owner, int upgrade) {
             this.id = id;
             this.type = type;
             this.x = x;
@@ -66,6 +73,7 @@ public final class MachineFile {
             this.recipe = recipe;
             this.inv = new LinkedHashMap<>(inv);
             this.owner = owner;
+            this.upgrade = upgrade;
         }
     }
 }

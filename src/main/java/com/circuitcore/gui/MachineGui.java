@@ -3,8 +3,10 @@ package com.circuitcore.gui;
 import com.circuitcore.CircuitCore;
 import com.circuitcore.cargo.CargoService;
 import com.circuitcore.energy.GeneratorLogic;
+import com.circuitcore.item.ItemKey;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
+import com.circuitcore.machine.MachineUpgrades;
 import com.circuitcore.machine.ResourceMachine;
 import com.circuitcore.recipe.ProcessingRecipe;
 import com.circuitcore.util.ItemSerializer;
@@ -15,6 +17,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
@@ -40,6 +43,7 @@ public final class MachineGui implements InventoryHolder {
     private static final int OUTPUT_ROW = 9;
     private static final int ENERGY_SLOT = 18;
     private static final int PROGRESS_SLOT = 22;
+    private static final int UPGRADE_SLOT = 24;
     private static final int INFO_SLOT = 26;
     private static final int MAX_ROW = 9;
 
@@ -109,6 +113,7 @@ public final class MachineGui implements InventoryHolder {
         refreshSlots();
         inventory.setItem(ENERGY_SLOT, energyIcon());
         inventory.setItem(PROGRESS_SLOT, progressIcon());
+        inventory.setItem(UPGRADE_SLOT, upgradeIcon());
         inventory.setItem(INFO_SLOT, infoIcon());
     }
 
@@ -143,6 +148,66 @@ public final class MachineGui implements InventoryHolder {
      */
     public boolean isOutputSlot(int guiSlot) {
         return guiSlot >= OUTPUT_ROW && guiSlot < OUTPUT_ROW + outputCount;
+    }
+
+    /**
+     * @return {@code true} when the panel slot shows and applies machine upgrades
+     */
+    public boolean isUpgradeSlot(int guiSlot) {
+        return guiSlot == UPGRADE_SLOT;
+    }
+
+    /**
+     * Applies or removes one upgrade level with the cursor stack.
+     */
+    public void handleUpgradeClick(@NotNull InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player)) {
+            return;
+        }
+        if (!MachineUpgrades.supports(type)) {
+            player.sendActionBar(Component.text("This machine cannot be upgraded.",
+                    NamedTextColor.RED));
+            return;
+        }
+
+        ItemStack cursor = event.getCursor();
+        boolean holding = cursor != null && !cursor.getType().isAir();
+        if (!holding) {
+            removeUpgrade(player, event);
+            return;
+        }
+        if (!MachineUpgrades.isUpgradeItem(plugin.itemRegistry(), cursor)) {
+            player.sendActionBar(Component.text("Click with a Machine Upgrade.",
+                    NamedTextColor.GRAY));
+            return;
+        }
+        if (instance.upgradeLevel() >= MachineUpgrades.maxLevel()) {
+            player.sendActionBar(Component.text("This machine is already maxed out.",
+                    NamedTextColor.RED));
+            return;
+        }
+
+        int left = cursor.getAmount() - 1;
+        event.getView().setCursor(left <= 0 ? null : withAmount(cursor, left));
+        instance.upgradeLevel(instance.upgradeLevel() + 1);
+        player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_USE, 0.5f, 1.4f);
+        player.sendActionBar(Component.text("Upgraded to level "
+                + instance.upgradeLevel() + " / " + MachineUpgrades.maxLevel(),
+                NamedTextColor.GREEN));
+        refresh();
+    }
+
+    private void removeUpgrade(@NotNull Player player, @NotNull InventoryClickEvent event) {
+        if (instance.upgradeLevel() <= 0) {
+            return;
+        }
+        instance.upgradeLevel(instance.upgradeLevel() - 1);
+        instance.energy(Math.min(instance.energy(), MachineUpgrades.capacity(instance, type)));
+        event.getView().setCursor(plugin.itemRegistry().create(ItemKey.MACHINE_UPGRADE, 1));
+        player.playSound(player.getLocation(), Sound.ITEM_ARMOR_EQUIP_GENERIC, 0.5f, 0.9f);
+        player.sendActionBar(Component.text("Removed one upgrade.",
+                NamedTextColor.YELLOW));
+        refresh();
     }
 
     /**
@@ -205,7 +270,7 @@ public final class MachineGui implements InventoryHolder {
 
     private ItemStack energyIcon() {
         double stored = instance.energy();
-        double capacity = Math.max(1.0, type.maxEnergy());
+        double capacity = Math.max(1.0, MachineUpgrades.capacity(instance, type));
         double ratio = Math.min(1.0, stored / capacity);
 
         Material material = switch ((int) Math.floor(ratio * 5)) {
@@ -255,6 +320,26 @@ public final class MachineGui implements InventoryHolder {
         return named(Material.CLOCK, "Progress", lore);
     }
 
+    private ItemStack upgradeIcon() {
+        int level = instance.upgradeLevel();
+        List<Component> lore = new ArrayList<>();
+        if (!MachineUpgrades.supports(type)) {
+            lore.add(line("This machine cannot be upgraded.", NamedTextColor.DARK_GRAY));
+            return named(Material.GRAY_STAINED_GLASS_PANE, "Upgrade", lore);
+        }
+        lore.add(line("Level " + level + " / " + MachineUpgrades.maxLevel(),
+                NamedTextColor.WHITE));
+        lore.add(line("Speed +" + Math.round(MachineUpgrades.SPEED_PER_LEVEL * 100.0)
+                + "% per level", NamedTextColor.GREEN));
+        lore.add(line("Buffer +" + Math.round(MachineUpgrades.CAPACITY_PER_LEVEL * 100.0)
+                + "% per level", NamedTextColor.AQUA));
+        lore.add(line("Click with a Machine Upgrade to apply.", NamedTextColor.GRAY));
+        if (level > 0) {
+            lore.add(line("Click empty-handed to take one back.", NamedTextColor.DARK_GRAY));
+        }
+        return named(Material.NETHERITE_UPGRADE_SMITHING_TEMPLATE, "Machine Upgrade", lore);
+    }
+
     private ItemStack infoIcon() {
         List<Component> lore = new ArrayList<>();
         lore.add(line("Tier " + type.tier(), NamedTextColor.AQUA));
@@ -290,7 +375,8 @@ public final class MachineGui implements InventoryHolder {
             return location.getWorld().isDayTime() ? "Daylight" : "Night";
         }
         if (GeneratorLogic.isBattery(type)) {
-            return instance.energy() >= type.maxEnergy() ? "Charged" : "Storing";
+            return instance.energy() >= MachineUpgrades.capacity(instance, type)
+                    ? "Charged" : "Storing";
         }
         if (ResourceMachine.supports(id)) {
             if (instance.energy() <= 0.0) {
@@ -316,8 +402,13 @@ public final class MachineGui implements InventoryHolder {
         return "|".repeat(filled) + "-".repeat(10 - filled);
     }
 
-    private static @NotNull Component title(@NotNull MachineType type) {
-        return Component.text(type.display(), NamedTextColor.AQUA)
+    private static @NotNull ItemStack withAmount(@NotNull ItemStack stack, int amount) {
+        ItemStack copy = stack.clone();
+        copy.setAmount(amount);
+        return copy;
+    }
+
+    private static @NotNull Component title(@NotNull MachineType type) {        return Component.text(type.display(), NamedTextColor.AQUA)
                 .append(Component.text(" — Machine", NamedTextColor.DARK_GRAY))
                 .decoration(TextDecoration.ITALIC, false);
     }

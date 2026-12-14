@@ -2,6 +2,7 @@ package com.circuitcore.energy;
 
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
+import com.circuitcore.machine.MachineUpgrades;
 import com.circuitcore.util.ItemSerializer;
 import com.circuitcore.util.LocationKey;
 import org.bukkit.Material;
@@ -72,7 +73,7 @@ public final class GeneratorLogic {
 
     private static void produceCoal(MachineInstance instance, MachineType type, int ticks,
                                     double multiplier) {
-        double free = type.maxEnergy() - instance.energy();
+        double free = MachineUpgrades.capacity(instance, type) - instance.energy();
         if (free <= 0.0) {
             return;
         }
@@ -150,7 +151,7 @@ public final class GeneratorLogic {
         if (amount <= 0.0) {
             return;
         }
-        double free = type.maxEnergy() - instance.energy();
+        double free = MachineUpgrades.capacity(instance, type) - instance.energy();
         instance.energy(instance.energy() + Math.min(amount, free));
     }
 

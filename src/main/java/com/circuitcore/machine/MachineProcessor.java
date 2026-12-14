@@ -90,7 +90,8 @@ public final class MachineProcessor {
             changed = true;
         }
 
-        double step = Math.max(1, tickPeriod) / (double) active.ticks();
+        double step = Math.max(1, tickPeriod) * MachineUpgrades.speed(instance)
+                / (double) active.ticks();
         double next = Math.min(1.0, instance.progress() + step);
         double cost = (next - instance.progress()) * active.energy() * Math.max(0.0, costMultiplier);
         if (cost > instance.energy() + 1.0e-9) {

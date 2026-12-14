@@ -5,6 +5,7 @@ import com.circuitcore.energy.FuelValues;
 import com.circuitcore.gui.MachineGui;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
+import com.circuitcore.machine.MachineUpgrades;
 import com.circuitcore.util.ItemSerializer;
 import com.circuitcore.util.Text;
 import org.bukkit.Sound;
@@ -64,6 +65,11 @@ public final class MachineInteractListener implements Listener {
         Player player = event.getPlayer();
         event.setCancelled(true);
 
+        if (MachineUpgrades.isUpgradeItem(plugin.itemRegistry(), event.getItem())) {
+            applyUpgrade(player, instance, type, event.getItem());
+            return;
+        }
+
         if (type.id().equals("workbench")) {
             com.circuitcore.gui.WorkbenchGui.open(plugin, player, instance);
             return;
@@ -92,6 +98,33 @@ public final class MachineInteractListener implements Listener {
             return;
         }
         MachineGui.open(plugin, player, instance);
+    }
+
+    private void applyUpgrade(Player player, MachineInstance instance, MachineType type,
+                              ItemStack hand) {
+        if (!MachineUpgrades.supports(type)) {
+            player.sendActionBar(Text.message(plugin, "messages.upgrade-unsupported",
+                    "<red>This machine cannot be upgraded.</red>"));
+            return;
+        }
+        if (instance.upgradeLevel() >= MachineUpgrades.maxLevel()) {
+            player.sendActionBar(Text.message(plugin, "messages.upgrade-max",
+                    "<red>This machine is already maxed out.</red>"));
+            return;
+        }
+
+        instance.upgradeLevel(instance.upgradeLevel() + 1);
+        int left = hand.getAmount() - 1;
+        if (left <= 0) {
+            player.getInventory().setItemInMainHand(null);
+        } else {
+            hand.setAmount(left);
+        }
+
+        player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_USE, 0.5f, 1.4f);
+        player.sendActionBar(Text.message(plugin, "messages.upgrade-applied",
+                "<green>Machine upgraded to level <white>%level%</white>.</green>",
+                "%level%", instance.upgradeLevel() + " / " + MachineUpgrades.maxLevel()));
     }
 
     private boolean tryInsertFuel(Player player, MachineInstance instance, MachineType type,
@@ -144,7 +177,8 @@ public final class MachineInteractListener implements Listener {
         instance.lastCrankMillis(now);
 
         double charge = CRANK_CHARGE * plugin.configManager().generatorMultiplier();
-        double added = Math.min(charge, type.maxEnergy() - instance.energy());
+        double added = Math.min(charge, com.circuitcore.machine.MachineUpgrades
+                .capacity(instance, type) - instance.energy());
         if (added <= 0.0) {
             player.sendActionBar(Text.message(plugin, "messages.hand-crank-full",
                     "<gray>Hand Crank buffer is full.</gray>"));
@@ -156,7 +190,8 @@ public final class MachineInteractListener implements Listener {
         player.sendActionBar(Text.message(plugin, "messages.hand-crank",
                 "<aqua>Hand Crank <dark_gray>»</dark_gray> <white>%energy%/%max% CE</white></aqua>",
                 "%energy%", String.format(Locale.ROOT, "%.0f", instance.energy()),
-                "%max%", String.format(Locale.ROOT, "%.0f", type.maxEnergy())));
+                "%max%", String.format(Locale.ROOT, "%.0f",
+                        com.circuitcore.machine.MachineUpgrades.capacity(instance, type))));
     }
 
     private static boolean acceptsFuel(MachineType type) {

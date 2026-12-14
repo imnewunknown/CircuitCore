@@ -166,6 +166,9 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
             new ItemKey("motor", 3, Material.PISTON, "Motor", 232);
     public static final ItemKey AI_CORE =
             new ItemKey("ai_core", 6, Material.NETHER_STAR, "AI Core", 233);
+    public static final ItemKey MACHINE_UPGRADE =
+            new ItemKey("machine_upgrade", 3, Material.NETHERITE_UPGRADE_SMITHING_TEMPLATE,
+                    "Machine Upgrade", 240);
 
     // ---------------------------------------------------------------------
     // Devices (T4)
@@ -413,6 +416,7 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 LCD_PANEL, OLED_PANEL, LI_CELL, BATTERY_PACK,
                 COOLING_FAN, CHASSIS, COMPACT_CHASSIS, KEYBOARD, MOUSE,
                 CAMERA_MODULE, MOTION_SENSOR, WIFI_MODULE, MOTOR, AI_CORE,
+                MACHINE_UPGRADE,
                 MONITOR, TV, DESKTOP_PC, LAPTOP, SMARTPHONE, TABLET, SMARTWATCH,
                 SERVER, ROUTER, CONSOLE,
                 RESEARCH_TABLE, COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER,

@@ -357,7 +357,8 @@ public final class CraftingService {
     /**
      * Technology gear, per-resource finders, cargo and the tiered resource generators.
      */
-    private void registerTechItems() {        ItemStack master = custom("master_circuit_board");
+    private void registerTechItems() {
+        ItemStack master = custom("master_circuit_board");
         ItemStack advanced = custom("advanced_circuit_board");
         ItemStack basic = custom("basic_circuit_board");
         ItemStack iridium = custom("iridium");
@@ -382,6 +383,16 @@ public final class CraftingService {
         // Developer-themed armour sets.
         techArmourSet("cyber", master, iridium, true);
         techArmourSet("servo", advanced, titanium, false);
+
+        // Machine Upgrade: applied to a placed machine with a right-click or the machine panel.
+        shaped("machine_upgrade", result("machine_upgrade", 1), List.of(
+                "ABA",
+                "CMC",
+                "ABA"), Map.of(
+                'A', copperPlate,
+                'B', advanced,
+                'C', vanilla(Material.REDSTONE_BLOCK, 1),
+                'M', custom("motor")));
 
         // One Basic and one Advanced finder per resource.
         finderBasic("stone_finder_basic", Material.STONE, Material.IRON_PICKAXE, basic);

@@ -115,6 +115,7 @@ public final class JsonStorage {
             instance.progress(entry.progress);
             instance.fuel(entry.fuel);
             instance.recipeId(entry.recipe);
+            instance.upgradeLevel(entry.upgrade);
             if (entry.inv != null) {
                 for (Map.Entry<String, String> slot : entry.inv.entrySet()) {
                     try {
@@ -206,7 +207,8 @@ public final class JsonStorage {
                 instance.fuel(),
                 instance.recipeId(),
                 inventory,
-                instance.owner() == null ? null : instance.owner().toString());
+                instance.owner() == null ? null : instance.owner().toString(),
+                instance.upgradeLevel());
     }
 
     private void writeToDisk(Map<String, MachineFile> files) {

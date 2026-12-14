@@ -132,7 +132,7 @@ public final class MachineManager {
         if (type == null) {
             return false;
         }
-        instance.energy(clamp(instance.energy(), 0.0, type.maxEnergy()));
+        instance.energy(clamp(instance.energy(), 0.0, MachineUpgrades.capacity(instance, type)));
         instance.progress(clamp(instance.progress(), 0.0, 1.0));
         machines.put(instance.location(), instance);
         return true;
