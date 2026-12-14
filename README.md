@@ -395,6 +395,15 @@ of their recipe details.
 - At most one stack moves per direction per energy tick; no input items are pulled into a
   machine that has no matching recipe.
 
+## Automatic harvesting
+
+- **Auto Harvester:** scans a small cube around itself on a timer, harvests only mature crops
+  (wheat, carrots, potatoes, beetroot, nether wart, sweet berries, cocoa), replants them and
+  stores the drops in its output row.
+- It costs CE per harvested block and fires a block-break event for the owner, so protection
+  plugins can veto a crop. Radius, interval, blocks per cycle and cost live under
+  `settings.farming`.
+
 ## Portable energy and wireless links
 
 - **Portable Battery:** right-click a machine or cable to charge from its network; sneak-right-click

@@ -10,6 +10,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Auto Harvester:** a powered machine that harvests mature crops in a radius, replants them
+  and stores the drops, with configurable radius, interval and CE cost.
 - **Portable energy chain:** a Portable Battery with item-persistent charge, an Energy Monitor
   that reports live network stats, and a Portable Charger that fills every battery in the
   inventory.

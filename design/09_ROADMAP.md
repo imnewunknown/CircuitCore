@@ -37,7 +37,7 @@ built stage by stage; each stage ships playable, documented and balanced before 
 - Wireless Energy: transmitter/receiver pair with range and loss, configurable.
 - Portable Charger device for the inventory.
 
-## Stage 5 - Auto Harvester
+## Stage 5 - Auto Harvester  ✅ shipped
 
 - Machine that harvests mature crops in a radius, replants and stores the yield.
 - Consumes CE per harvest; respects protections and only touches its own farmland area.

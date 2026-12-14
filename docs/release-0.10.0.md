@@ -11,6 +11,8 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **Auto Harvester:** an automatic farm machine that harvests and replants mature crops in a
+  radius, costs CE per block and respects block-break protections.
 - **Portable energy and wireless links:** carry CE in a Portable Battery, inspect networks with
   the Energy Monitor, refill batteries with the Portable Charger, and bridge separate networks
   with a configurable-range Wireless Transmitter/Receiver pair.
