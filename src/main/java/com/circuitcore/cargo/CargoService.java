@@ -4,6 +4,7 @@ import com.circuitcore.CircuitCore;
 import com.circuitcore.energy.MachineEnergy;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
+import com.circuitcore.machine.SmartStorage;
 import com.circuitcore.util.ItemSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -67,10 +68,11 @@ public final class CargoService {
             }
 
             List<Inventory> sinks = adjacentInventories(hub);
+            List<MachineInstance> storages = adjacentStorages(hub);
             double budget = hub.energy();
 
             // Flush stored items into real containers first so the hub never clogs.
-            budget -= flush(hub, hubType, sinks, budget);
+            budget -= flush(hub, hubType, sinks, storages, budget);
 
             for (MachineEnergy member : network.members()) {
                 MachineInstance source = member.instance();
@@ -83,7 +85,7 @@ public final class CargoService {
                         || isCargo(sourceType.id())) {
                     continue;
                 }
-                budget -= moveOutputs(source, sourceType, hub, hubType, sinks, budget);
+                budget -= moveOutputs(source, sourceType, hub, hubType, sinks, storages, budget);
             }
 
             hub.energy(Math.max(0.0, budget));
@@ -92,7 +94,8 @@ public final class CargoService {
 
     private double moveOutputs(MachineInstance source, MachineType sourceType,
                                MachineInstance hub, MachineType hubType,
-                               List<Inventory> sinks, double budget) {
+                               List<Inventory> sinks, List<MachineInstance> storages,
+                               double budget) {
         int start = sourceType.inputSlots();
         int end = start + sourceType.outputSlots();
         int hubStart = hubType.inputSlots();
@@ -109,7 +112,7 @@ public final class CargoService {
             }
             int before = stack.getAmount();
             ItemStack remaining = stack.clone();
-            if (!pushToSinks(remaining, sinks) && remaining.getAmount() > 0) {
+            if (!pushToSinks(remaining, sinks, storages) && remaining.getAmount() > 0) {
                 ItemStack left = insert(hub, hubStart, hubEnd, remaining);
                 if (left != null && left.getAmount() > 0) {
                     remaining = left;
@@ -131,8 +134,8 @@ public final class CargoService {
     }
 
     private double flush(MachineInstance hub, MachineType hubType,
-                         List<Inventory> sinks, double budget) {
-        if (sinks.isEmpty()) {
+                         List<Inventory> sinks, List<MachineInstance> storages, double budget) {
+        if (sinks.isEmpty() && storages.isEmpty()) {
             return 0.0;
         }
         int start = hubType.inputSlots();
@@ -146,7 +149,7 @@ public final class CargoService {
             if (stack == null || stack.getType().isAir()) {
                 continue;
             }
-            if (pushToSinks(stack, sinks) || stack.getAmount() <= 0) {
+            if (pushToSinks(stack, sinks, storages) || stack.getAmount() <= 0) {
                 hub.inventory().remove(slot);
                 spent += COST_PER_STACK;
             } else {
@@ -161,7 +164,8 @@ public final class CargoService {
      *
      * @return {@code true} when the whole stack was moved
      */
-    private boolean pushToSinks(@NotNull ItemStack stack, @NotNull List<Inventory> sinks) {
+    private boolean pushToSinks(@NotNull ItemStack stack, @NotNull List<Inventory> sinks,
+                                @NotNull List<MachineInstance> storages) {
         for (Inventory inventory : sinks) {
             if (stack.getAmount() <= 0) {
                 return true;
@@ -169,6 +173,19 @@ public final class CargoService {
             Map<Integer, ItemStack> leftover = inventory.addItem(stack.clone());
             int kept = leftover.values().stream().mapToInt(ItemStack::getAmount).sum();
             int moved = stack.getAmount() - kept;
+            if (moved > 0) {
+                stack.setAmount(stack.getAmount() - moved);
+            }
+        }
+        for (MachineInstance storage : storages) {
+            if (stack.getAmount() <= 0) {
+                return true;
+            }
+            if (!SmartStorage.accepts(storage, stack)) {
+                continue;
+            }
+            ItemStack left = SmartStorage.insert(storage, stack);
+            int moved = stack.getAmount() - (left == null ? 0 : left.getAmount());
             if (moved > 0) {
                 stack.setAmount(stack.getAmount() - moved);
             }
@@ -201,6 +218,32 @@ public final class CargoService {
                     continue;
                 }
                 found.add(holder.getInventory());
+            }
+        }
+        return found;
+    }
+
+    /**
+     * @return every Smart Storage machine touching the hub
+     */
+    private @NotNull List<MachineInstance> adjacentStorages(@NotNull MachineInstance hub) {
+        World world = Bukkit.getWorld(hub.location().world());
+        if (world == null || !world.isChunkLoaded(hub.location().chunkX(),
+                hub.location().chunkZ())) {
+            return List.of();
+        }
+        Block origin = world.getBlockAt(hub.location().x(), hub.location().y(),
+                hub.location().z());
+        List<MachineInstance> found = new ArrayList<>(1);
+        for (BlockFace face : new BlockFace[]{BlockFace.NORTH, BlockFace.SOUTH,
+                BlockFace.EAST, BlockFace.WEST, BlockFace.UP, BlockFace.DOWN}) {
+            Location location = origin.getRelative(face).getLocation();
+            MachineInstance neighbour = plugin.machineManager()
+                    .at(new com.circuitcore.util.LocationKey(world.getName(),
+                            location.getBlockX(), location.getBlockY(), location.getBlockZ()))
+                    .orElse(null);
+            if (neighbour != null && SmartStorage.isSmartStorage(neighbour.typeId())) {
+                found.add(neighbour);
             }
         }
         return found;

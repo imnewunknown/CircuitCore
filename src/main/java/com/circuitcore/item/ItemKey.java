@@ -334,6 +334,9 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     public static final ItemKey CARGO_HUB =
             ItemKey.of("cargo_hub", 3, Material.PLAYER_HEAD, "Cargo Hub");
 
+    public static final ItemKey SMART_STORAGE =
+            new ItemKey("smart_storage", 3, Material.BARREL, "Smart Storage", 241);
+
     public static final ItemKey RESOURCE_GENERATOR_MK1 =
             ItemKey.of("resource_generator_mk1", 2, Material.DISPENSER, "Resource Generator Mk I");
     public static final ItemKey RESOURCE_GENERATOR_MK2 =
@@ -439,6 +442,7 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 DIAMOND_FINDER_BASIC, DIAMOND_FINDER_ADVANCED,
                 EMERALD_FINDER_BASIC, EMERALD_FINDER_ADVANCED,
                 CARGO_HUB,
+                SMART_STORAGE,
                 RESOURCE_GENERATOR_MK1, RESOURCE_GENERATOR_MK2, RESOURCE_GENERATOR_MK3
         ));
         items.addAll(GEAR);

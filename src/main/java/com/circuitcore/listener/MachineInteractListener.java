@@ -80,6 +80,11 @@ public final class MachineInteractListener implements Listener {
             return;
         }
 
+        if (com.circuitcore.machine.SmartStorage.isSmartStorage(type.id())) {
+            com.circuitcore.gui.StorageGui.open(plugin, player, instance);
+            return;
+        }
+
         if (plugin.deviceService().isPlaceable(type.id())) {
             com.circuitcore.gui.DeviceGui.openPlaceable(plugin, player, instance, type);
             return;

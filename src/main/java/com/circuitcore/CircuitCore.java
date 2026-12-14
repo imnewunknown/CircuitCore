@@ -17,6 +17,7 @@ import com.circuitcore.listener.GuiListener;
 import com.circuitcore.listener.MachineInteractListener;
 import com.circuitcore.listener.PortableDeviceListener;
 import com.circuitcore.listener.ResearchListener;
+import com.circuitcore.listener.StorageListener;
 import com.circuitcore.listener.WorkbenchListener;
 import com.circuitcore.machine.MachineManager;
 import com.circuitcore.machine.HologramService;
@@ -141,6 +142,7 @@ public final class CircuitCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new GuideListener(this), this);
         getServer().getPluginManager().registerEvents(new WorkbenchListener(), this);
         getServer().getPluginManager().registerEvents(new ResearchListener(), this);
+        getServer().getPluginManager().registerEvents(new StorageListener(), this);
     }
 
     /**

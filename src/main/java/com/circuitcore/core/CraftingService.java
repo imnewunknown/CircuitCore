@@ -427,6 +427,16 @@ public final class CraftingService {
                 'M', custom("motor"),
                 'H', vanilla(Material.HOPPER, 1)));
 
+        // Smart Storage: filtered warehouse that cargo hubs can fill directly.
+        shaped("smart_storage", result("smart_storage", 1), List.of(
+                "ICI",
+                "MBM",
+                "ICI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'C', advanced,
+                'M', custom("motor"),
+                'B', vanilla(Material.BARREL, 1)));
+
         // All three generator tiers produce every resource; higher tiers are faster and rarer.
         generator("resource_generator_mk1", vanilla(Material.IRON_INGOT, 1), basic);
         generator("resource_generator_mk2", vanilla(Material.GOLD_INGOT, 1), advanced);

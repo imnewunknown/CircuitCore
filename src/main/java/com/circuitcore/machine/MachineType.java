@@ -176,6 +176,10 @@ public record MachineType(
             "cargo_hub", "Cargo Hub", 3,
             2000.0, 1.0, 0, 9, Material.PLAYER_HEAD, List.of());
 
+    public static final MachineType SMART_STORAGE = new MachineType(
+            "smart_storage", "Smart Storage", 3,
+            0.0, 0.0, 0, 0, Material.BARREL, List.of());
+
     public static final MachineType RESOURCE_GENERATOR_MK1 = new MachineType(
             "resource_generator_mk1", "Resource Generator Mk I", 2,
             4000.0, 10.0, 0, 9, Material.DISPENSER, List.of());
@@ -290,6 +294,7 @@ public record MachineType(
             DIAMOND_FINDER_BASIC, DIAMOND_FINDER_ADVANCED,
             EMERALD_FINDER_BASIC, EMERALD_FINDER_ADVANCED,
             CARGO_HUB,
+            SMART_STORAGE,
             RESOURCE_GENERATOR_MK1, RESOURCE_GENERATOR_MK2, RESOURCE_GENERATOR_MK3,
             MONITOR, TV, DESKTOP_PC, SERVER, ROUTER, CONSOLE,
             HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3, WIND_TURBINE,

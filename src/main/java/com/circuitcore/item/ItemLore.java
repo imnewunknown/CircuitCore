@@ -165,6 +165,14 @@ public final class ItemLore {
             return;
         }
 
+        if (id.equals("smart_storage")) {
+            lore.add(line("45 storage slots with eight item filters.", NamedTextColor.WHITE));
+            lore.add(line("Filters keep cargo from filling it with junk.", NamedTextColor.GRAY));
+            lore.add(line("Sort button merges and orders the contents.", NamedTextColor.GRAY));
+            lore.add(line("Works as a cargo sink next to a Cargo Hub.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
         if (id.equals("cargo_hub")) {
             lore.add(line("Collects finished output from every machine on its cable network.",
                     NamedTextColor.WHITE));
