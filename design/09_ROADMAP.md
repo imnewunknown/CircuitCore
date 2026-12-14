@@ -42,7 +42,7 @@ built stage by stage; each stage ships playable, documented and balanced before 
 - Machine that harvests mature crops in a radius, replants and stores the yield.
 - Consumes CE per harvest; respects protections and only touches its own farmland area.
 
-## Stage 6 - Utility Robot and modules
+## Stage 6 - Utility Robot and modules  ✅ shipped
 
 - Robot item/entity in three marks; carries one module at a time.
 - Modules: farming, woodcutting, mining, sorting. Crafted from data items that are hard to

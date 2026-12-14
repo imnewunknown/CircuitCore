@@ -10,6 +10,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Utility Robot:** a dock that takes one of four modules (farming, woodcutting, mining or
+  sorting) and works a configurable area, with upgrade-driven radius and speed.
 - **Auto Harvester:** a powered machine that harvests mature crops in a radius, replants them
   and stores the drops, with configurable radius, interval and CE cost.
 - **Portable energy chain:** a Portable Battery with item-persistent charge, an Energy Monitor

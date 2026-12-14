@@ -11,6 +11,8 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **Utility Robot:** one dock plus swappable farming, woodcutting, mining and sorting modules
+  automate a work area with upgrade-driven radius, speed and CE cost.
 - **Auto Harvester:** an automatic farm machine that harvests and replants mature crops in a
   radius, costs CE per block and respects block-break protections.
 - **Portable energy and wireless links:** carry CE in a Portable Battery, inspect networks with

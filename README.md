@@ -404,6 +404,15 @@ of their recipe details.
   plugins can veto a crop. Radius, interval, blocks per cycle and cost live under
   `settings.farming`.
 
+## Utility Robot
+
+- **Utility Robot Dock** carries one module in its first slot and works a cube around itself.
+  Modules cover **farming** (harvest and replant), **woodcutting** (fell logs), **mining**
+  (extract ores with a diamond pickaxe) and **sorting** (vacuum nearby dropped items).
+- Every action costs CE. Machine Upgrade levels add one block of radius and 25% speed each,
+  up to three levels. Owner block-break events are fired for protection plugins.
+- Radius, interval, actions per cycle and cost live under `settings.robotics`.
+
 ## Portable energy and wireless links
 
 - **Portable Battery:** right-click a machine or cable to charge from its network; sneak-right-click
