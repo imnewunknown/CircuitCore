@@ -10,6 +10,15 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Guide research:** advanced entries (tier 3 and above by default) are locked per player
+  until the item is scanned at a **Research Table**. Scanning is permanent, does not consume
+  the item, and opens the unlocked page immediately. Progress is stored on the player.
+- **Research Table panel:** previews the held item, shows researched progress, explains the
+  system and has a Research/Open button. `/cc research` opens the table's guide page.
+- New `settings.guide.research-min-tier` (default `3`): lower it to lock more entries, raise
+  it (for example `9`) to disable research gating. Every player has their own progress.
+- Locked entries show a short locked card instead of recipes; machine and category lists mark
+  them and `/cc guide search` hides them (reporting how many locked matches exist).
 - **Guide search:** `/cc guide search <text>` lists matching items and machines in chat
   with clickable results, using display names and ids.
 - **Sneak-inspect:** sneak + right-click with the guide book opens the page of the placed

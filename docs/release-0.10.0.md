@@ -11,6 +11,9 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **Guide research:** advanced guide pages start locked and unlock permanently per player
+  when the item is scanned at a Research Table. The table panel shows progress; the item is
+  never consumed. Tune it with `settings.guide.research-min-tier` (default `3`).
 - **Guide search and inspect:** `/cc guide search <text>` lists clickable item and machine
   results, and sneak + right-click with the guide book opens the page of any placed block
   (cables print live network stats). Custom ingredients in recipes are clickable too.

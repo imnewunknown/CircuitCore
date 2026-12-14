@@ -284,6 +284,9 @@ chapter: those recipes and rates appear on the machine pages.
 - `/cc guide <item|machine>` jumps straight to one entry.
 - `/cc guide search <text>` lists matching items and machines in chat; click a result to
   open its page. Matching looks at both display names and ids.
+- Advanced entries (tier `settings.guide.research-min-tier` and above, default 3) start
+  locked. Hold the item and right-click a **Research Table** to unlock that page for your
+  player permanently; the item is not consumed.
 - Sneak + right-click a placed machine, device or workbench with the guide book to open
   its page; sneak + right-click a cable prints the live network stats.
 - Custom-item ingredients on recipe pages are clickable, so a recipe can be followed from
@@ -334,6 +337,7 @@ entry links to its item page.
 | `/cc help` | `circuitcore.use` | Show help |
 | `/cc guide [item\|machine\|elements\|settings]` | `circuitcore.guide` | Open the in-game guide |
 | `/cc guide search <text>` | `circuitcore.guide` | Find items and machines with clickable results |
+| `/cc research` | `circuitcore.research` | Open the Research Table guide page |
 | `/cc guidebook` | `circuitcore.guide` | Get another guide book |
 | `/cc workbench` | `circuitcore.guide` | Get another Circuit Workbench |
 | `/cc info` | `circuitcore.use` | Plugin information and machine count |
@@ -347,6 +351,23 @@ Help, tab completion and the guide's **Commands** page hide `give`, `reload` and
 from senders who lack the matching permission. Commands in the guide can be clicked to get
 a click-to-use link in chat. The guide's Settings page is public; its server-wide switches
 require `circuitcore.settings` (default `op`).
+
+## Guide research
+
+Advanced guide pages start locked. The threshold is `settings.guide.research-min-tier`
+(default `3`): items and machines at that tier or above show a short "locked" card instead
+of their recipe details.
+
+- Hold any CircuitCore item and right-click a **Research Table**. The panel previews the
+  item, shows your progress and offers a **Research this item** button.
+- Research is permanent for that player and stored in the player data; the item is **not
+  consumed**.
+- A successful scan unlocks exactly that entry and opens its guide page immediately.
+- `/cc research` opens the Research Table page. `/cc guide search` only lists entries you
+  have unlocked; when a search matches only locked entries it says how many are locked.
+- Every player, staff included, has their own research progress. Set
+  `research-min-tier: 0` to lock every non-default entry, or a high value such as `9` to
+  turn research gating off.
 
 ## Energy (CE)
 
