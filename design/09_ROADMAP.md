@@ -25,7 +25,7 @@ built stage by stage; each stage ships playable, documented and balanced before 
 - Push moves finished outputs into adjacent containers; pull grabs matching inputs.
 - Toggle in the machine GUI; respects cargo hubs and does not touch players' inventories.
 
-## Stage 3 - Smart Storage
+## Stage 3 - Smart Storage  ✅ shipped
 
 - Storage machine with a filter and 54 slots; merges and sorts item stacks.
 - Cargo-compatible, so a factory can end in one sorted warehouse.

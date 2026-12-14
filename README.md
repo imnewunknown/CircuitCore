@@ -245,6 +245,11 @@ the hub, falling back to its own nine slots. Each moved stack costs 4 CE, so a f
 becomes one pickup point instead of a walk between machines. Without a cable connection the
 hub has no network to drain.
 
+**Smart Storage** sits next to a hub as a filtered warehouse: 45 storage slots, eight filter
+slots (leave them empty to accept everything) and a sort button that merges and orders the
+contents. Cargo only inserts items matching a filter, while players can move anything by
+hand. It has no energy buffer of its own.
+
 Cables are player heads rather than plain blocks. Each tier wears a real skin of the ore
 block it carries — copper, iron, gold and diamond — and the item name, hologram and display
 colour match it, so a network is readable at a glance. The texture is embedded in the item,

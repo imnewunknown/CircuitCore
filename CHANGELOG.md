@@ -10,6 +10,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Smart Storage:** a filtered 45-slot warehouse machine with eight filter slots and a sort
+  button. Cargo hubs fill it directly, and only matching items are inserted automatically.
 - **Auto input/output:** every machine panel has an Auto I/O button that cycles Off, Push,
   Pull and Push-and-pull. Outputs move into adjacent containers and matching recipe inputs
   are pulled from them, one stack per direction per tick; neighbouring machines are ignored.
