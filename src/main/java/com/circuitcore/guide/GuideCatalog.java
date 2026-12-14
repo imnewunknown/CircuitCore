@@ -31,6 +31,7 @@ public final class GuideCatalog {
             "cooling_fan", "chassis", "compact_chassis", "keyboard", "mouse",
             "camera_module", "motion_sensor", "wifi_module", "motor", "ai_core",
             "machine_upgrade", "portable_battery", "energy_monitor", "signal_panel",
+            "digital_coin",
             "robot_module_farming", "robot_module_woodcutting", "robot_module_mining",
             "robot_module_sorting");
 

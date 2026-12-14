@@ -178,7 +178,11 @@ public final class MachineManager {
             }
 
             MachineIo.pull(plugin, instance, type);
-            if (SignalLink.supports(type.id())) {
+            if (com.circuitcore.crypto.CryptoMiner.supports(type.id())) {
+                com.circuitcore.crypto.CryptoMiner.tick(plugin, instance, type);
+            } else if (com.circuitcore.crypto.CoinConverter.supports(type.id())) {
+                com.circuitcore.crypto.CoinConverter.tick(plugin, instance, type);
+            } else if (SignalLink.supports(type.id())) {
                 SignalLink.tick(plugin, instance, type);
             } else if (UtilityRobot.supports(type.id())) {
                 UtilityRobot.tick(plugin, instance, type);

@@ -65,6 +65,25 @@ settings:
     # CE cost per transferred stack.
     cost: 5.0
 
+  # Digital Coin chain. Set enabled: false to remove it from progression.
+  crypto:
+    enabled: true
+    # Ticks per Crypto Miner cycle (600 = 30 seconds).
+    miner-interval-ticks: 600
+    # CE cost of one mining cycle.
+    miner-cost: 1000.0
+    # Coins produced per cycle.
+    coins-per-cycle: 1
+    # Ticks per Converter cycle.
+    converter-interval-ticks: 100
+    # CE cost of one conversion.
+    converter-cost: 200.0
+    # Payout table, cycled in order. Format: minecraft:material:amount.
+    bundles:
+      - "minecraft:iron_ingot:4"
+      - "minecraft:redstone:8"
+      - "minecraft:gold_ingot:2"
+
   # Floating labels above machines and devices, showing their CE buffer and status.
   holograms:
     enabled: true

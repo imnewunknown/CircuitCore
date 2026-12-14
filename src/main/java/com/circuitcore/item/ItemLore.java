@@ -89,6 +89,13 @@ public final class ItemLore {
             return lore;
         }
 
+        if (id.equals("digital_coin")) {
+            lore.add(line("Type: Digital currency", NamedTextColor.GRAY));
+            lore.add(line("Mined slowly by a Crypto Miner using CE.", NamedTextColor.WHITE));
+            lore.add(line("Convert it into the server's configured bundles.", NamedTextColor.GRAY));
+            return lore;
+        }
+
         if (id.equals("signal_panel")) {
             lore.add(line("Type: Signal tool", NamedTextColor.GRAY));
             lore.add(line("Rename it in an anvil to choose a channel.", NamedTextColor.WHITE));
@@ -202,6 +209,20 @@ public final class ItemLore {
                     * consumptionMultiplier) + " CE/t", NamedTextColor.YELLOW));
             lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (id.equals("crypto_miner")) {
+            lore.add(line("Turns CE into Digital Coins over time.", NamedTextColor.WHITE));
+            lore.add(line("Slow by design; admin-configurable and disableable.", NamedTextColor.GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            return;
+        }
+
+        if (id.equals("coin_converter")) {
+            lore.add(line("Consumes one Digital Coin per cycle.", NamedTextColor.WHITE));
+            lore.add(line("Payouts come from settings.crypto.bundles.", NamedTextColor.GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             return;
         }
 

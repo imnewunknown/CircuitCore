@@ -3,6 +3,8 @@ package com.circuitcore.core;
 import com.circuitcore.CircuitCore;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
+
 /**
  * Typed access to {@code config.yml} settings.
  *
@@ -37,6 +39,15 @@ public final class ConfigManager {
     private static final double DEFAULT_SIGNAL_RANGE = 64.0;
     private static final int DEFAULT_SIGNAL_INTERVAL = 20;
     private static final double DEFAULT_SIGNAL_COST = 5.0;
+    private static final int DEFAULT_CRYPTO_MINER_INTERVAL = 600;
+    private static final double DEFAULT_CRYPTO_MINER_COST = 1000.0;
+    private static final int DEFAULT_CRYPTO_COINS = 1;
+    private static final int DEFAULT_CRYPTO_CONVERTER_INTERVAL = 100;
+    private static final double DEFAULT_CRYPTO_CONVERTER_COST = 200.0;
+    private static final List<String> DEFAULT_CRYPTO_BUNDLES = List.of(
+            "minecraft:iron_ingot:4",
+            "minecraft:redstone:8",
+            "minecraft:gold_ingot:2");
 
     private final CircuitCore plugin;
     private int tickPeriod = DEFAULT_TICK_PERIOD;
@@ -68,6 +79,13 @@ public final class ConfigManager {
     private double signalRange = DEFAULT_SIGNAL_RANGE;
     private int signalIntervalTicks = DEFAULT_SIGNAL_INTERVAL;
     private double signalCost = DEFAULT_SIGNAL_COST;
+    private boolean cryptoEnabled = true;
+    private int cryptoMinerIntervalTicks = DEFAULT_CRYPTO_MINER_INTERVAL;
+    private double cryptoMinerCost = DEFAULT_CRYPTO_MINER_COST;
+    private int cryptoCoinsPerCycle = DEFAULT_CRYPTO_COINS;
+    private int cryptoConverterIntervalTicks = DEFAULT_CRYPTO_CONVERTER_INTERVAL;
+    private double cryptoConverterCost = DEFAULT_CRYPTO_CONVERTER_COST;
+    private List<com.circuitcore.crypto.CryptoBundle> cryptoBundles = List.of();
 
     public ConfigManager(@NotNull CircuitCore plugin) {
         this.plugin = plugin;
@@ -138,6 +156,27 @@ public final class ConfigManager {
                 "settings.signals.interval-ticks", DEFAULT_SIGNAL_INTERVAL)));
         signalCost = clamp(plugin.getConfig().getDouble(
                 "settings.signals.cost", DEFAULT_SIGNAL_COST), 0.0, 10_000.0);
+        cryptoEnabled = plugin.getConfig().getBoolean("settings.crypto.enabled", true);
+        cryptoMinerIntervalTicks = Math.max(20, Math.min(72_000, plugin.getConfig().getInt(
+                "settings.crypto.miner-interval-ticks", DEFAULT_CRYPTO_MINER_INTERVAL)));
+        cryptoMinerCost = clamp(plugin.getConfig().getDouble(
+                "settings.crypto.miner-cost", DEFAULT_CRYPTO_MINER_COST), 0.0, 1_000_000.0);
+        cryptoCoinsPerCycle = Math.max(1, Math.min(64, plugin.getConfig().getInt(
+                "settings.crypto.coins-per-cycle", DEFAULT_CRYPTO_COINS)));
+        cryptoConverterIntervalTicks = Math.max(20, Math.min(72_000, plugin.getConfig().getInt(
+                "settings.crypto.converter-interval-ticks",
+                DEFAULT_CRYPTO_CONVERTER_INTERVAL)));
+        cryptoConverterCost = clamp(plugin.getConfig().getDouble(
+                "settings.crypto.converter-cost", DEFAULT_CRYPTO_CONVERTER_COST),
+                0.0, 1_000_000.0);
+        List<String> bundleNames = plugin.getConfig().getStringList("settings.crypto.bundles");
+        if (bundleNames.isEmpty()) {
+            bundleNames = DEFAULT_CRYPTO_BUNDLES;
+        }
+        cryptoBundles = bundleNames.stream()
+                .map(com.circuitcore.crypto.CryptoBundle::parse)
+                .filter(java.util.Objects::nonNull)
+                .toList();
     }
 
     /**
@@ -341,6 +380,55 @@ public final class ConfigManager {
      */
     public double signalCost() {
         return signalCost;
+    }
+
+    /**
+     * @return {@code false} disables Crypto Miner and Converter entirely
+     */
+    public boolean cryptoEnabled() {
+        return cryptoEnabled;
+    }
+
+    /**
+     * @return ticks per Crypto Miner cycle
+     */
+    public int cryptoMinerIntervalTicks() {
+        return cryptoMinerIntervalTicks;
+    }
+
+    /**
+     * @return CE cost of one mining cycle
+     */
+    public double cryptoMinerCost() {
+        return cryptoMinerCost;
+    }
+
+    /**
+     * @return coins produced per mining cycle
+     */
+    public int cryptoCoinsPerCycle() {
+        return cryptoCoinsPerCycle;
+    }
+
+    /**
+     * @return ticks per Converter cycle
+     */
+    public int cryptoConverterIntervalTicks() {
+        return cryptoConverterIntervalTicks;
+    }
+
+    /**
+     * @return CE cost of one conversion
+     */
+    public double cryptoConverterCost() {
+        return cryptoConverterCost;
+    }
+
+    /**
+     * @return parsed Converter payouts, never {@code null}
+     */
+    public @NotNull List<com.circuitcore.crypto.CryptoBundle> cryptoBundles() {
+        return cryptoBundles;
     }
 
     private static double clamp(double value, double min, double max) {

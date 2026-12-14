@@ -473,6 +473,24 @@ public final class CraftingService {
                 'C', advanced,
                 'H', vanilla(Material.HOPPER, 1)));
 
+        shaped("crypto_miner", result("crypto_miner", 1), List.of(
+                " A ",
+                "CMC",
+                " R "), Map.of(
+                'A', master,
+                'C', custom("gold_foil"),
+                'M', custom("motor"),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
+        shaped("coin_converter", result("coin_converter", 1), List.of(
+                " A ",
+                "CHC",
+                " R "), Map.of(
+                'A', advanced,
+                'C', custom("copper_wire"),
+                'H', vanilla(Material.HOPPER, 1),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
         shaped("signal_sender", result("signal_sender", 1), List.of(
                 " A ",
                 "CMC",
