@@ -120,6 +120,26 @@ public final class EnergyNetwork {
         return taken;
     }
 
+    /**
+     * Pushes CE into this network, batteries first and then working machines.
+     *
+     * <p>Used by wireless links and portable batteries. Returns how much the network accepted,
+     * so the caller keeps the overflow instead of deleting energy.</p>
+     */
+    public double accept(double ce) {
+        double remaining = Math.max(0.0, ce);
+        if (remaining <= 0.0) {
+            return 0.0;
+        }
+        for (MachineEnergy member : orderedSinks()) {
+            remaining -= member.insert(remaining, false);
+            if (remaining <= 0.0) {
+                break;
+            }
+        }
+        return Math.max(0.0, ce) - remaining;
+    }
+
     private void moveToSinks(int ticks) {
         double budget = throughputPerRun(ticks);
         if (budget <= 0.0) {

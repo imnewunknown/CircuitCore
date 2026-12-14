@@ -64,6 +64,7 @@ public final class TickService {
     private void tick() {
         machines.tickAll();
         energy.tickAll(config.tickPeriod());
+        plugin.wirelessService().tick(config.tickPeriod());
         plugin.cargoService().tick();
         plugin.deviceService().tick(config.tickPeriod());
         plugin.holograms().tick(config.tickPeriod());

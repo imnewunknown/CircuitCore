@@ -89,6 +89,29 @@ public final class ItemLore {
             return lore;
         }
 
+        if (id.equals("portable_battery")) {
+            lore.add(line("Type: Portable energy", NamedTextColor.GRAY));
+            lore.add(line("Right-click a machine to charge from its network.", NamedTextColor.WHITE));
+            lore.add(line("Sneak-right-click to release CE back into it.", NamedTextColor.GRAY));
+            lore.add(line("Charge stays inside the item.", NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
+        if (id.equals("energy_monitor")) {
+            lore.add(line("Type: Diagnostic tool", NamedTextColor.GRAY));
+            lore.add(line("Right-click a cable or machine.", NamedTextColor.WHITE));
+            lore.add(line("Shows stored CE, members and cable throughput.", NamedTextColor.GRAY));
+            return lore;
+        }
+
+        if (id.equals("portable_charger")) {
+            lore.add(line("Type: Portable charger", NamedTextColor.GRAY));
+            lore.add(line("Right-click a powered machine.", NamedTextColor.WHITE));
+            lore.add(line("Fills every Portable Battery in your inventory.", NamedTextColor.GRAY));
+            lore.add(line("Right-click air to open its device panel.", NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
         if (id.equals("guide_book")) {
             lore.add(line("Type: Guide", NamedTextColor.GRAY));
             lore.add(line("Right-click to open the guide.", NamedTextColor.DARK_GRAY));
@@ -162,6 +185,21 @@ public final class ItemLore {
                     * consumptionMultiplier) + " CE/t", NamedTextColor.YELLOW));
             lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (id.equals("wireless_transmitter")) {
+            lore.add(line("Sends CE from its network to the nearest receiver.", NamedTextColor.WHITE));
+            lore.add(line("Configured range and loss; cables stay more efficient.",
+                    NamedTextColor.GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            return;
+        }
+
+        if (id.equals("wireless_receiver")) {
+            lore.add(line("Receives wireless CE into its own cable network.", NamedTextColor.WHITE));
+            lore.add(line("Pair it with a transmitter inside range.", NamedTextColor.GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             return;
         }
 

@@ -437,6 +437,51 @@ public final class CraftingService {
                 'M', custom("motor"),
                 'B', vanilla(Material.BARREL, 1)));
 
+        // Portable energy chain: battery, monitor, charger and wireless links.
+        shaped("portable_battery", result("portable_battery", 1), List.of(
+                " A ",
+                "LBL",
+                " A "), Map.of(
+                'A', advanced,
+                'L', custom("lithium_crystal"),
+                'B', custom("battery_pack")));
+
+        shaped("energy_monitor", result("energy_monitor", 1), List.of(
+                " A ",
+                "GRG",
+                " C "), Map.of(
+                'A', advanced,
+                'G', vanilla(Material.GLASS_PANE, 1),
+                'R', vanilla(Material.REDSTONE, 1),
+                'C', copperPlate));
+
+        shaped("portable_charger", result("portable_charger", 1), List.of(
+                " A ",
+                "CMC",
+                " L "), Map.of(
+                'A', advanced,
+                'C', custom("copper_wire"),
+                'M', custom("motor"),
+                'L', custom("lithium_crystal")));
+
+        shaped("wireless_transmitter", result("wireless_transmitter", 1), List.of(
+                " A ",
+                "CWC",
+                " M "), Map.of(
+                'A', advanced,
+                'C', custom("copper_wire"),
+                'W', custom("wifi_module"),
+                'M', master));
+
+        shaped("wireless_receiver", result("wireless_receiver", 1), List.of(
+                " A ",
+                "CEC",
+                " L "), Map.of(
+                'A', advanced,
+                'C', custom("copper_wire"),
+                'E', vanilla(Material.ENDER_PEARL, 1),
+                'L', custom("lithium_crystal")));
+
         // All three generator tiers produce every resource; higher tiers are faster and rarer.
         generator("resource_generator_mk1", vanilla(Material.IRON_INGOT, 1), basic);
         generator("resource_generator_mk2", vanilla(Material.GOLD_INGOT, 1), advanced);

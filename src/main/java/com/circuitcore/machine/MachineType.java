@@ -276,6 +276,14 @@ public record MachineType(
             "reactor", "Reactor", 4,
             25_000.0, 150.0, 1, 0, Material.CONDUIT, List.of());
 
+    public static final MachineType WIRELESS_TRANSMITTER = new MachineType(
+            "wireless_transmitter", "Wireless Transmitter", 4,
+            500.0, 0.0, 0, 0, Material.BEACON, List.of());
+
+    public static final MachineType WIRELESS_RECEIVER = new MachineType(
+            "wireless_receiver", "Wireless Receiver", 4,
+            500.0, 0.0, 0, 0, Material.SEA_LANTERN, List.of());
+
     /**
      * Every built-in machine definition.
      */
@@ -299,7 +307,8 @@ public record MachineType(
             MONITOR, TV, DESKTOP_PC, SERVER, ROUTER, CONSOLE,
             HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3, WIND_TURBINE,
             CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,
-            BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR
+            BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR,
+            WIRELESS_TRANSMITTER, WIRELESS_RECEIVER
     );
 
     /**

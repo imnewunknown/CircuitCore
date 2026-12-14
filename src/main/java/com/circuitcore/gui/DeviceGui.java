@@ -344,6 +344,7 @@ public final class DeviceGui implements InventoryHolder {
             case "smartphone" -> Material.RECOVERY_COMPASS;
             case "tablet" -> Material.MAP;
             case "smartwatch" -> Material.CLOCK;
+            case "portable_charger" -> Material.LIGHTNING_ROD;
             case "server" -> Material.IRON_BLOCK;
             case "router" -> Material.SCULK_SENSOR;
             case "console" -> Material.NOTE_BLOCK;

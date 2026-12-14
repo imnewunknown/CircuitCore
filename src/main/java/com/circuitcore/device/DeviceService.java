@@ -31,7 +31,7 @@ public final class DeviceService {
             "monitor", "tv", "desktop_pc", "server", "router", "console");
 
     private static final Set<String> PORTABLE = Set.of(
-            "laptop", "smartphone", "tablet", "smartwatch");
+            "laptop", "smartphone", "tablet", "smartwatch", "portable_charger");
 
     /**
      * Support fields: devices grant one potion effect to players inside their range.
@@ -187,6 +187,7 @@ public final class DeviceService {
             case "tablet" -> 48;
             case "router" -> 64;
             case "laptop" -> 64;
+            case "portable_charger" -> 0;
             case "server", "console" -> -1;
             default -> 0;
         };
@@ -207,6 +208,7 @@ public final class DeviceService {
             case "smartphone" -> "Pocket terminal + Night Vision while held.";
             case "tablet" -> "Portable terminal + Haste while held.";
             case "smartwatch" -> "Status terminal + Speed while held.";
+            case "portable_charger" -> "Right-click a powered machine to charge Portable Batteries.";
             default -> "CircuitCore device.";
         };
     }

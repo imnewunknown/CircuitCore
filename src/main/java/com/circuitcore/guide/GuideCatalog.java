@@ -30,12 +30,13 @@ public final class GuideCatalog {
             "lcd_panel", "oled_panel", "li_cell", "battery_pack",
             "cooling_fan", "chassis", "compact_chassis", "keyboard", "mouse",
             "camera_module", "motion_sensor", "wifi_module", "motor", "ai_core",
-            "machine_upgrade");
+            "machine_upgrade", "portable_battery", "energy_monitor");
 
     /** Finished devices, portable and placeable. */
     public static final List<String> DEVICES = List.of(
             "monitor", "tv", "desktop_pc", "laptop", "smartphone",
-            "tablet", "smartwatch", "server", "router", "console");
+            "tablet", "smartwatch", "server", "router", "console",
+            "portable_charger");
 
     /** Copper, titanium and iridium tools and armour, plus the Python Sword. */
     public static final List<String> GEAR = gearList();

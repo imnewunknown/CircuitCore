@@ -42,6 +42,7 @@ public final class CircuitCore extends JavaPlugin {
     private MachineManager machineManager;
     private HologramService holograms;
     private EnergyNetworkManager energyManager;
+    private com.circuitcore.energy.WirelessService wirelessService;
     private DeviceService deviceService;
     private CargoService cargoService;
     private JsonStorage storage;
@@ -66,6 +67,7 @@ public final class CircuitCore extends JavaPlugin {
         machineManager = new MachineManager(this, itemRegistry);
         holograms = new HologramService(this);
         energyManager = new EnergyNetworkManager(this, machineManager);
+        wirelessService = new com.circuitcore.energy.WirelessService(this);
         deviceService = new DeviceService(this);
         cargoService = new CargoService(this);
         researchService = new ResearchService(this);
@@ -185,6 +187,10 @@ public final class CircuitCore extends JavaPlugin {
      */
     public @NotNull EnergyNetworkManager energyManager() {
         return energyManager;
+    }
+
+    public @NotNull com.circuitcore.energy.WirelessService wirelessService() {
+        return wirelessService;
     }
 
     /**

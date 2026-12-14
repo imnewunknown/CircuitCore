@@ -20,6 +20,12 @@ public final class ConfigManager {
     private static final double DEFAULT_HOLOGRAM_SCALE = 0.5;
     private static final double DEFAULT_HOLOGRAM_VIEW_RANGE = 16.0;
     private static final int DEFAULT_GUIDE_RESEARCH_MIN_TIER = 3;
+    private static final double DEFAULT_PORTABLE_BATTERY_CAPACITY = 10_000.0;
+    private static final double DEFAULT_PORTABLE_BATTERY_RATE = 500.0;
+    private static final double DEFAULT_PORTABLE_CHARGER_RATE = 2_000.0;
+    private static final double DEFAULT_WIRELESS_RANGE = 32.0;
+    private static final double DEFAULT_WIRELESS_LOSS = 0.2;
+    private static final double DEFAULT_WIRELESS_RATE = 256.0;
 
     private final CircuitCore plugin;
     private int tickPeriod = DEFAULT_TICK_PERIOD;
@@ -34,6 +40,12 @@ public final class ConfigManager {
     private double hologramHeight = DEFAULT_HOLOGRAM_HEIGHT;
     private double hologramScale = DEFAULT_HOLOGRAM_SCALE;
     private double hologramViewRange = DEFAULT_HOLOGRAM_VIEW_RANGE;
+    private double portableBatteryCapacity = DEFAULT_PORTABLE_BATTERY_CAPACITY;
+    private double portableBatteryRate = DEFAULT_PORTABLE_BATTERY_RATE;
+    private double portableChargerRate = DEFAULT_PORTABLE_CHARGER_RATE;
+    private double wirelessRange = DEFAULT_WIRELESS_RANGE;
+    private double wirelessLoss = DEFAULT_WIRELESS_LOSS;
+    private double wirelessRate = DEFAULT_WIRELESS_RATE;
 
     public ConfigManager(@NotNull CircuitCore plugin) {
         this.plugin = plugin;
@@ -67,6 +79,21 @@ public final class ConfigManager {
                 "settings.holograms.scale", DEFAULT_HOLOGRAM_SCALE), 0.2, 1.5);
         hologramViewRange = clamp(plugin.getConfig().getDouble(
                 "settings.holograms.view-range", DEFAULT_HOLOGRAM_VIEW_RANGE), 1.0, 64.0);
+        portableBatteryCapacity = clamp(plugin.getConfig().getDouble(
+                "settings.energy.portable-battery-capacity",
+                DEFAULT_PORTABLE_BATTERY_CAPACITY), 100.0, 1_000_000.0);
+        portableBatteryRate = clamp(plugin.getConfig().getDouble(
+                "settings.energy.portable-battery-rate", DEFAULT_PORTABLE_BATTERY_RATE),
+                1.0, 100_000.0);
+        portableChargerRate = clamp(plugin.getConfig().getDouble(
+                "settings.energy.portable-charger-rate", DEFAULT_PORTABLE_CHARGER_RATE),
+                1.0, 100_000.0);
+        wirelessRange = clamp(plugin.getConfig().getDouble(
+                "settings.energy.wireless-range", DEFAULT_WIRELESS_RANGE), 1.0, 256.0);
+        wirelessLoss = clamp(plugin.getConfig().getDouble(
+                "settings.energy.wireless-loss", DEFAULT_WIRELESS_LOSS), 0.0, 0.9);
+        wirelessRate = clamp(plugin.getConfig().getDouble(
+                "settings.energy.wireless-rate", DEFAULT_WIRELESS_RATE), 1.0, 100_000.0);
     }
 
     /**
@@ -151,6 +178,48 @@ public final class ConfigManager {
      */
     public double hologramViewRange() {
         return hologramViewRange;
+    }
+
+    /**
+     * @return maximum CE one Portable Battery can hold
+     */
+    public double portableBatteryCapacity() {
+        return portableBatteryCapacity;
+    }
+
+    /**
+     * @return CE moved per Portable Battery click
+     */
+    public double portableBatteryRate() {
+        return portableBatteryRate;
+    }
+
+    /**
+     * @return CE the Portable Charger moves into batteries per click
+     */
+    public double portableChargerRate() {
+        return portableChargerRate;
+    }
+
+    /**
+     * @return maximum distance between a wireless transmitter and receiver
+     */
+    public double wirelessRange() {
+        return wirelessRange;
+    }
+
+    /**
+     * @return fraction of CE lost on every wireless hop ({@code 0.2} = 20%)
+     */
+    public double wirelessLoss() {
+        return wirelessLoss;
+    }
+
+    /**
+     * @return CE a wireless link can move per game tick
+     */
+    public double wirelessRate() {
+        return wirelessRate;
     }
 
     private static double clamp(double value, double min, double max) {

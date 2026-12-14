@@ -169,6 +169,18 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
     public static final ItemKey MACHINE_UPGRADE =
             new ItemKey("machine_upgrade", 3, Material.NETHERITE_UPGRADE_SMITHING_TEMPLATE,
                     "Machine Upgrade", 240);
+    public static final ItemKey PORTABLE_BATTERY =
+            new ItemKey("portable_battery", 3, Material.REDSTONE_BLOCK, "Portable Battery", 242);
+    public static final ItemKey ENERGY_MONITOR =
+            new ItemKey("energy_monitor", 3, Material.COMPARATOR, "Energy Monitor", 243);
+    public static final ItemKey PORTABLE_CHARGER =
+            new ItemKey("portable_charger", 4, Material.LIGHTNING_ROD, "Portable Charger", 244);
+    public static final ItemKey WIRELESS_TRANSMITTER =
+            new ItemKey("wireless_transmitter", 4, Material.BEACON,
+                    "Wireless Transmitter", 245);
+    public static final ItemKey WIRELESS_RECEIVER =
+            new ItemKey("wireless_receiver", 4, Material.SEA_LANTERN,
+                    "Wireless Receiver", 246);
 
     // ---------------------------------------------------------------------
     // Devices (T4)
@@ -419,7 +431,8 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 LCD_PANEL, OLED_PANEL, LI_CELL, BATTERY_PACK,
                 COOLING_FAN, CHASSIS, COMPACT_CHASSIS, KEYBOARD, MOUSE,
                 CAMERA_MODULE, MOTION_SENSOR, WIFI_MODULE, MOTOR, AI_CORE,
-                MACHINE_UPGRADE,
+                MACHINE_UPGRADE, PORTABLE_BATTERY, ENERGY_MONITOR, PORTABLE_CHARGER,
+                WIRELESS_TRANSMITTER, WIRELESS_RECEIVER,
                 MONITOR, TV, DESKTOP_PC, LAPTOP, SMARTPHONE, TABLET, SMARTWATCH,
                 SERVER, ROUTER, CONSOLE,
                 RESEARCH_TABLE, COMPRESSOR, SMELTER, WIRE_DRAWER, PCB_ETCHER,

@@ -1,13 +1,17 @@
 package com.circuitcore.listener;
 
 import com.circuitcore.CircuitCore;
+import com.circuitcore.energy.EnergyNetwork;
 import com.circuitcore.energy.FuelValues;
+import com.circuitcore.energy.PortableBattery;
 import com.circuitcore.gui.MachineGui;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
 import com.circuitcore.machine.MachineUpgrades;
 import com.circuitcore.util.ItemSerializer;
 import com.circuitcore.util.Text;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
@@ -70,6 +74,20 @@ public final class MachineInteractListener implements Listener {
             return;
         }
 
+        String heldId = plugin.itemRegistry().idOf(event.getItem());
+        if (PortableBattery.ID.equals(heldId)) {
+            useBattery(player, instance, type, event.getItem());
+            return;
+        }
+        if ("portable_charger".equals(heldId)) {
+            useCharger(player, instance, type);
+            return;
+        }
+        if ("energy_monitor".equals(heldId)) {
+            showMonitor(player, instance);
+            return;
+        }
+
         if (type.id().equals("workbench")) {
             com.circuitcore.gui.WorkbenchGui.open(plugin, player, instance);
             return;
@@ -103,6 +121,138 @@ public final class MachineInteractListener implements Listener {
             return;
         }
         MachineGui.open(plugin, player, instance);
+    }
+
+    private void useBattery(Player player, MachineInstance instance, MachineType type,
+                            ItemStack battery) {
+        double capacity = PortableBattery.capacity(plugin.configManager());
+        double rate = plugin.configManager().portableBatteryRate();
+        double current = PortableBattery.charge(battery);
+        EnergyNetwork network = plugin.energyManager()
+                .networkAt(instance.location()).orElse(null);
+
+        double moved;
+        if (player.isSneaking()) {
+            double want = Math.min(rate, current);
+            moved = network != null ? network.accept(want)
+                    : insertIntoMachine(instance, type, want);
+            current -= moved;
+        } else {
+            double need = Math.min(rate, capacity - current);
+            moved = network != null ? network.drain(need)
+                    : extractFromMachine(instance, need);
+            current += moved;
+        }
+
+        if (moved <= 0.0) {
+            player.sendActionBar(Text.message(plugin, player.isSneaking()
+                            ? "messages.battery-empty" : "messages.battery-full",
+                    player.isSneaking()
+                            ? "<red>The battery has no charge to release.</red>"
+                            : "<gray>The battery is already full.</gray>"));
+            return;
+        }
+
+        PortableBattery.charge(battery, current);
+        player.playSound(player.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 0.4f,
+                player.isSneaking() ? 0.8f : 1.4f);
+        player.sendActionBar(Text.message(plugin, player.isSneaking()
+                        ? "messages.battery-discharged" : "messages.battery-charged",
+                player.isSneaking()
+                        ? "<yellow>Battery released <white>%amount% CE</white>.</yellow>"
+                        : "<green>Battery charged <white>%amount% CE</white>.</green>",
+                "%amount%", String.format(Locale.ROOT, "%.0f", moved),
+                "%charge%", String.format(Locale.ROOT, "%.0f", current),
+                "%max%", String.format(Locale.ROOT, "%.0f", capacity)));
+    }
+
+    private void useCharger(Player player, MachineInstance instance, MachineType type) {
+        double rate = plugin.configManager().portableChargerRate();
+        double capacity = PortableBattery.capacity(plugin.configManager());
+        EnergyNetwork network = plugin.energyManager()
+                .networkAt(instance.location()).orElse(null);
+        double budget = network != null ? network.drain(rate)
+                : extractFromMachine(instance, rate);
+        if (budget <= 0.0) {
+            player.sendActionBar(Text.message(plugin, "messages.charger-empty",
+                    "<red>No CE available at this machine.</red>"));
+            return;
+        }
+
+        double moved = 0.0;
+        int charged = 0;
+        var inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getSize() && moved < budget; slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (!PortableBattery.isBattery(plugin.itemRegistry(), stack)) {
+                continue;
+            }
+            double current = PortableBattery.charge(stack);
+            double give = Math.min(capacity - current, budget - moved);
+            if (give <= 0.0) {
+                continue;
+            }
+            PortableBattery.charge(stack, current + give);
+            inventory.setItem(slot, stack);
+            moved += give;
+            charged++;
+        }
+
+        double leftover = budget - moved;
+        if (leftover > 0.0) {
+            if (network != null) {
+                network.accept(leftover);
+            } else {
+                insertIntoMachine(instance, type, leftover);
+            }
+        }
+
+        if (moved <= 0.0) {
+            player.sendActionBar(Text.message(plugin, "messages.charger-no-battery",
+                    "<gray>No empty Portable Battery in your inventory.</gray>"));
+            return;
+        }
+
+        player.playSound(player.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 0.4f, 1.6f);
+        player.sendActionBar(Text.message(plugin, "messages.charger-charged",
+                "<green>Charged <white>%count%</white> batterie(s) with <white>%amount% CE</white>.</green>",
+                "%count%", Integer.toString(charged),
+                "%amount%", String.format(Locale.ROOT, "%.0f", moved)));
+    }
+
+    private void showMonitor(Player player, MachineInstance instance) {
+        EnergyNetwork network = plugin.energyManager()
+                .networkAt(instance.location()).orElse(null);
+        if (network == null) {
+            player.sendActionBar(Text.message(plugin, "messages.monitor-no-network",
+                    "<red>This block is not connected to an energy network.</red>"));
+            return;
+        }
+
+        player.sendMessage(Component.text("Energy network — " + network.world(),
+                NamedTextColor.AQUA));
+        player.sendMessage(Component.text(String.format(Locale.ROOT,
+                        "Stored: %,.0f / %,.0f CE", network.totalStored(),
+                        network.totalCapacity()), NamedTextColor.WHITE));
+        player.sendMessage(Component.text("Members: " + network.members().size()
+                + " — " + network.summary(), NamedTextColor.GRAY));
+        player.sendMessage(Component.text(String.format(Locale.ROOT,
+                        "Cable throughput: %,.0f CE/t", network.throughputPerTick()),
+                NamedTextColor.GRAY));
+    }
+
+    private double insertIntoMachine(MachineInstance instance, MachineType type, double amount) {
+        double room = Math.max(0.0,
+                MachineUpgrades.capacity(instance, type) - instance.energy());
+        double moved = Math.min(Math.max(0.0, amount), room);
+        instance.energy(instance.energy() + moved);
+        return moved;
+    }
+
+    private static double extractFromMachine(MachineInstance instance, double amount) {
+        double moved = Math.min(Math.max(0.0, amount), instance.energy());
+        instance.energy(instance.energy() - moved);
+        return moved;
     }
 
     private void applyUpgrade(Player player, MachineInstance instance, MachineType type,

@@ -26,6 +26,17 @@ settings:
     # Multiplies every processing recipe's CE cost and the idle draw of devices.
     # Increase this to make production slower and more expensive.
     consumption-multiplier: 1.0
+    # Portable Battery storage limit and the CE moved per click.
+    portable-battery-capacity: 10000.0
+    portable-battery-rate: 500.0
+    # CE the Portable Charger moves into every battery in the inventory per click.
+    portable-charger-rate: 2000.0
+    # Wireless Transmitter/Receiver settings.
+    wireless-range: 32.0
+    # Fraction of CE lost on the wireless hop. 0.2 = 20% loss.
+    wireless-loss: 0.2
+    # Maximum CE moved per game tick by one wireless link.
+    wireless-rate: 256.0
 
   # Floating labels above machines and devices, showing their CE buffer and status.
   holograms:
@@ -68,6 +79,14 @@ messages:
   upgrade-applied: "<green>Machine upgraded to level <white>%level%</white>.</green>"
   upgrade-max: "<red>This machine is already maxed out.</red>"
   upgrade-unsupported: "<red>This machine cannot be upgraded.</red>"
+  battery-charged: "<green>Battery charged <white>%amount% CE</white> <gray>(%charge%/%max%)</gray>.</green>"
+  battery-discharged: "<yellow>Battery released <white>%amount% CE</white> <gray>(%charge%/%max%)</gray>.</yellow>"
+  battery-full: "<gray>The battery is already full.</gray>"
+  battery-empty: "<red>The battery has no charge to release.</red>"
+  charger-empty: "<red>No CE available at this machine.</red>"
+  charger-no-battery: "<gray>No empty Portable Battery in your inventory.</gray>"
+  charger-charged: "<green>Charged <white>%count%</white> batterie(s) with <white>%amount% CE</white>.</green>"
+  monitor-no-network: "<red>This block is not connected to an energy network.</red>"
   guidebook-success: "<green>You received a <white>CircuitCore Guide</white>. Right-click it to open.</green>"
   workbench-success: "<green>You received a <white>Circuit Workbench</white>.</green>"
   guide-welcome: "<gray>New to CircuitCore? <click:run_command:'/cc guide'><aqua><bold>[Open Guide]</bold></aqua></click> <dark_gray>or</dark_gray> <white>/cc guide</white></gray>\n<gray>You also received a <white>Circuit Workbench</white>; place it to craft machines.</gray>"
