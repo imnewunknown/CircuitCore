@@ -8,6 +8,7 @@ import com.circuitcore.gui.MachineGui;
 import com.circuitcore.machine.MachineInstance;
 import com.circuitcore.machine.MachineType;
 import com.circuitcore.machine.MachineUpgrades;
+import com.circuitcore.machine.SignalLink;
 import com.circuitcore.util.ItemSerializer;
 import com.circuitcore.util.Text;
 import net.kyori.adventure.text.Component;
@@ -85,6 +86,10 @@ public final class MachineInteractListener implements Listener {
         }
         if ("energy_monitor".equals(heldId)) {
             showMonitor(player, instance);
+            return;
+        }
+        if (SignalLink.isPanel(heldId)) {
+            useSignalPanel(player, instance, type, event.getItem());
             return;
         }
 
@@ -218,6 +223,21 @@ public final class MachineInteractListener implements Listener {
                 "<green>Charged <white>%count%</white> batterie(s) with <white>%amount% CE</white>.</green>",
                 "%count%", Integer.toString(charged),
                 "%amount%", String.format(Locale.ROOT, "%.0f", moved)));
+    }
+
+    private void useSignalPanel(Player player, MachineInstance instance, MachineType type,
+                                ItemStack panel) {
+        if (!type.id().equals(SignalLink.SENDER) && !type.id().equals(SignalLink.RECEIVER)) {
+            player.sendActionBar(Text.message(plugin, "messages.signal-not-signal",
+                    "<gray>Use the panel on a Signal Sender or Receiver.</gray>"));
+            return;
+        }
+        String channel = SignalLink.channelOf(panel, "Signal Panel");
+        instance.channel(channel);
+        player.playSound(player.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.5f, 1.4f);
+        player.sendActionBar(Text.message(plugin, "messages.signal-channel-set",
+                "<aqua>Signal channel: <white>%channel%</white></aqua>",
+                "%channel%", instance.channel()));
     }
 
     private void showMonitor(Player player, MachineInstance instance) {

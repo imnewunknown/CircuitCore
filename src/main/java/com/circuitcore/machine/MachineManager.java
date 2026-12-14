@@ -178,7 +178,9 @@ public final class MachineManager {
             }
 
             MachineIo.pull(plugin, instance, type);
-            if (UtilityRobot.supports(type.id())) {
+            if (SignalLink.supports(type.id())) {
+                SignalLink.tick(plugin, instance, type);
+            } else if (UtilityRobot.supports(type.id())) {
                 UtilityRobot.tick(plugin, instance, type);
             } else if (AutoHarvester.supports(type.id())) {
                 AutoHarvester.tick(plugin, instance, type);

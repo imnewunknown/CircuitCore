@@ -117,6 +117,9 @@ public final class JsonStorage {
             instance.recipeId(entry.recipe);
             instance.upgradeLevel(entry.upgrade);
             instance.ioMode(entry.ioMode);
+            if (entry.channel != null) {
+                instance.channel(entry.channel);
+            }
             if (entry.inv != null) {
                 for (Map.Entry<String, String> slot : entry.inv.entrySet()) {
                     try {
@@ -211,6 +214,7 @@ public final class JsonStorage {
                 instance.owner() == null ? null : instance.owner().toString(),
                 instance.upgradeLevel());
         entry.ioMode = instance.ioMode();
+        entry.channel = instance.channel();
         return entry;
     }
 

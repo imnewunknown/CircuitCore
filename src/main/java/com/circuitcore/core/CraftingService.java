@@ -473,6 +473,27 @@ public final class CraftingService {
                 'C', advanced,
                 'H', vanilla(Material.HOPPER, 1)));
 
+        shaped("signal_sender", result("signal_sender", 1), List.of(
+                " A ",
+                "CMC",
+                " R "), Map.of(
+                'A', advanced,
+                'C', custom("copper_wire"),
+                'M', custom("motor"),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
+        shaped("signal_receiver", result("signal_receiver", 1), List.of(
+                " A ",
+                "CEC",
+                " R "), Map.of(
+                'A', advanced,
+                'C', custom("copper_wire"),
+                'E', vanilla(Material.ENDER_PEARL, 1),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
+        shapeless("signal_panel", result("signal_panel", 1),
+                advanced, custom("gold_foil"), vanilla(Material.PAPER, 1));
+
         shaped("robot_dock", result("robot_dock", 1), List.of(
                 "MCM",
                 "ABA",

@@ -34,6 +34,9 @@ public final class ConfigManager {
     private static final int DEFAULT_ROBOT_INTERVAL = 100;
     private static final int DEFAULT_ROBOT_BLOCKS = 4;
     private static final double DEFAULT_ROBOT_COST = 30.0;
+    private static final double DEFAULT_SIGNAL_RANGE = 64.0;
+    private static final int DEFAULT_SIGNAL_INTERVAL = 20;
+    private static final double DEFAULT_SIGNAL_COST = 5.0;
 
     private final CircuitCore plugin;
     private int tickPeriod = DEFAULT_TICK_PERIOD;
@@ -62,6 +65,9 @@ public final class ConfigManager {
     private int robotIntervalTicks = DEFAULT_ROBOT_INTERVAL;
     private int robotBlocksPerCycle = DEFAULT_ROBOT_BLOCKS;
     private double robotCost = DEFAULT_ROBOT_COST;
+    private double signalRange = DEFAULT_SIGNAL_RANGE;
+    private int signalIntervalTicks = DEFAULT_SIGNAL_INTERVAL;
+    private double signalCost = DEFAULT_SIGNAL_COST;
 
     public ConfigManager(@NotNull CircuitCore plugin) {
         this.plugin = plugin;
@@ -126,6 +132,12 @@ public final class ConfigManager {
                 "settings.robotics.robot-blocks-per-cycle", DEFAULT_ROBOT_BLOCKS)));
         robotCost = clamp(plugin.getConfig().getDouble(
                 "settings.robotics.robot-cost", DEFAULT_ROBOT_COST), 0.0, 10_000.0);
+        signalRange = clamp(plugin.getConfig().getDouble(
+                "settings.signals.range", DEFAULT_SIGNAL_RANGE), 1.0, 512.0);
+        signalIntervalTicks = Math.max(5, Math.min(1200, plugin.getConfig().getInt(
+                "settings.signals.interval-ticks", DEFAULT_SIGNAL_INTERVAL)));
+        signalCost = clamp(plugin.getConfig().getDouble(
+                "settings.signals.cost", DEFAULT_SIGNAL_COST), 0.0, 10_000.0);
     }
 
     /**
@@ -308,6 +320,27 @@ public final class ConfigManager {
      */
     public double robotCost() {
         return robotCost;
+    }
+
+    /**
+     * @return maximum distance between a signal sender and receiver
+     */
+    public double signalRange() {
+        return signalRange;
+    }
+
+    /**
+     * @return ticks between signal stack transfers
+     */
+    public int signalIntervalTicks() {
+        return signalIntervalTicks;
+    }
+
+    /**
+     * @return CE cost of one signal stack
+     */
+    public double signalCost() {
+        return signalCost;
     }
 
     private static double clamp(double value, double min, double max) {

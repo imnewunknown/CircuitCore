@@ -89,6 +89,14 @@ public final class ItemLore {
             return lore;
         }
 
+        if (id.equals("signal_panel")) {
+            lore.add(line("Type: Signal tool", NamedTextColor.GRAY));
+            lore.add(line("Rename it in an anvil to choose a channel.", NamedTextColor.WHITE));
+            lore.add(line("Right-click a Sender and Receiver with it.", NamedTextColor.GRAY));
+            lore.add(line("Unrenamed panels use the default channel.", NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
         if (com.circuitcore.machine.UtilityRobot.isModule(id)) {
             lore.add(line("Type: Robot module", NamedTextColor.GRAY));
             lore.add(line("Place it in the first slot of a Utility Robot Dock.", NamedTextColor.WHITE));
@@ -194,6 +202,21 @@ public final class ItemLore {
                     * consumptionMultiplier) + " CE/t", NamedTextColor.YELLOW));
             lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (id.equals("signal_sender")) {
+            lore.add(line("Sends one stack per cycle to matching receivers.", NamedTextColor.WHITE));
+            lore.add(line("Set the channel with a Signal Panel.", NamedTextColor.GRAY));
+            lore.add(line("Costs CE per stack; range is configurable.", NamedTextColor.GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            return;
+        }
+
+        if (id.equals("signal_receiver")) {
+            lore.add(line("Receives stacks on its channel.", NamedTextColor.WHITE));
+            lore.add(line("Set the same channel as the sender.", NamedTextColor.GRAY));
+            lore.add(line("Take items from the output row.", NamedTextColor.DARK_GRAY));
             return;
         }
 

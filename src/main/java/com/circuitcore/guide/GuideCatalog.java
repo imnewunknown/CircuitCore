@@ -30,7 +30,7 @@ public final class GuideCatalog {
             "lcd_panel", "oled_panel", "li_cell", "battery_pack",
             "cooling_fan", "chassis", "compact_chassis", "keyboard", "mouse",
             "camera_module", "motion_sensor", "wifi_module", "motor", "ai_core",
-            "machine_upgrade", "portable_battery", "energy_monitor",
+            "machine_upgrade", "portable_battery", "energy_monitor", "signal_panel",
             "robot_module_farming", "robot_module_woodcutting", "robot_module_mining",
             "robot_module_sorting");
 

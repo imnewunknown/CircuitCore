@@ -29,6 +29,7 @@ public final class MachineInstance {
     private long lastCrankMillis;
     private int upgradeLevel;
     private int ioMode;
+    private String channel = "";
 
     public MachineInstance(@NotNull UUID id, @NotNull String typeId, @NotNull LocationKey location,
                            @Nullable UUID owner) {
@@ -127,6 +128,17 @@ public final class MachineInstance {
 
     public void ioMode(int ioMode) {
         this.ioMode = Math.max(0, Math.min(3, ioMode));
+    }
+
+    /**
+     * @return signal channel name, {@code ""} when the block is not linked
+     */
+    public @NotNull String channel() {
+        return channel;
+    }
+
+    public void channel(@NotNull String channel) {
+        this.channel = channel.trim();
     }
 
     /**

@@ -13,7 +13,7 @@ import java.util.Map;
  */
 public final class MachineFile {
 
-    public static final int CURRENT_VERSION = 3;
+    public static final int CURRENT_VERSION = 4;
 
     public int version = CURRENT_VERSION;
     public List<MachineEntry> machines = new ArrayList<>();
@@ -44,6 +44,7 @@ public final class MachineFile {
         public String owner;
         public int upgrade;
         public int ioMode;
+        public String channel = "";
 
         public MachineEntry() {
         }

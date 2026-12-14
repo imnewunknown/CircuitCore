@@ -391,6 +391,9 @@ public final class MachineGui implements InventoryHolder {
                 .map(found -> found.cables().size() + " cable(s)")
                 .orElse("not connected");
         lore.add(line("Network: " + network, NamedTextColor.DARK_GRAY));
+        if (!instance.channel().isBlank()) {
+            lore.add(line("Signal channel: " + instance.channel(), NamedTextColor.AQUA));
+        }
 
         List<ProcessingRecipe> recipes = plugin.machineManager().recipes().forMachine(type.id());
         if (!recipes.isEmpty()) {
