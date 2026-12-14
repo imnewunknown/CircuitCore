@@ -31,6 +31,7 @@ class MachineFileTest {
                 "5f0d8b0a-0000-0000-0000-000000000001",
                 "compressor", 10, 64, -3, 120.5, 0.4, 800.0, null, inventory,
                 "5f0d8b0a-0000-0000-0000-000000000002", 2));
+        file.machines.get(0).ioMode = 3;
 
         MachineFile parsed = gson.fromJson(gson.toJson(file), MachineFile.class);
 
@@ -39,6 +40,7 @@ class MachineFileTest {
         assertEquals(1, parsed.machines.size());
 
         MachineFile.MachineEntry entry = parsed.machines.get(0);
+        assertEquals(3, entry.ioMode);
         assertEquals("compressor", entry.type);
         assertEquals(10, entry.x);
         assertEquals(64, entry.y);

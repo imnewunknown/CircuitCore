@@ -43,6 +43,12 @@ public final class GuiListener implements Listener {
             gui.handleUpgradeClick(event);
             return;
         }
+        if (gui.isIoSlot(slot)) {
+            if (event.getWhoClicked() instanceof org.bukkit.entity.Player player) {
+                gui.handleIoClick(player);
+            }
+            return;
+        }
         boolean input = gui.isInputSlot(slot);
         boolean output = gui.isOutputSlot(slot);
         if (!input && !output) {

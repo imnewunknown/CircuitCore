@@ -116,6 +116,7 @@ public final class JsonStorage {
             instance.fuel(entry.fuel);
             instance.recipeId(entry.recipe);
             instance.upgradeLevel(entry.upgrade);
+            instance.ioMode(entry.ioMode);
             if (entry.inv != null) {
                 for (Map.Entry<String, String> slot : entry.inv.entrySet()) {
                     try {
@@ -198,7 +199,7 @@ public final class JsonStorage {
         instance.inventory().forEach((slot, data) -> inventory.put(Integer.toString(slot), data));
 
         LocationKey location = instance.location();
-        return new MachineFile.MachineEntry(
+        MachineFile.MachineEntry entry = new MachineFile.MachineEntry(
                 instance.id().toString(),
                 instance.typeId(),
                 location.x(), location.y(), location.z(),
@@ -209,6 +210,8 @@ public final class JsonStorage {
                 inventory,
                 instance.owner() == null ? null : instance.owner().toString(),
                 instance.upgradeLevel());
+        entry.ioMode = instance.ioMode();
+        return entry;
     }
 
     private void writeToDisk(Map<String, MachineFile> files) {

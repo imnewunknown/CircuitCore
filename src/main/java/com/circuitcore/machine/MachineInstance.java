@@ -28,6 +28,7 @@ public final class MachineInstance {
     private String recipeId;
     private long lastCrankMillis;
     private int upgradeLevel;
+    private int ioMode;
 
     public MachineInstance(@NotNull UUID id, @NotNull String typeId, @NotNull LocationKey location,
                            @Nullable UUID owner) {
@@ -115,6 +116,17 @@ public final class MachineInstance {
 
     public void upgradeLevel(int upgradeLevel) {
         this.upgradeLevel = Math.max(0, Math.min(MachineUpgrades.MAX_LEVEL, upgradeLevel));
+    }
+
+    /**
+     * @return auto I/O mode, see {@link MachineIo}
+     */
+    public int ioMode() {
+        return ioMode;
+    }
+
+    public void ioMode(int ioMode) {
+        this.ioMode = Math.max(0, Math.min(3, ioMode));
     }
 
     /**

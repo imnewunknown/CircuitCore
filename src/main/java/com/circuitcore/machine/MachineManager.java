@@ -177,6 +177,7 @@ public final class MachineManager {
                 continue;
             }
 
+            MachineIo.pull(plugin, instance, type);
             if (ResourceMachine.supports(type.id())) {
                 ResourceMachine.tick(instance, type, plugin.configManager().tickPeriod(),
                         plugin.configManager().consumptionMultiplier());
@@ -184,6 +185,7 @@ public final class MachineManager {
                 processor.tick(instance, type, plugin.configManager().tickPeriod(),
                         plugin.configManager().consumptionMultiplier());
             }
+            MachineIo.push(plugin, instance, type);
         }
         if (ghosts > 0) {
             plugin.getLogger().info("Removed " + ghosts + " machine(s) whose block no longer exists.");

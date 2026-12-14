@@ -13,7 +13,7 @@ import java.util.Map;
  */
 public final class MachineFile {
 
-    public static final int CURRENT_VERSION = 2;
+    public static final int CURRENT_VERSION = 3;
 
     public int version = CURRENT_VERSION;
     public List<MachineEntry> machines = new ArrayList<>();
@@ -43,6 +43,7 @@ public final class MachineFile {
         public Map<String, String> inv = new LinkedHashMap<>();
         public String owner;
         public int upgrade;
+        public int ioMode;
 
         public MachineEntry() {
         }

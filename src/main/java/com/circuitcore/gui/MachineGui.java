@@ -5,6 +5,7 @@ import com.circuitcore.cargo.CargoService;
 import com.circuitcore.energy.GeneratorLogic;
 import com.circuitcore.item.ItemKey;
 import com.circuitcore.machine.MachineInstance;
+import com.circuitcore.machine.MachineIo;
 import com.circuitcore.machine.MachineType;
 import com.circuitcore.machine.MachineUpgrades;
 import com.circuitcore.machine.ResourceMachine;
@@ -42,6 +43,7 @@ public final class MachineGui implements InventoryHolder {
     private static final int SIZE = 27;
     private static final int OUTPUT_ROW = 9;
     private static final int ENERGY_SLOT = 18;
+    private static final int IO_SLOT = 20;
     private static final int PROGRESS_SLOT = 22;
     private static final int UPGRADE_SLOT = 24;
     private static final int INFO_SLOT = 26;
@@ -112,6 +114,7 @@ public final class MachineGui implements InventoryHolder {
     public void refresh() {
         refreshSlots();
         inventory.setItem(ENERGY_SLOT, energyIcon());
+        inventory.setItem(IO_SLOT, ioIcon());
         inventory.setItem(PROGRESS_SLOT, progressIcon());
         inventory.setItem(UPGRADE_SLOT, upgradeIcon());
         inventory.setItem(INFO_SLOT, infoIcon());
@@ -155,6 +158,33 @@ public final class MachineGui implements InventoryHolder {
      */
     public boolean isUpgradeSlot(int guiSlot) {
         return guiSlot == UPGRADE_SLOT;
+    }
+
+    /**
+     * @return {@code true} when the panel slot cycles the auto I/O mode
+     */
+    public boolean isIoSlot(int guiSlot) {
+        return guiSlot == IO_SLOT && supportsIo();
+    }
+
+    /**
+     * Cycles the auto I/O mode of this machine.
+     */
+    public void handleIoClick(@NotNull Player player) {
+        if (!supportsIo()) {
+            player.sendActionBar(Component.text("This machine has no item slots.",
+                    NamedTextColor.GRAY));
+            return;
+        }
+        instance.ioMode(MachineIo.cycle(instance.ioMode()));
+        player.playSound(player.getLocation(), Sound.BLOCK_LEVER_CLICK, 0.4f, 1.5f);
+        player.sendActionBar(Component.text("Auto I/O: " + MachineIo.name(instance.ioMode()),
+                NamedTextColor.AQUA));
+        refresh();
+    }
+
+    private boolean supportsIo() {
+        return type.inputSlots() > 0 || type.outputSlots() > 0;
     }
 
     /**
@@ -320,8 +350,21 @@ public final class MachineGui implements InventoryHolder {
         return named(Material.CLOCK, "Progress", lore);
     }
 
-    private ItemStack upgradeIcon() {
-        int level = instance.upgradeLevel();
+    private ItemStack ioIcon() {
+        List<Component> lore = new ArrayList<>();
+        if (!supportsIo()) {
+            lore.add(line("This machine has no item slots.", NamedTextColor.DARK_GRAY));
+            return named(Material.GRAY_STAINED_GLASS_PANE, "Auto I/O", lore);
+        }
+        int mode = instance.ioMode();
+        lore.add(line("Mode: " + MachineIo.name(mode), NamedTextColor.WHITE));
+        lore.add(line("Push: outputs go to adjacent containers.", NamedTextColor.GRAY));
+        lore.add(line("Pull: matching inputs come from them.", NamedTextColor.GRAY));
+        lore.add(line("Click to cycle the mode.", NamedTextColor.GREEN));
+        return named(Material.HOPPER, "Auto I/O", lore);
+    }
+
+    private ItemStack upgradeIcon() {        int level = instance.upgradeLevel();
         List<Component> lore = new ArrayList<>();
         if (!MachineUpgrades.supports(type)) {
             lore.add(line("This machine cannot be upgraded.", NamedTextColor.DARK_GRAY));
