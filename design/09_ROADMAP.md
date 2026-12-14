@@ -30,7 +30,7 @@ built stage by stage; each stage ships playable, documented and balanced before 
 - Storage machine with a filter and 54 slots; merges and sorts item stacks.
 - Cargo-compatible, so a factory can end in one sorted warehouse.
 
-## Stage 4 - Energy chain
+## Stage 4 - Energy chain  ✅ shipped
 
 - Portable battery item (charge/discharge on right-click).
 - Energy Monitor: live network stats on right-click (CE stored, flow, machine count).

@@ -395,6 +395,20 @@ of their recipe details.
 - At most one stack moves per direction per energy tick; no input items are pulled into a
   machine that has no matching recipe.
 
+## Portable energy and wireless links
+
+- **Portable Battery:** right-click a machine or cable to charge from its network; sneak-right-click
+  to release CE back. The charge lives in the item and survives restarts.
+- **Energy Monitor:** right-click a cable or machine to print stored CE, capacity, members and
+  cable throughput.
+- **Portable Charger:** right-click a powered machine to fill every Portable Battery in your
+  inventory at once; right-click air to open its device panel.
+- **Wireless Transmitter / Receiver:** separate cable networks can exchange CE over a configured
+  range with a configured loss. Cable links stay more efficient.
+
+All rates live under `settings.energy` (`portable-battery-*`, `portable-charger-rate`,
+`wireless-*`) and apply after `/cc reload`.
+
 ## Energy (CE)
 
 Every machine works with **Circuit Energy (CE)**. A single task ticks the energy network

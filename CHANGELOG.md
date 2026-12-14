@@ -10,6 +10,11 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Portable energy chain:** a Portable Battery with item-persistent charge, an Energy Monitor
+  that reports live network stats, and a Portable Charger that fills every battery in the
+  inventory.
+- **Wireless energy:** transmitter/receiver pairs move CE between separate networks with a
+  configurable range and loss.
 - **Smart Storage:** a filtered 45-slot warehouse machine with eight filter slots and a sort
   button. Cargo hubs fill it directly, and only matching items are inserted automatically.
 - **Auto input/output:** every machine panel has an Auto I/O button that cycles Off, Push,

@@ -11,6 +11,9 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **Portable energy and wireless links:** carry CE in a Portable Battery, inspect networks with
+  the Energy Monitor, refill batteries with the Portable Charger, and bridge separate networks
+  with a configurable-range Wireless Transmitter/Receiver pair.
 - **Smart Storage:** a filtered 45-slot warehouse machine with eight filter slots and a sort
   button that merges and orders the contents. Cargo hubs fill it directly.
 - **Auto input/output:** machine panels now cycle Off, Push, Pull and Push-and-pull so a
