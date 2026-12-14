@@ -369,6 +369,17 @@ of their recipe details.
   `research-min-tier: 0` to lock every non-default entry, or a high value such as `9` to
   turn research gating off.
 
+## Machine upgrades
+
+- Craft a **Machine Upgrade** in the Circuit Workbench (advanced board, motors, copper
+  plates and a redstone block).
+- Right-click a placed machine with the upgrade to add one level, or click the upgrade slot
+  in the machine panel with it. Click the slot empty-handed to take one level back.
+- Each level gives **+25% processing speed** and **+50% CE buffer**, up to level 3.
+  Generators and batteries only gain buffer capacity; cables and the workbench/research
+  table cannot be upgraded.
+- Levels are saved with the machine and survive restarts.
+
 ## Energy (CE)
 
 Every machine works with **Circuit Energy (CE)**. A single task ticks the energy network

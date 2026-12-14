@@ -10,6 +10,10 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Machine upgrades:** the new Machine Upgrade item adds up to 3 levels to a placed machine.
+  Apply it by right-clicking the machine or through the panel slot; take levels back from the
+  panel. Each level gives +25% processing speed and +50% CE buffer, and is saved with the
+  machine.
 - **Guide research:** advanced entries (tier 3 and above by default) are locked per player
   until the item is scanned at a **Research Table**. Scanning is permanent, does not consume
   the item, and opens the unlocked page immediately. Progress is stored on the player.
