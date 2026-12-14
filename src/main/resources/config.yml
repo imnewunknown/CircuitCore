@@ -49,6 +49,13 @@ settings:
     # CE cost per harvested block (before consumption-multiplier).
     harvester-cost: 20.0
 
+  # Utility Robot tuning. Machine upgrades add one block of radius each.
+  robotics:
+    robot-radius: 3
+    robot-interval-ticks: 100
+    robot-blocks-per-cycle: 4
+    robot-cost: 30.0
+
   # Floating labels above machines and devices, showing their CE buffer and status.
   holograms:
     enabled: true

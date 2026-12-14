@@ -30,6 +30,10 @@ public final class ConfigManager {
     private static final int DEFAULT_HARVESTER_INTERVAL = 100;
     private static final int DEFAULT_HARVESTER_BLOCKS = 8;
     private static final double DEFAULT_HARVESTER_COST = 20.0;
+    private static final int DEFAULT_ROBOT_RADIUS = 3;
+    private static final int DEFAULT_ROBOT_INTERVAL = 100;
+    private static final int DEFAULT_ROBOT_BLOCKS = 4;
+    private static final double DEFAULT_ROBOT_COST = 30.0;
 
     private final CircuitCore plugin;
     private int tickPeriod = DEFAULT_TICK_PERIOD;
@@ -54,6 +58,10 @@ public final class ConfigManager {
     private int harvesterIntervalTicks = DEFAULT_HARVESTER_INTERVAL;
     private int harvesterBlocksPerCycle = DEFAULT_HARVESTER_BLOCKS;
     private double harvesterCost = DEFAULT_HARVESTER_COST;
+    private int robotRadius = DEFAULT_ROBOT_RADIUS;
+    private int robotIntervalTicks = DEFAULT_ROBOT_INTERVAL;
+    private int robotBlocksPerCycle = DEFAULT_ROBOT_BLOCKS;
+    private double robotCost = DEFAULT_ROBOT_COST;
 
     public ConfigManager(@NotNull CircuitCore plugin) {
         this.plugin = plugin;
@@ -110,6 +118,14 @@ public final class ConfigManager {
                 "settings.farming.harvester-blocks-per-cycle", DEFAULT_HARVESTER_BLOCKS)));
         harvesterCost = clamp(plugin.getConfig().getDouble(
                 "settings.farming.harvester-cost", DEFAULT_HARVESTER_COST), 0.0, 10_000.0);
+        robotRadius = Math.max(1, Math.min(8, plugin.getConfig().getInt(
+                "settings.robotics.robot-radius", DEFAULT_ROBOT_RADIUS)));
+        robotIntervalTicks = Math.max(10, Math.min(1200, plugin.getConfig().getInt(
+                "settings.robotics.robot-interval-ticks", DEFAULT_ROBOT_INTERVAL)));
+        robotBlocksPerCycle = Math.max(1, Math.min(64, plugin.getConfig().getInt(
+                "settings.robotics.robot-blocks-per-cycle", DEFAULT_ROBOT_BLOCKS)));
+        robotCost = clamp(plugin.getConfig().getDouble(
+                "settings.robotics.robot-cost", DEFAULT_ROBOT_COST), 0.0, 10_000.0);
     }
 
     /**
@@ -264,6 +280,34 @@ public final class ConfigManager {
      */
     public double harvesterCost() {
         return harvesterCost;
+    }
+
+    /**
+     * @return base work radius of a Utility Robot dock (upgrades add one block each)
+     */
+    public int robotRadius() {
+        return robotRadius;
+    }
+
+    /**
+     * @return ticks between robot work cycles
+     */
+    public int robotIntervalTicks() {
+        return robotIntervalTicks;
+    }
+
+    /**
+     * @return maximum blocks or stacks handled per robot cycle
+     */
+    public int robotBlocksPerCycle() {
+        return robotBlocksPerCycle;
+    }
+
+    /**
+     * @return CE cost per robot action
+     */
+    public double robotCost() {
+        return robotCost;
     }
 
     private static double clamp(double value, double min, double max) {

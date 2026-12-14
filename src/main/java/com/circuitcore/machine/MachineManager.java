@@ -178,7 +178,9 @@ public final class MachineManager {
             }
 
             MachineIo.pull(plugin, instance, type);
-            if (AutoHarvester.supports(type.id())) {
+            if (UtilityRobot.supports(type.id())) {
+                UtilityRobot.tick(plugin, instance, type);
+            } else if (AutoHarvester.supports(type.id())) {
                 AutoHarvester.tick(plugin, instance, type);
             } else if (ResourceMachine.supports(type.id())) {
                 ResourceMachine.tick(instance, type, plugin.configManager().tickPeriod(),

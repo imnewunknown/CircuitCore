@@ -473,6 +473,28 @@ public final class CraftingService {
                 'C', advanced,
                 'H', vanilla(Material.HOPPER, 1)));
 
+        shaped("robot_dock", result("robot_dock", 1), List.of(
+                "MCM",
+                "ABA",
+                "MCM"), Map.of(
+                'M', custom("motor"),
+                'C', custom("copper_wire"),
+                'A', advanced,
+                'B', custom("chassis")));
+
+        shapeless("robot_module_farming", result("robot_module_farming", 1),
+                custom("motor"), advanced, vanilla(Material.IRON_HOE, 1),
+                vanilla(Material.WHEAT_SEEDS, 4));
+        shapeless("robot_module_woodcutting", result("robot_module_woodcutting", 1),
+                custom("motor"), advanced, vanilla(Material.IRON_AXE, 1),
+                vanilla(Material.OAK_LOG, 4));
+        shapeless("robot_module_mining", result("robot_module_mining", 1),
+                custom("motor"), advanced, vanilla(Material.IRON_PICKAXE, 1),
+                vanilla(Material.REDSTONE_BLOCK, 1));
+        shapeless("robot_module_sorting", result("robot_module_sorting", 1),
+                custom("motor"), advanced, vanilla(Material.HOPPER, 1),
+                vanilla(Material.CHEST, 2));
+
         shaped("wireless_transmitter", result("wireless_transmitter", 1), List.of(
                 " A ",
                 "CWC",

@@ -89,6 +89,15 @@ public final class ItemLore {
             return lore;
         }
 
+        if (com.circuitcore.machine.UtilityRobot.isModule(id)) {
+            lore.add(line("Type: Robot module", NamedTextColor.GRAY));
+            lore.add(line("Place it in the first slot of a Utility Robot Dock.", NamedTextColor.WHITE));
+            lore.add(line(com.circuitcore.machine.UtilityRobot.moduleName(id)
+                    + " work; costs CE per action.", NamedTextColor.GRAY));
+            lore.add(line("Higher dock upgrade levels extend the radius.", NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
         if (id.equals("portable_battery")) {
             lore.add(line("Type: Portable energy", NamedTextColor.GRAY));
             lore.add(line("Right-click a machine to charge from its network.", NamedTextColor.WHITE));
@@ -185,6 +194,15 @@ public final class ItemLore {
                     * consumptionMultiplier) + " CE/t", NamedTextColor.YELLOW));
             lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (id.equals("robot_dock")) {
+            lore.add(line("One dock, one module, one work area.", NamedTextColor.WHITE));
+            lore.add(line("Put a module in the first slot.", NamedTextColor.GRAY));
+            lore.add(line("Farming, woodcutting, mining or item sorting.", NamedTextColor.GRAY));
+            lore.add(line("Machine upgrades add radius and speed.", NamedTextColor.DARK_GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             return;
         }
 
