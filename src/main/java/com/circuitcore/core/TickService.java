@@ -68,6 +68,7 @@ public final class TickService {
         plugin.cargoService().tick();
         plugin.deviceService().tick(config.tickPeriod());
         plugin.holograms().tick(config.tickPeriod());
+        plugin.flyingCarpet().tick(config.tickPeriod());
         com.circuitcore.gui.MachineGui.refreshOpen(plugin);
         com.circuitcore.gui.DeviceGui.refreshOpen(plugin);
     }

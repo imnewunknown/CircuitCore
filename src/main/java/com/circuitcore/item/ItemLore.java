@@ -89,6 +89,22 @@ public final class ItemLore {
             return lore;
         }
 
+        if (id.equals("planned_block")) {
+            lore.add(line("Type: Cosmetic block", NamedTextColor.GRAY));
+            lore.add(line("Places a barrier that looks like any block.", NamedTextColor.WHITE));
+            lore.add(line("Right-click it with a full block to change texture.", NamedTextColor.GRAY));
+            lore.add(line("The barrier stays solid; breaking it returns the item.", NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
+        if (id.equals("flying_carpet")) {
+            lore.add(line("Type: Cosmetic tool", NamedTextColor.GRAY));
+            lore.add(line("Hold it to gain flight.", NamedTextColor.WHITE));
+            lore.add(line("Burns one wool from your inventory while you fly.", NamedTextColor.GRAY));
+            lore.add(line("Server owners can disable it per world.", NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
         if (id.equals("dna_sample")) {
             lore.add(line("Type: DNA sample", NamedTextColor.GRAY));
             lore.add(line("Drops rarely from player kills.", NamedTextColor.WHITE));

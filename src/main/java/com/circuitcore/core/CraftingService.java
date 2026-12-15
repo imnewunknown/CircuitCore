@@ -473,6 +473,14 @@ public final class CraftingService {
                 'C', advanced,
                 'H', vanilla(Material.HOPPER, 1)));
 
+        shapeless("planned_block", result("planned_block", 1),
+                vanilla(Material.GLASS, 4), vanilla(Material.IRON_INGOT, 1),
+                vanilla(Material.REDSTONE, 4));
+
+        shapeless("flying_carpet", result("flying_carpet", 1),
+                vanilla(Material.WHITE_WOOL, 4), vanilla(Material.PHANTOM_MEMBRANE, 1),
+                advanced);
+
         shaped("mob_generator", result("mob_generator", 1), List.of(
                 " A ",
                 "CMC",

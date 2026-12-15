@@ -31,6 +31,11 @@ public final class BlockPlaceListener implements Listener {
             return;
         }
 
+        if (com.circuitcore.cosmetic.PlannedBlock.isPlanned(id)) {
+            com.circuitcore.cosmetic.PlannedBlock.place(event.getBlockPlaced());
+            return;
+        }
+
         MachineManager machines = plugin.machineManager();
         MachineType type = machines.type(id).orElse(null);
         if (type == null) {

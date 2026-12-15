@@ -39,7 +39,7 @@ public final class GuideCatalog {
     public static final List<String> DEVICES = List.of(
             "monitor", "tv", "desktop_pc", "laptop", "smartphone",
             "tablet", "smartwatch", "server", "router", "console",
-            "portable_charger");
+            "portable_charger", "planned_block", "flying_carpet");
 
     /** Copper, titanium and iridium tools and armour, plus the Python Sword. */
     public static final List<String> GEAR = gearList();

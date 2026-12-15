@@ -98,6 +98,15 @@ settings:
     # CE cost of one spawn.
     cost: 500.0
 
+  # Cosmetic tools.
+  cosmetics:
+    flying-carpet:
+      enabled: true
+      # Ticks per wool item burned while flying (200 = 10 seconds).
+      fuel-interval-ticks: 200
+      # Worlds where the carpet never grants flight.
+      disabled-worlds: []
+
   # Floating labels above machines and devices, showing their CE buffer and status.
   holograms:
     enabled: true

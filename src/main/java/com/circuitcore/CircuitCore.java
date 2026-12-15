@@ -16,6 +16,7 @@ import com.circuitcore.listener.DnaListener;
 import com.circuitcore.listener.GuideListener;
 import com.circuitcore.listener.GuiListener;
 import com.circuitcore.listener.MachineInteractListener;
+import com.circuitcore.listener.PlannedBlockListener;
 import com.circuitcore.listener.PortableDeviceListener;
 import com.circuitcore.listener.ResearchListener;
 import com.circuitcore.listener.StorageListener;
@@ -50,6 +51,7 @@ public final class CircuitCore extends JavaPlugin {
     private TickService tickService;
     private CraftingService craftingService;
     private ResearchService researchService;
+    private com.circuitcore.cosmetic.FlyingCarpet flyingCarpet;
 
     /**
      * @return the active plugin instance, or {@code null} while disabled.
@@ -72,6 +74,7 @@ public final class CircuitCore extends JavaPlugin {
         deviceService = new DeviceService(this);
         cargoService = new CargoService(this);
         researchService = new ResearchService(this);
+        flyingCarpet = new com.circuitcore.cosmetic.FlyingCarpet(this);
 
         storage = new JsonStorage(this, machineManager);
         storage.loadAll();
@@ -95,6 +98,9 @@ public final class CircuitCore extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (flyingCarpet != null) {
+            flyingCarpet.releaseAll();
+        }
         if (holograms != null) {
             holograms.clear();
         }
@@ -147,6 +153,7 @@ public final class CircuitCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ResearchListener(), this);
         getServer().getPluginManager().registerEvents(new StorageListener(), this);
         getServer().getPluginManager().registerEvents(new DnaListener(this), this);
+        getServer().getPluginManager().registerEvents(new PlannedBlockListener(this), this);
     }
 
     /**
@@ -214,6 +221,13 @@ public final class CircuitCore extends JavaPlugin {
      */
     public @NotNull TickService tickService() {
         return tickService;
+    }
+
+    /**
+     * @return the Flying Carpet flight service
+     */
+    public @NotNull com.circuitcore.cosmetic.FlyingCarpet flyingCarpet() {
+        return flyingCarpet;
     }
 
     /**

@@ -52,6 +52,7 @@ public final class ConfigManager {
     private static final int DEFAULT_DNA_MAX_USES = 10;
     private static final int DEFAULT_MOB_GENERATOR_INTERVAL = 200;
     private static final double DEFAULT_MOB_GENERATOR_COST = 500.0;
+    private static final int DEFAULT_CARPET_FUEL_TICKS = 200;
 
     private final CircuitCore plugin;
     private int tickPeriod = DEFAULT_TICK_PERIOD;
@@ -95,6 +96,9 @@ public final class ConfigManager {
     private boolean mobGeneratorAllowBosses;
     private int mobGeneratorIntervalTicks = DEFAULT_MOB_GENERATOR_INTERVAL;
     private double mobGeneratorCost = DEFAULT_MOB_GENERATOR_COST;
+    private boolean flyingCarpetEnabled = true;
+    private int flyingCarpetFuelTicks = DEFAULT_CARPET_FUEL_TICKS;
+    private java.util.Set<String> flyingCarpetDisabledWorlds = java.util.Set.of();
 
     public ConfigManager(@NotNull CircuitCore plugin) {
         this.plugin = plugin;
@@ -197,6 +201,13 @@ public final class ConfigManager {
         mobGeneratorCost = clamp(plugin.getConfig().getDouble(
                 "settings.mob-generator.cost", DEFAULT_MOB_GENERATOR_COST),
                 0.0, 1_000_000.0);
+        flyingCarpetEnabled = plugin.getConfig().getBoolean(
+                "settings.cosmetics.flying-carpet.enabled", true);
+        flyingCarpetFuelTicks = Math.max(20, Math.min(72_000, plugin.getConfig().getInt(
+                "settings.cosmetics.flying-carpet.fuel-interval-ticks",
+                DEFAULT_CARPET_FUEL_TICKS)));
+        flyingCarpetDisabledWorlds = java.util.Set.copyOf(plugin.getConfig()
+                .getStringList("settings.cosmetics.flying-carpet.disabled-worlds"));
     }
 
     /**
@@ -484,6 +495,27 @@ public final class ConfigManager {
      */
     public double mobGeneratorCost() {
         return mobGeneratorCost;
+    }
+
+    /**
+     * @return {@code false} disables Flying Carpet flight entirely
+     */
+    public boolean flyingCarpetEnabled() {
+        return flyingCarpetEnabled;
+    }
+
+    /**
+     * @return ticks between wool burns
+     */
+    public int flyingCarpetFuelTicks() {
+        return flyingCarpetFuelTicks;
+    }
+
+    /**
+     * @return worlds where the carpet grants no flight
+     */
+    public @NotNull java.util.Set<String> flyingCarpetDisabledWorlds() {
+        return flyingCarpetDisabledWorlds;
     }
 
     private static double clamp(double value, double min, double max) {
