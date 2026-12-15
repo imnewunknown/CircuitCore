@@ -8,6 +8,7 @@ import com.circuitcore.cargo.CargoService;
 import com.circuitcore.device.DeviceService;
 import com.circuitcore.energy.EnergyNetworkManager;
 import com.circuitcore.item.ItemRegistry;
+import com.circuitcore.listener.BackpackListener;
 import com.circuitcore.listener.BlockBreakListener;
 import com.circuitcore.listener.BlockPlaceListener;
 import com.circuitcore.listener.ChunkListener;
@@ -152,6 +153,7 @@ public final class CircuitCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new WorkbenchListener(), this);
         getServer().getPluginManager().registerEvents(new ResearchListener(), this);
         getServer().getPluginManager().registerEvents(new StorageListener(), this);
+        getServer().getPluginManager().registerEvents(new BackpackListener(this), this);
         getServer().getPluginManager().registerEvents(new DnaListener(this), this);
         getServer().getPluginManager().registerEvents(new PlannedBlockListener(this), this);
     }

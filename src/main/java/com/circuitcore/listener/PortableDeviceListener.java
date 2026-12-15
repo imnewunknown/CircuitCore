@@ -49,7 +49,14 @@ public final class PortableDeviceListener implements Listener {
             held = event.getItem();
         }
         String id = plugin.itemRegistry().idOf(held);
-        if (id == null || !plugin.deviceService().isPortable(id)) {
+        if (id == null) {
+            return;
+        }
+        if (com.circuitcore.backpack.BackpackData.ITEM_ID.equals(id)) {
+            openBackpackFromHand(event, player);
+            return;
+        }
+        if (!plugin.deviceService().isPortable(id)) {
             return;
         }
 
@@ -87,7 +94,20 @@ public final class PortableDeviceListener implements Listener {
         }
 
         String id = plugin.itemRegistry().idOf(event.getCurrentItem());
-        if (id == null || !plugin.deviceService().isPortable(id)) {
+        if (id == null) {
+            return;
+        }
+        if (com.circuitcore.backpack.BackpackData.ITEM_ID.equals(id)) {
+            event.setCancelled(true);
+            int slot = event.getSlot();
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (player.isOnline()) {
+                    com.circuitcore.gui.BackpackGui.open(plugin, player, slot);
+                }
+            });
+            return;
+        }
+        if (!plugin.deviceService().isPortable(id)) {
             return;
         }
         ItemKey key = plugin.itemRegistry().byId(id).orElse(null);
@@ -97,6 +117,27 @@ public final class PortableDeviceListener implements Listener {
 
         event.setCancelled(true);
         openNextTick(player, key);
+    }
+
+    private void openBackpackFromHand(@NotNull PlayerInteractEvent event,
+                                      @NotNull Player player) {
+        Block block = event.getClickedBlock();
+        if (block != null) {
+            if (plugin.machineManager().isMachine(LocationKey.of(block.getLocation()))) {
+                return;
+            }
+            if (!player.isSneaking() && block.getState() instanceof InventoryHolder) {
+                return;
+            }
+        }
+        event.setCancelled(true);
+        int slot = event.getHand() == EquipmentSlot.OFF_HAND
+                ? 40 : player.getInventory().getHeldItemSlot();
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (player.isOnline()) {
+                com.circuitcore.gui.BackpackGui.open(plugin, player, slot);
+            }
+        });
     }
 
     private void openNextTick(@NotNull Player player, @NotNull ItemKey key) {

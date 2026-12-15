@@ -536,6 +536,15 @@ public final class CraftingService {
                 'C', custom("copper_wire"),
                 'K', vanilla(Material.TRIPWIRE_HOOK, 1)));
 
+        shaped("industrial_backpack", result("industrial_backpack", 1), List.of(
+                "LAL",
+                "CBC",
+                "LLL"), Map.of(
+                'L', vanilla(Material.LEATHER, 1),
+                'A', advanced,
+                'C', custom("copper_wire"),
+                'B', vanilla(Material.CHEST, 1)));
+
         shapeless("planned_block", result("planned_block", 1),
                 vanilla(Material.GLASS, 4), vanilla(Material.IRON_INGOT, 1),
                 vanilla(Material.REDSTONE, 4));

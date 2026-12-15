@@ -114,6 +114,15 @@ public final class ItemLore {
             return lore;
         }
 
+        if (id.equals("industrial_backpack")) {
+            lore.add(line("Type: Portable storage", NamedTextColor.GRAY));
+            lore.add(line("Holds 27 stacks inside the item.", NamedTextColor.WHITE));
+            lore.add(line("Right-click to open; contents stay with the backpack.", NamedTextColor.GRAY));
+            lore.add(line("Sneak-right-click near a container to open it instead.",
+                    NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
         if (id.equals("scrap")) {
             lore.add(line("Type: Recycled material", NamedTextColor.GRAY));
             lore.add(line("Made by a Waste Recycler from common junk.", NamedTextColor.WHITE));

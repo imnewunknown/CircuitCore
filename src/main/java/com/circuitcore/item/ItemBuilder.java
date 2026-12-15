@@ -77,6 +77,9 @@ public final class ItemBuilder {
         if (key.id().endsWith("_finder_advanced")) {
             meta.setEnchantmentGlintOverride(true);
         }
+        if (key.id().equals(com.circuitcore.backpack.BackpackData.ITEM_ID)) {
+            meta.setMaxStackSize(1);
+        }
 
         PersistentDataContainer pdc = meta.getPersistentDataContainer();
         pdc.set(itemKey, PersistentDataType.STRING, key.id());
