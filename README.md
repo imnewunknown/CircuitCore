@@ -15,6 +15,9 @@ server, AI robot) and power everything with a real energy network.
 
 > Not affiliated with Mojang or SlimeFun.
 
+**PDF wiki:** the complete player and administrator guide for v0.10.0 (Stages 1–11) is in
+[`docs/CircuitCore-Wiki.pdf`](docs/CircuitCore-Wiki.pdf).
+
 ## Build
 
 Requires JDK 21 (Gradle can auto-download it through the toolchain resolver).
@@ -69,11 +72,10 @@ panel, breaking the block and server restarts. Breaking the workbench drops ever
 its grid together with the workbench item. The guide shows the exact workbench layout for
 every machine.
 
-The workbench holds 97 recipes: every processing machine, twenty per-resource finders (Basic
-and Advanced), the Cargo Hub, the three Resource Generator tiers, the reactor, the research
-table, hand crank, coal generator, solar Mk I/II/III, wind turbine, all four cable tiers,
-both battery banks, the workbench itself, 43 gear pieces and 5 renewable resource recipes.
-`/cc give` is only needed for testing, never for progression.
+The workbench holds **127 recipes**: 64 machine types (every machine except the six
+placeable devices built in the Assembler), all 43 gear pieces, the four robot modules,
+eight tools/upgrades/utilities, the Signal Panel and manual copper wire, plus six vanilla
+resource-conversion loops. `/cc give` is only needed for testing, never for progression.
 
 If a player has no workbench at all, one can be crafted in a normal crafting table from
 4 iron ingots, 4 copper ingots and a crafting table:

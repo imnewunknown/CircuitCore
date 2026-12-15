@@ -242,6 +242,12 @@ optional; servers that keep an old `config.yml` get the documented defaults. Mac
 their stored CE, but the lower generator output means buffers will drain faster during long
 jobs — add a battery bank or a second generator if a line stalls.
 
+## Documentation
+
+- Complete player and administrator PDF wiki: [`CircuitCore-Wiki.pdf`](CircuitCore-Wiki.pdf)
+  (77 pages covering all 70 machines, 94 processing recipes, 127 Workbench recipes,
+  207 items, configuration reference, administration and master index).
+
 ## Install
 
 1. Stop the server.

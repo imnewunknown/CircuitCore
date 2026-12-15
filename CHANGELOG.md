@@ -6,6 +6,18 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **PDF wiki:** `docs/CircuitCore-Wiki.pdf` — a styled, bookmarked 77-page player and
+  administrator wiki generated from the live plugin catalogs and config: all 70 machines,
+  94 processing recipes, 127 Workbench recipes, 207 items, 52 settings, 60 message keys,
+  commands, permissions and troubleshooting, with clickable chapters and master index.
+
+### Fixed
+
+- Corrected the stale Workbench recipe count in `README.md` and `README.fa.md` (97 → 127)
+  and refreshed the recipe summary to match the shipped Stage 11 catalog.
+
 ## [0.10.0] - 2026-12-11
 
 ### Added

@@ -80,6 +80,8 @@ built stage by stage; each stage ships playable, documented and balanced before 
   Resource Scanner (nearby ore report), Industrial Backpack (portable storage), Machine
   Controller (link several machines), Waste Recycling (turn junk into scrap), Machine
   Security (owner-only access).
+- Complete PDF wiki shipped in `docs/CircuitCore-Wiki.pdf` (77 pages, generated from the
+  live item, machine, recipe and config catalogs).
 
 ## Acceptance per stage
 
