@@ -175,6 +175,10 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
             new ItemKey("energy_monitor", 3, Material.COMPARATOR, "Energy Monitor", 243);
     public static final ItemKey PORTABLE_CHARGER =
             new ItemKey("portable_charger", 4, Material.LIGHTNING_ROD, "Portable Charger", 244);
+    public static final ItemKey DNA_SAMPLE =
+            new ItemKey("dna_sample", 3, Material.SLIME_BALL, "DNA Sample", 259);
+    public static final ItemKey MOB_GENERATOR =
+            new ItemKey("mob_generator", 4, Material.SPAWNER, "Mob Generator", 260);
     public static final ItemKey DIGITAL_COIN =
             new ItemKey("digital_coin", 3, Material.GOLD_NUGGET, "Digital Coin", 256);
     public static final ItemKey CRYPTO_MINER =
@@ -458,6 +462,7 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 COOLING_FAN, CHASSIS, COMPACT_CHASSIS, KEYBOARD, MOUSE,
                 CAMERA_MODULE, MOTION_SENSOR, WIFI_MODULE, MOTOR, AI_CORE,
                 MACHINE_UPGRADE, PORTABLE_BATTERY, ENERGY_MONITOR, PORTABLE_CHARGER,
+                DNA_SAMPLE, MOB_GENERATOR,
                 DIGITAL_COIN, CRYPTO_MINER, COIN_CONVERTER,
                 SIGNAL_PANEL, SIGNAL_SENDER, SIGNAL_RECEIVER,
                 ROBOT_DOCK, ROBOT_MODULE_FARMING, ROBOT_MODULE_WOODCUTTING,

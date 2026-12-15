@@ -12,6 +12,7 @@ import com.circuitcore.listener.BlockBreakListener;
 import com.circuitcore.listener.BlockPlaceListener;
 import com.circuitcore.listener.ChunkListener;
 import com.circuitcore.listener.DeviceGuiListener;
+import com.circuitcore.listener.DnaListener;
 import com.circuitcore.listener.GuideListener;
 import com.circuitcore.listener.GuiListener;
 import com.circuitcore.listener.MachineInteractListener;
@@ -145,6 +146,7 @@ public final class CircuitCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new WorkbenchListener(), this);
         getServer().getPluginManager().registerEvents(new ResearchListener(), this);
         getServer().getPluginManager().registerEvents(new StorageListener(), this);
+        getServer().getPluginManager().registerEvents(new DnaListener(this), this);
     }
 
     /**

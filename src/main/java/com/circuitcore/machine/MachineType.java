@@ -276,6 +276,10 @@ public record MachineType(
             "reactor", "Reactor", 4,
             25_000.0, 150.0, 1, 0, Material.CONDUIT, List.of());
 
+    public static final MachineType MOB_GENERATOR = new MachineType(
+            "mob_generator", "Mob Generator", 4,
+            5000.0, 0.0, 1, 9, Material.SPAWNER, List.of());
+
     public static final MachineType CRYPTO_MINER = new MachineType(
             "crypto_miner", "Crypto Miner", 4,
             5000.0, 0.0, 0, 9, Material.CRYING_OBSIDIAN, List.of());
@@ -332,6 +336,7 @@ public record MachineType(
             HAND_CRANK, COAL_GENERATOR, SOLAR_MK1, SOLAR_MK2, SOLAR_MK3, WIND_TURBINE,
             CABLE_COPPER, CABLE_IRON, CABLE_GOLD, CABLE_DIAMOND,
             BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR,
+            MOB_GENERATOR,
             CRYPTO_MINER, COIN_CONVERTER,
             SIGNAL_SENDER, SIGNAL_RECEIVER,
             ROBOT_DOCK, AUTO_HARVESTER, WIRELESS_TRANSMITTER, WIRELESS_RECEIVER

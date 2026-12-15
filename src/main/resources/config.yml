@@ -84,6 +84,20 @@ settings:
       - "minecraft:redstone:8"
       - "minecraft:gold_ingot:2"
 
+  # DNA samples and the Mob Generator.
+  dna:
+    # Chance that a player kill leaves a DNA sample (0.02 = 2%).
+    drop-chance: 0.02
+    # Spawns encoded in one sample.
+    max-uses: 10
+    # Bosses stay excluded unless this is true.
+    allow-bosses: false
+  mob-generator:
+    # Ticks per spawn (200 = 10 seconds).
+    interval-ticks: 200
+    # CE cost of one spawn.
+    cost: 500.0
+
   # Floating labels above machines and devices, showing their CE buffer and status.
   holograms:
     enabled: true

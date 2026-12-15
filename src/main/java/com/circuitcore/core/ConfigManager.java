@@ -48,6 +48,10 @@ public final class ConfigManager {
             "minecraft:iron_ingot:4",
             "minecraft:redstone:8",
             "minecraft:gold_ingot:2");
+    private static final double DEFAULT_DNA_DROP_CHANCE = 0.02;
+    private static final int DEFAULT_DNA_MAX_USES = 10;
+    private static final int DEFAULT_MOB_GENERATOR_INTERVAL = 200;
+    private static final double DEFAULT_MOB_GENERATOR_COST = 500.0;
 
     private final CircuitCore plugin;
     private int tickPeriod = DEFAULT_TICK_PERIOD;
@@ -86,6 +90,11 @@ public final class ConfigManager {
     private int cryptoConverterIntervalTicks = DEFAULT_CRYPTO_CONVERTER_INTERVAL;
     private double cryptoConverterCost = DEFAULT_CRYPTO_CONVERTER_COST;
     private List<com.circuitcore.crypto.CryptoBundle> cryptoBundles = List.of();
+    private double dnaDropChance = DEFAULT_DNA_DROP_CHANCE;
+    private int dnaMaxUses = DEFAULT_DNA_MAX_USES;
+    private boolean mobGeneratorAllowBosses;
+    private int mobGeneratorIntervalTicks = DEFAULT_MOB_GENERATOR_INTERVAL;
+    private double mobGeneratorCost = DEFAULT_MOB_GENERATOR_COST;
 
     public ConfigManager(@NotNull CircuitCore plugin) {
         this.plugin = plugin;
@@ -177,6 +186,17 @@ public final class ConfigManager {
                 .map(com.circuitcore.crypto.CryptoBundle::parse)
                 .filter(java.util.Objects::nonNull)
                 .toList();
+        dnaDropChance = clamp(plugin.getConfig().getDouble(
+                "settings.dna.drop-chance", DEFAULT_DNA_DROP_CHANCE), 0.0, 1.0);
+        dnaMaxUses = Math.max(1, Math.min(100, plugin.getConfig().getInt(
+                "settings.dna.max-uses", DEFAULT_DNA_MAX_USES)));
+        mobGeneratorAllowBosses = plugin.getConfig().getBoolean(
+                "settings.dna.allow-bosses", false);
+        mobGeneratorIntervalTicks = Math.max(20, Math.min(72_000, plugin.getConfig().getInt(
+                "settings.mob-generator.interval-ticks", DEFAULT_MOB_GENERATOR_INTERVAL)));
+        mobGeneratorCost = clamp(plugin.getConfig().getDouble(
+                "settings.mob-generator.cost", DEFAULT_MOB_GENERATOR_COST),
+                0.0, 1_000_000.0);
     }
 
     /**
@@ -429,6 +449,41 @@ public final class ConfigManager {
      */
     public @NotNull List<com.circuitcore.crypto.CryptoBundle> cryptoBundles() {
         return cryptoBundles;
+    }
+
+    /**
+     * @return chance a player kill leaves a DNA sample
+     */
+    public double dnaDropChance() {
+        return dnaDropChance;
+    }
+
+    /**
+     * @return spawns encoded in one DNA sample
+     */
+    public int dnaMaxUses() {
+        return dnaMaxUses;
+    }
+
+    /**
+     * @return {@code true} when bosses may be encoded and spawned
+     */
+    public boolean mobGeneratorAllowBosses() {
+        return mobGeneratorAllowBosses;
+    }
+
+    /**
+     * @return ticks per Mob Generator cycle
+     */
+    public int mobGeneratorIntervalTicks() {
+        return mobGeneratorIntervalTicks;
+    }
+
+    /**
+     * @return CE cost of one spawn
+     */
+    public double mobGeneratorCost() {
+        return mobGeneratorCost;
     }
 
     private static double clamp(double value, double min, double max) {

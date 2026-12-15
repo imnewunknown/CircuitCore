@@ -89,6 +89,14 @@ public final class ItemLore {
             return lore;
         }
 
+        if (id.equals("dna_sample")) {
+            lore.add(line("Type: DNA sample", NamedTextColor.GRAY));
+            lore.add(line("Drops rarely from player kills.", NamedTextColor.WHITE));
+            lore.add(line("Encodes one mob; insert it into a Mob Generator.", NamedTextColor.GRAY));
+            lore.add(line("Each spawn burns one use.", NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
         if (id.equals("digital_coin")) {
             lore.add(line("Type: Digital currency", NamedTextColor.GRAY));
             lore.add(line("Mined slowly by a Crypto Miner using CE.", NamedTextColor.WHITE));
@@ -209,6 +217,14 @@ public final class ItemLore {
                     * consumptionMultiplier) + " CE/t", NamedTextColor.YELLOW));
             lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (id.equals("mob_generator")) {
+            lore.add(line("Spawns the mob encoded in a DNA sample.", NamedTextColor.WHITE));
+            lore.add(line("Kills it and stores the drops in the output row.", NamedTextColor.GRAY));
+            lore.add(line("Costs CE per spawn; bosses stay disabled by default.", NamedTextColor.GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             return;
         }
 

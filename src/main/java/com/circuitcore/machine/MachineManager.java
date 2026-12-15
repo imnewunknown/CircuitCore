@@ -178,7 +178,9 @@ public final class MachineManager {
             }
 
             MachineIo.pull(plugin, instance, type);
-            if (com.circuitcore.crypto.CryptoMiner.supports(type.id())) {
+            if (com.circuitcore.mob.MobGenerator.supports(type.id())) {
+                com.circuitcore.mob.MobGenerator.tick(plugin, instance, type);
+            } else if (com.circuitcore.crypto.CryptoMiner.supports(type.id())) {
                 com.circuitcore.crypto.CryptoMiner.tick(plugin, instance, type);
             } else if (com.circuitcore.crypto.CoinConverter.supports(type.id())) {
                 com.circuitcore.crypto.CoinConverter.tick(plugin, instance, type);
