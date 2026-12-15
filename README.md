@@ -413,6 +413,15 @@ of their recipe details.
   up to three levels. Owner block-break events are fired for protection plugins.
 - Radius, interval, actions per cycle and cost live under `settings.robotics`.
 
+## Mob Generator and DNA
+
+- Mobs killed by a player rarely drop a **DNA Sample** (2% by default). A sample encodes that
+  mob and holds 10 uses.
+- **Mob Generator:** put a sample in its input slot. Each cycle it spawns the encoded mob,
+  kills it and stores the loot in its output row, spending CE and one DNA use per spawn.
+- Bosses (Ender Dragon, Wither, Warden, Elder Guardian) stay excluded unless
+  `settings.dna.allow-bosses` is on. Drop chance, uses, interval and cost are configurable.
+
 ## Digital Coin chain
 
 - **Crypto Miner:** slowly converts CE into **Digital Coins**. It is intentionally slow and can be

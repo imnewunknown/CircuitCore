@@ -10,6 +10,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Mob Generator and DNA:** player kills rarely leave a 10-use DNA sample; the generator spawns
+  the encoded mob, kills it and stores the loot for CE, with bosses disabled by default.
 - **Digital Coin chain:** a slow Crypto Miner turns CE into coins and a Coin Converter pays out an
   admin-configured bundle table; the whole chain can be disabled in config.
 - **Signal network:** Signal Sender/Receiver pairs with channel names set by a renameable

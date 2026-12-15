@@ -63,7 +63,7 @@ built stage by stage; each stage ships playable, documented and balanced before 
   coded "get rich" defaults).
 - Rates are intentionally slow; admins can disable the whole chain.
 
-## Stage 9 - Mob Generator and DNA
+## Stage 9 - Mob Generator and DNA  ✅ shipped
 
 - DNA items drop rarely from mobs, have 10 uses and encode the mob type.
 - Mob Generator spawns the encoded mob inside its chamber, kills it and collects drops.

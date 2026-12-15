@@ -11,6 +11,8 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **Mob Generator and DNA:** rare DNA samples from player kills feed a generator that spawns,
+  kills and loots the encoded mob for CE, with configurable drop chance and boss opt-in.
 - **Digital Coin chain:** a configurable Crypto Miner and Coin Converter turn surplus CE into
   server-defined resource bundles, and the whole chain can be switched off.
 - **Signal network:** senders and receivers link by channel names written with a renameable
