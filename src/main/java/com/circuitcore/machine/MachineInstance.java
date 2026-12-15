@@ -30,6 +30,10 @@ public final class MachineInstance {
     private int upgradeLevel;
     private int ioMode;
     private String channel = "";
+    private boolean enabled = true;
+    private boolean locked;
+    private String fluidType = "";
+    private int fluidAmount;
 
     public MachineInstance(@NotNull UUID id, @NotNull String typeId, @NotNull LocationKey location,
                            @Nullable UUID owner) {
@@ -139,6 +143,50 @@ public final class MachineInstance {
 
     public void channel(@NotNull String channel) {
         this.channel = channel.trim();
+    }
+
+    /**
+     * @return {@code false} when a Machine Controller paused this machine
+     */
+    public boolean enabled() {
+        return enabled;
+    }
+
+    public void enabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    /**
+     * @return {@code true} when only the owner may use this machine
+     */
+    public boolean locked() {
+        return locked;
+    }
+
+    public void locked(boolean locked) {
+        this.locked = locked;
+    }
+
+    /**
+     * @return stored fluid id such as {@code water}, {@code ""} when empty
+     */
+    public @NotNull String fluidType() {
+        return fluidType;
+    }
+
+    public void fluidType(@NotNull String fluidType) {
+        this.fluidType = fluidType.trim();
+    }
+
+    /**
+     * @return stored fluid in millibuckets ({@code 1000} = one bucket)
+     */
+    public int fluidAmount() {
+        return fluidAmount;
+    }
+
+    public void fluidAmount(int fluidAmount) {
+        this.fluidAmount = Math.max(0, fluidAmount);
     }
 
     /**

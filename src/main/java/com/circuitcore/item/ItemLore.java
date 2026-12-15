@@ -268,6 +268,24 @@ public final class ItemLore {
             return;
         }
 
+        if (id.equals("fluid_tank")) {
+            lore.add(line("Stores one fluid type in a CE-free tank.", NamedTextColor.WHITE));
+            lore.add(line("Right-click with a filled bucket to pour in 1,000 mB.", NamedTextColor.GRAY));
+            lore.add(line("Right-click with an empty bucket to fill it again.", NamedTextColor.GRAY));
+            lore.add(line("Capacity is configured under settings.supporting.fluid-tank.",
+                    NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (id.equals("resource_scanner")) {
+            lore.add(line("Reports nearby ore blocks in chat.", NamedTextColor.WHITE));
+            lore.add(line("Right-click to scan the configured cube around it.", NamedTextColor.GRAY));
+            lore.add(line("Each scan costs CE from its buffer.", NamedTextColor.GRAY));
+            lore.add(line("Tuning lives under settings.supporting.scanner.", NamedTextColor.DARK_GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            return;
+        }
+
         if (id.equals("mob_generator")) {
             lore.add(line("Spawns the mob encoded in a DNA sample.", NamedTextColor.WHITE));
             lore.add(line("Kills it and stores the drops in the output row.", NamedTextColor.GRAY));

@@ -33,6 +33,10 @@ class MachineFileTest {
                 "5f0d8b0a-0000-0000-0000-000000000002", 2));
         file.machines.get(0).ioMode = 3;
         file.machines.get(0).channel = "base_1";
+        file.machines.get(0).disabled = true;
+        file.machines.get(0).locked = true;
+        file.machines.get(0).fluidType = "water";
+        file.machines.get(0).fluidAmount = 4000;
 
         MachineFile parsed = gson.fromJson(gson.toJson(file), MachineFile.class);
 
@@ -43,6 +47,10 @@ class MachineFileTest {
         MachineFile.MachineEntry entry = parsed.machines.get(0);
         assertEquals(3, entry.ioMode);
         assertEquals("base_1", entry.channel);
+        assertEquals(true, entry.disabled);
+        assertEquals(true, entry.locked);
+        assertEquals("water", entry.fluidType);
+        assertEquals(4000, entry.fluidAmount);
         assertEquals("compressor", entry.type);
         assertEquals(10, entry.x);
         assertEquals(64, entry.y);

@@ -117,6 +117,14 @@ settings:
       # CE cost and ticks per smelted item.
       energy: 25.0
       ticks: 40
+    scanner:
+      # Cube radius around the machine scanned for ores.
+      radius: 12
+      # CE cost of one scan.
+      cost: 100.0
+    fluid-tank:
+      # Capacity in millibuckets (1000 per bucket).
+      capacity-mb: 16000
 
   # Floating labels above machines and devices, showing their CE buffer and status.
   holograms:

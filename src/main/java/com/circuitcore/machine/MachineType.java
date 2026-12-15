@@ -296,6 +296,14 @@ public record MachineType(
             "electric_furnace", "Electric Furnace", 2,
             2000.0, 10.0, 3, 3, Material.SMOKER, List.of());
 
+    public static final MachineType FLUID_TANK = new MachineType(
+            "fluid_tank", "Fluid Tank", 2,
+            0.0, 0.0, 0, 0, Material.TINTED_GLASS, List.of());
+
+    public static final MachineType RESOURCE_SCANNER = new MachineType(
+            "resource_scanner", "Resource Scanner", 3,
+            3000.0, 0.0, 0, 0, Material.SCULK_SHRIEKER, List.of());
+
     public static final MachineType WASTE_RECYCLER = new MachineType(
             "waste_recycler", "Waste Recycler", 2,
             1200.0, 8.0, 3, 3, Material.COMPOSTER, List.of());
@@ -350,7 +358,7 @@ public record MachineType(
             BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR,
             MOB_GENERATOR,
             CRYPTO_MINER, COIN_CONVERTER,
-            CRUSHER, ELECTRIC_FURNACE, WASTE_RECYCLER,
+            CRUSHER, ELECTRIC_FURNACE, FLUID_TANK, RESOURCE_SCANNER, WASTE_RECYCLER,
             SIGNAL_SENDER, SIGNAL_RECEIVER,
             ROBOT_DOCK, AUTO_HARVESTER, WIRELESS_TRANSMITTER, WIRELESS_RECEIVER
     );

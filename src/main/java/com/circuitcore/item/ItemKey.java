@@ -185,6 +185,10 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
             new ItemKey("crusher", 2, Material.MAGMA_BLOCK, "Industrial Crusher", 264);
     public static final ItemKey ELECTRIC_FURNACE =
             new ItemKey("electric_furnace", 2, Material.SMOKER, "Electric Furnace", 265);
+    public static final ItemKey FLUID_TANK =
+            new ItemKey("fluid_tank", 2, Material.TINTED_GLASS, "Fluid Tank", 266);
+    public static final ItemKey RESOURCE_SCANNER =
+            new ItemKey("resource_scanner", 3, Material.SCULK_SHRIEKER, "Resource Scanner", 267);
     public static final ItemKey WASTE_RECYCLER =
             new ItemKey("waste_recycler", 2, Material.COMPOSTER, "Waste Recycler", 270);
     public static final ItemKey DNA_SAMPLE =
@@ -475,7 +479,8 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 CAMERA_MODULE, MOTION_SENSOR, WIFI_MODULE, MOTOR, AI_CORE,
                 MACHINE_UPGRADE, PORTABLE_BATTERY, ENERGY_MONITOR, PORTABLE_CHARGER,
                 PLANNED_BLOCK, FLYING_CARPET,
-                SCRAP, CRUSHER, ELECTRIC_FURNACE, WASTE_RECYCLER,
+                SCRAP, CRUSHER, ELECTRIC_FURNACE, FLUID_TANK, RESOURCE_SCANNER,
+                WASTE_RECYCLER,
                 DNA_SAMPLE, MOB_GENERATOR,
                 DIGITAL_COIN, CRYPTO_MINER, COIN_CONVERTER,
                 SIGNAL_PANEL, SIGNAL_SENDER, SIGNAL_RECEIVER,

@@ -120,6 +120,12 @@ public final class JsonStorage {
             if (entry.channel != null) {
                 instance.channel(entry.channel);
             }
+            instance.enabled(!entry.disabled);
+            instance.locked(entry.locked);
+            if (entry.fluidType != null) {
+                instance.fluidType(entry.fluidType);
+            }
+            instance.fluidAmount(entry.fluidAmount);
             if (entry.inv != null) {
                 for (Map.Entry<String, String> slot : entry.inv.entrySet()) {
                     try {
@@ -215,6 +221,10 @@ public final class JsonStorage {
                 instance.upgradeLevel());
         entry.ioMode = instance.ioMode();
         entry.channel = instance.channel();
+        entry.disabled = !instance.enabled();
+        entry.locked = instance.locked();
+        entry.fluidType = instance.fluidType();
+        entry.fluidAmount = instance.fluidAmount();
         return entry;
     }
 

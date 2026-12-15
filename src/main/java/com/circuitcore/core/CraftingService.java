@@ -502,6 +502,23 @@ public final class CraftingService {
                 'H', vanilla(Material.HOPPER, 1),
                 'R', vanilla(Material.REDSTONE_BLOCK, 1)));
 
+        shaped("fluid_tank", result("fluid_tank", 1), List.of(
+                "IGI",
+                "GBG",
+                "IGI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'G', vanilla(Material.GLASS, 1),
+                'B', vanilla(Material.BUCKET, 1)));
+
+        shaped("resource_scanner", result("resource_scanner", 1), List.of(
+                "SCS",
+                "CAC",
+                " R "), Map.of(
+                'S', custom("motion_sensor"),
+                'C', custom("copper_wire"),
+                'A', advanced,
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
         shapeless("planned_block", result("planned_block", 1),
                 vanilla(Material.GLASS, 4), vanilla(Material.IRON_INGOT, 1),
                 vanilla(Material.REDSTONE, 4));

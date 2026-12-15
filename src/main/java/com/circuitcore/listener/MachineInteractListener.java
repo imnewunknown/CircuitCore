@@ -70,6 +70,15 @@ public final class MachineInteractListener implements Listener {
         Player player = event.getPlayer();
         event.setCancelled(true);
 
+        if (com.circuitcore.machine.FluidTank.supports(type.id())) {
+            useFluidTank(player, instance, event.getItem());
+            return;
+        }
+        if (com.circuitcore.machine.ResourceScanner.supports(type.id())) {
+            com.circuitcore.machine.ResourceScanner.use(plugin, player, instance);
+            return;
+        }
+
         if (MachineUpgrades.isUpgradeItem(plugin.itemRegistry(), event.getItem())) {
             applyUpgrade(player, instance, type, event.getItem());
             return;
@@ -126,6 +135,78 @@ public final class MachineInteractListener implements Listener {
             return;
         }
         MachineGui.open(plugin, player, instance);
+    }
+
+    private void useFluidTank(Player player, MachineInstance instance, ItemStack hand) {
+        int capacity = plugin.configManager().tankCapacityMb();
+        org.bukkit.Material material = hand == null ? org.bukkit.Material.AIR : hand.getType();
+        String fluid = com.circuitcore.machine.FluidTank.fluidOf(material);
+
+        if (fluid != null) {
+            int stored = com.circuitcore.machine.FluidTank.insert(instance, fluid,
+                    com.circuitcore.machine.FluidTank.BUCKET_MB, capacity);
+            if (stored <= 0) {
+                boolean wrong = !instance.fluidType().isBlank()
+                        && !instance.fluidType().equals(fluid);
+                player.sendActionBar(Text.message(plugin,
+                        wrong ? "messages.tank-wrong-fluid" : "messages.tank-full",
+                        wrong
+                                ? "<red>Tank already holds <white>%fluid%</white>.</red>"
+                                : "<red>Fluid Tank is full.</red>",
+                        "%fluid%", com.circuitcore.machine.FluidTank
+                                .displayName(instance.fluidType())));
+                return;
+            }
+            replaceHand(player, hand, org.bukkit.Material.BUCKET);
+            player.playSound(player.getLocation(), Sound.ITEM_BUCKET_EMPTY, 0.6f, 1.2f);
+            sendTankStatus(player, instance, capacity);
+            return;
+        }
+
+        if (material == org.bukkit.Material.BUCKET) {
+            if (instance.fluidAmount() < com.circuitcore.machine.FluidTank.BUCKET_MB) {
+                player.sendActionBar(Text.message(plugin, "messages.tank-empty",
+                        "<gray>Fluid Tank is empty.</gray>"));
+                return;
+            }
+            org.bukkit.Material result = com.circuitcore.machine.FluidTank
+                    .bucketFor(instance.fluidType());
+            if (result == null) {
+                return;
+            }
+            com.circuitcore.machine.FluidTank.drain(instance,
+                    com.circuitcore.machine.FluidTank.BUCKET_MB);
+            replaceHand(player, hand, result);
+            player.playSound(player.getLocation(), Sound.ITEM_BUCKET_FILL, 0.6f, 1.2f);
+            sendTankStatus(player, instance, capacity);
+            return;
+        }
+
+        sendTankStatus(player, instance, capacity);
+    }
+
+    private void sendTankStatus(Player player, MachineInstance instance, int capacity) {
+        String fluid = instance.fluidType().isBlank() ? "empty"
+                : com.circuitcore.machine.FluidTank.displayName(instance.fluidType());
+        player.sendActionBar(Text.message(plugin, "messages.tank-status",
+                "<aqua>Fluid Tank <dark_gray>»</dark_gray> <white>%fluid%</white> "
+                        + "<white>%amount%/%capacity% mB</white></aqua>",
+                "%fluid%", fluid,
+                "%amount%", String.format(Locale.ROOT, "%,d", instance.fluidAmount()),
+                "%capacity%", String.format(Locale.ROOT, "%,d", capacity)));
+    }
+
+    private static void replaceHand(Player player, ItemStack hand,
+                                    org.bukkit.Material replacement) {
+        ItemStack result = new ItemStack(replacement);
+        if (hand == null || hand.getAmount() <= 1) {
+            player.getInventory().setItemInMainHand(result);
+            return;
+        }
+        hand.setAmount(hand.getAmount() - 1);
+        player.getInventory().addItem(result).values()
+                .forEach(leftover -> player.getWorld()
+                        .dropItemNaturally(player.getLocation(), leftover));
     }
 
     private void useBattery(Player player, MachineInstance instance, MachineType type,

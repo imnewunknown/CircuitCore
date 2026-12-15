@@ -57,6 +57,9 @@ public final class ConfigManager {
     private static final int DEFAULT_CRUSHER_TICKS = 80;
     private static final double DEFAULT_FURNACE_ENERGY = 25.0;
     private static final int DEFAULT_FURNACE_TICKS = 40;
+    private static final int DEFAULT_SCANNER_RADIUS = 12;
+    private static final double DEFAULT_SCANNER_COST = 100.0;
+    private static final int DEFAULT_TANK_CAPACITY_MB = 16000;
 
     private final CircuitCore plugin;
     private int tickPeriod = DEFAULT_TICK_PERIOD;
@@ -107,6 +110,9 @@ public final class ConfigManager {
     private int crusherTicks = DEFAULT_CRUSHER_TICKS;
     private double furnaceEnergy = DEFAULT_FURNACE_ENERGY;
     private int furnaceTicks = DEFAULT_FURNACE_TICKS;
+    private int scannerRadius = DEFAULT_SCANNER_RADIUS;
+    private double scannerCost = DEFAULT_SCANNER_COST;
+    private int tankCapacityMb = DEFAULT_TANK_CAPACITY_MB;
 
     public ConfigManager(@NotNull CircuitCore plugin) {
         this.plugin = plugin;
@@ -225,6 +231,12 @@ public final class ConfigManager {
                 0.0, 100_000.0);
         furnaceTicks = Math.max(1, Math.min(2400, plugin.getConfig().getInt(
                 "settings.supporting.electric-furnace.ticks", DEFAULT_FURNACE_TICKS)));
+        scannerRadius = Math.max(1, Math.min(32, plugin.getConfig().getInt(
+                "settings.supporting.scanner.radius", DEFAULT_SCANNER_RADIUS)));
+        scannerCost = clamp(plugin.getConfig().getDouble(
+                "settings.supporting.scanner.cost", DEFAULT_SCANNER_COST), 0.0, 100_000.0);
+        tankCapacityMb = Math.max(1000, Math.min(1_000_000, plugin.getConfig().getInt(
+                "settings.supporting.fluid-tank.capacity-mb", DEFAULT_TANK_CAPACITY_MB)));
     }
 
     /**
@@ -561,6 +573,27 @@ public final class ConfigManager {
      */
     public int furnaceTicks() {
         return furnaceTicks;
+    }
+
+    /**
+     * @return cube radius scanned by the Resource Scanner
+     */
+    public int scannerRadius() {
+        return scannerRadius;
+    }
+
+    /**
+     * @return CE cost of one scan
+     */
+    public double scannerCost() {
+        return scannerCost;
+    }
+
+    /**
+     * @return Fluid Tank capacity in millibuckets (1000 per bucket)
+     */
+    public int tankCapacityMb() {
+        return tankCapacityMb;
     }
 
     private static double clamp(double value, double min, double max) {
