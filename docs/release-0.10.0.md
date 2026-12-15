@@ -11,6 +11,8 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **Cosmetic tools:** the Planned Block renders any block behind a solid barrier, and the Flying
+  Carpet offers wool-fuelled flight that admins can disable per world.
 - **Mob Generator and DNA:** rare DNA samples from player kills feed a generator that spawns,
   kills and loots the encoded mob for CE, with configurable drop chance and boss opt-in.
 - **Digital Coin chain:** a configurable Crypto Miner and Coin Converter turn surplus CE into

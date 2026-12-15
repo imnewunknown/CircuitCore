@@ -413,6 +413,14 @@ of their recipe details.
   up to three levels. Owner block-break events are fired for protection plugins.
 - Radius, interval, actions per cycle and cost live under `settings.robotics`.
 
+## Cosmetic tools
+
+- **Planned Block:** places a solid barrier that renders any block you right-click it with; the
+  texture block is consumed and breaking the barrier returns the Planned Block item.
+- **Flying Carpet:** hold it to fly. It burns one wool from your inventory every
+  `settings.cosmetics.flying-carpet.fuel-interval-ticks` ticks and can be disabled entirely or
+  per world.
+
 ## Mob Generator and DNA
 
 - Mobs killed by a player rarely drop a **DNA Sample** (2% by default). A sample encodes that

@@ -69,7 +69,7 @@ built stage by stage; each stage ships playable, documented and balanced before 
 - Mob Generator spawns the encoded mob inside its chamber, kills it and collects drops.
 - Requires CE per spawn; no drops for bosses unless enabled.
 
-## Stage 10 - Cosmetic tools
+## Stage 10 - Cosmetic tools  ✅ shipped
 
 - Planned Block: a barrier-like block whose appearance can be changed with a block item.
 - Flying Carpet: flight while holding it, fuelled by wool, disabled in configured worlds.

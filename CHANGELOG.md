@@ -10,6 +10,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Cosmetic tools:** a Planned Block that disguises a barrier as any block, and a Flying Carpet
+  that grants wool-fuelled flight with per-world disabling.
 - **Mob Generator and DNA:** player kills rarely leave a 10-use DNA sample; the generator spawns
   the encoded mob, kills it and stores the loot for CE, with bosses disabled by default.
 - **Digital Coin chain:** a slow Crypto Miner turns CE into coins and a Coin Converter pays out an
