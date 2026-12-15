@@ -421,6 +421,29 @@ of their recipe details.
   `settings.cosmetics.flying-carpet.fuel-interval-ticks` ticks and can be disabled entirely or
   per world.
 
+## Supporting machines
+
+- **Industrial Crusher** (T2): put raw iron, gold or copper in the top row to double it into
+  ingots. CE cost and ticks live under `settings.supporting.crusher`.
+- **Electric Furnace** (T2): fast CE smelting for ores, deepslate ores, sand, cobblestone,
+  netherrack, clay, food and logs. Inputs go in the top row, results in the second; tuning is
+  under `settings.supporting.electric-furnace`.
+- **Waste Recycler** (T2): turns rotten flesh, bones, string, spider eyes, poisonous potatoes,
+  wheat seeds and gravel into **Scrap**; nine Scrap craft an iron nugget.
+- **Fluid Tank:** right-click with a filled bucket (water, lava, milk, powder snow) to store
+  1,000 mB, and with an empty bucket to fill it again. It holds only one fluid type at a time;
+  capacity is `settings.supporting.fluid-tank.capacity-mb`.
+- **Resource Scanner** (T3): right-click to spend CE from its buffer and list nearby ore blocks
+  in chat. Radius and cost are under `settings.supporting.scanner`.
+- **Machine Controller** (T3): right-click to pause or resume every working machine within
+  `settings.supporting.controller.radius`. Paused machines keep buffers, inventories and
+  progress, stop processing, auto I/O and generator output, and stay paused across restarts.
+- **Machine Security Card** (T3): right-click a machine to lock it to its owner, or unlock it
+  again. Other players cannot use or break a locked machine; `circuitcore.admin` bypasses it.
+- **Industrial Backpack** (T3): a stack-size-one item holding 27 slots in its own persistent
+  data. Right-click to open it, sneak-right-click near a container to open the backpack instead,
+  and its contents travel with the item across restarts.
+
 ## Mob Generator and DNA
 
 - Mobs killed by a player rarely drop a **DNA Sample** (2% by default). A sample encodes that
@@ -496,6 +519,7 @@ loads/unloads. Use `/cc debug energy` to inspect them.
 - **0.8** Full periodic table as items, guide chapter, element tooltips — done
 - **0.9** Curated 25-element table, Chemical Extractor chain, element upgrades — done
 - **0.10** Floating machine labels, guide settings, config-tuned energy and harder generators — done
+- **0.11** Supporting machines: crusher, furnace, recycler, fluid tank, scanner, controller, security, backpack — done
 - **M6** Automation, AI robot, research tree, release
 
 Full design docs live in [`design/`](design/00_OVERVIEW.md).

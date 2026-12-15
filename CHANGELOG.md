@@ -10,6 +10,12 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Supporting machines:** Industrial Crusher (doubles raw ore), Electric Furnace (fast CE
+  smelting), Waste Recycler (common junk into Scrap), Fluid Tank (bucket-filled single-fluid
+  storage), Resource Scanner (CE-powered nearby ore report), Machine Controller (pause/resume
+  nearby machines), Machine Security Card (owner-only machine locks) and the Industrial
+  Backpack (27-slot storage inside the item). Tuning lives under `settings.supporting`;
+  machine files move to version 5 and stay backward compatible.
 - **Cosmetic tools:** a Planned Block that disguises a barrier as any block, and a Flying Carpet
   that grants wool-fuelled flight with per-world disabling.
 - **Mob Generator and DNA:** player kills rarely leave a 10-use DNA sample; the generator spawns

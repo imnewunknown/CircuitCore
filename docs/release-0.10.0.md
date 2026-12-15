@@ -11,6 +11,11 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **Supporting machines:** an Industrial Crusher doubles raw ore, an Electric Furnace smelts
+  quickly, a Waste Recycler turns junk into Scrap, a Fluid Tank stores one fluid with buckets,
+  a Resource Scanner reports nearby ores for CE, a Machine Controller pauses or resumes nearby
+  machines, a Machine Security Card locks a machine to its owner, and an Industrial Backpack
+  holds 27 stacks inside the item. All tuning lives under `settings.supporting`.
 - **Cosmetic tools:** the Planned Block renders any block behind a solid barrier, and the Flying
   Carpet offers wool-fuelled flight that admins can disable per world.
 - **Mob Generator and DNA:** rare DNA samples from player kills feed a generator that spawns,
@@ -75,6 +80,20 @@ settings:
     height: 1.35
     scale: 0.5
     view-range: 16.0
+  supporting:
+    crusher:
+      energy: 40.0
+      ticks: 80
+    electric-furnace:
+      energy: 25.0
+      ticks: 40
+    scanner:
+      radius: 12
+      cost: 100.0
+    fluid-tank:
+      capacity-mb: 16000
+    controller:
+      radius: 10
 ```
 
 All values are clamped to safe ranges and reloaded by `/cc reload`.
@@ -86,6 +105,8 @@ All values are clamped to safe ranges and reloaded by `/cc reload`.
 - `holograms.height`, `holograms.scale` and `holograms.view-range` control placement,
   text size and visibility. The default scale of `0.5` keeps the label compact above
   the machine instead of dominating the screen.
+- `supporting.*` tunes the Stage 11 machines: crusher/furnace CE cost and ticks, scanner
+  radius and cost, tank capacity in millibuckets and the controller's block radius.
 
 ## Generator balance
 
@@ -195,18 +216,37 @@ so it does not depend on a name lookup. Cables also carry custom model data
 placed block itself still shows the ore face. Machines and items placed before the update
 are converted in place on chunk load or placement.
 
+## Supporting machines
+
+- **Industrial Crusher** (T2, 3 in / 3 out): consumes 40 CE and 80 ticks per raw iron, gold
+  or copper and outputs 2 ingots. **Electric Furnace** (T2, 3 in / 3 out): 25 CE and 40 ticks
+  per vanilla smelt (ores, deepslate variants, sand, cobblestone, netherrack, clay, food, logs).
+- **Waste Recycler** (T2, 3 in / 3 out): turns rotten flesh, bones, string, spider eyes,
+  poisonous potatoes, wheat seeds and gravel into Scrap; nine Scrap craft an iron nugget.
+- **Fluid Tank:** stores one fluid type up to `capacity-mb`; right-click with a filled bucket
+  to pour 1,000 mB and with an empty bucket to fill it. **Resource Scanner:** pays CE from its
+  buffer and lists nearby ore blocks in chat.
+- **Machine Controller:** right-click toggles every working machine within `radius` between
+  paused and running; buffers, inventories and progress stay untouched and the paused state
+  survives restarts. **Machine Security Card:** right-click locks a machine to its owner;
+  other players cannot use or break it (`circuitcore.admin` bypasses).
+- **Industrial Backpack:** 27-slot portable storage kept in the item's persistent data; use
+  right-click to open, sneak-right-click next to a container, and it cannot be stacked or
+  nested.
+
 ## Upgrade notes
 
-Existing worlds, machine files and items are compatible. The new config keys are optional;
-servers that keep an old `config.yml` get the documented defaults. Machines keep their
-stored CE, but the lower generator output means buffers will drain faster during long
+Existing worlds, machine files and items are compatible. Machine files move to version 5;
+older files load with paused off, unlocked machines and empty tanks. The new config keys are
+optional; servers that keep an old `config.yml` get the documented defaults. Machines keep
+their stored CE, but the lower generator output means buffers will drain faster during long
 jobs — add a battery bank or a second generator if a line stalls.
 
 ## Install
 
 1. Stop the server.
 2. Put `CircuitCore-0.10.0.jar` in `plugins/`.
-3. Start the server and run `/cc info` (expect 165 items, 44 machine types).
+3. Start the server and run `/cc info` (expect 207 items, 70 machine types).
 4. Place a machine and look above it: the label should show the buffer and status.
 5. Run `/cc guide settings` and toggle **Holograms** to confirm the config round-trip.
 6. Craft a solar panel or cable in the Circuit Workbench to confirm the new recipes.

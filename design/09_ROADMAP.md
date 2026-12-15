@@ -74,7 +74,7 @@ built stage by stage; each stage ships playable, documented and balanced before 
 - Planned Block: a barrier-like block whose appearance can be changed with a block item.
 - Flying Carpet: flight while holding it, fuelled by wool, disabled in configured worlds.
 
-## Stage 11 - Supporting machines
+## Stage 11 - Supporting machines  ✅ shipped
 
 - Industrial Crusher (ore doubling), Fluid Tank (fluids), Electric Furnace (fast smelting),
   Resource Scanner (nearby ore report), Industrial Backpack (portable storage), Machine
