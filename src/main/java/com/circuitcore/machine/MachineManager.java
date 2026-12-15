@@ -177,6 +177,10 @@ public final class MachineManager {
                 continue;
             }
 
+            if (!instance.enabled()) {
+                continue;
+            }
+
             MachineIo.pull(plugin, instance, type);
             if (com.circuitcore.mob.MobGenerator.supports(type.id())) {
                 com.circuitcore.mob.MobGenerator.tick(plugin, instance, type);

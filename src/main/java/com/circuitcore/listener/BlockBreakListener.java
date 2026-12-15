@@ -35,6 +35,13 @@ public final class BlockBreakListener implements Listener {
         if (instance == null) {
             return;
         }
+        if (!com.circuitcore.machine.MachineSecurity.canAccess(event.getPlayer(), instance)) {
+            event.setCancelled(true);
+            event.getPlayer().sendActionBar(net.kyori.adventure.text.Component.text(
+                    "This machine is locked by its owner.",
+                    net.kyori.adventure.text.format.NamedTextColor.RED));
+            return;
+        }
 
         event.setDropItems(false);
         machines.remove(key);

@@ -519,6 +519,23 @@ public final class CraftingService {
                 'A', advanced,
                 'R', vanilla(Material.REDSTONE_BLOCK, 1)));
 
+        shaped("machine_controller", result("machine_controller", 1), List.of(
+                "ICI",
+                "CAC",
+                "IRI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'C', custom("copper_wire"),
+                'A', advanced,
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
+        shaped("security_card", result("security_card", 1), List.of(
+                " A ",
+                "CKC",
+                " A "), Map.of(
+                'A', advanced,
+                'C', custom("copper_wire"),
+                'K', vanilla(Material.TRIPWIRE_HOOK, 1)));
+
         shapeless("planned_block", result("planned_block", 1),
                 vanilla(Material.GLASS, 4), vanilla(Material.IRON_INGOT, 1),
                 vanilla(Material.REDSTONE, 4));

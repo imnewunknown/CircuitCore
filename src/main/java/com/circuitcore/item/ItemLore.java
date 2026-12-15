@@ -105,6 +105,15 @@ public final class ItemLore {
             return lore;
         }
 
+        if (id.equals("security_card")) {
+            lore.add(line("Type: Security tool", NamedTextColor.GRAY));
+            lore.add(line("Right-click a machine to lock it to its owner.", NamedTextColor.WHITE));
+            lore.add(line("Right-click again to unlock it.", NamedTextColor.GRAY));
+            lore.add(line("Locked machines block other players from use and breaking.",
+                    NamedTextColor.DARK_GRAY));
+            return lore;
+        }
+
         if (id.equals("scrap")) {
             lore.add(line("Type: Recycled material", NamedTextColor.GRAY));
             lore.add(line("Made by a Waste Recycler from common junk.", NamedTextColor.WHITE));
@@ -283,6 +292,15 @@ public final class ItemLore {
             lore.add(line("Each scan costs CE from its buffer.", NamedTextColor.GRAY));
             lore.add(line("Tuning lives under settings.supporting.scanner.", NamedTextColor.DARK_GRAY));
             lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            return;
+        }
+
+        if (id.equals("machine_controller")) {
+            lore.add(line("Pauses or resumes nearby machines.", NamedTextColor.WHITE));
+            lore.add(line("Right-click to toggle every machine in range.", NamedTextColor.GRAY));
+            lore.add(line("Paused machines keep their buffers and stop working.", NamedTextColor.GRAY));
+            lore.add(line("Radius lives under settings.supporting.controller.",
+                    NamedTextColor.DARK_GRAY));
             return;
         }
 

@@ -84,6 +84,9 @@ public final class EnergyNetwork {
         }
 
         for (MachineEnergy member : members) {
+            if (!member.instance().enabled()) {
+                continue;
+            }
             GeneratorLogic.produce(member.instance(), member.type(),
                     member.instance().location(), ticks, productionMultiplier);
         }

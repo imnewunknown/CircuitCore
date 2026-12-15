@@ -125,6 +125,9 @@ settings:
     fluid-tank:
       # Capacity in millibuckets (1000 per bucket).
       capacity-mb: 16000
+    controller:
+      # Block radius around a Machine Controller that it can pause/resume.
+      radius: 10
 
   # Floating labels above machines and devices, showing their CE buffer and status.
   holograms:

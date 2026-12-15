@@ -60,6 +60,7 @@ public final class ConfigManager {
     private static final int DEFAULT_SCANNER_RADIUS = 12;
     private static final double DEFAULT_SCANNER_COST = 100.0;
     private static final int DEFAULT_TANK_CAPACITY_MB = 16000;
+    private static final int DEFAULT_CONTROLLER_RADIUS = 10;
 
     private final CircuitCore plugin;
     private int tickPeriod = DEFAULT_TICK_PERIOD;
@@ -113,6 +114,7 @@ public final class ConfigManager {
     private int scannerRadius = DEFAULT_SCANNER_RADIUS;
     private double scannerCost = DEFAULT_SCANNER_COST;
     private int tankCapacityMb = DEFAULT_TANK_CAPACITY_MB;
+    private int controllerRadius = DEFAULT_CONTROLLER_RADIUS;
 
     public ConfigManager(@NotNull CircuitCore plugin) {
         this.plugin = plugin;
@@ -237,6 +239,8 @@ public final class ConfigManager {
                 "settings.supporting.scanner.cost", DEFAULT_SCANNER_COST), 0.0, 100_000.0);
         tankCapacityMb = Math.max(1000, Math.min(1_000_000, plugin.getConfig().getInt(
                 "settings.supporting.fluid-tank.capacity-mb", DEFAULT_TANK_CAPACITY_MB)));
+        controllerRadius = Math.max(1, Math.min(32, plugin.getConfig().getInt(
+                "settings.supporting.controller.radius", DEFAULT_CONTROLLER_RADIUS)));
     }
 
     /**
@@ -594,6 +598,13 @@ public final class ConfigManager {
      */
     public int tankCapacityMb() {
         return tankCapacityMb;
+    }
+
+    /**
+     * @return block radius controlled by one Machine Controller
+     */
+    public int controllerRadius() {
+        return controllerRadius;
     }
 
     private static double clamp(double value, double min, double max) {

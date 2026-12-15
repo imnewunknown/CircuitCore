@@ -70,6 +70,21 @@ public final class MachineInteractListener implements Listener {
         Player player = event.getPlayer();
         event.setCancelled(true);
 
+        if (!com.circuitcore.machine.MachineSecurity.canAccess(player, instance)) {
+            player.sendActionBar(Text.message(plugin, "messages.machine-locked",
+                    "<red>This machine is locked by its owner.</red>"));
+            return;
+        }
+        if (com.circuitcore.machine.MachineSecurity.isCard(plugin.itemRegistry(),
+                event.getItem())) {
+            com.circuitcore.machine.MachineSecurity.toggle(player, instance);
+            return;
+        }
+        if (com.circuitcore.machine.MachineController.supports(type.id())) {
+            com.circuitcore.machine.MachineController.use(plugin, player, instance);
+            return;
+        }
+
         if (com.circuitcore.machine.FluidTank.supports(type.id())) {
             useFluidTank(player, instance, event.getItem());
             return;

@@ -189,6 +189,12 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
             new ItemKey("fluid_tank", 2, Material.TINTED_GLASS, "Fluid Tank", 266);
     public static final ItemKey RESOURCE_SCANNER =
             new ItemKey("resource_scanner", 3, Material.SCULK_SHRIEKER, "Resource Scanner", 267);
+    public static final ItemKey MACHINE_CONTROLLER =
+            new ItemKey("machine_controller", 3, Material.REDSTONE_LAMP,
+                    "Machine Controller", 268);
+    public static final ItemKey SECURITY_CARD =
+            new ItemKey("security_card", 3, Material.TRIPWIRE_HOOK,
+                    "Machine Security Card", 269);
     public static final ItemKey WASTE_RECYCLER =
             new ItemKey("waste_recycler", 2, Material.COMPOSTER, "Waste Recycler", 270);
     public static final ItemKey DNA_SAMPLE =
@@ -480,6 +486,7 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 MACHINE_UPGRADE, PORTABLE_BATTERY, ENERGY_MONITOR, PORTABLE_CHARGER,
                 PLANNED_BLOCK, FLYING_CARPET,
                 SCRAP, CRUSHER, ELECTRIC_FURNACE, FLUID_TANK, RESOURCE_SCANNER,
+                MACHINE_CONTROLLER, SECURITY_CARD,
                 WASTE_RECYCLER,
                 DNA_SAMPLE, MOB_GENERATOR,
                 DIGITAL_COIN, CRYPTO_MINER, COIN_CONVERTER,
