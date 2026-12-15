@@ -288,6 +288,18 @@ public record MachineType(
             "coin_converter", "Coin Converter", 4,
             3000.0, 0.0, 1, 9, Material.CRAFTER, List.of());
 
+    public static final MachineType CRUSHER = new MachineType(
+            "crusher", "Industrial Crusher", 2,
+            1600.0, 8.0, 3, 3, Material.MAGMA_BLOCK, List.of());
+
+    public static final MachineType ELECTRIC_FURNACE = new MachineType(
+            "electric_furnace", "Electric Furnace", 2,
+            2000.0, 10.0, 3, 3, Material.SMOKER, List.of());
+
+    public static final MachineType WASTE_RECYCLER = new MachineType(
+            "waste_recycler", "Waste Recycler", 2,
+            1200.0, 8.0, 3, 3, Material.COMPOSTER, List.of());
+
     public static final MachineType SIGNAL_SENDER = new MachineType(
             "signal_sender", "Signal Sender", 3,
             2000.0, 0.0, 9, 0, Material.TARGET, List.of());
@@ -338,6 +350,7 @@ public record MachineType(
             BATTERY_BANK, BATTERY_BANK_LARGE, REACTOR,
             MOB_GENERATOR,
             CRYPTO_MINER, COIN_CONVERTER,
+            CRUSHER, ELECTRIC_FURNACE, WASTE_RECYCLER,
             SIGNAL_SENDER, SIGNAL_RECEIVER,
             ROBOT_DOCK, AUTO_HARVESTER, WIRELESS_TRANSMITTER, WIRELESS_RECEIVER
     );

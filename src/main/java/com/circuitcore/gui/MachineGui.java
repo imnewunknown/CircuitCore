@@ -9,6 +9,7 @@ import com.circuitcore.machine.MachineIo;
 import com.circuitcore.machine.MachineType;
 import com.circuitcore.machine.MachineUpgrades;
 import com.circuitcore.machine.ResourceMachine;
+import com.circuitcore.machine.VanillaProcessor;
 import com.circuitcore.recipe.ProcessingRecipe;
 import com.circuitcore.util.ItemSerializer;
 import net.kyori.adventure.text.Component;
@@ -333,6 +334,15 @@ public final class MachineGui implements InventoryHolder {
                         NamedTextColor.DARK_GRAY));
                 return named(Material.CLOCK, "Progress", lore);
             }
+            if (VanillaProcessor.supports(type.id())) {
+                lore.add(line(String.format(Locale.ROOT, "Cycle: %.0f%%",
+                        instance.progress() * 100.0), NamedTextColor.WHITE));
+                lore.add(line(bar(instance.progress()), NamedTextColor.AQUA));
+                lore.add(line(status(), NamedTextColor.GRAY));
+                lore.add(line("Put raw items in the top row; take results from the second.",
+                        NamedTextColor.DARK_GRAY));
+                return named(Material.CLOCK, "Progress", lore);
+            }
             lore.add(line(status(), NamedTextColor.GRAY));
             if (type.id().equals("coal_generator") && instance.fuel() > 0.0) {
                 lore.add(line(String.format(Locale.ROOT, "Burn buffer: %,.0f CE", instance.fuel()),
@@ -430,6 +440,15 @@ public final class MachineGui implements InventoryHolder {
             }
             return ResourceMachine.verb(id) + " "
                     + Math.round(instance.progress() * 100.0) + "%";
+        }
+        if (VanillaProcessor.supports(id)) {
+            if (instance.energy() <= 0.0) {
+                return "No power";
+            }
+            if (instance.recipeId() != null) {
+                return "Working " + Math.round(instance.progress() * 100.0) + "%";
+            }
+            return "Idle";
         }
         if (CargoService.isCargo(id)) {
             return instance.energy() > 0.0 ? "Collecting" : "No power";

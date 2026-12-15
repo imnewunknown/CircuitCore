@@ -107,6 +107,17 @@ settings:
       # Worlds where the carpet never grants flight.
       disabled-worlds: []
 
+  # Supporting machines.
+  supporting:
+    crusher:
+      # CE cost and ticks per crushed raw ore (produces double ingots).
+      energy: 40.0
+      ticks: 80
+    electric-furnace:
+      # CE cost and ticks per smelted item.
+      energy: 25.0
+      ticks: 40
+
   # Floating labels above machines and devices, showing their CE buffer and status.
   holograms:
     enabled: true

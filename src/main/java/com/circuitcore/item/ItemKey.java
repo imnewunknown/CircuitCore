@@ -179,6 +179,14 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
             new ItemKey("planned_block", 3, Material.BARRIER, "Planned Block", 261);
     public static final ItemKey FLYING_CARPET =
             new ItemKey("flying_carpet", 4, Material.PHANTOM_MEMBRANE, "Flying Carpet", 262);
+    public static final ItemKey SCRAP =
+            new ItemKey("scrap", 1, Material.FLINT, "Scrap", 263);
+    public static final ItemKey CRUSHER =
+            new ItemKey("crusher", 2, Material.MAGMA_BLOCK, "Industrial Crusher", 264);
+    public static final ItemKey ELECTRIC_FURNACE =
+            new ItemKey("electric_furnace", 2, Material.SMOKER, "Electric Furnace", 265);
+    public static final ItemKey WASTE_RECYCLER =
+            new ItemKey("waste_recycler", 2, Material.COMPOSTER, "Waste Recycler", 270);
     public static final ItemKey DNA_SAMPLE =
             new ItemKey("dna_sample", 3, Material.SLIME_BALL, "DNA Sample", 259);
     public static final ItemKey MOB_GENERATOR =
@@ -467,6 +475,7 @@ public record ItemKey(@NotNull String id, int tier, @NotNull Material material,
                 CAMERA_MODULE, MOTION_SENSOR, WIFI_MODULE, MOTOR, AI_CORE,
                 MACHINE_UPGRADE, PORTABLE_BATTERY, ENERGY_MONITOR, PORTABLE_CHARGER,
                 PLANNED_BLOCK, FLYING_CARPET,
+                SCRAP, CRUSHER, ELECTRIC_FURNACE, WASTE_RECYCLER,
                 DNA_SAMPLE, MOB_GENERATOR,
                 DIGITAL_COIN, CRYPTO_MINER, COIN_CONVERTER,
                 SIGNAL_PANEL, SIGNAL_SENDER, SIGNAL_RECEIVER,

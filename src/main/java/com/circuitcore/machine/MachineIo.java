@@ -66,7 +66,8 @@ public final class MachineIo {
             return;
         }
         List<ProcessingRecipe> recipes = plugin.machineManager().recipes().forMachine(type.id());
-        if (recipes.isEmpty()) {
+        boolean conversion = VanillaProcessor.supports(type.id());
+        if (recipes.isEmpty() && !conversion) {
             return;
         }
         Location location = instance.location().toLocation();
@@ -86,7 +87,9 @@ public final class MachineIo {
                 if (stack == null || stack.getType().isAir()) {
                     continue;
                 }
-                if (!isIngredient(recipes, stack, items)) {
+                if (!isIngredient(recipes, stack, items)
+                        && !(conversion && VanillaProcessor.accepts(type.id(),
+                        items.idOf(stack), stack.getType()))) {
                     continue;
                 }
                 if (insertInput(instance, type, stack)) {

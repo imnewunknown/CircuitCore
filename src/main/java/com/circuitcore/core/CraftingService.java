@@ -473,6 +473,35 @@ public final class CraftingService {
                 'C', advanced,
                 'H', vanilla(Material.HOPPER, 1)));
 
+        shaped("crusher", result("crusher", 1), List.of(
+                "IPI",
+                "MCM",
+                "IRI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'P', vanilla(Material.PISTON, 1),
+                'M', custom("motor"),
+                'C', advanced,
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
+        shaped("electric_furnace", result("electric_furnace", 1), List.of(
+                "ICI",
+                "MFM",
+                "IRI"), Map.of(
+                'I', vanilla(Material.IRON_INGOT, 1),
+                'C', custom("copper_wire"),
+                'M', custom("motor"),
+                'F', vanilla(Material.BLAST_FURNACE, 1),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
+        shaped("waste_recycler", result("waste_recycler", 1), List.of(
+                " A ",
+                "MHM",
+                " R "), Map.of(
+                'A', advanced,
+                'M', custom("copper_wire"),
+                'H', vanilla(Material.HOPPER, 1),
+                'R', vanilla(Material.REDSTONE_BLOCK, 1)));
+
         shapeless("planned_block", result("planned_block", 1),
                 vanilla(Material.GLASS, 4), vanilla(Material.IRON_INGOT, 1),
                 vanilla(Material.REDSTONE, 4));
@@ -651,6 +680,10 @@ public final class CraftingService {
         shapeless("resource_quartz", new ItemStack(Material.QUARTZ, 2),
                 vanilla(Material.NETHERRACK, 1), vanilla(Material.NETHERRACK, 1),
                 vanilla(Material.REDSTONE, 1));
+        shapeless("scrap_iron_nugget", new ItemStack(Material.IRON_NUGGET, 1),
+                custom("scrap"), custom("scrap"), custom("scrap"),
+                custom("scrap"), custom("scrap"), custom("scrap"),
+                custom("scrap"), custom("scrap"), custom("scrap"));
     }
 
     private void shaped(String id, ItemStack result, List<String> shape,

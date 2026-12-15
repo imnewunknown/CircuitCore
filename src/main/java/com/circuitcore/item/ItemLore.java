@@ -105,6 +105,13 @@ public final class ItemLore {
             return lore;
         }
 
+        if (id.equals("scrap")) {
+            lore.add(line("Type: Recycled material", NamedTextColor.GRAY));
+            lore.add(line("Made by a Waste Recycler from common junk.", NamedTextColor.WHITE));
+            lore.add(line("Nine scraps compact into an iron nugget.", NamedTextColor.GRAY));
+            return lore;
+        }
+
         if (id.equals("dna_sample")) {
             lore.add(line("Type: DNA sample", NamedTextColor.GRAY));
             lore.add(line("Drops rarely from player kills.", NamedTextColor.WHITE));
@@ -233,6 +240,31 @@ public final class ItemLore {
                     * consumptionMultiplier) + " CE/t", NamedTextColor.YELLOW));
             lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             lore.add(line("Place it, then right-click to open.", NamedTextColor.DARK_GRAY));
+            return;
+        }
+
+        if (id.equals("crusher")) {
+            lore.add(line("Doubles raw ore into ingots.", NamedTextColor.WHITE));
+            lore.add(line("Accepts raw iron, gold and copper in the top row.", NamedTextColor.GRAY));
+            lore.add(line("Cost and time live under settings.supporting.crusher.", NamedTextColor.GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            return;
+        }
+
+        if (id.equals("electric_furnace")) {
+            lore.add(line("Fast CE-powered smelting.", NamedTextColor.WHITE));
+            lore.add(line("Smelts ores, sand, food and logs from the top row.", NamedTextColor.GRAY));
+            lore.add(line("Cost and time live under settings.supporting.electric-furnace.",
+                    NamedTextColor.GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
+            return;
+        }
+
+        if (id.equals("waste_recycler")) {
+            lore.add(line("Turns common junk into Scrap.", NamedTextColor.WHITE));
+            lore.add(line("Accepts rotten flesh, bones, string, eyes, seeds and gravel.",
+                    NamedTextColor.GRAY));
+            lore.add(line("Buffer: " + money(machine.maxEnergy()) + " CE", NamedTextColor.YELLOW));
             return;
         }
 

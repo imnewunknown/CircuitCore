@@ -184,6 +184,8 @@ public final class MachineManager {
                 com.circuitcore.crypto.CryptoMiner.tick(plugin, instance, type);
             } else if (com.circuitcore.crypto.CoinConverter.supports(type.id())) {
                 com.circuitcore.crypto.CoinConverter.tick(plugin, instance, type);
+            } else if (VanillaProcessor.supports(type.id())) {
+                VanillaProcessor.tick(plugin, instance, type);
             } else if (SignalLink.supports(type.id())) {
                 SignalLink.tick(plugin, instance, type);
             } else if (UtilityRobot.supports(type.id())) {

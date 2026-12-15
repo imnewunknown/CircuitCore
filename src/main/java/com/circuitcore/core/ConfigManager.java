@@ -53,6 +53,10 @@ public final class ConfigManager {
     private static final int DEFAULT_MOB_GENERATOR_INTERVAL = 200;
     private static final double DEFAULT_MOB_GENERATOR_COST = 500.0;
     private static final int DEFAULT_CARPET_FUEL_TICKS = 200;
+    private static final double DEFAULT_CRUSHER_ENERGY = 40.0;
+    private static final int DEFAULT_CRUSHER_TICKS = 80;
+    private static final double DEFAULT_FURNACE_ENERGY = 25.0;
+    private static final int DEFAULT_FURNACE_TICKS = 40;
 
     private final CircuitCore plugin;
     private int tickPeriod = DEFAULT_TICK_PERIOD;
@@ -99,6 +103,10 @@ public final class ConfigManager {
     private boolean flyingCarpetEnabled = true;
     private int flyingCarpetFuelTicks = DEFAULT_CARPET_FUEL_TICKS;
     private java.util.Set<String> flyingCarpetDisabledWorlds = java.util.Set.of();
+    private double crusherEnergy = DEFAULT_CRUSHER_ENERGY;
+    private int crusherTicks = DEFAULT_CRUSHER_TICKS;
+    private double furnaceEnergy = DEFAULT_FURNACE_ENERGY;
+    private int furnaceTicks = DEFAULT_FURNACE_TICKS;
 
     public ConfigManager(@NotNull CircuitCore plugin) {
         this.plugin = plugin;
@@ -208,6 +216,15 @@ public final class ConfigManager {
                 DEFAULT_CARPET_FUEL_TICKS)));
         flyingCarpetDisabledWorlds = java.util.Set.copyOf(plugin.getConfig()
                 .getStringList("settings.cosmetics.flying-carpet.disabled-worlds"));
+        crusherEnergy = clamp(plugin.getConfig().getDouble(
+                "settings.supporting.crusher.energy", DEFAULT_CRUSHER_ENERGY), 0.0, 100_000.0);
+        crusherTicks = Math.max(1, Math.min(2400, plugin.getConfig().getInt(
+                "settings.supporting.crusher.ticks", DEFAULT_CRUSHER_TICKS)));
+        furnaceEnergy = clamp(plugin.getConfig().getDouble(
+                "settings.supporting.electric-furnace.energy", DEFAULT_FURNACE_ENERGY),
+                0.0, 100_000.0);
+        furnaceTicks = Math.max(1, Math.min(2400, plugin.getConfig().getInt(
+                "settings.supporting.electric-furnace.ticks", DEFAULT_FURNACE_TICKS)));
     }
 
     /**
@@ -516,6 +533,34 @@ public final class ConfigManager {
      */
     public @NotNull java.util.Set<String> flyingCarpetDisabledWorlds() {
         return flyingCarpetDisabledWorlds;
+    }
+
+    /**
+     * @return CE cost of crushing one item
+     */
+    public double crusherEnergy() {
+        return crusherEnergy;
+    }
+
+    /**
+     * @return ticks needed to crush one item
+     */
+    public int crusherTicks() {
+        return crusherTicks;
+    }
+
+    /**
+     * @return CE cost of smelting one item in the Electric Furnace
+     */
+    public double furnaceEnergy() {
+        return furnaceEnergy;
+    }
+
+    /**
+     * @return ticks needed to smelt one item in the Electric Furnace
+     */
+    public int furnaceTicks() {
+        return furnaceTicks;
     }
 
     private static double clamp(double value, double min, double max) {
