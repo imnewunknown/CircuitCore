@@ -8,12 +8,10 @@ import java.util.List;
 /**
  * One connected component of cables plus every energy machine touching it.
  *
- * <p>Energy flows in three steps each tick:</p>
- * <ol>
- *     <li>generators fill their own buffer ({@link GeneratorLogic});</li>
- *     <li>the network drains generator buffers, limited by the weakest cable's throughput;</li>
- *     <li>the drained energy fills battery banks first, then other machine buffers.</li>
- * </ol>
+ * <p>Generators fill their own buffers during the machine tick ({@link GeneratorLogic}), so
+ * they keep running even when no cable touches them. Each network tick then moves buffered
+ * energy from generators, limited by the weakest cable's throughput, into battery banks
+ * first and then other machine buffers.</p>
  */
 public final class EnergyNetwork {
 
@@ -21,21 +19,13 @@ public final class EnergyNetwork {
     private final List<LocationKey> cables;
     private final List<MachineEnergy> members;
     private final double throughputPerTick;
-    private final double productionMultiplier;
 
     public EnergyNetwork(@NotNull String world, @NotNull List<LocationKey> cables,
                          @NotNull List<MachineEnergy> members, double throughputPerTick) {
-        this(world, cables, members, throughputPerTick, 1.0);
-    }
-
-    public EnergyNetwork(@NotNull String world, @NotNull List<LocationKey> cables,
-                         @NotNull List<MachineEnergy> members, double throughputPerTick,
-                         double productionMultiplier) {
         this.world = world;
         this.cables = List.copyOf(cables);
         this.members = List.copyOf(members);
         this.throughputPerTick = Math.max(0.0, throughputPerTick);
-        this.productionMultiplier = Math.max(0.0, productionMultiplier);
     }
 
     /**
@@ -81,14 +71,6 @@ public final class EnergyNetwork {
     public void tick(int ticks) {
         if (members.isEmpty()) {
             return;
-        }
-
-        for (MachineEnergy member : members) {
-            if (!member.instance().enabled()) {
-                continue;
-            }
-            GeneratorLogic.produce(member.instance(), member.type(),
-                    member.instance().location(), ticks, productionMultiplier);
         }
 
         moveToSinks(ticks);

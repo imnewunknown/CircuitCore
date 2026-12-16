@@ -199,6 +199,10 @@ public final class MachineManager {
             } else if (ResourceMachine.supports(type.id())) {
                 ResourceMachine.tick(instance, type, plugin.configManager().tickPeriod(),
                         plugin.configManager().consumptionMultiplier());
+            } else if (com.circuitcore.energy.GeneratorLogic.isGenerator(type)) {
+                com.circuitcore.energy.GeneratorLogic.produce(instance, type, key,
+                        plugin.configManager().tickPeriod(),
+                        plugin.configManager().generatorMultiplier());
             } else {
                 processor.tick(instance, type, plugin.configManager().tickPeriod(),
                         plugin.configManager().consumptionMultiplier());

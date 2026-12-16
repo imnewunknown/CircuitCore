@@ -15,6 +15,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Coal generators, solar panels and wind turbines now produce CE on their own without needing
+  a cable attached; previously a standalone generator stayed at 0 CE until a network formed.
 - Machine panels now map output slots past all of a machine's inputs, so Assembler results
   are visible and collectable instead of being written to the wrong slot; the Assembler panel
   also exposes all 12 input slots, making every 10-ingredient device recipe craftable by hand.
