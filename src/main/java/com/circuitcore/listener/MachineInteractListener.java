@@ -218,7 +218,9 @@ public final class MachineInteractListener implements Listener {
             player.getInventory().setItemInMainHand(result);
             return;
         }
-        hand.setAmount(hand.getAmount() - 1);
+        ItemStack remaining = hand.clone();
+        remaining.setAmount(hand.getAmount() - 1);
+        player.getInventory().setItemInMainHand(remaining);
         player.getInventory().addItem(result).values()
                 .forEach(leftover -> player.getWorld()
                         .dropItemNaturally(player.getLocation(), leftover));
@@ -255,6 +257,7 @@ public final class MachineInteractListener implements Listener {
         }
 
         PortableBattery.charge(battery, current);
+        player.getInventory().setItemInMainHand(battery);
         player.playSound(player.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 0.4f,
                 player.isSneaking() ? 0.8f : 1.4f);
         player.sendActionBar(Text.message(plugin, player.isSneaking()
@@ -389,7 +392,9 @@ public final class MachineInteractListener implements Listener {
         if (left <= 0) {
             player.getInventory().setItemInMainHand(null);
         } else {
-            hand.setAmount(left);
+            ItemStack remaining = hand.clone();
+            remaining.setAmount(left);
+            player.getInventory().setItemInMainHand(remaining);
         }
 
         player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_USE, 0.5f, 1.4f);
@@ -428,7 +433,9 @@ public final class MachineInteractListener implements Listener {
         if (left <= 0) {
             player.getInventory().setItemInMainHand(null);
         } else {
-            hand.setAmount(left);
+            ItemStack remaining = hand.clone();
+            remaining.setAmount(left);
+            player.getInventory().setItemInMainHand(remaining);
         }
 
         player.playSound(player.getLocation(), Sound.ITEM_ARMOR_EQUIP_GENERIC, 0.5f, 1.6f);

@@ -91,15 +91,23 @@ public final class PlannedBlockListener implements Listener {
                     NamedTextColor.GRAY));
             return;
         }
-        BlockData data = held.getType().createBlockData();
+        Material material = held.getType();
+        BlockData data = material.createBlockData();
         if (!PlannedBlock.texture(block, data)) {
             return;
         }
         if (player.getGameMode() != GameMode.CREATIVE) {
-            held.setAmount(held.getAmount() - 1);
+            int left = held.getAmount() - 1;
+            if (left <= 0) {
+                player.getInventory().setItemInMainHand(null);
+            } else {
+                ItemStack remaining = held.clone();
+                remaining.setAmount(left);
+                player.getInventory().setItemInMainHand(remaining);
+            }
         }
         player.sendActionBar(Component.text("Texture: "
-                + held.getType().name().toLowerCase(java.util.Locale.ROOT).replace('_', ' '),
+                + material.name().toLowerCase(java.util.Locale.ROOT).replace('_', ' '),
                 NamedTextColor.AQUA));
     }
 }

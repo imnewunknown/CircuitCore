@@ -59,8 +59,17 @@ public final class ResourceMachine {
             return;
         }
 
-        if (!addOutput(instance, type, profile)) {
+        int added = addOutput(instance, type, profile);
+        if (added <= 0) {
             instance.progress(1.0);
+            return;
+        }
+        if (added < profile.yield()) {
+            // Only part of the yield fit: finish the cycle and charge for what was produced
+            // instead of charging full cost and dropping the rest.
+            double partial = cost * (added / (double) profile.yield());
+            instance.energy(Math.max(0.0, instance.energy() - partial));
+            instance.progress(0.0);
             return;
         }
 
@@ -100,13 +109,13 @@ public final class ResourceMachine {
         return profile == null ? "" : profile.label();
     }
 
-    private static boolean addOutput(MachineInstance instance, MachineType type, Profile profile) {
-        boolean moved = false;
+    private static int addOutput(MachineInstance instance, MachineType type, Profile profile) {
+        int moved = 0;
         for (int i = 0; i < profile.yield(); i++) {
             if (!addOne(instance, type, pick(profile.drops()))) {
                 break;
             }
-            moved = true;
+            moved++;
         }
         return moved;
     }

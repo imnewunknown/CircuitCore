@@ -18,6 +18,13 @@ uses [Semantic Versioning](https://semver.org/).
 - Machine panels now map output slots past all of a machine's inputs, so Assembler results
   are visible and collectable instead of being written to the wrong slot; the Assembler panel
   also exposes all 12 input slots, making every 10-ingredient device recipe craftable by hand.
+- Placing a CircuitCore item whose placeholder material is a block (batteries, upgrades,
+  components and devices) is cancelled instead of consuming the custom item as a plain block.
+- Hand-held item changes now write back to the main-hand slot: Portable Battery charge, tank
+  buckets, fuel/upgrade stacks and Planned Block textures stay in sync and cannot duplicate
+  on partial stacks; the Planned Block message no longer reports "air" after the last block.
+- Two-item resource finders charge proportionally when only part of their yield fits instead
+  of charging full energy and dropping the remaining item.
 - Corrected the stale Workbench recipe count in `README.md` and `README.fa.md` (97 → 127)
   and refreshed the recipe summary to match the shipped Stage 11 catalog.
 

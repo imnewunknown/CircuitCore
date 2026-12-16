@@ -39,6 +39,9 @@ public final class BlockPlaceListener implements Listener {
         MachineManager machines = plugin.machineManager();
         MachineType type = machines.type(id).orElse(null);
         if (type == null) {
+            // Custom items use vanilla blocks as placeholder materials; never let them be
+            // placed as plain blocks and lose their CircuitCore identity.
+            event.setCancelled(true);
             return;
         }
 
@@ -49,6 +52,7 @@ public final class BlockPlaceListener implements Listener {
                 com.circuitcore.item.Heads.ensureBlock(block, id);
             }
             if (block.getType() != type.block()) {
+                event.setCancelled(true);
                 plugin.getLogger().warning("Player " + event.getPlayer().getName()
                         + " placed machine item '" + id + "' as " + block.getType()
                         + " (expected " + type.block() + ").");
