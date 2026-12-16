@@ -33,6 +33,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -343,7 +344,8 @@ public final class GuideGui implements InventoryHolder {
         if (craft != null && craft.shapeless()) {
             renderShapeless(craft);
             inventory.setItem(22, named(Material.CARTOGRAPHY_TABLE, "Circuit Workbench recipe",
-                    List.of(line("Combine these items in the Circuit Workbench.", NamedTextColor.GRAY))));
+                    List.of(line("Combine these items in the Circuit Workbench.", NamedTextColor.GRAY),
+                            line("Needs: " + workbenchNeeds(craft), NamedTextColor.WHITE))));
         } else if (craft != null) {
             renderShaped(craft);
             boolean bootstrap = type.id().equals("workbench");
@@ -351,7 +353,8 @@ public final class GuideGui implements InventoryHolder {
                     bootstrap ? "Vanilla crafting table recipe" : "Circuit Workbench recipe",
                     List.of(line(bootstrap
                             ? "Craft this in a normal crafting table, or in the workbench."
-                            : "Arrange these items in the Circuit Workbench.", NamedTextColor.GRAY))));
+                            : "Arrange these items in the Circuit Workbench.", NamedTextColor.GRAY),
+                            line("Needs: " + workbenchNeeds(craft), NamedTextColor.WHITE))));
         } else if (type.id().equals("workbench")) {
             inventory.setItem(22, named(Material.BARRIER, "Starter item",
                     List.of(line("Given to every player with the guide.", NamedTextColor.GRAY),
@@ -446,6 +449,11 @@ public final class GuideGui implements InventoryHolder {
             if (key == null) {
                 continue;
             }
+            if (plugin.research().isLocked(player, id)) {
+                entries.add(new Entry(lockedIcon(key.display()),
+                        new Page(View.ITEM, id, 0)));
+                continue;
+            }
             ItemStack icon = custom(id);
             if (icon == null) {
                 icon = new ItemStack(key.material());
@@ -468,6 +476,11 @@ public final class GuideGui implements InventoryHolder {
                                 NamedTextColor.DARK_GRAY))));
         List<Entry> entries = new ArrayList<>();
         for (String id : GEAR) {
+            ItemKey key = plugin.itemRegistry().byId(id).orElse(null);
+            if (key != null && plugin.research().isLocked(player, id)) {
+                entries.add(new Entry(lockedIcon(key.display()), new Page(View.ITEM, id, 0)));
+                continue;
+            }
             ItemStack icon = custom(id);
             if (icon == null) {
                 continue;
@@ -673,6 +686,7 @@ public final class GuideGui implements InventoryHolder {
             lore.add(line("Produced in:", NamedTextColor.GRAY));
             for (ProcessingRecipe recipe : recipes) {
                 lore.add(line(" - " + machineName(recipe.machine()), NamedTextColor.WHITE));
+                lore.add(line("   Needs: " + processingNeeds(recipe), NamedTextColor.GRAY));
             }
             ProcessingRecipe first = recipes.get(0);
             lore.add(line("Energy: " + money(recipeEnergy(first)) + " CE",
@@ -683,7 +697,9 @@ public final class GuideGui implements InventoryHolder {
                 lore.add(line("Alternate recipes: " + (recipes.size() - 1), NamedTextColor.DARK_GRAY));
             }
         } else if (plugin.craftingService().forResult(key.id()).isPresent()) {
+            WorkbenchRecipe craft = plugin.craftingService().forResult(key.id()).orElseThrow();
             lore.add(line("Crafted at the Circuit Workbench", NamedTextColor.GREEN));
+            lore.add(line("Needs: " + workbenchNeeds(craft), NamedTextColor.WHITE));
         } else {
             lore.add(line("No recipe yet.", NamedTextColor.RED));
             lore.add(line("Use /cc give " + key.id(), NamedTextColor.DARK_GRAY));
@@ -719,15 +735,17 @@ public final class GuideGui implements InventoryHolder {
             if (craft != null && craft.shapeless()) {
                 renderShapeless(craft);
                 inventory.setItem(31, named(Material.CARTOGRAPHY_TABLE, "Circuit Workbench",
-                        List.of(line("Combine these items in the workbench.", NamedTextColor.GRAY))));
+                        List.of(line("Combine these items in the workbench.", NamedTextColor.GRAY),
+                                line("Needs: " + workbenchNeeds(craft), NamedTextColor.WHITE))));
             } else if (craft != null) {
                 renderShaped(craft);
                 boolean bootstrap = key.id().equals("workbench");
                 inventory.setItem(31, named(Material.CARTOGRAPHY_TABLE,
                         bootstrap ? "Vanilla crafting table" : "Circuit Workbench",
                         List.of(line(bootstrap
-                                ? "4 iron, 4 copper and a crafting table."
-                                : "Arrange these items in a 3x3 grid.", NamedTextColor.GRAY))));
+                                ? "Arrange these items in a crafting table." :
+                                "Arrange these items in a 3x3 grid.", NamedTextColor.GRAY),
+                                line("Needs: " + workbenchNeeds(craft), NamedTextColor.WHITE))));
             } else {
                 inventory.setItem(22, named(Material.BARRIER, "No recipe yet",
                         List.of(line("Use /cc give " + key.id(), NamedTextColor.DARK_GRAY))));
@@ -824,24 +842,33 @@ public final class GuideGui implements InventoryHolder {
             if (key == null) {
                 continue;
             }
+            if (plugin.research().isLocked(player, key.id())) {
+                entries.add(new Entry(lockedIcon(key.display()), new Page(View.ITEM, id, 0)));
+                continue;
+            }
             ItemStack icon = custom(id);
             if (icon == null) {
                 icon = new ItemStack(key.material());
             }
-            appendLore(icon, List.of(plugin.research().isLocked(player, id)
-                    ? line("Locked — research at the Research Table.", NamedTextColor.RED)
-                    : line("Click for the recipe.", NamedTextColor.DARK_GRAY)));
+            appendLore(icon, List.of(line("Click for the recipe.", NamedTextColor.DARK_GRAY)));
             entries.add(new Entry(icon, new Page(View.ITEM, id, 0)));
         }
         return entries;
     }
 
+    private @NotNull ItemStack lockedIcon(@NotNull String display) {
+        return named(Material.BARRIER, display + " (locked)",
+                List.of(line("Locked - research at the Research Table.",
+                                NamedTextColor.RED),
+                        line("Click for details.", NamedTextColor.DARK_GRAY)));
+    }
+
     private void renderLocked(@NotNull String display) {
         inventory.setItem(4, named(Material.BARRIER, display + " (locked)",
                 List.of(line("This guide entry is locked for you.", NamedTextColor.GRAY),
-                        line("Hold the item and right-click a Research Table", NamedTextColor.GRAY),
-                        line("to research it permanently.", NamedTextColor.GRAY),
-                        line("The item is not consumed. Research is per player.",
+                        line("Open a Research Table, pick this entry from the list", NamedTextColor.GRAY),
+                        line("and research it permanently for your player.", NamedTextColor.GRAY),
+                        line("Nothing in your inventory is consumed.",
                                 NamedTextColor.DARK_GRAY))));
         inventory.setItem(22, named(Material.ENCHANTING_TABLE, "Research Table",
                 List.of(line("How research works.", NamedTextColor.GRAY))));
@@ -854,41 +881,82 @@ public final class GuideGui implements InventoryHolder {
         if (icon == null) {
             icon = new ItemStack(type.block());
         }
-        List<Component> lore = new ArrayList<>();
         if (plugin.research().isLocked(player, type.id())) {
-            lore.add(line("Locked — research at the Research Table.", NamedTextColor.RED));
-        } else {
-            lore.add(line("Tier " + type.tier(), NamedTextColor.AQUA));
-            lore.add(line(energySummary(type), NamedTextColor.YELLOW));
-            lore.add(line("Recipes: " + plugin.machineManager().recipes()
-                    .forMachine(type.id()).size(), NamedTextColor.GRAY));
+            return lockedIcon(type.display());
         }
+        List<Component> lore = new ArrayList<>();
+        lore.add(line("Tier " + type.tier(), NamedTextColor.AQUA));
+        lore.add(line(energySummary(type), NamedTextColor.YELLOW));
+        lore.add(line("Recipes: " + plugin.machineManager().recipes()
+                .forMachine(type.id()).size(), NamedTextColor.GRAY));
         lore.add(line("Click for details.", NamedTextColor.DARK_GRAY));
         appendLore(icon, lore);
         return icon;
     }
 
     private @NotNull ItemStack recipeIcon(@NotNull ProcessingRecipe recipe) {
+        if (plugin.research().isLocked(player, recipe.output().id())) {
+            return lockedIcon(recipe.output().display());
+        }
         ItemStack icon = custom(recipe.output().id());
         if (icon == null) {
             icon = new ItemStack(recipe.output().material());
         }
         List<Component> lore = new ArrayList<>();
-        if (plugin.research().isLocked(player, recipe.output().id())) {
-            lore.add(line("Locked — research the item to reveal", NamedTextColor.RED));
-            lore.add(line("its inputs, energy and time.", NamedTextColor.RED));
-        } else {
-            lore.add(line("Energy: " + money(recipeEnergy(recipe)) + " CE", NamedTextColor.YELLOW));
-            lore.add(line("Time: " + duration(recipe.seconds()), NamedTextColor.YELLOW));
-            lore.add(line("Inputs:", NamedTextColor.GRAY));
-            for (Ingredient ingredient : recipe.inputs()) {
-                lore.add(line(" - " + ingredient.amount() + "x " + ingredientName(ingredient),
-                        NamedTextColor.DARK_GRAY));
-            }
+        lore.add(line("Energy: " + money(recipeEnergy(recipe)) + " CE", NamedTextColor.YELLOW));
+        lore.add(line("Time: " + duration(recipe.seconds()), NamedTextColor.YELLOW));
+        lore.add(line("Inputs:", NamedTextColor.GRAY));
+        for (Ingredient ingredient : recipe.inputs()) {
+            lore.add(line(" - " + ingredient.amount() + "x " + ingredientName(ingredient),
+                    NamedTextColor.DARK_GRAY));
         }
         lore.add(line("Click for the full recipe.", NamedTextColor.DARK_GRAY));
         appendLore(icon, lore);
         return icon;
+    }
+
+    private @NotNull String processingNeeds(@NotNull ProcessingRecipe recipe) {
+        List<String> parts = new ArrayList<>();
+        for (Ingredient ingredient : recipe.inputs()) {
+            parts.add(ingredient.amount() + "x " + ingredientName(ingredient));
+        }
+        return parts.isEmpty() ? "nothing" : String.join(" + ", parts);
+    }
+
+    private @NotNull String workbenchNeeds(@NotNull WorkbenchRecipe recipe) {
+        Map<String, String> names = new LinkedHashMap<>();
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        if (recipe.shapeless()) {
+            for (ItemStack stack : recipe.shapelessIngredients()) {
+                addNeeded(names, counts, stack);
+            }
+        } else {
+            for (String row : recipe.shape()) {
+                for (int column = 0; column < row.length(); column++) {
+                    ItemStack stack = recipe.ingredients().get(row.charAt(column));
+                    if (stack != null && !stack.getType().isAir()) {
+                        addNeeded(names, counts, stack);
+                    }
+                }
+            }
+        }
+        List<String> parts = new ArrayList<>();
+        for (Map.Entry<String, Integer> entry : counts.entrySet()) {
+            parts.add(entry.getValue() + "x " + names.get(entry.getKey()));
+        }
+        return parts.isEmpty() ? "nothing" : String.join(" + ", parts);
+    }
+
+    private void addNeeded(@NotNull Map<String, String> names,
+                           @NotNull Map<String, Integer> counts,
+                           @NotNull ItemStack stack) {
+        String id = plugin.itemRegistry().idOf(stack);
+        String key = id == null ? "minecraft:" + stack.getType().name() : "cc:" + id;
+        String name = id == null ? prettify(stack.getType().name())
+                : plugin.itemRegistry().byId(id).map(ItemKey::display)
+                .orElse(prettify(stack.getType().name()));
+        names.putIfAbsent(key, name);
+        counts.merge(key, stack.getAmount(), Integer::sum);
     }
 
     private @NotNull ItemStack ingredientIcon(@NotNull Ingredient ingredient) {

@@ -9,7 +9,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -99,6 +102,25 @@ public final class ResearchService {
      */
     public int lockableCount() {
         return lockableIds().size();
+    }
+
+    /**
+     * @return every researchable entry, ordered by tier and display name
+     */
+    public @NotNull List<String> researchableIds() {
+        List<String> ids = new ArrayList<>(lockableIds());
+        ids.sort(Comparator.comparingInt(this::tierOf)
+                .thenComparing(this::displayOf, String.CASE_INSENSITIVE_ORDER));
+        return ids;
+    }
+
+    private @NotNull String displayOf(@NotNull String id) {
+        ItemKey item = plugin.itemRegistry().byId(id).orElse(null);
+        if (item != null) {
+            return item.display();
+        }
+        MachineType type = plugin.machineManager().type(id).orElse(null);
+        return type == null ? id : type.display();
     }
 
     private @NotNull Set<String> lockableIds() {

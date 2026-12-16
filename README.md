@@ -287,13 +287,15 @@ chapter: those recipes and rates appear on the machine pages.
 - Machine pages show the Circuit Workbench layout, tier, energy role and every recipe the
   machine can run.
 - Item pages show the producing machine, inputs, CE cost, duration, output amount and
-  which recipes consume the item.
+  which recipes consume the item. Every recipe page also lists the required ingredients
+  in a `Needs:` line (for both machine and Workbench recipes).
 - `/cc guide <item|machine>` jumps straight to one entry.
 - `/cc guide search <text>` lists matching items and machines in chat; click a result to
   open its page. Matching looks at both display names and ids.
 - Advanced entries (tier `settings.guide.research-min-tier` and above, default 3) start
-  locked. Hold the item and right-click a **Research Table** to unlock that page for your
-  player permanently; the item is not consumed.
+  locked. Locked entries appear as **barrier** icons in chapter lists and pages. Open a
+  **Research Table**, pick any entry from its list and research it to unlock that page for
+  your player permanently; nothing in your inventory is consumed.
 - Sneak + right-click a placed machine, device or workbench with the guide book to open
   its page; sneak + right-click a cable prints the live network stats.
 - Custom-item ingredients on recipe pages are clickable, so a recipe can be followed from
@@ -365,10 +367,11 @@ Advanced guide pages start locked. The threshold is `settings.guide.research-min
 (default `3`): items and machines at that tier or above show a short "locked" card instead
 of their recipe details.
 
-- Hold any CircuitCore item and right-click a **Research Table**. The panel previews the
-  item, shows your progress and offers a **Research this item** button.
-- Research is permanent for that player and stored in the player data; the item is **not
-  consumed**.
+- Right-click a **Research Table** to open its panel. Every researchable entry is listed in
+  the paginated picker; selecting one previews it, shows your progress and offers a
+  **Research this item** button. A held CircuitCore item is preselected automatically.
+- Research is permanent for that player and stored in the player data; nothing in the
+  inventory is **consumed**.
 - A successful scan unlocks exactly that entry and opens its guide page immediately.
 - `/cc research` opens the Research Table page. `/cc guide search` only lists entries you
   have unlocked; when a search matches only locked entries it says how many are locked.

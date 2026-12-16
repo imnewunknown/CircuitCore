@@ -14,7 +14,7 @@ settings:
     # Default navigation sound for players who have not chosen in Settings.
     sounds: true
     # Items and machines at this tier or above stay locked in the guide until the player
-    # scans the item at a Research Table. Use a high value to disable research gating.
+    # researches entries at a Research Table. Use a high value to disable research gating.
     research-min-tier: 3
 
   # Difficulty tuning. Values above 1.0 make the factory stronger/faster,

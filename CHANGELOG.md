@@ -12,6 +12,12 @@ uses [Semantic Versioning](https://semver.org/).
   administrator wiki generated from the live plugin catalogs and config: all 70 machines,
   94 processing recipes, 127 Workbench recipes, 207 items, 52 settings, 60 message keys,
   commands, permissions and troubleshooting, with clickable chapters and master index.
+- **Research Table picker:** the table panel now lists every researchable entry in a
+  paginated picker so you can select an item and research it without holding it; a held
+  item is still preselected, and progress, preview and the Research/Open button remain.
+- Guide recipe pages now list the required ingredients in a `Needs:` line for both machine
+  and Workbench recipes, and locked entries use barrier icons consistently in chapter lists,
+  recipe lists, locked pages and the Research Table picker.
 
 ### Fixed
 

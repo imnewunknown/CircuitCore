@@ -38,9 +38,10 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 - **Machine upgrades:** the new Machine Upgrade item adds up to three levels to a placed
   machine (+25% speed, +50% CE buffer each), applied by right-click or from the machine panel
   and saved with the machine.
-- **Guide research:** advanced guide pages start locked and unlock permanently per player
-  when the item is scanned at a Research Table. The table panel shows progress; the item is
-  never consumed. Tune it with `settings.guide.research-min-tier` (default `3`).
+- **Guide research:** advanced guide pages start locked (marked with barrier icons) and
+  unlock permanently per player from the Research Table. Its panel lists every researchable
+  entry so you can pick what to research; a held item is preselected, progress is shown and
+  nothing is consumed. Tune it with `settings.guide.research-min-tier` (default `3`).
 - **Guide search and inspect:** `/cc guide search <text>` lists clickable item and machine
   results, and sneak + right-click with the guide book opens the page of any placed block
   (cables print live network stats). Custom ingredients in recipes are clickable too.
