@@ -34,8 +34,9 @@ import java.util.Locale;
 /**
  * Machine panel with the energy bar, input/output slots and job progress.
  *
- * <p>Inputs live in the first row ({@code 0…inputSlots-1}), outputs in the second row
- * ({@code 9…9+outputSlots-1}). The panel never writes slot contents itself: every click is
+ * <p>Inputs start in the first row and may spill into the second when a machine has more than
+ * nine of them (the Assembler has twelve). Outputs follow the inputs, starting at
+ * {@code max(9, inputSlots)}. The panel never writes slot contents itself: every click is
  * handled by {@link com.circuitcore.listener.GuiListener}, which keeps the machine state and
  * the open inventory in sync without duplicating items.</p>
  */
@@ -49,6 +50,8 @@ public final class MachineGui implements InventoryHolder {
     private static final int UPGRADE_SLOT = 24;
     private static final int INFO_SLOT = 26;
     private static final int MAX_ROW = 9;
+    /** The Assembler is the widest machine; its twelfth input fills the fourth output-row slot. */
+    private static final int MAX_INPUTS = 12;
 
     private final CircuitCore plugin;
     private final MachineInstance instance;
@@ -56,14 +59,16 @@ public final class MachineGui implements InventoryHolder {
     private final Inventory inventory;
     private final int inputCount;
     private final int outputCount;
+    private final int outputStart;
 
     private MachineGui(@NotNull CircuitCore plugin, @NotNull MachineInstance instance,
                        @NotNull MachineType type) {
         this.plugin = plugin;
         this.instance = instance;
         this.type = type;
-        this.inputCount = Math.min(type.inputSlots(), MAX_ROW);
+        this.inputCount = Math.min(type.inputSlots(), MAX_INPUTS);
         this.outputCount = Math.min(type.outputSlots(), MAX_ROW);
+        this.outputStart = Math.max(OUTPUT_ROW, inputCount);
         this.inventory = Bukkit.createInventory(this, SIZE, title(type));
         fillBackground();
         refreshSlots();
@@ -151,7 +156,7 @@ public final class MachineGui implements InventoryHolder {
      * @return {@code true} when the panel slot is machine output
      */
     public boolean isOutputSlot(int guiSlot) {
-        return guiSlot >= OUTPUT_ROW && guiSlot < OUTPUT_ROW + outputCount;
+        return guiSlot >= outputStart && guiSlot < outputStart + outputCount;
     }
 
     /**
@@ -247,11 +252,25 @@ public final class MachineGui implements InventoryHolder {
      * @return the instance slot, or {@code -1} for decorative slots
      */
     public int instanceSlot(int guiSlot) {
-        if (isInputSlot(guiSlot)) {
+        return instanceSlot(guiSlot, type.inputSlots(), type.outputSlots());
+    }
+
+    /**
+     * Slot math shared with the layout unit tests.
+     *
+     * <p>Outputs begin after the last visible input slot, which is never earlier than the
+     * second row. Their instance indices still begin at the full {@code inputSlots} count,
+     * so machines wider than nine inputs keep their outputs reachable.</p>
+     */
+    static int instanceSlot(int guiSlot, int inputSlots, int outputSlots) {
+        int inputs = Math.min(inputSlots, MAX_INPUTS);
+        int outputs = Math.min(outputSlots, MAX_ROW);
+        int start = Math.max(OUTPUT_ROW, inputs);
+        if (guiSlot >= 0 && guiSlot < inputs) {
             return guiSlot;
         }
-        if (isOutputSlot(guiSlot)) {
-            return inputCount + (guiSlot - OUTPUT_ROW);
+        if (guiSlot >= start && guiSlot < start + outputs) {
+            return inputSlots + (guiSlot - start);
         }
         return -1;
     }
@@ -356,7 +375,7 @@ public final class MachineGui implements InventoryHolder {
         lore.add(line(bar(instance.progress()), NamedTextColor.AQUA));
         String active = instance.recipeId();
         lore.add(line(active == null ? "Idle" : active, NamedTextColor.GRAY));
-        lore.add(line("Drop inputs in the top row.", NamedTextColor.DARK_GRAY));
+        lore.add(line("Drop inputs in the input slots.", NamedTextColor.DARK_GRAY));
         return named(Material.CLOCK, "Progress", lore);
     }
 

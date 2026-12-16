@@ -15,6 +15,9 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Machine panels now map output slots past all of a machine's inputs, so Assembler results
+  are visible and collectable instead of being written to the wrong slot; the Assembler panel
+  also exposes all 12 input slots, making every 10-ingredient device recipe craftable by hand.
 - Corrected the stale Workbench recipe count in `README.md` and `README.fa.md` (97 → 127)
   and refreshed the recipe summary to match the shipped Stage 11 catalog.
 
