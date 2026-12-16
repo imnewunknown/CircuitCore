@@ -25,6 +25,8 @@ uses [Semantic Versioning](https://semver.org/).
   on partial stacks; the Planned Block message no longer reports "air" after the last block.
 - Two-item resource finders charge proportionally when only part of their yield fits instead
   of charging full energy and dropping the remaining item.
+- Cargo Hubs now charge energy and keep the remainder when a stack is only partly moved out of
+  their own output slots, instead of silently keeping the leftover stack for free.
 - Corrected the stale Workbench recipe count in `README.md` and `README.fa.md` (97 → 127)
   and refreshed the recipe summary to match the shipped Stage 11 catalog.
 

@@ -149,11 +149,15 @@ public final class CargoService {
             if (stack == null || stack.getType().isAir()) {
                 continue;
             }
-            if (pushToSinks(stack, sinks, storages) || stack.getAmount() <= 0) {
+            int before = stack.getAmount();
+            boolean movedAll = pushToSinks(stack, sinks, storages) || stack.getAmount() <= 0;
+            if (movedAll) {
                 hub.inventory().remove(slot);
-                spent += COST_PER_STACK;
-            } else {
+            } else if (stack.getAmount() < before) {
                 hub.inventory().put(slot, ItemSerializer.encode(stack));
+            }
+            if (stack.getAmount() < before) {
+                spent += COST_PER_STACK;
             }
         }
         return spent;
