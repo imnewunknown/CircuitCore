@@ -27,6 +27,9 @@ uses [Semantic Versioning](https://semver.org/).
   of charging full energy and dropping the remaining item.
 - Cargo Hubs now charge energy and keep the remainder when a stack is only partly moved out of
   their own output slots, instead of silently keeping the leftover stack for free.
+- Crypto Miners charge proportionally when only part of a multi-coin mint fits in the output
+  slots instead of charging the full cycle cost and losing the overflow coins.
+- Guide command buttons copy the command without a trailing space.
 - Corrected the stale Workbench recipe count in `README.md` and `README.fa.md` (97 → 127)
   and refreshed the recipe summary to match the shipped Stage 11 catalog.
 

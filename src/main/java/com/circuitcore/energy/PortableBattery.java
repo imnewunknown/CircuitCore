@@ -51,7 +51,7 @@ public final class PortableBattery {
     }
 
     /**
-     * Writes the charge back into the item and refreshes its lore.
+     * Writes the charge back into the item's persistent data.
      */
     public static void charge(@NotNull ItemStack stack, double charge) {
         ItemMeta meta = stack.getItemMeta();

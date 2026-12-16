@@ -64,7 +64,8 @@ public final class CryptoMiner {
             return;
         }
 
-        instance.energy(Math.max(0.0, instance.energy() - cost));
+        double charge = inserted < amount ? cost * (inserted / (double) amount) : cost;
+        instance.energy(Math.max(0.0, instance.energy() - charge));
         instance.progress(0.0);
     }
 

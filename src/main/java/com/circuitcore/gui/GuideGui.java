@@ -628,11 +628,12 @@ public final class GuideGui implements InventoryHolder {
             lore.add(line(hint, NamedTextColor.GRAY));
         }
         lore.add(line("Click to copy it into chat.", NamedTextColor.DARK_GRAY));
-        ItemStack stack = named(icon, command, lore);
+        String display = command.stripTrailing();
+        ItemStack stack = named(icon, display, lore);
         inventory.setItem(slot, stack);
         actions.put(slot, clicker -> clicker.sendMessage(Component.text("Click to use ", NamedTextColor.GRAY)
-                .append(Component.text(command.stripTrailing(), NamedTextColor.AQUA)
-                        .clickEvent(ClickEvent.suggestCommand(command)))
+                .append(Component.text(display, NamedTextColor.AQUA)
+                        .clickEvent(ClickEvent.suggestCommand(display)))
                 .append(Component.text(" — or type it yourself.", NamedTextColor.DARK_GRAY))));
     }
 
