@@ -88,10 +88,19 @@ public final class GuideListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGH)
     public void onUse(@NotNull PlayerInteractEvent event) {
         Action action = event.getAction();
         if (action != Action.RIGHT_CLICK_AIR && action != Action.RIGHT_CLICK_BLOCK) {
+            return;
+        }
+        // RIGHT_CLICK_AIR starts with useInteractedBlock DENY because there is no block,
+        // which makes isCancelled() true even though the item use is still allowed.
+        if (event.useItemInHand() == org.bukkit.event.Event.Result.DENY) {
+            return;
+        }
+        if (event.getClickedBlock() != null
+                && event.useInteractedBlock() == org.bukkit.event.Event.Result.DENY) {
             return;
         }
 

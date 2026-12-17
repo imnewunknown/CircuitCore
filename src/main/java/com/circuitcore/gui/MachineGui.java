@@ -17,6 +17,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -24,6 +25,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -52,6 +54,8 @@ public final class MachineGui implements InventoryHolder {
     private static final int MAX_ROW = 9;
     /** The Assembler is the widest machine; its twelfth input fills the fourth output-row slot. */
     private static final int MAX_INPUTS = 12;
+    private static final NamespacedKey EMPTY_SLOT =
+            java.util.Objects.requireNonNull(NamespacedKey.fromString("circuitcore:empty_slot"));
 
     private final CircuitCore plugin;
     private final MachineInstance instance;
@@ -313,9 +317,28 @@ public final class MachineGui implements InventoryHolder {
         }
     }
 
+    /**
+     * @return {@code true} when the stack is the decorative placeholder shown for an
+     *         empty machine slot rather than a real item
+     */
+    public static boolean isEmptyPlaceholder(@Nullable ItemStack stack) {
+        if (stack == null || stack.getType().isAir()) {
+            return true;
+        }
+        ItemMeta meta = stack.getItemMeta();
+        return meta != null && meta.getPersistentDataContainer()
+                .has(EMPTY_SLOT, PersistentDataType.BYTE);
+    }
+
     private static ItemStack slotFiller() {
-        return named(Material.LIGHT_GRAY_STAINED_GLASS_PANE, " ",
+        ItemStack stack = named(Material.LIGHT_GRAY_STAINED_GLASS_PANE, " ",
                 List.of(line("Empty slot", NamedTextColor.DARK_GRAY)));
+        ItemMeta meta = stack.getItemMeta();
+        if (meta != null) {
+            meta.getPersistentDataContainer().set(EMPTY_SLOT, PersistentDataType.BYTE, (byte) 1);
+            stack.setItemMeta(meta);
+        }
+        return stack;
     }
 
     private ItemStack energyIcon() {

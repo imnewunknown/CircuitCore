@@ -26,6 +26,7 @@ public final class FlyingCarpet {
 
     private final CircuitCore plugin;
     private final Set<UUID> granted = new HashSet<>();
+    private final Set<UUID> starved = new HashSet<>();
     private final Map<UUID, Integer> burned = new HashMap<>();
 
     public FlyingCarpet(@NotNull CircuitCore plugin) {
@@ -56,17 +57,27 @@ public final class FlyingCarpet {
                     .contains(player.getWorld().getName())) {
                 release(player);
                 burned.remove(id);
+                starved.remove(id);
                 continue;
             }
 
             GameMode mode = player.getGameMode();
             boolean free = mode == GameMode.CREATIVE || mode == GameMode.SPECTATOR;
             if (!free) {
+                if (starved.contains(id)) {
+                    if (hasWool(player)) {
+                        starved.remove(id);
+                    } else {
+                        release(player);
+                        continue;
+                    }
+                }
                 int progress = burned.getOrDefault(id, 0) + Math.max(1, periodTicks);
                 if (progress >= interval) {
                     if (!burnWool(player)) {
                         release(player);
                         burned.remove(id);
+                        starved.add(id);
                         player.sendActionBar(net.kyori.adventure.text.Component.text(
                                 "The Flying Carpet needs wool.", net.kyori.adventure.text.format.NamedTextColor.RED));
                         continue;
@@ -74,6 +85,8 @@ public final class FlyingCarpet {
                     progress -= interval;
                 }
                 burned.put(id, progress);
+            } else {
+                starved.remove(id);
             }
 
             if (!player.getAllowFlight()) {
@@ -96,6 +109,7 @@ public final class FlyingCarpet {
             }
         }
         granted.clear();
+        starved.clear();
         burned.clear();
     }
 
@@ -114,6 +128,15 @@ public final class FlyingCarpet {
     private boolean isCarpetId(ItemStack stack) {
         String id = plugin.itemRegistry().idOf(stack);
         return id != null && isCarpet(id);
+    }
+
+    private static boolean hasWool(@NotNull Player player) {
+        for (ItemStack stack : player.getInventory().getContents()) {
+            if (stack != null && Tag.WOOL.isTagged(stack.getType())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean burnWool(@NotNull Player player) {

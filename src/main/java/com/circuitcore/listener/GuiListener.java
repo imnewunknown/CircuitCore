@@ -56,6 +56,9 @@ public final class GuiListener implements Listener {
         }
 
         ItemStack current = copy(top.getItem(slot));
+        if (MachineGui.isEmptyPlaceholder(current)) {
+            current = null;
+        }
         ItemStack cursor = copy(event.getCursor());
         boolean right = event.getClick() == ClickType.RIGHT;
 

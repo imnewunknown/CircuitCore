@@ -14,13 +14,22 @@ uses [Semantic Versioning](https://semver.org/).
   commands, permissions and troubleshooting, with clickable chapters and master index.
 - **Research Table picker:** the table panel now lists every researchable entry in a
   paginated picker so you can select an item and research it without holding it; a held
-  item is still preselected, and progress, preview and the Research/Open button remain.
+  item is still preselected, locked entries are listed first, and progress, preview and the
+  Research/Open button remain.
 - Guide recipe pages now list the required ingredients in a `Needs:` line for both machine
   and Workbench recipes, and locked entries use barrier icons consistently in chapter lists,
   recipe lists, locked pages and the Research Table picker.
 
 ### Fixed
 
+- Machine panels now treat the decorative "Empty slot" pane as empty, so items and deposits
+  can be placed into empty input and output slots instead of being rejected as occupied.
+- Right-clicking air with the guide book now opens the guide reliably; Paper reports the
+  interaction as cancelled because the block result is denied even when the item use is
+  allowed, which previously skipped the guide handler.
+- The Flying Carpet no longer re-grants flight while the player has no wool: after the last
+  wool is burned it stays grounded, warns once, and only resumes when wool is available
+  again instead of toggling flight and repeating the warning every interval.
 - Coal generators, solar panels and wind turbines now produce CE on their own without needing
   a cable attached; previously a standalone generator stayed at 0 CE until a network formed.
 - Machine panels now map output slots past all of a machine's inputs, so Assembler results

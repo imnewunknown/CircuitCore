@@ -368,8 +368,9 @@ Advanced guide pages start locked. The threshold is `settings.guide.research-min
 of their recipe details.
 
 - Right-click a **Research Table** to open its panel. Every researchable entry is listed in
-  the paginated picker; selecting one previews it, shows your progress and offers a
-  **Research this item** button. A held CircuitCore item is preselected automatically.
+  the paginated picker with locked entries first; selecting one previews it, shows your
+  progress and offers a **Research this item** button. A held CircuitCore item is preselected
+  automatically.
 - Research is permanent for that player and stored in the player data; nothing in the
   inventory is **consumed**.
 - A successful scan unlocks exactly that entry and opens its guide page immediately.
@@ -423,8 +424,8 @@ of their recipe details.
 - **Planned Block:** places a solid barrier that renders any block you right-click it with; the
   texture block is consumed and breaking the barrier returns the Planned Block item.
 - **Flying Carpet:** hold it to fly. It burns one wool from your inventory every
-  `settings.cosmetics.flying-carpet.fuel-interval-ticks` ticks and can be disabled entirely or
-  per world.
+  `settings.cosmetics.flying-carpet.fuel-interval-ticks` ticks, stays grounded when no wool
+  is left and can be disabled entirely or per world.
 
 ## Supporting machines
 

@@ -18,6 +18,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -53,7 +54,9 @@ public final class ResearchGui implements InventoryHolder {
     private ResearchGui(@NotNull CircuitCore plugin, @NotNull Player player) {
         this.plugin = plugin;
         this.player = player;
-        this.entries = plugin.research().researchableIds();
+        this.entries = new ArrayList<>(plugin.research().researchableIds());
+        this.entries.sort(Comparator.comparing(
+                id -> !plugin.research().isLocked(player, id)));
         ItemStack hand = player.getInventory().getItemInMainHand();
         String handId = hand.getType().isAir() ? null : plugin.itemRegistry().idOf(hand);
         this.selectedId = handId != null ? handId
