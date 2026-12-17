@@ -16,7 +16,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * SlimeFun-style stat lines shown under every CircuitCore item name.
+ * Compact stat lines shown under every CircuitCore item name.
  *
  * <p>The lines are generated from the same {@link MachineType} and {@link CableTier}
  * definitions that drive machine behaviour, so the tooltip cannot drift away from the

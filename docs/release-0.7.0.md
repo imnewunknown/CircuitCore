@@ -21,7 +21,7 @@ range.
   shapeless recipes accept any order. Shift-click crafts as many as the stacks allow.
 - **Starter kit** — every player receives a guide book and a Circuit Workbench on their
   first join. `/cc guidebook` and `/cc workbench` replace lost items.
-- **SlimeFun-style tooltips** — every item description now shows machine CE draw or
+- **Compact tooltips** — every item description now shows machine CE draw or
   output, buffer, slot counts, cable throughput, device range and usage hints.
 - **Remote terminals** — click **Remote Access** on any device to list every machine in
   range and open its real panel. Ranges: smartwatch 16, monitor 24, TV/smartphone 32,

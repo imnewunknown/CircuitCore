@@ -103,7 +103,7 @@ uses [Semantic Versioning](https://semver.org/).
 - **Clickable ingredients:** custom-item ingredients on recipe pages now link to their own
   item pages, so a recipe can be followed from raw parts to the finished product.
 - **Floating machine labels** above every placed machine and device, showing the machine
-  name, live CE buffer and a SlimeFun-style status such as `Working 45%`, `Charging`,
+  name, live CE buffer and a live status such as `Working 45%`, `Charging`,
   `Generating`, `Online` or `No power`. Labels are non-persistent and refresh once per
   second.
 - **Settings page** in the guide (bottom bar, or `/cc guide settings`), open to every
@@ -149,7 +149,7 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- The guide's **Commands** chapter moved to the bottom bar like the SlimeFun guide, and
+- The guide's **Commands** chapter moved to the bottom bar, and
   the **Back** button moved one row up to slot 40.
 - Generator output is slower and fuel is worth less: coal generator 8 CE/t (was 20), solar
   Mk I/II/III 1/3/8 CE/t (was 10/25/60), wind turbine 2 CE/t (was 15), reactor 150 CE/t
@@ -163,7 +163,7 @@ uses [Semantic Versioning](https://semver.org/).
   now live on the machine pages, so the main menu only lists chapters that lead somewhere
   new.
 - The guide's **Back** button now moves one level up (item → its chapter, machine →
-  machine list) instead of replaying the visit history, matching the SlimeFun guide.
+  machine list) instead of replaying the visit history.
 - `/cc give`, `/cc reload` and `/cc debug` are hidden from help, tab completion and the
   guide's **Commands** page for senders without `circuitcore.give` or
   `circuitcore.admin`; the Settings page is public, but its server-wide switches are
@@ -233,7 +233,7 @@ uses [Semantic Versioning](https://semver.org/).
   order, with shift-click crafting up to the available stack sizes.
 - Every player receives a Circuit Workbench on their first join; `/cc workbench` and
   `/cc guidebook` replace lost starter items.
-- SlimeFun-style stat lines on every tooltip: machine draw/output, buffer, slots, cable
+- Compact stat lines on every tooltip: machine draw/output, buffer, slots, cable
   throughput, device range and usage hints.
 - Devices are now **remote terminals**: select **Remote Access** to list every machine in
   range and open its real panel. Ranges: smartwatch 16, monitor 24, TV/smartphone 32,

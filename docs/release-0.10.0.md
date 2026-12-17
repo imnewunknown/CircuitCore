@@ -6,7 +6,7 @@ Loaders: **Paper**, **Purpur**
 Java: **21**
 
 This release makes the factory readable at a glance and a little harder to run. Every
-machine now carries a floating SlimeFun-style label, the guide has a Settings page, and
+machine now carries a floating label, the guide has a Settings page, and
 generator output was rebalanced so solar panels no longer fill a buffer in seconds.
 
 ## Highlights
@@ -128,8 +128,7 @@ battery bank instead of a single solar panel that fills everything instantly.
 ## Guide navigation
 
 - **Back** moved from slot 49 to slot 40 (one row above the bottom) and now goes up one
-  level — item pages return to their chapter, machine pages to the machine list — like the
-  SlimeFun guide.
+  level — item pages return to their chapter, machine pages to the machine list.
 - **Close** stays in the bottom-left at slot 45.
 - **Settings** is at slot 48 and **Commands** at slot 49 in the main menu.
 - Paging still uses slots 48 and 50 on list pages.

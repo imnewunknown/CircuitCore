@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * SlimeFun-style floating labels above placed machines and devices.
+ * Floating labels above placed machines and devices.
  *
  * <p>Each label is a non-persistent {@link TextDisplay} showing the machine name, its CE
  * buffer and a short status. Labels are rebuilt from the live machine registry, so they

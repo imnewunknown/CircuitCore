@@ -235,7 +235,7 @@ public final class GuideGui implements InventoryHolder {
                 List.of(line("Monitors, PCs, phones, servers and consoles.", NamedTextColor.GRAY)),
                 Page.of(View.DEVICES));
 
-        // Utility chapters live in the bottom bar, like the SlimeFun guide.
+        // Utility chapters live in the bottom bar.
         addEntry(SETTINGS_SLOT, Material.COMPARATOR, "Settings",
                 List.of(line("Your guide preferences and live server rates.",
                         NamedTextColor.GRAY)),

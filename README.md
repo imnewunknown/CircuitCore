@@ -4,7 +4,7 @@
 
 > Technology machines, energy and progression for Paper servers.
 
-CircuitCore is a SlimeFun-inspired **technology** plugin: process raw materials into
+CircuitCore is a **technology** plugin: process raw materials into
 circuit boards, build electronic components, assemble devices (PC, laptop, phone,
 server, AI robot) and power everything with a real energy network.
 
@@ -13,7 +13,7 @@ server, AI robot) and power everything with a real energy network.
 - **License:** MIT
 - **Status:** v0.10 (in development)
 
-> Not affiliated with Mojang or SlimeFun.
+> Not affiliated with Mojang.
 
 **PDF wiki:** the complete player and administrator guide for v0.10.0 (Stages 1–11) is in
 [`docs/CircuitCore-Wiki.pdf`](docs/CircuitCore-Wiki.pdf).
@@ -40,7 +40,7 @@ Every CircuitCore item carries its id in the persistent data container under the
 `cc:item` key, so items keep their identity across restarts, shulker boxes and
 inventories. Item stacks are only created through the internal `ItemRegistry`.
 
-Every item tooltip includes a short SlimeFun-style stat block: machines show their CE
+Every item tooltip includes a short stat block: machines show their CE
 draw or output, buffer, slot counts and usage hint, cables show throughput, and devices
 show their remote range and function. The values come from the same definitions that
 drive the machines, so the tooltip cannot drift away from the actual behaviour.
@@ -261,7 +261,7 @@ placed block keeps its ore face.
 
 ## Floating labels and settings
 
-Placed machines and devices show a SlimeFun-style floating label above the block with
+Placed machines and devices show a floating label above the block with
 their name, current CE buffer and a live status such as **Working 45%**, **Charging**,
 **Generating**, **Online** or **No power**. Labels are non-persistent, refresh once per
 second and disappear automatically when the machine is broken or its chunk unloads. The
@@ -281,7 +281,7 @@ first join. Right-click the book, or run `/cc guide`, to open a read-only guide 
 chapters for the quick start, every machine, the PCB chain, components, the chemistry
 chain, devices and gear. The **Settings** and **Commands** chapters sit in the bottom bar;
 the **Back** button is one row above the bottom and goes up one level (item → chapter,
-machine → machine list), like the SlimeFun guide. There is no separate Resources or Energy
+machine → machine list). There is no separate Resources or Energy
 chapter: those recipes and rates appear on the machine pages.
 
 - Machine pages show the Circuit Workbench layout, tier, energy role and every recipe the
