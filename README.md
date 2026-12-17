@@ -11,11 +11,11 @@ server, AI robot) and power everything with a real energy network.
 - **Minecraft:** Paper 1.21.4 (tested on 1.21.11)
 - **Java:** 21
 - **License:** MIT
-- **Status:** v0.10 (in development)
+- **Status:** v1.0.0
 
 > Not affiliated with Mojang.
 
-**PDF wiki:** the complete player and administrator guide for v0.10.0 (Stages 1–11) is in
+**PDF wiki:** the complete player and administrator guide for v1.0.0 (Stages 1–11) is in
 [`docs/CircuitCore-Wiki.pdf`](docs/CircuitCore-Wiki.pdf).
 
 ## Build
@@ -26,7 +26,7 @@ Requires JDK 21 (Gradle can auto-download it through the toolchain resolver).
 ./gradlew build
 ```
 
-The plugin jar is written to `build/libs/CircuitCore-0.10.0.jar`.
+The plugin jar is written to `build/libs/CircuitCore-1.0.0.jar`.
 
 ## Install
 
@@ -526,7 +526,8 @@ loads/unloads. Use `/cc debug energy` to inspect them.
 - **0.9** Curated 25-element table, Chemical Extractor chain, element upgrades — done
 - **0.10** Floating machine labels, guide settings, config-tuned energy and harder generators — done
 - **0.11** Supporting machines: crusher, furnace, recycler, fluid tank, scanner, controller, security, backpack — done
-- **M6** Automation, AI robot, research tree, release
+- **1.0.0** PDF wiki, documentation refresh and release build — done
+- **M6** Automation, AI robot, research tree
 
 Full design docs live in [`design/`](design/00_OVERVIEW.md).
 

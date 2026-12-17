@@ -4,7 +4,7 @@ All notable changes to CircuitCore are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-17
 
 ### Added
 
@@ -19,41 +19,6 @@ uses [Semantic Versioning](https://semver.org/).
 - Guide recipe pages now list the required ingredients in a `Needs:` line for both machine
   and Workbench recipes, and locked entries use barrier icons consistently in chapter lists,
   recipe lists, locked pages and the Research Table picker.
-
-### Fixed
-
-- Machine panels now treat the decorative "Empty slot" pane as empty, so items and deposits
-  can be placed into empty input and output slots instead of being rejected as occupied.
-- Right-clicking air with the guide book now opens the guide reliably; Paper reports the
-  interaction as cancelled because the block result is denied even when the item use is
-  allowed, which previously skipped the guide handler.
-- The Flying Carpet no longer re-grants flight while the player has no wool: after the last
-  wool is burned it stays grounded, warns once, and only resumes when wool is available
-  again instead of toggling flight and repeating the warning every interval.
-- Coal generators, solar panels and wind turbines now produce CE on their own without needing
-  a cable attached; previously a standalone generator stayed at 0 CE until a network formed.
-- Machine panels now map output slots past all of a machine's inputs, so Assembler results
-  are visible and collectable instead of being written to the wrong slot; the Assembler panel
-  also exposes all 12 input slots, making every 10-ingredient device recipe craftable by hand.
-- Placing a CircuitCore item whose placeholder material is a block (batteries, upgrades,
-  components and devices) is cancelled instead of consuming the custom item as a plain block.
-- Hand-held item changes now write back to the main-hand slot: Portable Battery charge, tank
-  buckets, fuel/upgrade stacks and Planned Block textures stay in sync and cannot duplicate
-  on partial stacks; the Planned Block message no longer reports "air" after the last block.
-- Two-item resource finders charge proportionally when only part of their yield fits instead
-  of charging full energy and dropping the remaining item.
-- Cargo Hubs now charge energy and keep the remainder when a stack is only partly moved out of
-  their own output slots, instead of silently keeping the leftover stack for free.
-- Crypto Miners charge proportionally when only part of a multi-coin mint fits in the output
-  slots instead of charging the full cycle cost and losing the overflow coins.
-- Guide command buttons copy the command without a trailing space.
-- Corrected the stale Workbench recipe count in `README.md` and `README.fa.md` (97 → 127)
-  and refreshed the recipe summary to match the shipped Stage 11 catalog.
-
-## [0.10.0] - 2026-12-11
-
-### Added
-
 - **Supporting machines:** Industrial Crusher (doubles raw ore), Electric Furnace (fast CE
   smelting), Waste Recycler (common junk into Scrap), Fluid Tank (bucket-filled single-fluid
   storage), Resource Scanner (CE-powered nearby ore report), Machine Controller (pause/resume
@@ -172,6 +137,34 @@ uses [Semantic Versioning](https://semver.org/).
   player to retype them.
 
 ### Fixed
+
+- Machine panels now treat the decorative "Empty slot" pane as empty, so items and deposits
+  can be placed into empty input and output slots instead of being rejected as occupied.
+- Right-clicking air with the guide book now opens the guide reliably; Paper reports the
+  interaction as cancelled because the block result is denied even when the item use is
+  allowed, which previously skipped the guide handler.
+- The Flying Carpet no longer re-grants flight while the player has no wool: after the last
+  wool is burned it stays grounded, warns once, and only resumes when wool is available
+  again instead of toggling flight and repeating the warning every interval.
+- Coal generators, solar panels and wind turbines now produce CE on their own without needing
+  a cable attached; previously a standalone generator stayed at 0 CE until a network formed.
+- Machine panels now map output slots past all of a machine's inputs, so Assembler results
+  are visible and collectable instead of being written to the wrong slot; the Assembler panel
+  also exposes all 12 input slots, making every 10-ingredient device recipe craftable by hand.
+- Placing a CircuitCore item whose placeholder material is a block (batteries, upgrades,
+  components and devices) is cancelled instead of consuming the custom item as a plain block.
+- Hand-held item changes now write back to the main-hand slot: Portable Battery charge, tank
+  buckets, fuel/upgrade stacks and Planned Block textures stay in sync and cannot duplicate
+  on partial stacks; the Planned Block message no longer reports "air" after the last block.
+- Two-item resource finders charge proportionally when only part of their yield fits instead
+  of charging full energy and dropping the remaining item.
+- Cargo Hubs now charge energy and keep the remainder when a stack is only partly moved out of
+  their own output slots, instead of silently keeping the leftover stack for free.
+- Crypto Miners charge proportionally when only part of a multi-coin mint fits in the output
+  slots instead of charging the full cycle cost and losing the overflow coins.
+- Guide command buttons copy the command without a trailing space.
+- Corrected the stale Workbench recipe count in `README.md` and `README.fa.md` (97 → 127)
+  and refreshed the recipe summary to match the shipped Stage 11 catalog.
 
 - The guide no longer plays click sounds when sounds are disabled.
 - Cables are placed as waxed copper, so they no longer oxidise and vanish from the

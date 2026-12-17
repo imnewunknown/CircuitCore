@@ -1,4 +1,4 @@
-# CircuitCore 0.10.0 — Labels, Settings and a Slower Factory
+# CircuitCore 1.0.0 — Labels, Settings and a Slower Factory
 
 Release channel: **Beta**
 Game version: **1.21.4** (tested on 1.21.11)
@@ -234,6 +234,34 @@ are converted in place on chunk load or placement.
   right-click to open, sneak-right-click next to a container, and it cannot be stacked or
   nested.
 
+## Guide and reliability updates
+
+- **PDF wiki:** `docs/CircuitCore-Wiki.pdf` is a styled, bookmarked player and
+  administrator wiki rebuilt for 1.0.0 from the live plugin catalogs and config, with every
+  machine, recipe, item, element, command, permission and config key.
+- **Research Table picker:** the table panel lists every researchable entry in a paginated
+  picker, so you can select and research entries without holding the item. A held item is
+  still preselected, locked entries are listed first, and progress, preview and the
+  Research/Open button remain.
+- **Guide recipe pages** now show a `Needs:` line with the required ingredients for both
+  machine and Workbench recipes. Locked entries use barrier icons consistently in chapter
+  lists, recipe lists, locked pages and the Research Table picker.
+- **Machine panels** treat the decorative Empty slot pane as empty, map output slots past
+  all inputs so Assembler results are visible and collectable, and expose all 12 Assembler
+  input slots so every device recipe can be crafted by hand.
+- **Standalone generators** (coal generator, solar panels and wind turbine) now produce CE
+  into their own buffer without needing a cable attached.
+- **Flying Carpet** stops granting flight when wool runs out, warns once, and resumes only
+  when wool is available again instead of toggling flight every interval.
+- The guide book reliably opens on right-clicking air, and guide command buttons copy the
+  command without a trailing space.
+- Placing a CircuitCore item whose placeholder material is a block is cancelled instead of
+  consuming the custom item as a plain block. Hand-held item changes write back to the
+  main-hand slot so batteries, tanks, upgrades and Planned Block textures stay in sync.
+- Partial-yield resource finders, Cargo Hub flushes and partial Crypto Miner mints now
+  charge proportionally to what actually moves or fits instead of charging full cost and
+  losing the remainder.
+
 ## Upgrade notes
 
 Existing worlds, machine files and items are compatible. Machine files move to version 5;
@@ -251,7 +279,7 @@ jobs — add a battery bank or a second generator if a line stalls.
 ## Install
 
 1. Stop the server.
-2. Put `CircuitCore-0.10.0.jar` in `plugins/`.
+2. Put `CircuitCore-1.0.0.jar` in `plugins/`.
 3. Start the server and run `/cc info` (expect 207 items, 70 machine types).
 4. Place a machine and look above it: the label should show the buffer and status.
 5. Run `/cc guide settings` and toggle **Holograms** to confirm the config round-trip.
