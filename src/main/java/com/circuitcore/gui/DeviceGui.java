@@ -320,7 +320,22 @@ public final class DeviceGui implements InventoryHolder {
                 lore.add(line("Place a cable next to this block.", NamedTextColor.DARK_GRAY));
             }
         }
-        return named(Material.CHAIN, "Link", lore);
+        return named(chainMaterial(), "Link", lore);
+    }
+
+    /**
+     * 26.x renamed {@code Material.CHAIN} to {@code Material.IRON_CHAIN}. Resolve the
+     * icon at runtime so one jar supports both old and new Paper versions.
+     */
+    private static Material chainMaterial() {
+        for (String name : new String[]{"IRON_CHAIN", "CHAIN"}) {
+            try {
+                return (Material) Material.class.getField(name).get(null);
+            } catch (ReflectiveOperationException ignored) {
+                // Try the other naming scheme.
+            }
+        }
+        return Material.TRIPWIRE_HOOK;
     }
 
     private ItemStack helpIcon() {

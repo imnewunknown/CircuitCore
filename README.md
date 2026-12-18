@@ -8,12 +8,16 @@ CircuitCore is a **technology** plugin: process raw materials into
 circuit boards, build electronic components, assemble devices (PC, laptop, phone,
 server, AI robot) and power everything with a real energy network.
 
-- **Minecraft:** Paper 1.21.4 (tested on 1.21.11)
-- **Java:** 21
+- **Minecraft:** Paper 1.21 – 26.4.1 (tested on 1.21.1, 1.21.11 and 26.4)
+- **Java:** 21+ (Paper 26.x requires Java 25)
 - **License:** MIT
 - **Status:** v1.0.0
 
 > Not affiliated with Mojang.
+
+One jar runs on every Paper release from 1.21 through 26.4.1. Attribute and
+material names that changed between those releases (for example the 1.21.3
+attribute rename and the 26.x chain rename) are resolved at runtime.
 
 **PDF wiki:** the complete player and administrator guide for v1.0.0 (Stages 1–11) is in
 [`docs/CircuitCore-Wiki.pdf`](docs/CircuitCore-Wiki.pdf).

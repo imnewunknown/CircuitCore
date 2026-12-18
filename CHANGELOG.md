@@ -8,6 +8,9 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Paper 1.21 – 26.4.1 support:** one jar runs on every Paper release from 1.21 through
+  26.4.1. The attribute constants renamed in 1.21.3 and the material constants renamed in
+  26.x are resolved at runtime, so older and newer servers share the same build.
 - **PDF wiki:** `docs/CircuitCore-Wiki.pdf` — a styled, bookmarked 77-page player and
   administrator wiki generated from the live plugin catalogs and config: all 70 machines,
   94 processing recipes, 127 Workbench recipes, 207 items, 52 settings, 60 message keys,

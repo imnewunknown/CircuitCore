@@ -2,7 +2,7 @@ name: CircuitCore
 version: '${version}'
 main: com.circuitcore.CircuitCore
 api-version: '1.21'
-description: Technology machines, energy and progression for Paper servers.
+description: Technology machines, energy and progression for Paper 1.21-26.4.
 author: CircuitCore Team
 website: https://github.com/imnewunknown/CircuitCore
 folia-supported: false

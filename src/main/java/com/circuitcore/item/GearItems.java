@@ -28,6 +28,19 @@ public final class GearItems {
 
     private static final Set<String> TIERS = Set.of("copper", "titanium", "iridium");
 
+    // 1.21.3 renamed the attribute constants (dropping GENERIC_); resolve them at runtime
+    // so the same jar works on 1.21 through 26.4.
+    private static final Attribute ATTACK_DAMAGE =
+            attribute("ATTACK_DAMAGE", "GENERIC_ATTACK_DAMAGE");
+    private static final Attribute ARMOR_TOUGHNESS =
+            attribute("ARMOR_TOUGHNESS", "GENERIC_ARMOR_TOUGHNESS");
+    private static final Attribute KNOCKBACK_RESISTANCE =
+            attribute("KNOCKBACK_RESISTANCE", "GENERIC_KNOCKBACK_RESISTANCE");
+    private static final Attribute MAX_HEALTH =
+            attribute("MAX_HEALTH", "GENERIC_MAX_HEALTH");
+    private static final Attribute ATTACK_SPEED =
+            attribute("ATTACK_SPEED", "GENERIC_ATTACK_SPEED");
+
     private static final Set<String> TOOLS = Set.of("sword", "pickaxe", "axe", "shovel", "hoe");
 
     private static final Set<String> ARMOUR =
@@ -129,7 +142,7 @@ public final class GearItems {
                 case "pickaxe", "axe" -> damage * 0.75;
                 default -> damage * 0.5;
             };
-            add(meta, namespace, key.id(), "attack", Attribute.ATTACK_DAMAGE, bonus,
+            add(meta, namespace, key.id(), "attack", ATTACK_DAMAGE, bonus,
                     EquipmentSlotGroup.MAINHAND);
         }
 
@@ -140,13 +153,13 @@ public final class GearItems {
                 case "leggings" -> EquipmentSlotGroup.LEGS;
                 default -> EquipmentSlotGroup.FEET;
             };
-            add(meta, namespace, key.id(), "toughness", Attribute.ARMOR_TOUGHNESS, toughness, slot);
+            add(meta, namespace, key.id(), "toughness", ARMOR_TOUGHNESS, toughness, slot);
             if (knockback > 0.0) {
                 add(meta, namespace, key.id(), "knockback",
-                        Attribute.KNOCKBACK_RESISTANCE, knockback, slot);
+                        KNOCKBACK_RESISTANCE, knockback, slot);
             }
             if (health > 0.0 && parts.piece().equals("chestplate")) {
-                add(meta, namespace, key.id(), "health", Attribute.MAX_HEALTH, health, slot);
+                add(meta, namespace, key.id(), "health", MAX_HEALTH, health, slot);
             }
         }
 
@@ -177,9 +190,9 @@ public final class GearItems {
     private static void applyTech(ItemMeta meta, ItemKey key, NamespacedKey itemKey,
                                   TechSpec tech) {
         String namespace = itemKey.getNamespace();
-        add(meta, namespace, key.id(), "attack", Attribute.ATTACK_DAMAGE, tech.damage(),
+        add(meta, namespace, key.id(), "attack", ATTACK_DAMAGE, tech.damage(),
                 EquipmentSlotGroup.MAINHAND);
-        add(meta, namespace, key.id(), "speed", Attribute.ATTACK_SPEED, tech.speed(),
+        add(meta, namespace, key.id(), "speed", ATTACK_SPEED, tech.speed(),
                 EquipmentSlotGroup.MAINHAND);
 
         if (meta instanceof Damageable damageable) {
@@ -200,14 +213,14 @@ public final class GearItems {
     private static void applyTechArmour(ItemMeta meta, ItemKey key, NamespacedKey itemKey,
                                         TechArmour armour) {
         String namespace = itemKey.getNamespace();
-        add(meta, namespace, key.id(), "toughness", Attribute.ARMOR_TOUGHNESS,
+        add(meta, namespace, key.id(), "toughness", ARMOR_TOUGHNESS,
                 armour.toughness(), armour.slot());
         if (armour.knockback() > 0.0) {
             add(meta, namespace, key.id(), "knockback",
-                    Attribute.KNOCKBACK_RESISTANCE, armour.knockback(), armour.slot());
+                    KNOCKBACK_RESISTANCE, armour.knockback(), armour.slot());
         }
         if (armour.health() > 0.0) {
-            add(meta, namespace, key.id(), "health", Attribute.MAX_HEALTH,
+            add(meta, namespace, key.id(), "health", MAX_HEALTH,
                     armour.health(), armour.slot());
         }
 
@@ -235,6 +248,17 @@ public final class GearItems {
         meta.addAttributeModifier(attribute, new AttributeModifier(
                 new NamespacedKey(namespace, id + "_" + suffix), amount,
                 AttributeModifier.Operation.ADD_NUMBER, slot));
+    }
+
+    private static Attribute attribute(String modern, String legacy) {
+        for (String name : new String[]{modern, legacy}) {
+            try {
+                return (Attribute) Attribute.class.getField(name).get(null);
+            } catch (ReflectiveOperationException ignored) {
+                // Try the legacy name on 1.21.0-1.21.2.
+            }
+        }
+        throw new IllegalStateException("Unsupported Attribute API: " + modern);
     }
 
     private static String decimal(double value) {

@@ -1,9 +1,9 @@
 # CircuitCore 1.0.0 — Labels, Settings and a Slower Factory
 
 Release channel: **Beta**
-Game version: **1.21.4** (tested on 1.21.11)
+Game version: **1.21 – 26.4.1** (tested on 1.21.1, 1.21.11 and 26.4)
 Loaders: **Paper**, **Purpur**
-Java: **21**
+Java: **21+** (Paper 26.x requires Java 25)
 
 This release makes the factory readable at a glance and a little harder to run. Every
 machine now carries a floating label, the guide has a Settings page, and
@@ -11,6 +11,9 @@ generator output was rebalanced so solar panels no longer fill a buffer in secon
 
 ## Highlights
 
+- **One jar for Paper 1.21 – 26.4.1:** the plugin now compiles against the 1.21 API and
+  resolves the attribute names renamed in 1.21.3 and the material names renamed in 26.x at
+  runtime, so the same build runs on every release from 1.21 through 26.4.1.
 - **Supporting machines:** an Industrial Crusher doubles raw ore, an Electric Furnace smelts
   quickly, a Waste Recycler turns junk into Scrap, a Fluid Tank stores one fluid with buckets,
   a Resource Scanner reports nearby ores for CE, a Machine Controller pauses or resumes nearby
