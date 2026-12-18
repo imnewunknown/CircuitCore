@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commands &amp; Permissions &middot; CircuitCore Wiki</title>
+<meta name="description" content="Every command, alias, permission and default access level.">
+<meta property="og:title" content="Commands &amp; Permissions &middot; CircuitCore Wiki">
+<meta property="og:description" content="Every command, alias, permission and default access level.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+    <img src="assets/icon.png" alt="CircuitCore">
+    <div><b>CircuitCore</b><span>Wiki &middot; v1.0.0</span></div>
+  </a>
+  <nav class="nav"><div class="group"><div class="group-title">Getting Started</div><a href="index.html"><span>Home</span></a><a href="installation.html"><span>Installation</span></a><a href="quick-start.html"><span>Quick Start</span></a><a href="compatibility.html"><span>Compatibility</span></a></div><div class="group"><div class="group-title">Gameplay</div><a href="energy.html"><span>Energy</span></a><a href="machines.html"><span>Machines &amp; Automation</span></a><a href="components-devices.html"><span>Components &amp; Devices</span></a><a href="gear.html"><span>Gear &amp; Cosmetics</span></a><a href="chemistry.html"><span>Chemistry</span></a><a href="guide-research.html"><span>Guide &amp; Research</span></a><a href="economy-mobs.html"><span>Economy &amp; Mobs</span></a></div><div class="group"><div class="group-title">Reference</div><a href="commands-permissions.html" class="active"><span>Commands &amp; Permissions</span></a><a href="configuration.html"><span>Configuration</span></a><a href="faq.html"><span>FAQ</span></a><a href="changelog.html"><span>Changelog</span></a></div></nav>
+  <div class="side-foot">MIT License &middot; <a href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">GitHub</a></div>
+</aside>
+<div class="scrim"></div>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+  <div class="crumb">Wiki <span style="opacity:.5">/</span> <b>Commands &amp; Permissions</b></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="siteSearch" type="search" placeholder="Search the wiki..." autocomplete="off" aria-label="Search the wiki">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</header>
+<main>
+  <article class="article">
+    <div class="page-head"><span class="eyebrow">CircuitCore Wiki</span><h1>Commands &amp; Permissions</h1><p class="lead">Every command, alias, permission and default access level.</p></div>
+    <nav class="toc"><div class="toc-title">On this page</div><div class="toc-list">
+<ul>
+<li><a href="#commands">Commands</a></li>
+<li><a href="#permissions">Permissions</a></li>
+<li><a href="#command-notes">Command notes</a></li>
+</ul>
+</div>
+</nav>
+    <h2 id="commands">Commands</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Permission</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/cc help</code></td>
+<td><code>circuitcore.use</code></td>
+<td>Show help</td>
+</tr>
+<tr>
+<td><code>/cc guide [item\|machine\|elements\|settings]</code></td>
+<td><code>circuitcore.guide</code></td>
+<td>Open the in-game guide</td>
+</tr>
+<tr>
+<td><code>/cc guide search &lt;text&gt;</code></td>
+<td><code>circuitcore.guide</code></td>
+<td>Find items and machines with clickable results</td>
+</tr>
+<tr>
+<td><code>/cc research</code></td>
+<td><code>circuitcore.research</code></td>
+<td>Open the Research Table guide page</td>
+</tr>
+<tr>
+<td><code>/cc guidebook</code></td>
+<td><code>circuitcore.guide</code></td>
+<td>Get another guide book</td>
+</tr>
+<tr>
+<td><code>/cc workbench</code></td>
+<td><code>circuitcore.guide</code></td>
+<td>Get another Circuit Workbench</td>
+</tr>
+<tr>
+<td><code>/cc info</code></td>
+<td><code>circuitcore.use</code></td>
+<td>Plugin information and machine count</td>
+</tr>
+<tr>
+<td><code>/cc give &lt;id&gt; [amount]</code></td>
+<td><code>circuitcore.give</code></td>
+<td>Give a CircuitCore item (op)</td>
+</tr>
+<tr>
+<td><code>/cc debug machine &lt;list\|place\|break\|save\|energy\|fuel\|insert\|items&gt;</code></td>
+<td><code>circuitcore.admin</code></td>
+<td>Inspect and test machines</td>
+</tr>
+<tr>
+<td><code>/cc debug item &lt;id\|all&gt;</code></td>
+<td><code>circuitcore.admin</code></td>
+<td>Build one or every registered item</td>
+</tr>
+<tr>
+<td><code>/cc debug energy</code></td>
+<td><code>circuitcore.admin</code></td>
+<td>List cable networks and stored CE</td>
+</tr>
+<tr>
+<td><code>/cc reload</code></td>
+<td><code>circuitcore.admin</code></td>
+<td>Reload configuration</td>
+</tr>
+</tbody>
+</table>
+<p>Help, tab completion and the guide's <strong>Commands</strong> page hide <code>give</code>, <code>reload</code> and <code>debug</code>
+from senders who lack the matching permission. Commands in the guide can be clicked to get
+a click-to-use link in chat. The guide's Settings page is public; its server-wide switches
+require <code>circuitcore.settings</code> (default <code>op</code>).</p>
+<h2 id="permissions">Permissions</h2>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>circuitcore.use</code></td>
+<td>Everyone</td>
+<td>Basic CircuitCore commands such as <code>/cc help</code> and <code>/cc info</code></td>
+</tr>
+<tr>
+<td><code>circuitcore.give</code></td>
+<td>OP</td>
+<td><code>/cc give &lt;id&gt; [amount]</code> &mdash; give CircuitCore items</td>
+</tr>
+<tr>
+<td><code>circuitcore.guide</code></td>
+<td>Everyone</td>
+<td>Open the in-game guide, <code>/cc guidebook</code>, <code>/cc workbench</code></td>
+</tr>
+<tr>
+<td><code>circuitcore.research</code></td>
+<td>Everyone</td>
+<td>Open the Research Table page and use research commands</td>
+</tr>
+<tr>
+<td><code>circuitcore.admin</code></td>
+<td>OP</td>
+<td><code>/cc reload</code> and <code>/cc debug ...</code></td>
+</tr>
+<tr>
+<td><code>circuitcore.settings</code></td>
+<td>OP</td>
+<td>Change server-wide guide settings such as holograms</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Help, tab completion and the guide's <strong>Commands</strong> page hide <code>give</code>, <code>reload</code> and <code>debug</code> from senders who lack the matching permission.</li>
+<li>Commands in the guide can be clicked to get a click-to-use link in chat.</li>
+<li>The guide's Settings page is public, but its server-wide switches require <code>circuitcore.settings</code>.</li>
+</ul>
+<h2 id="command-notes">Command notes</h2>
+<ul>
+<li><code>/cc</code> and <code>/cc help</code> show the help list.</li>
+<li><code>/cc guide &lt;item|machine|elements|settings&gt;</code> jumps straight to a guide entry.</li>
+<li><code>/cc guide search &lt;text&gt;</code> lists matching items and machines in chat; results are clickable.</li>
+<li><code>/cc debug machine &lt;list|place|break|save|energy|fuel|insert|items&gt;</code> inspects and tests machines.</li>
+<li><code>/cc debug energy</code> lists cable networks and stored CE.</li>
+<li><code>/cc debug item &lt;id|all&gt;</code> builds one or every registered item.</li>
+</ul>
+    <div class="pager"><a class="prev" href="economy-mobs.html"><small>Previous</small>&larr; Economy &amp; Mobs</a><a class="next" href="configuration.html"><small>Next</small>Configuration &rarr;</a></div>
+  </article>
+  <footer class="site">
+    <span>CircuitCore 1.0.0 &middot; Not affiliated with Mojang or Microsoft.</span>
+    <span><a href="https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0">Release</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore">Source</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/blob/main/docs/CircuitCore-Wiki.pdf">PDF wiki</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/issues">Issues</a></span>
+  </footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

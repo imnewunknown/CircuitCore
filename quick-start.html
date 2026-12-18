@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick Start &middot; CircuitCore Wiki</title>
+<meta name="description" content="Your first hour with CircuitCore: the guide, the workbench, power and the PCB chain.">
+<meta property="og:title" content="Quick Start &middot; CircuitCore Wiki">
+<meta property="og:description" content="Your first hour with CircuitCore: the guide, the workbench, power and the PCB chain.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+    <img src="assets/icon.png" alt="CircuitCore">
+    <div><b>CircuitCore</b><span>Wiki &middot; v1.0.0</span></div>
+  </a>
+  <nav class="nav"><div class="group"><div class="group-title">Getting Started</div><a href="index.html"><span>Home</span></a><a href="installation.html"><span>Installation</span></a><a href="quick-start.html" class="active"><span>Quick Start</span></a><a href="compatibility.html"><span>Compatibility</span></a></div><div class="group"><div class="group-title">Gameplay</div><a href="energy.html"><span>Energy</span></a><a href="machines.html"><span>Machines &amp; Automation</span></a><a href="components-devices.html"><span>Components &amp; Devices</span></a><a href="gear.html"><span>Gear &amp; Cosmetics</span></a><a href="chemistry.html"><span>Chemistry</span></a><a href="guide-research.html"><span>Guide &amp; Research</span></a><a href="economy-mobs.html"><span>Economy &amp; Mobs</span></a></div><div class="group"><div class="group-title">Reference</div><a href="commands-permissions.html"><span>Commands &amp; Permissions</span></a><a href="configuration.html"><span>Configuration</span></a><a href="faq.html"><span>FAQ</span></a><a href="changelog.html"><span>Changelog</span></a></div></nav>
+  <div class="side-foot">MIT License &middot; <a href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">GitHub</a></div>
+</aside>
+<div class="scrim"></div>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+  <div class="crumb">Wiki <span style="opacity:.5">/</span> <b>Quick Start</b></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="siteSearch" type="search" placeholder="Search the wiki..." autocomplete="off" aria-label="Search the wiki">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</header>
+<main>
+  <article class="article">
+    <div class="page-head"><span class="eyebrow">CircuitCore Wiki</span><h1>Quick Start</h1><p class="lead">Your first hour with CircuitCore: the guide, the workbench, power and the PCB chain.</p></div>
+    <nav class="toc"><div class="toc-title">On this page</div><div class="toc-list">
+<ul>
+<li><a href="#your-first-join">Your first join</a></li>
+<li><a href="#step-1-bootstrap-copper">Step 1 &mdash; Bootstrap copper</a></li>
+<li><a href="#step-2-build-power">Step 2 &mdash; Build power</a></li>
+<li><a href="#step-3-run-the-pcb-chain">Step 3 &mdash; Run the PCB chain</a></li>
+<li><a href="#step-4-automate">Step 4 &mdash; Automate</a></li>
+<li><a href="#starter-checklist">Starter checklist</a></li>
+<li><a href="#circuit-workbench">Circuit Workbench</a></li>
+<li><a href="#items-and-identity">Items and identity</a></li>
+</ul>
+</div>
+</nav>
+    <h2 id="your-first-join">Your first join</h2>
+<p>Every new player receives two starter items:</p>
+<ol>
+<li><strong>CircuitCore Guide</strong> &mdash; right-click the book (or run <code>/cc guide</code>) to open the in-game guide.</li>
+<li><strong>Circuit Workbench</strong> &mdash; place it like a block and right-click to open the 3x3 recipe grid.</li>
+</ol>
+<p>Lost them? Run <code>/cc guidebook</code> or <code>/cc workbench</code>. If you have no workbench at all, craft one in a vanilla crafting table from 4 iron ingots, 4 copper ingots and a crafting table:</p>
+<pre><code class="language-text">I C I
+C T C
+I C I      I = iron ingot, C = copper ingot, T = crafting table
+</code></pre>
+<h2 id="step-1-bootstrap-copper">Step 1 &mdash; Bootstrap copper</h2>
+<p>Machines are built in the <strong>Circuit Workbench</strong>, not the vanilla crafting table. To bootstrap the first machine, combine two copper ingots into one copper wire directly in the workbench. Later, the Wire Drawer turns one copper plate into four wires. The guide shows the exact workbench layout for every machine.</p>
+<h2 id="step-2-build-power">Step 2 &mdash; Build power</h2>
+<p>Build a <strong>Hand Crank</strong> or <strong>Coal Generator</strong> (coal, charcoal and coal blocks are valid fuel). Place machines next to <strong>Cables</strong> so they share a network, or use standalone generators that fill their own buffer. Open a machine panel with a normal right-click to see the energy bar, slots, progress and network size.</p>
+<h2 id="step-3-run-the-pcb-chain">Step 3 &mdash; Run the PCB chain</h2>
+<p>The whole basic circuit board chain runs inside machines:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Machine</th>
+<th>Recipe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Refine</td>
+<td>Compressor</td>
+<td>1 copper ingot → 1 copper plate (10 CE)</td>
+</tr>
+<tr>
+<td>Draw</td>
+<td>Wire Drawer</td>
+<td>1 copper plate → 4 copper wire (5 CE)</td>
+</tr>
+<tr>
+<td>Smelt</td>
+<td>Smelter</td>
+<td>2 coal → 1 plastic pellet (10 CE)</td>
+</tr>
+<tr>
+<td>Print</td>
+<td>3D Printer</td>
+<td>2 sand + 1 plastic pellet → 1 fiberglass sheet (25 CE)</td>
+</tr>
+<tr>
+<td>Print</td>
+<td>3D Printer</td>
+<td>2 fiberglass + 1 plastic pellet → 1 blank PCB (40 CE)</td>
+</tr>
+<tr>
+<td>Laminate</td>
+<td>Compressor</td>
+<td>1 blank PCB + 2 copper plates → copper-clad board (40 CE)</td>
+</tr>
+<tr>
+<td>Etch</td>
+<td>PCB Etcher</td>
+<td>copper-clad board + etchant → etched board (50 CE)</td>
+</tr>
+<tr>
+<td>Solder</td>
+<td>Solder Station</td>
+<td>water bottle + redstone → etchant (5 CE)</td>
+</tr>
+<tr>
+<td>Solder</td>
+<td>Solder Station</td>
+<td>etched board + 4 copper wire + redstone → <strong>basic circuit board</strong> (30 CE)</td>
+</tr>
+</tbody>
+</table>
+<p>Drop inputs into the top row of a machine panel and take finished items from the second
+row. Working machines are served before battery banks, so a connected coal generator
+keeps the chain running. Machine items themselves are built in the Circuit Workbench; the
+processing recipes above run inside the machines.</p>
+<h2 id="step-4-automate">Step 4 &mdash; Automate</h2>
+<ul>
+<li>Add a <strong>Cargo Hub</strong> to a cable network to collect finished output from every machine on that network.</li>
+<li>Craft <strong>Resource Finders</strong> or a <strong>Resource Generator</strong> for renewable ores, ingots and gems.</li>
+<li>Build a <strong>Research Table</strong> to unlock advanced guide entries.</li>
+<li>Use <strong>Machine Upgrades</strong> on placed machines for more speed and buffer.</li>
+</ul>
+<h2 id="starter-checklist">Starter checklist</h2>
+<ul>
+<li>[ ] Open <code>/cc guide</code> and read the Quick Start chapter</li>
+<li>[ ] Craft a Hand Crank or Coal Generator</li>
+<li>[ ] Build a Compressor, Wire Drawer and Solder Station</li>
+<li>[ ] Produce your first <strong>Basic Circuit Board</strong></li>
+<li>[ ] Connect machines with Copper Cables</li>
+<li>[ ] Add a Cargo Hub and a chest for automatic pickup</li>
+<li>[ ] Research your first advanced entry at a Research Table</li>
+</ul>
+<h2 id="circuit-workbench">Circuit Workbench</h2>
+<p>CircuitCore machines are <strong>not</strong> registered with the vanilla crafting table, so they never
+mix with vanilla recipes or appear in the recipe book. Instead:</p>
+<ol>
+<li>Every player receives a <strong>Circuit Workbench</strong> on their first join (and can get another
+   with <code>/cc workbench</code>).</li>
+<li>Place it like any block and right-click it to open a 3x3 recipe grid.</li>
+<li>Arrange the ingredients, then click the result to craft one item or shift-click it to
+   craft as many as the grid allows.</li>
+</ol>
+<p>The nine grid slots are stored in the placed workbench, so ingredients survive closing the
+panel, breaking the block and server restarts. Breaking the workbench drops everything in
+its grid together with the workbench item. The guide shows the exact workbench layout for
+every machine.</p>
+<p>The workbench holds <strong>127 recipes</strong>: 64 machine types (every machine except the six
+placeable devices built in the Assembler), all 43 gear pieces, the four robot modules,
+eight tools/upgrades/utilities, the Signal Panel and manual copper wire, plus six vanilla
+resource-conversion loops. <code>/cc give</code> is only needed for testing, never for progression.</p>
+<p>If a player has no workbench at all, one can be crafted in a normal crafting table from
+4 iron ingots, 4 copper ingots and a crafting table:</p>
+<pre><code class="language-text">I C I
+C T C
+I C I      I = iron ingot, C = copper ingot, T = crafting table
+</code></pre>
+<p>To bootstrap the first machine, two copper ingots can be combined into one copper wire
+directly in the workbench; the Wire Drawer later turns one copper plate into four wires.</p>
+<h2 id="items-and-identity">Items and identity</h2>
+<p>Every CircuitCore item carries its id in the persistent data container under the
+<code>cc:item</code> key, so items keep their identity across restarts, shulker boxes and
+inventories. Item stacks are only created through the internal <code>ItemRegistry</code>.</p>
+<p>Every item tooltip includes a short stat block: machines show their CE
+draw or output, buffer, slot counts and usage hint, cables show throughput, and devices
+show their remote range and function. The values come from the same definitions that
+drive the machines, so the tooltip cannot drift away from the actual behaviour.</p>
+<p>Placed machines are tracked per block and saved to
+<code>plugins/CircuitCore/machines/&lt;world&gt;.json</code>:</p>
+<pre><code class="language-json">{&quot;version&quot;:1,&quot;machines&quot;:[{&quot;id&quot;:&quot;...&quot;,&quot;type&quot;:&quot;compressor&quot;,&quot;x&quot;:10,&quot;y&quot;:64,&quot;z&quot;:-3,&quot;energy&quot;:120.0,&quot;progress&quot;:0.4,&quot;fuel&quot;:0.0,&quot;recipe&quot;:&quot;copper_plate&quot;,&quot;inv&quot;:{}}]}
+</code></pre>
+<p>Saving runs every 5 minutes (configurable) and on shutdown; state is restored on the
+next start. An in-progress job keeps its recipe id and progress, so it resumes after a
+restart.</p>
+    <div class="pager"><a class="prev" href="installation.html"><small>Previous</small>&larr; Installation</a><a class="next" href="compatibility.html"><small>Next</small>Compatibility &rarr;</a></div>
+  </article>
+  <footer class="site">
+    <span>CircuitCore 1.0.0 &middot; Not affiliated with Mojang or Microsoft.</span>
+    <span><a href="https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0">Release</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore">Source</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/blob/main/docs/CircuitCore-Wiki.pdf">PDF wiki</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/issues">Issues</a></span>
+  </footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

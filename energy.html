@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy &middot; CircuitCore Wiki</title>
+<meta name="description" content="Circuit Energy (CE), generators, cables, battery banks, portable power and wireless links.">
+<meta property="og:title" content="Energy &middot; CircuitCore Wiki">
+<meta property="og:description" content="Circuit Energy (CE), generators, cables, battery banks, portable power and wireless links.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+    <img src="assets/icon.png" alt="CircuitCore">
+    <div><b>CircuitCore</b><span>Wiki &middot; v1.0.0</span></div>
+  </a>
+  <nav class="nav"><div class="group"><div class="group-title">Getting Started</div><a href="index.html"><span>Home</span></a><a href="installation.html"><span>Installation</span></a><a href="quick-start.html"><span>Quick Start</span></a><a href="compatibility.html"><span>Compatibility</span></a></div><div class="group"><div class="group-title">Gameplay</div><a href="energy.html" class="active"><span>Energy</span></a><a href="machines.html"><span>Machines &amp; Automation</span></a><a href="components-devices.html"><span>Components &amp; Devices</span></a><a href="gear.html"><span>Gear &amp; Cosmetics</span></a><a href="chemistry.html"><span>Chemistry</span></a><a href="guide-research.html"><span>Guide &amp; Research</span></a><a href="economy-mobs.html"><span>Economy &amp; Mobs</span></a></div><div class="group"><div class="group-title">Reference</div><a href="commands-permissions.html"><span>Commands &amp; Permissions</span></a><a href="configuration.html"><span>Configuration</span></a><a href="faq.html"><span>FAQ</span></a><a href="changelog.html"><span>Changelog</span></a></div></nav>
+  <div class="side-foot">MIT License &middot; <a href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">GitHub</a></div>
+</aside>
+<div class="scrim"></div>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+  <div class="crumb">Wiki <span style="opacity:.5">/</span> <b>Energy</b></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="siteSearch" type="search" placeholder="Search the wiki..." autocomplete="off" aria-label="Search the wiki">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</header>
+<main>
+  <article class="article">
+    <div class="page-head"><span class="eyebrow">CircuitCore Wiki</span><h1>Energy</h1><p class="lead">Circuit Energy (CE), generators, cables, battery banks, portable power and wireless links.</p></div>
+    <nav class="toc"><div class="toc-title">On this page</div><div class="toc-list">
+<ul>
+<li><a href="#energy-ce">Energy (CE)</a></li>
+<li><a href="#portable-energy-and-wireless-links">Portable energy and wireless links</a></li>
+<li><a href="#key-settings">Key settings</a></li>
+</ul>
+</div>
+</nav>
+    <h2 id="energy-ce">Energy (CE)</h2>
+<p>Every machine works with <strong>Circuit Energy (CE)</strong>. A single task ticks the energy network
+every 10 game ticks (twice per second).</p>
+<ul>
+<li><strong>Generators</strong> fill their own buffer: hand crank (right-click, +8 CE), coal generator
+  (8 CE/t, burns coal, charcoal and coal blocks — one coal is 800 CE), solar panels
+  (1 / 3 / 8 CE/t for Mk I / II / III) and wind turbines (2 CE/t, doubled in storms).</li>
+<li><strong>Cables</strong> connect machines from any of their six faces. A network's throughput is the
+  throughput of its weakest cable: copper 128, iron 512, gold 2048, diamond 8192 CE/t.</li>
+<li><strong>Battery banks</strong> receive leftover energy and keep it for later.</li>
+<li><strong>Machine panel:</strong> normal right-click opens the machine panel with the energy bar, input
+  and output slots, job progress and network size. Shift-right-click a coal generator with
+  fuel to insert it. Right-click a hand crank to generate CE.</li>
+</ul>
+<p>The difficulty can be tuned without rebuilding: <code>settings.energy.generator-multiplier</code>
+scales every generator, and <code>settings.energy.consumption-multiplier</code> scales recipe costs
+and device draw. The defaults are deliberately slower than the first beta.</p>
+<p>Networks are cached and rebuilt lazily when a machine is placed/broken or a chunk
+loads/unloads. Use <code>/cc debug energy</code> to inspect them.</p>
+<h2 id="portable-energy-and-wireless-links">Portable energy and wireless links</h2>
+<ul>
+<li><strong>Portable Battery:</strong> right-click a machine or cable to charge from its network; sneak-right-click
+  to release CE back. The charge lives in the item and survives restarts.</li>
+<li><strong>Energy Monitor:</strong> right-click a cable or machine to print stored CE, capacity, members and
+  cable throughput.</li>
+<li><strong>Portable Charger:</strong> right-click a powered machine to fill every Portable Battery in your
+  inventory at once; right-click air to open its device panel.</li>
+<li><strong>Wireless Transmitter / Receiver:</strong> separate cable networks can exchange CE over a configured
+  range with a configured loss. Cable links stay more efficient.</li>
+</ul>
+<p>All rates live under <code>settings.energy</code> (<code>portable-battery-*</code>, <code>portable-charger-rate</code>,
+<code>wireless-*</code>) and apply after <code>/cc reload</code>.</p>
+<h2 id="key-settings">Key settings</h2>
+<p>All rates live under <code>settings.energy</code> in <code>plugins/CircuitCore/config.yml</code> and apply after <code>/cc reload</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generator-multiplier</code></td>
+<td><code>1.0</code></td>
+<td>Scales CE produced by coal generators, solar panels, wind turbines, reactors and the hand crank</td>
+</tr>
+<tr>
+<td><code>consumption-multiplier</code></td>
+<td><code>1.0</code></td>
+<td>Scales every processing recipe's CE cost and device idle draw</td>
+</tr>
+<tr>
+<td><code>portable-battery-capacity</code></td>
+<td><code>10000.0</code></td>
+<td>Maximum CE stored in a Portable Battery</td>
+</tr>
+<tr>
+<td><code>portable-battery-rate</code></td>
+<td><code>500.0</code></td>
+<td>CE moved per click to or from a Portable Battery</td>
+</tr>
+<tr>
+<td><code>portable-charger-rate</code></td>
+<td><code>2000.0</code></td>
+<td>CE moved into each battery by a Portable Charger</td>
+</tr>
+<tr>
+<td><code>wireless-range</code></td>
+<td><code>32.0</code></td>
+<td>Maximum distance between a Wireless Transmitter and Receiver</td>
+</tr>
+<tr>
+<td><code>wireless-loss</code></td>
+<td><code>0.2</code></td>
+<td>Fraction of CE lost on each wireless hop (0.2 = 20%)</td>
+</tr>
+<tr>
+<td><code>wireless-rate</code></td>
+<td><code>256.0</code></td>
+<td>Maximum CE moved per game tick by one wireless link</td>
+</tr>
+</tbody>
+</table>
+    <div class="pager"><a class="prev" href="compatibility.html"><small>Previous</small>&larr; Compatibility</a><a class="next" href="machines.html"><small>Next</small>Machines &amp; Automation &rarr;</a></div>
+  </article>
+  <footer class="site">
+    <span>CircuitCore 1.0.0 &middot; Not affiliated with Mojang or Microsoft.</span>
+    <span><a href="https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0">Release</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore">Source</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/blob/main/docs/CircuitCore-Wiki.pdf">PDF wiki</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/issues">Issues</a></span>
+  </footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

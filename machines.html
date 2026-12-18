@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Machines &amp; Automation &middot; CircuitCore Wiki</title>
+<meta name="description" content="Machine upgrades, auto I/O, finders, generators, cargo, farming, robots, signals and floating labels.">
+<meta property="og:title" content="Machines &amp; Automation &middot; CircuitCore Wiki">
+<meta property="og:description" content="Machine upgrades, auto I/O, finders, generators, cargo, farming, robots, signals and floating labels.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+    <img src="assets/icon.png" alt="CircuitCore">
+    <div><b>CircuitCore</b><span>Wiki &middot; v1.0.0</span></div>
+  </a>
+  <nav class="nav"><div class="group"><div class="group-title">Getting Started</div><a href="index.html"><span>Home</span></a><a href="installation.html"><span>Installation</span></a><a href="quick-start.html"><span>Quick Start</span></a><a href="compatibility.html"><span>Compatibility</span></a></div><div class="group"><div class="group-title">Gameplay</div><a href="energy.html"><span>Energy</span></a><a href="machines.html" class="active"><span>Machines &amp; Automation</span></a><a href="components-devices.html"><span>Components &amp; Devices</span></a><a href="gear.html"><span>Gear &amp; Cosmetics</span></a><a href="chemistry.html"><span>Chemistry</span></a><a href="guide-research.html"><span>Guide &amp; Research</span></a><a href="economy-mobs.html"><span>Economy &amp; Mobs</span></a></div><div class="group"><div class="group-title">Reference</div><a href="commands-permissions.html"><span>Commands &amp; Permissions</span></a><a href="configuration.html"><span>Configuration</span></a><a href="faq.html"><span>FAQ</span></a><a href="changelog.html"><span>Changelog</span></a></div></nav>
+  <div class="side-foot">MIT License &middot; <a href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">GitHub</a></div>
+</aside>
+<div class="scrim"></div>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+  <div class="crumb">Wiki <span style="opacity:.5">/</span> <b>Machines &amp; Automation</b></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="siteSearch" type="search" placeholder="Search the wiki..." autocomplete="off" aria-label="Search the wiki">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</header>
+<main>
+  <article class="article">
+    <div class="page-head"><span class="eyebrow">CircuitCore Wiki</span><h1>Machines &amp; Automation</h1><p class="lead">Machine upgrades, auto I/O, finders, generators, cargo, farming, robots, signals and floating labels.</p></div>
+    <nav class="toc"><div class="toc-title">On this page</div><div class="toc-list">
+<ul>
+<li><a href="#machine-upgrades">Machine upgrades</a></li>
+<li><a href="#auto-inputoutput">Auto input/output</a></li>
+<li><a href="#automatic-finders-and-generators">Automatic finders and generators</a></li>
+<li><a href="#resource-farms">Resource farms</a></li>
+<li><a href="#cargo-network">Cargo network</a></li>
+<li><a href="#automatic-harvesting">Automatic harvesting</a></li>
+<li><a href="#utility-robot">Utility Robot</a></li>
+<li><a href="#signal-network">Signal network</a></li>
+<li><a href="#supporting-machines">Supporting machines</a></li>
+<li><a href="#floating-labels-and-settings">Floating labels and settings</a></li>
+</ul>
+</div>
+</nav>
+    <p>CircuitCore 1.0.0 registers <strong>70 machines</strong> and <strong>94 processing recipes</strong>. The complete catalogue with every recipe and workbench layout is in the <a href="https://github.com/imnewunknown/CircuitCore/blob/main/docs/CircuitCore-Wiki.pdf">PDF wiki</a> and the in-game guide.</p>
+<h2 id="machine-upgrades">Machine upgrades</h2>
+<ul>
+<li>Craft a <strong>Machine Upgrade</strong> in the Circuit Workbench (advanced board, motors, copper
+  plates and a redstone block).</li>
+<li>Right-click a placed machine with the upgrade to add one level, or click the upgrade slot
+  in the machine panel with it. Click the slot empty-handed to take one level back.</li>
+<li>Each level gives <strong>+25% processing speed</strong> and <strong>+50% CE buffer</strong>, up to level 3.
+  Generators and batteries only gain buffer capacity; cables and the workbench/research
+  table cannot be upgraded.</li>
+<li>Levels are saved with the machine and survive restarts.</li>
+</ul>
+<h2 id="auto-inputoutput">Auto input/output</h2>
+<ul>
+<li>Every machine with item slots has an <strong>Auto I/O</strong> button in its panel. Click it to cycle
+  <strong>Off → Push → Pull → Push and pull</strong>.</li>
+<li><strong>Push</strong> sends finished outputs into adjacent chests, barrels or hoppers. <strong>Pull</strong> grabs
+  matching recipe inputs from them. Neighbouring CircuitCore machines are ignored, so items
+  never disappear into a machine block.</li>
+<li>At most one stack moves per direction per energy tick; no input items are pulled into a
+  machine that has no matching recipe.</li>
+</ul>
+<h2 id="automatic-finders-and-generators">Automatic finders and generators</h2>
+<p>Every ore has a <strong>Basic</strong> finder that guarantees its own resource and an <strong>Advanced</strong> finder
+that cycles faster, yields two items per cycle and also rolls every lower resource. All
+finders are input-free and only need CE from a cable network:</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Basic cycle</th>
+<th>Advanced cycle</th>
+<th>Advanced bonus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stone</td>
+<td>2 s</td>
+<td>1.6 s</td>
+<td>2 cobblestone</td>
+</tr>
+<tr>
+<td>Coal</td>
+<td>2.5 s</td>
+<td>2 s</td>
+<td>coal + cobblestone</td>
+</tr>
+<tr>
+<td>Copper</td>
+<td>3 s</td>
+<td>2.5 s</td>
+<td>copper + lower ores</td>
+</tr>
+<tr>
+<td>Iron</td>
+<td>4 s</td>
+<td>3.25 s</td>
+<td>iron + lower ores</td>
+</tr>
+<tr>
+<td>Quartz</td>
+<td>3.5 s</td>
+<td>3 s</td>
+<td>quartz + lower ores</td>
+</tr>
+<tr>
+<td>Redstone</td>
+<td>4.5 s</td>
+<td>3.75 s</td>
+<td>redstone + lower ores</td>
+</tr>
+<tr>
+<td>Lapis</td>
+<td>5.5 s</td>
+<td>4.5 s</td>
+<td>lapis + lower ores</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>6 s</td>
+<td>5 s</td>
+<td>gold + lower ores</td>
+</tr>
+<tr>
+<td>Diamond</td>
+<td>10 s</td>
+<td>8.5 s</td>
+<td>diamond + lower ores</td>
+</tr>
+<tr>
+<td>Emerald</td>
+<td>11 s</td>
+<td>9.5 s</td>
+<td>emerald + lower ores</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Resource Generator Mk I/II/III</strong> produces every resource from a single machine. Higher
+tiers are faster and have better rare-drop odds; Mk III yields two items per cycle:</p>
+<table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>Tier</th>
+<th>Cost</th>
+<th>Cycle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resource Generator Mk I</td>
+<td>2</td>
+<td>100 CE</td>
+<td>5 s</td>
+</tr>
+<tr>
+<td>Resource Generator Mk II</td>
+<td>3</td>
+<td>150 CE</td>
+<td>4 s</td>
+</tr>
+<tr>
+<td>Resource Generator Mk III</td>
+<td>4</td>
+<td>220 CE</td>
+<td>3 s</td>
+</tr>
+</tbody>
+</table>
+<p>Every automatic machine has no input slots: connect it to the energy network and take the
+finished items from the second row of the panel. Nothing breaks real blocks, so terrain is
+never damaged.</p>
+<h2 id="resource-farms">Resource farms</h2>
+<p>The workbench closes the resource loop with renewable crafting recipes, so a factory never
+needs to strip-mine for bulk blocks:</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Recipe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 Stone</td>
+<td>2 cobblestone + 1 coal</td>
+</tr>
+<tr>
+<td>2 Gravel</td>
+<td>2 cobblestone</td>
+</tr>
+<tr>
+<td>2 Sand</td>
+<td>2 gravel</td>
+</tr>
+<tr>
+<td>2 Netherrack</td>
+<td>2 cobblestone + 1 redstone</td>
+</tr>
+<tr>
+<td>2 Nether Quartz</td>
+<td>2 netherrack + 1 redstone</td>
+</tr>
+</tbody>
+</table>
+<p>Redstone is the catalyst for the nether side of the chain. The same recipes are listed on
+the machine pages that run them.</p>
+<h2 id="cargo-network">Cargo network</h2>
+<p>The <strong>Cargo Hub</strong> is the item side of the cable network. Place it next to a cable and it
+joins the same network as the machines around it. Every tick it pulls finished output out
+of every machine on that network and pushes it into any chest, barrel or hopper touching
+the hub, falling back to its own nine slots. Each moved stack costs 4 CE, so a factory
+becomes one pickup point instead of a walk between machines. Without a cable connection the
+hub has no network to drain.</p>
+<p><strong>Smart Storage</strong> sits next to a hub as a filtered warehouse: 45 storage slots, eight filter
+slots (leave them empty to accept everything) and a sort button that merges and orders the
+contents. Cargo only inserts items matching a filter, while players can move anything by
+hand. It has no energy buffer of its own.</p>
+<p>Cables are player heads rather than plain blocks. Each tier wears a real skin of the ore
+block it carries — copper, iron, gold and diamond — and the item name, hologram and display
+colour match it, so a network is readable at a glance. The texture is embedded in the item,
+so it renders even if Mojang name lookup is slow. Cables also carry custom model data
+<code>1001</code>-<code>1004</code>, so a resource pack can give the inventory icon a true cable shape; the
+placed block keeps its ore face.</p>
+<h2 id="automatic-harvesting">Automatic harvesting</h2>
+<ul>
+<li><strong>Auto Harvester:</strong> scans a small cube around itself on a timer, harvests only mature crops
+  (wheat, carrots, potatoes, beetroot, nether wart, sweet berries, cocoa), replants them and
+  stores the drops in its output row.</li>
+<li>It costs CE per harvested block and fires a block-break event for the owner, so protection
+  plugins can veto a crop. Radius, interval, blocks per cycle and cost live under
+  <code>settings.farming</code>.</li>
+</ul>
+<h2 id="utility-robot">Utility Robot</h2>
+<ul>
+<li><strong>Utility Robot Dock</strong> carries one module in its first slot and works a cube around itself.
+  Modules cover <strong>farming</strong> (harvest and replant), <strong>woodcutting</strong> (fell logs), <strong>mining</strong>
+  (extract ores with a diamond pickaxe) and <strong>sorting</strong> (vacuum nearby dropped items).</li>
+<li>Every action costs CE. Machine Upgrade levels add one block of radius and 25% speed each,
+  up to three levels. Owner block-break events are fired for protection plugins.</li>
+<li>Radius, interval, actions per cycle and cost live under <code>settings.robotics</code>.</li>
+</ul>
+<h2 id="signal-network">Signal network</h2>
+<ul>
+<li><strong>Signal Sender</strong> and <strong>Signal Receiver</strong> move item stacks between distant points. A sender
+  holds 9 input slots and pushes one stack per cycle into a matching receiver's 9 output slots.</li>
+<li><strong>Signal Panel:</strong> rename it in an anvil to choose a channel (unrenamed = <code>default</code>), then
+  right-click a sender and a receiver to write that channel into both. Only equal channels and
+  blocks inside the configured range link.</li>
+<li>Each transferred stack costs CE. Range, interval and cost live under <code>settings.signals</code>.</li>
+</ul>
+<h2 id="supporting-machines">Supporting machines</h2>
+<ul>
+<li><strong>Industrial Crusher</strong> (T2): put raw iron, gold or copper in the top row to double it into
+  ingots. CE cost and ticks live under <code>settings.supporting.crusher</code>.</li>
+<li><strong>Electric Furnace</strong> (T2): fast CE smelting for ores, deepslate ores, sand, cobblestone,
+  netherrack, clay, food and logs. Inputs go in the top row, results in the second; tuning is
+  under <code>settings.supporting.electric-furnace</code>.</li>
+<li><strong>Waste Recycler</strong> (T2): turns rotten flesh, bones, string, spider eyes, poisonous potatoes,
+  wheat seeds and gravel into <strong>Scrap</strong>; nine Scrap craft an iron nugget.</li>
+<li><strong>Fluid Tank:</strong> right-click with a filled bucket (water, lava, milk, powder snow) to store
+  1,000 mB, and with an empty bucket to fill it again. It holds only one fluid type at a time;
+  capacity is <code>settings.supporting.fluid-tank.capacity-mb</code>.</li>
+<li><strong>Resource Scanner</strong> (T3): right-click to spend CE from its buffer and list nearby ore blocks
+  in chat. Radius and cost are under <code>settings.supporting.scanner</code>.</li>
+<li><strong>Machine Controller</strong> (T3): right-click to pause or resume every working machine within
+  <code>settings.supporting.controller.radius</code>. Paused machines keep buffers, inventories and
+  progress, stop processing, auto I/O and generator output, and stay paused across restarts.</li>
+<li><strong>Machine Security Card</strong> (T3): right-click a machine to lock it to its owner, or unlock it
+  again. Other players cannot use or break a locked machine; <code>circuitcore.admin</code> bypasses it.</li>
+<li><strong>Industrial Backpack</strong> (T3): a stack-size-one item holding 27 slots in its own persistent
+  data. Right-click to open it, sneak-right-click near a container to open the backpack instead,
+  and its contents travel with the item across restarts.</li>
+</ul>
+<h2 id="floating-labels-and-settings">Floating labels and settings</h2>
+<p>Placed machines and devices show a floating label above the block with
+their name, current CE buffer and a live status such as <strong>Working 45%</strong>, <strong>Charging</strong>,
+<strong>Generating</strong>, <strong>Online</strong> or <strong>No power</strong>. Labels are non-persistent, refresh once per
+second and disappear automatically when the machine is broken or its chunk unloads. The
+text is rendered at half size (<code>settings.holograms.scale</code>, default <code>0.5</code>) so it stays
+readable without covering the machine. They can be turned off in
+<code>settings.holograms.enabled</code>, or by staff from the guide's <strong>Settings</strong> page.</p>
+<p>The <strong>Settings</strong> page (bottom bar of the guide, or <code>/cc guide settings</code>) is open to every
+player. It shows the live server rates, an About card and a personal <strong>Guide sounds</strong>
+switch. Staff also see the hologram switch, storage details and config path; changes are
+applied without editing the file.</p>
+    <div class="pager"><a class="prev" href="energy.html"><small>Previous</small>&larr; Energy</a><a class="next" href="components-devices.html"><small>Next</small>Components &amp; Devices &rarr;</a></div>
+  </article>
+  <footer class="site">
+    <span>CircuitCore 1.0.0 &middot; Not affiliated with Mojang or Microsoft.</span>
+    <span><a href="https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0">Release</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore">Source</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/blob/main/docs/CircuitCore-Wiki.pdf">PDF wiki</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/issues">Issues</a></span>
+  </footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

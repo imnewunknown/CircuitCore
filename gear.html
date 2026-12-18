@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gear &amp; Cosmetics &middot; CircuitCore Wiki</title>
+<meta name="description" content="Copper, titanium and iridium tools and armour, developer-themed gear, and cosmetic tools.">
+<meta property="og:title" content="Gear &amp; Cosmetics &middot; CircuitCore Wiki">
+<meta property="og:description" content="Copper, titanium and iridium tools and armour, developer-themed gear, and cosmetic tools.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+    <img src="assets/icon.png" alt="CircuitCore">
+    <div><b>CircuitCore</b><span>Wiki &middot; v1.0.0</span></div>
+  </a>
+  <nav class="nav"><div class="group"><div class="group-title">Getting Started</div><a href="index.html"><span>Home</span></a><a href="installation.html"><span>Installation</span></a><a href="quick-start.html"><span>Quick Start</span></a><a href="compatibility.html"><span>Compatibility</span></a></div><div class="group"><div class="group-title">Gameplay</div><a href="energy.html"><span>Energy</span></a><a href="machines.html"><span>Machines &amp; Automation</span></a><a href="components-devices.html"><span>Components &amp; Devices</span></a><a href="gear.html" class="active"><span>Gear &amp; Cosmetics</span></a><a href="chemistry.html"><span>Chemistry</span></a><a href="guide-research.html"><span>Guide &amp; Research</span></a><a href="economy-mobs.html"><span>Economy &amp; Mobs</span></a></div><div class="group"><div class="group-title">Reference</div><a href="commands-permissions.html"><span>Commands &amp; Permissions</span></a><a href="configuration.html"><span>Configuration</span></a><a href="faq.html"><span>FAQ</span></a><a href="changelog.html"><span>Changelog</span></a></div></nav>
+  <div class="side-foot">MIT License &middot; <a href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">GitHub</a></div>
+</aside>
+<div class="scrim"></div>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+  <div class="crumb">Wiki <span style="opacity:.5">/</span> <b>Gear &amp; Cosmetics</b></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="siteSearch" type="search" placeholder="Search the wiki..." autocomplete="off" aria-label="Search the wiki">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</header>
+<main>
+  <article class="article">
+    <div class="page-head"><span class="eyebrow">CircuitCore Wiki</span><h1>Gear &amp; Cosmetics</h1><p class="lead">Copper, titanium and iridium tools and armour, developer-themed gear, and cosmetic tools.</p></div>
+    <nav class="toc"><div class="toc-title">On this page</div><div class="toc-list">
+<ul>
+<li><a href="#gear">Gear</a></li>
+<li><a href="#cosmetic-tools">Cosmetic tools</a></li>
+<li><a href="#resource-farms">Resource farms</a></li>
+</ul>
+</div>
+</nav>
+    <h2 id="gear">Gear</h2>
+<p>Three tiers of tools and armour are built in the Circuit Workbench. Each tier uses a
+different metal and supplies both tools (sword, pickaxe, axe, shovel, hoe) and a full
+armour set (helmet, chestplate, leggings, boots):</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Base material</th>
+<th>Crafting metal</th>
+<th>Bonus</th>
+<th>Durability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copper</td>
+<td>iron</td>
+<td>copper plate</td>
+<td>+1.00 attack, +0.50 toughness</td>
+<td>700-800</td>
+</tr>
+<tr>
+<td>Titanium</td>
+<td>diamond</td>
+<td>titanium</td>
+<td>+2.50 attack, +2.00 toughness, +2 HP chestplate</td>
+<td>2,600-2,900</td>
+</tr>
+<tr>
+<td>Iridium</td>
+<td>netherite</td>
+<td>iridium + tungsten handle</td>
+<td>+4.00 attack, +4.00 toughness, +4 HP chestplate</td>
+<td>4,200-4,600</td>
+</tr>
+</tbody>
+</table>
+<p>Swords get the full damage bonus, pickaxes and axes 75%, shovels and hoes 50%. Every piece
+also shows its bonus and durability in the tooltip.</p>
+<p>Eight developer-themed tools add a stronger, faster alternative for each role:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Type</th>
+<th>Attack</th>
+<th>Speed</th>
+<th>Durability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python Sword</td>
+<td>sword</td>
+<td>+6.00</td>
+<td>+0.50</td>
+<td>5,200</td>
+</tr>
+<tr>
+<td>Java Blade</td>
+<td>sword</td>
+<td>+5.50</td>
+<td>+0.70</td>
+<td>4,800</td>
+</tr>
+<tr>
+<td>C# Saber</td>
+<td>sword</td>
+<td>+5.00</td>
+<td>+1.00</td>
+<td>4,600</td>
+</tr>
+<tr>
+<td>C++ Cleaver</td>
+<td>axe</td>
+<td>+5.50</td>
+<td>+0.30</td>
+<td>5,000</td>
+</tr>
+<tr>
+<td>Assembly Axe</td>
+<td>axe</td>
+<td>+3.50</td>
+<td>+0.20</td>
+<td>3,200</td>
+</tr>
+<tr>
+<td>Rust Pickaxe</td>
+<td>pickaxe</td>
+<td>+4.00</td>
+<td>+0.40</td>
+<td>3,600</td>
+</tr>
+<tr>
+<td>JavaScript Shovel</td>
+<td>shovel</td>
+<td>+2.50</td>
+<td>+0.30</td>
+<td>3,000</td>
+</tr>
+<tr>
+<td>Kotlin Hoe</td>
+<td>hoe</td>
+<td>+3.00</td>
+<td>+0.50</td>
+<td>2,800</td>
+</tr>
+</tbody>
+</table>
+<p>The T4 tools use a master circuit board and iridium (with a tungsten handle); the T3 tools
+use an advanced or basic board and titanium or copper.</p>
+<p>Two developer-themed armour sets complete the technology kit:</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Pieces</th>
+<th>Toughness</th>
+<th>Knockback resist</th>
+<th>Max health</th>
+<th>Durability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servo (T3)</td>
+<td>helmet, chestplate, leggings, boots</td>
+<td>+2.50</td>
+<td>+0.05</td>
+<td>+2 (chestplate)</td>
+<td>2,300-3,000</td>
+</tr>
+<tr>
+<td>Cyber (T4)</td>
+<td>helmet, chestplate, leggings, boots</td>
+<td>+4.50</td>
+<td>+0.10</td>
+<td>+4 (chestplate)</td>
+<td>3,800-4,800</td>
+</tr>
+</tbody>
+</table>
+<p>Servo armour uses titanium and an advanced board; Cyber armour uses iridium and a master
+board.</p>
+<h2 id="cosmetic-tools">Cosmetic tools</h2>
+<ul>
+<li><strong>Planned Block:</strong> places a solid barrier that renders any block you right-click it with; the
+  texture block is consumed and breaking the barrier returns the Planned Block item.</li>
+<li><strong>Flying Carpet:</strong> hold it to fly. It burns one wool from your inventory every
+  <code>settings.cosmetics.flying-carpet.fuel-interval-ticks</code> ticks, stays grounded when no wool
+  is left and can be disabled entirely or per world.</li>
+</ul>
+<h2 id="resource-farms">Resource farms</h2>
+<p>The workbench closes the resource loop with renewable crafting recipes, so a factory never
+needs to strip-mine for bulk blocks:</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Recipe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 Stone</td>
+<td>2 cobblestone + 1 coal</td>
+</tr>
+<tr>
+<td>2 Gravel</td>
+<td>2 cobblestone</td>
+</tr>
+<tr>
+<td>2 Sand</td>
+<td>2 gravel</td>
+</tr>
+<tr>
+<td>2 Netherrack</td>
+<td>2 cobblestone + 1 redstone</td>
+</tr>
+<tr>
+<td>2 Nether Quartz</td>
+<td>2 netherrack + 1 redstone</td>
+</tr>
+</tbody>
+</table>
+<p>Redstone is the catalyst for the nether side of the chain. The same recipes are listed on
+the machine pages that run them.</p>
+    <div class="pager"><a class="prev" href="components-devices.html"><small>Previous</small>&larr; Components &amp; Devices</a><a class="next" href="chemistry.html"><small>Next</small>Chemistry &rarr;</a></div>
+  </article>
+  <footer class="site">
+    <span>CircuitCore 1.0.0 &middot; Not affiliated with Mojang or Microsoft.</span>
+    <span><a href="https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0">Release</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore">Source</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/blob/main/docs/CircuitCore-Wiki.pdf">PDF wiki</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/issues">Issues</a></span>
+  </footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

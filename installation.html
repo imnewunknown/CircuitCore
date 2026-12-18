@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installation &middot; CircuitCore Wiki</title>
+<meta name="description" content="Requirements, installing the jar, upgrading and building from source.">
+<meta property="og:title" content="Installation &middot; CircuitCore Wiki">
+<meta property="og:description" content="Requirements, installing the jar, upgrading and building from source.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+    <img src="assets/icon.png" alt="CircuitCore">
+    <div><b>CircuitCore</b><span>Wiki &middot; v1.0.0</span></div>
+  </a>
+  <nav class="nav"><div class="group"><div class="group-title">Getting Started</div><a href="index.html"><span>Home</span></a><a href="installation.html" class="active"><span>Installation</span></a><a href="quick-start.html"><span>Quick Start</span></a><a href="compatibility.html"><span>Compatibility</span></a></div><div class="group"><div class="group-title">Gameplay</div><a href="energy.html"><span>Energy</span></a><a href="machines.html"><span>Machines &amp; Automation</span></a><a href="components-devices.html"><span>Components &amp; Devices</span></a><a href="gear.html"><span>Gear &amp; Cosmetics</span></a><a href="chemistry.html"><span>Chemistry</span></a><a href="guide-research.html"><span>Guide &amp; Research</span></a><a href="economy-mobs.html"><span>Economy &amp; Mobs</span></a></div><div class="group"><div class="group-title">Reference</div><a href="commands-permissions.html"><span>Commands &amp; Permissions</span></a><a href="configuration.html"><span>Configuration</span></a><a href="faq.html"><span>FAQ</span></a><a href="changelog.html"><span>Changelog</span></a></div></nav>
+  <div class="side-foot">MIT License &middot; <a href="https://github.com/imnewunknown/CircuitCore" target="_blank" rel="noopener">GitHub</a></div>
+</aside>
+<div class="scrim"></div>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+  <div class="crumb">Wiki <span style="opacity:.5">/</span> <b>Installation</b></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="siteSearch" type="search" placeholder="Search the wiki..." autocomplete="off" aria-label="Search the wiki">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</header>
+<main>
+  <article class="article">
+    <div class="page-head"><span class="eyebrow">CircuitCore Wiki</span><h1>Installation</h1><p class="lead">Requirements, installing the jar, upgrading and building from source.</p></div>
+    <nav class="toc"><div class="toc-title">On this page</div><div class="toc-list">
+<ul>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#install">Install</a><ul>
+<li><a href="#verify-your-download">Verify your download</a></li>
+</ul>
+</li>
+<li><a href="#upgrade-from-an-older-version">Upgrade from an older version</a></li>
+<li><a href="#file-locations">File locations</a></li>
+<li><a href="#build-from-source">Build from source</a></li>
+<li><a href="#server-permissions">Server permissions</a></li>
+</ul>
+</div>
+</nav>
+    <h2 id="requirements">Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server software</td>
+<td><strong>Paper</strong> or <strong>Purpur</strong></td>
+</tr>
+<tr>
+<td>Minecraft version</td>
+<td><strong>1.21 &ndash; 26.4.1</strong> (one universal jar)</td>
+</tr>
+<tr>
+<td>Java</td>
+<td><strong>Java 21+</strong>; Paper 26.x servers themselves require <strong>Java 25</strong></td>
+</tr>
+<tr>
+<td>Client mods</td>
+<td>None. CircuitCore is completely server-side.</td>
+</tr>
+<tr>
+<td>Folia</td>
+<td>Not supported (<code>folia-supported: false</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="install">Install</h2>
+<ol>
+<li>Stop the server.</li>
+<li>Download <code>CircuitCore-1.0.0.jar</code> from the <a href="https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0">GitHub release</a>.</li>
+<li>Put the jar in the server's <code>plugins/</code> folder.</li>
+<li>Start the server.</li>
+<li>Run <code>/cc info</code> in game or from the console to confirm the plugin loaded.</li>
+</ol>
+<p>The first start creates <code>plugins/CircuitCore/config.yml</code>. Players receive a <strong>CircuitCore Guide</strong> and a <strong>Circuit Workbench</strong> the first time they join.</p>
+<h3 id="verify-your-download">Verify your download</h3>
+<ul>
+<li><strong>File:</strong> <code>CircuitCore-1.0.0.jar</code></li>
+<li><strong>Size:</strong> 378,907 bytes</li>
+<li><strong>SHA-256:</strong> <code>E759B07F8A6F86B10E28A0897585B22031892A04E2F2C79B7B9A6FD2CAD92FA0</code></li>
+</ul>
+<h2 id="upgrade-from-an-older-version">Upgrade from an older version</h2>
+<ul>
+<li>Existing worlds, machine files and items are compatible.</li>
+<li>Machine files move to version 5; older files load with paused off, unlocked machines and empty tanks.</li>
+<li>New config keys are optional. Servers that keep an old <code>config.yml</code> receive the documented defaults.</li>
+<li>Generator output was rebalanced in 1.0.0. Machines keep their stored CE, but buffers drain faster during long jobs &mdash; add a battery bank or a second generator if a line stalls.</li>
+<li>Cables placed before the update are converted to the new player-head cables in place on chunk load or placement.</li>
+</ul>
+<p>Always stop the server before replacing the jar, and keep a backup of <code>plugins/CircuitCore/</code>.</p>
+<h2 id="file-locations">File locations</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plugins/CircuitCore/config.yml</code></td>
+<td>All settings and MiniMessage message templates</td>
+</tr>
+<tr>
+<td><code>plugins/CircuitCore/machines/&lt;world&gt;.json</code></td>
+<td>Placed machines, inventories, energy, progress and fuel</td>
+</tr>
+<tr>
+<td><code>build/libs/CircuitCore-1.0.0.jar</code></td>
+<td>Built plugin jar</td>
+</tr>
+</tbody>
+</table>
+<p>Machine state is saved every 5 minutes (<code>settings.save-interval-minutes</code>) and on shutdown. In-progress jobs keep their recipe and progress and resume after a restart.</p>
+<h2 id="build-from-source">Build from source</h2>
+<p>Requires JDK 21. Gradle can auto-download it through the toolchain resolver.</p>
+<pre><code class="language-bash">./gradlew build
+</code></pre>
+<p>The plugin jar is written to <code>build/libs/CircuitCore-1.0.0.jar</code>. Run the unit tests with <code>./gradlew test</code>.</p>
+<h2 id="server-permissions">Server permissions</h2>
+<p><code>/cc</code> is available to everyone by default (<code>circuitcore.use</code>). Administrative commands (<code>give</code>, <code>reload</code>, <code>debug</code>) and server-wide settings require operator permissions. See <a href="commands-permissions.html">Commands &amp; Permissions</a> for the full table.</p>
+    <div class="pager"><a class="prev" href="index.html"><small>Previous</small>&larr; Home</a><a class="next" href="quick-start.html"><small>Next</small>Quick Start &rarr;</a></div>
+  </article>
+  <footer class="site">
+    <span>CircuitCore 1.0.0 &middot; Not affiliated with Mojang or Microsoft.</span>
+    <span><a href="https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0">Release</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore">Source</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/blob/main/docs/CircuitCore-Wiki.pdf">PDF wiki</a> &middot; <a href="https://github.com/imnewunknown/CircuitCore/issues">Issues</a></span>
+  </footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>
