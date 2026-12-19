@@ -13,10 +13,10 @@ repositories {
 dependencies {
     // Compile against the oldest supported API (1.21). Members renamed in later
     // releases are resolved at runtime, so this one jar runs on 1.21 - 26.4.
-    compileOnly("io.papermc.paper:paper-api:1.21-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.277-stable")
     compileOnly("com.google.code.gson:gson:2.11.0")
 
-    testImplementation("io.papermc.paper:paper-api:1.21-R0.1-SNAPSHOT")
+    testImplementation("io.papermc.paper:paper-api:26.3.build.277-stable")
     testImplementation("com.google.code.gson:gson:2.11.0")
     testImplementation(platform("org.junit:junit-bom:5.11.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
