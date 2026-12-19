@@ -19,7 +19,10 @@ One jar runs on every Paper release from 1.21 through 26.4.1. Attribute and
 material names that changed between those releases (for example the 1.21.3
 attribute rename and the 26.x chain rename) are resolved at runtime.
 
-**PDF wiki:** the complete player and administrator guide for v1.0.0 (Stages 1–11) is in
+**Wiki:** browse the full player and administrator guide online at
+**<https://imnewunknown.github.io/CircuitCore/>** — installation, quick start,
+energy, machines, chemistry, commands, configuration and FAQ.
+A printable copy for v1.0.0 (Stages 1–11) is in
 [`docs/CircuitCore-Wiki.pdf`](docs/CircuitCore-Wiki.pdf).
 
 ## Build
