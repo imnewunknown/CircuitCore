@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CircuitCore Discord Server Kit</title>
+<style>
+  :root { color-scheme: dark; --bg: #11131a; --panel: #1a1d27; --panel2: #222635; --line: #30364a; --text: #e8ebf5; --muted: #9aa3bd; --accent: #6ea8fe; --ok: #3ddc97; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  header { padding: 28px 24px 18px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #191d2b, #11131a); }
+  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: .2px; }
+  header p { margin: 0; color: var(--muted); }
+  main { max-width: 980px; margin: 0 auto; padding: 22px 20px 60px; }
+  h2 { font-size: 18px; margin: 28px 0 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .card-head h3 { margin: 0; font-size: 15px; color: var(--accent); }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; }
+  button.copy { background: var(--accent); color: #07111f; border: 0; border-radius: 8px; padding: 7px 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  button.copy:hover { filter: brightness(1.08); }
+  button.copy.done { background: var(--ok); }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 14px; }
+  th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 8px 8px; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  li { margin: 4px 0; }
+  .muted { color: var(--muted); }
+  code { background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CircuitCore Community — Discord Server Kit</h1>
+  <p>Live at <strong>https://discord.gg/pXudBhDt6n</strong>. Click a copy button, then paste in the Discord app.</p>
+</header>
+<main>
+  <h2>1. Server and channels</h2>
+  <div class="card">
+    <p><strong>Live server:</strong> <a href="https://discord.gg/pXudBhDt6n" style="color:var(--accent)">https://discord.gg/pXudBhDt6n</a> (permanent invite).</p>
+    <table>
+      <thead><tr><th>Category</th><th>Channel</th><th>Type</th><th>Purpose</th><th>Read-only?</th></tr></thead>
+      <tbody>
+        <tr><td>INFORMATION</td><td>#welcome</td><td>Text</td><td>Intro and useful links</td><td>Yes</td></tr>
+        <tr><td>INFORMATION</td><td>#rules</td><td>Text</td><td>Server rules</td><td>Yes</td></tr>
+        <tr><td>INFORMATION</td><td>#announcements</td><td>Text</td><td>Release and project news</td><td>Yes</td></tr>
+        <tr><td>INFORMATION</td><td>#downloads</td><td>Text</td><td>Download links and checksums</td><td>Yes</td></tr>
+        <tr><td>INFORMATION</td><td>#wiki</td><td>Text</td><td>Online wiki and PDF edition links</td><td>Yes</td></tr>
+        <tr><td>INFORMATION</td><td>#roles</td><td>Text</td><td>Role list, colors and how to get roles</td><td>Yes</td></tr>
+        <tr><td>COMMUNITY</td><td>#general</td><td>Text</td><td>General chat</td><td>No</td></tr>
+        <tr><td>COMMUNITY</td><td>#screenshots</td><td>Text</td><td>Builds, factories and setups</td><td>No</td></tr>
+        <tr><td>COMMUNITY</td><td>#suggestions</td><td>Text</td><td>Feature ideas</td><td>No</td></tr>
+        <tr><td>COMMUNITY</td><td>#bug-reports</td><td>Text</td><td>Public bug reports</td><td>No</td></tr>
+        <tr><td>SUPPORT</td><td>#support</td><td>Text</td><td>Help with installing or using CircuitCore</td><td>No</td></tr>
+        <tr><td>SUPPORT</td><td>#faq</td><td>Text</td><td>Common answers</td><td>Yes</td></tr>
+        <tr><td>SUPPORT</td><td>#open-a-ticket</td><td>Text</td><td>Ticket panel and instructions</td><td>No</td></tr>
+        <tr><td>DEVELOPMENT</td><td>#changelog</td><td>Text</td><td>Version changes</td><td>Yes</td></tr>
+        <tr><td>DEVELOPMENT</td><td>#dev-log</td><td>Text</td><td>Progress notes</td><td>No</td></tr>
+        <tr><td>FUN</td><td>#memes</td><td>Text</td><td>CircuitCore, Minecraft and tech memes</td><td>No</td></tr>
+        <tr><td>FUN</td><td>#off-topic</td><td>Text</td><td>Anything goes within the rules</td><td>No</td></tr>
+        <tr><td>FUN</td><td>#pets</td><td>Text</td><td>Pet photos</td><td>No</td></tr>
+        <tr><td>FUN</td><td>#music</td><td>Text</td><td>Tracks and playlists</td><td>No</td></tr>
+        <tr><td>FUN</td><td>#bot-commands</td><td>Text</td><td>Bot commands and leveling</td><td>No</td></tr>
+        <tr><td>VOICE</td><td>General / Music Lounge / Game Night</td><td>Voice</td><td>Voice chat, listening parties, game nights</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Read-only information channels</h2>
+  <div class="card">
+    For <code>#welcome</code>, <code>#rules</code>, <code>#announcements</code>, <code>#downloads</code>, <code>#wiki</code>, <code>#roles</code>, <code>#faq</code> and <code>#changelog</code>:
+    <ol>
+      <li>Click the channel → <strong>Edit Channel</strong> → <strong>Permissions</strong> → select <strong>@everyone</strong>.</li>
+      <li>Turn <strong>Send Messages</strong> off; keep <strong>View Channel</strong> and <strong>Read Message History</strong> on.</li>
+      <li>If shown, turn <strong>Send Messages in Threads</strong> off too.</li>
+    </ol>
+    <span class="muted">Pinned messages are set in every information channel and in #support, #bug-reports and the FUN channels.</span>
+  </div>
+
+  <h2>3. Roles</h2>
+  <div class="card">
+    <strong>Server Settings → Roles → Create Role</strong>
+    <table>
+      <thead><tr><th>Role</th><th>Color</th><th>Hoist</th><th>Mentionable</th><th>Key permissions</th></tr></thead>
+      <tbody>
+        <tr><td>Admin</td><td>Red <code>#e74c3c</code></td><td>Yes</td><td>No</td><td>Administrator (trusted maintainers only)</td></tr>
+        <tr><td>Moderator</td><td>Orange <code>#e67e22</code></td><td>Yes</td><td>No</td><td>Kick Members, Manage Messages, Timeout Members</td></tr>
+        <tr><td>Helper</td><td>Green <code>#2ecc71</code></td><td>Yes</td><td>Yes</td><td>None; answers in #support</td></tr>
+        <tr><td>Contributor</td><td>Blue <code>#3498db</code></td><td>Yes</td><td>No</td><td>None; cosmetic for good bug reports or help</td></tr>
+        <tr><td>Tinkerer</td><td>Purple <code>#9b59b6</code></td><td>No</td><td>No</td><td>None; CircuitCore players and builders</td></tr>
+        <tr><td>Builder</td><td>Yellow <code>#f1c40f</code></td><td>No</td><td>No</td><td>None; shares factories and screenshots</td></tr>
+        <tr><td>Bug Hunter</td><td>Pink <code>#e91e63</code></td><td>No</td><td>No</td><td>None; found and reported a bug</td></tr>
+        <tr><td>Release Ping</td><td>Teal <code>#1abc9c</code></td><td>No</td><td>Yes</td><td>None; notified when a version drops</td></tr>
+      </tbody>
+    </table>
+    <span class="muted">Hierarchy (highest first): Admin → Moderator → Helper → Contributor → Tinkerer → Builder → Bug Hunter → Release Ping → MEE6 (managed) → @everyone.</span>
+  </div>
+
+  <h2>4. Channel content (copy &amp; paste)</h2>
+  <div class="card">
+    <div class="card-head"><h3>#welcome</h3><button class="copy" data-copy="c-welcome">Copy</button></div>
+    <pre id="c-welcome"># Welcome to CircuitCore
+
+CircuitCore is a server-side Paper technology plugin: **70 machines**, energy networks, automation, research, gear and an in-game guide.
+
+**Download:** https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0
+**Source &amp; issues:** https://github.com/imnewunknown/CircuitCore
+
+**Version 1.0.0**
+- One universal jar for Paper **1.21 through 26.4.1**
+- Requires **Java 21+** (Paper 26.x servers require Java 25)
+- Modrinth page is awaiting review approval; use the GitHub release until then
+
+Say hi in #general, share your builds in #screenshots, and check #faq before asking for help in #support.</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#rules</h3><button class="copy" data-copy="c-rules">Copy</button></div>
+    <pre id="c-rules">1. Be respectful. No harassment, hate speech, discrimination or personal attacks.
+2. Keep discussion on topic and in the right channel; take support issues to #support.
+3. Do not spam, post unsolicited ads, or DM members with advertising.
+4. Do not share pirated software, cracked accounts, leaked configs or other illegal content.
+5. Never share passwords, tokens, webhook URLs or other private credentials.
+6. Search #faq and existing messages before opening a new support question.
+7. Follow Discord's Community Guidelines and Terms of Service.
+
+Moderators may warn, mute, timeout or remove members who break these rules.</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#announcements</h3><button class="copy" data-copy="c-ann">Copy</button></div>
+    <pre id="c-ann"># CircuitCore 1.0.0 is out
+
+The first stable release ships as **one universal jar** that runs on Paper 1.21 through 26.4.1.
+
+- 70 machines, energy networks, automation, research and gear
+- In-game guide and full wiki included
+- Fixed compatibility with 1.21.3+ attribute names and 26.x Material names
+
+Download and checksums: #downloads
+Support: #support</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#downloads</h3><button class="copy" data-copy="c-dl">Copy</button></div>
+    <pre id="c-dl"># Downloads
+
+**CircuitCore 1.0.0 — Universal (Paper 1.21 – 26.4.1)**
+- GitHub release: https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0
+- File: `CircuitCore-1.0.0.jar` (378,907 bytes)
+- SHA-256: `E759B07F8A6F86B10E28A0897585B22031892A04E2F2C79B7B9A6FD2CAD92FA0`
+- Requires Java 21+; Paper 26.x servers require Java 25.
+
+**Install**
+1. Stop the server.
+2. Put `CircuitCore-1.0.0.jar` in the server's `plugins/` folder.
+3. Start the server and run `/cc guide` in-game.
+
+Source code, older versions and issue tracker: https://github.com/imnewunknown/CircuitCore</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#wiki</h3><button class="copy" data-copy="c-wiki">Copy</button></div>
+    <pre id="c-wiki"># CircuitCore Wiki
+
+Everything you need to install, configure and play CircuitCore 1.0.0.
+
+**Online wiki:** https://imnewunknown.github.io/CircuitCore/
+**PDF edition:** https://github.com/imnewunknown/CircuitCore/blob/main/docs/CircuitCore-Wiki.pdf
+
+**Popular pages**
+- Installation — https://imnewunknown.github.io/CircuitCore/installation.html
+- Quick Start — https://imnewunknown.github.io/CircuitCore/quick-start.html
+- Compatibility (1.21 – 26.4.1) — https://imnewunknown.github.io/CircuitCore/compatibility.html
+- Energy — https://imnewunknown.github.io/CircuitCore/energy.html
+- Machines &amp; Automation — https://imnewunknown.github.io/CircuitCore/machines.html
+- Components &amp; Devices — https://imnewunknown.github.io/CircuitCore/components-devices.html
+- Chemistry — https://imnewunknown.github.io/CircuitCore/chemistry.html
+- Commands &amp; Permissions — https://imnewunknown.github.io/CircuitCore/commands-permissions.html
+- Configuration — https://imnewunknown.github.io/CircuitCore/configuration.html
+- FAQ — https://imnewunknown.github.io/CircuitCore/faq.html
+
+This channel is read-only and kept up to date by the CircuitCore team.</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#roles</h3><button class="copy" data-copy="c-roles">Copy</button></div>
+    <pre id="c-roles"># Roles &amp; Reaction Roles
+
+Pick the roles you want! Reaction roles are coming with our bots — for now ask a Moderator or assign them from Server Settings → Roles.
+
+**Staff**
+🔴 Admin — server management
+🟠 Moderator — keeps chat friendly
+🟢 Helper — answers questions in #support
+
+**Community**
+🔵 Contributor — helped with bug reports, suggestions or support
+⚙️ Tinkerer — CircuitCore players and builders
+🛠️ Builder — shares factories and screenshots in #screenshots
+🐞 Bug Hunter — found and reported a bug
+📣 Release Ping — notified when a new version drops
+
+More fun roles and colors are on the way!</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#faq</h3><button class="copy" data-copy="c-faq">Copy</button></div>
+    <pre id="c-faq">**What is CircuitCore?**
+A server-side Paper technology plugin with 70 machines, energy networks, automation, research, gear and an in-game guide.
+
+**Which Minecraft versions are supported?**
+One jar supports Paper 1.21 through 26.4.1. It is compiled against the 1.21 API and resolves renamed runtime names automatically. Tested on 1.21.1, 1.21.4, 1.21.11, 26.2, 26.4 and 26.4.1.
+
+**Which server software is supported?**
+Paper and Purpur. Spigot and Vanilla are not supported.
+
+**Which Java version do I need?**
+Java 21 or newer. Paper 26.x servers themselves require Java 25.
+
+**Why can't I find CircuitCore on Modrinth yet?**
+The Modrinth project is pending manual review. Until it is approved, download from the GitHub release in #downloads.
+
+**The plugin is not loading. What should I check?**
+Confirm you are on Paper/Purpur, use Java 21+, and share your server startup log in #support.
+
+**How do I report a bug?**
+Post in #bug-reports using the template pinned there, or open an issue on GitHub: https://github.com/imnewunknown/CircuitCore/issues</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#bug-reports template</h3><button class="copy" data-copy="c-bug">Copy</button></div>
+    <pre id="c-bug">**Server software and build:** (e.g. Paper 1.21.4 build 123)
+**Java version:**
+**CircuitCore version:** 1.0.0
+**Other plugins:**
+**What happened:**
+**What you expected:**
+**Steps to reproduce:**
+1.
+2.
+3.
+**Console errors / log:** (upload to https://mclo.gs)
+**Screenshots or video:**</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#support intro</h3><button class="copy" data-copy="c-sup">Copy</button></div>
+    <pre id="c-sup">Need help? Post:
+1. Server software and version (Paper/Purpur + build)
+2. Java version
+3. What you tried
+4. Full error or latest.log (https://mclo.gs)
+
+Please do not DM staff for support unless asked.</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#open-a-ticket</h3><button class="copy" data-copy="c-ticket">Copy</button></div>
+    <pre id="c-ticket"># Open a Ticket
+
+Need help from the CircuitCore team? Here is how it works:
+
+1. Click the button below to open a private ticket channel.
+2. Describe your issue: server version (Paper/Purpur + build), Java version, CircuitCore version and what happened.
+3. Attach logs or screenshots if you have them.
+4. Close the ticket with the button when you are done.
+
+**Read first:** #faq and #support. Please do not DM staff directly.
+
+The ticket button is being connected with Ticket Tool. Until it is live, post in #support and a Helper will help you.</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#memes</h3><button class="copy" data-copy="c-memes">Copy</button></div>
+    <pre id="c-memes">Welcome to #memes 😄
+Keep it friendly: no slurs, hate, NSFW or spam. CircuitCore, Minecraft and tech memes are the house specialty.</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#off-topic</h3><button class="copy" data-copy="c-offtopic">Copy</button></div>
+    <pre id="c-offtopic">This is #off-topic — talk about anything: games, movies, music, tech or your day.
+Server rules still apply; take CircuitCore support questions to #support.</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#pets</h3><button class="copy" data-copy="c-pets">Copy</button></div>
+    <pre id="c-pets">Show us your pets! 🐾
+Photos of cats, dogs, birds, fish, reptiles and every other friend are welcome. Cat tax applies.</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#music</h3><button class="copy" data-copy="c-music">Copy</button></div>
+    <pre id="c-music">What are you listening to? 🎧
+Share tracks and playlists here, and join the Music Lounge voice channel for listening parties.</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>#bot-commands</h3><button class="copy" data-copy="c-bots">Copy</button></div>
+    <pre id="c-bots">Use this channel for bot commands: MEE6 levels, music and whatever else we add later.
+Keep other channels clean of command spam. 🎮</pre>
+  </div>
+
+  <h2>5. Bots, reaction roles and the ticket system</h2>
+  <div class="card">
+    <p>MEE6 is already in the server. To add more bots (Ticket Tool for tickets, Carl-bot for reaction roles, optional fun/music bots):</p>
+    <ol>
+      <li>Open <strong>Server Settings → Apps → App Directory</strong> (or the App Directory in the server menu).</li>
+      <li>Search for the bot and click <strong>Add to Server</strong> → <strong>CircuitCore Community</strong> → authorize the requested permissions.</li>
+      <li>If hCaptcha appears, complete it in the Discord window (do not bypass it).</li>
+      <li>Bind community roles to reactions in <code>#roles</code> and create the ticket panel button in <code>#open-a-ticket</code>.</li>
+    </ol>
+    <span class="muted">Current status: adding bots triggers hCaptcha, so reaction roles and the ticket button are waiting for the server owner to complete it.</span>
+  </div>
+
+  <h2>6. Release announcements without a bot</h2>
+  <div class="card">
+    <ol>
+      <li>Edit <code>#announcements</code> → <strong>Integrations</strong> → <strong>Webhooks</strong> → <strong>New Webhook</strong>.</li>
+      <li>Name it <code>CircuitCore Releases</code> and click <strong>Copy Webhook URL</strong>.</li>
+      <li>Keep the URL private. It lets a script or CI post release notes without adding a bot.</li>
+    </ol>
+  </div>
+
+  <h2>7. Invite</h2>
+  <div class="card">
+    Permanent invite for <code>#welcome</code> (no expiry, no use limit): <strong>https://discord.gg/pXudBhDt6n</strong>.
+  </div>
+</main>
+<script>
+  document.querySelectorAll('button.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.dataset.copy);
+      var text = el.innerText;
+      function done() {
+        btn.textContent = 'Copied';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+      } else {
+        fallback(text, done);
+      }
+    });
+  });
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>

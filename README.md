@@ -25,6 +25,9 @@ energy, machines, chemistry, commands, configuration and FAQ.
 A printable copy for v1.0.0 (Stages 1–11) is in
 [`docs/CircuitCore-Wiki.pdf`](docs/CircuitCore-Wiki.pdf).
 
+**Community:** join the CircuitCore Community Discord for support, builds, memes,
+release pings and the ticket desk at **<https://discord.gg/pXudBhDt6n>**.
+
 ## Build
 
 Requires JDK 21 (Gradle can auto-download it through the toolchain resolver).

@@ -1,0 +1,293 @@
+# CircuitCore Community — Discord Server Kit
+
+The **CircuitCore Community** server is live at **https://discord.gg/pXudBhDt6n** (permanent invite). This kit documents the layout, roles and posted content so the server can be rebuilt or extended at any time. Everything except the optional bots can be managed from the Discord app or REST API.
+
+## 1. Categories and channels
+
+| Category | Channel | Type | Purpose | Read-only? |
+| --- | --- | --- | --- | --- |
+| INFORMATION | `#welcome` | Text | Intro and useful links | Yes |
+| INFORMATION | `#rules` | Text | Server rules | Yes |
+| INFORMATION | `#announcements` | Text | Release and project news | Yes |
+| INFORMATION | `#downloads` | Text | Download links and checksums | Yes |
+| INFORMATION | `#wiki` | Text | Online wiki and PDF edition links | Yes |
+| INFORMATION | `#roles` | Text | Role list, colors and how to get roles | Yes |
+| COMMUNITY | `#general` | Text | General chat | No |
+| COMMUNITY | `#screenshots` | Text | Builds, factories and setups | No |
+| COMMUNITY | `#suggestions` | Text | Feature ideas | No |
+| COMMUNITY | `#bug-reports` | Text | Public bug reports | No |
+| SUPPORT | `#support` | Text | Help with installing or using CircuitCore | No |
+| SUPPORT | `#faq` | Text | Common answers | Yes |
+| SUPPORT | `#open-a-ticket` | Text | Ticket panel and instructions | No |
+| DEVELOPMENT | `#changelog` | Text | Version changes | Yes |
+| DEVELOPMENT | `#dev-log` | Text | Progress notes | No |
+| FUN | `#memes` | Text | CircuitCore, Minecraft and tech memes | No |
+| FUN | `#off-topic` | Text | Anything goes within the rules | No |
+| FUN | `#pets` | Text | Pet photos | No |
+| FUN | `#music` | Text | Tracks and playlists | No |
+| FUN | `#bot-commands` | Text | Bot commands and leveling | No |
+| VOICE | General / Music Lounge / Game Night | Voice | Voice chat, listening parties, game nights | — |
+
+Channel names are lowercase and use `-` instead of spaces. Each channel has a short topic describing its purpose.
+
+## 2. Read-only information channels
+
+For `#welcome`, `#rules`, `#announcements`, `#downloads`, `#wiki`, `#roles`, `#faq` and `#changelog`, `@everyone` has **Send Messages** and **Send Messages in Threads** denied while keeping **View Channel** and **Read Message History**. The server owner and staff with bypass/Manage Messages can still post. Pinned messages are set in every information channel and in `#support`, `#bug-reports`, `#memes`, `#off-topic`, `#pets`, `#music` and `#bot-commands`.
+
+## 3. Roles
+
+| Role | Color | Hoist | Mentionable | Key permissions |
+| --- | --- | --- | --- | --- |
+| Admin | Red `#e74c3c` | Yes | No | Administrator (trusted maintainers only) |
+| Moderator | Orange `#e67e22` | Yes | No | Kick Members, Manage Messages, Timeout Members |
+| Helper | Green `#2ecc71` | Yes | Yes | None; answers in `#support` |
+| Contributor | Blue `#3498db` | Yes | No | None; cosmetic for good bug reports or help |
+| Tinkerer | Purple `#9b59b6` | No | No | None; CircuitCore players and builders |
+| Builder | Yellow `#f1c40f` | No | No | None; shares factories and screenshots |
+| Bug Hunter | Pink `#e91e63` | No | No | None; found and reported a bug |
+| Release Ping | Teal `#1abc9c` | No | Yes | None; notified when a version drops |
+
+Hierarchy (highest first): Admin → Moderator → Helper → Contributor → Tinkerer → Builder → Bug Hunter → Release Ping → MEE6 (managed) → `@everyone`.
+`@everyone` keeps only normal community permissions (View Channels, Send Messages, Read History, Reactions, etc.).
+
+## 4. Channel content (copy-paste)
+
+### `#welcome`
+
+```markdown
+# Welcome to CircuitCore
+
+CircuitCore is a server-side Paper technology plugin: **70 machines**, energy networks, automation, research, gear and an in-game guide.
+
+**Download:** https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0
+**Source & issues:** https://github.com/imnewunknown/CircuitCore
+
+**Version 1.0.0**
+- One universal jar for Paper **1.21 through 26.4.1**
+- Requires **Java 21+** (Paper 26.x servers require Java 25)
+- Modrinth page is awaiting review approval; use the GitHub release until then
+
+Say hi in #general, share your builds in #screenshots, and check #faq before asking for help in #support.
+```
+
+### `#rules`
+
+```markdown
+1. Be respectful. No harassment, hate speech, discrimination or personal attacks.
+2. Keep discussion on topic and in the right channel; take support issues to #support.
+3. Do not spam, post unsolicited ads, or DM members with advertising.
+4. Do not share pirated software, cracked accounts, leaked configs or other illegal content.
+5. Never share passwords, tokens, webhook URLs or other private credentials.
+6. Search #faq and existing messages before opening a new support question.
+7. Follow Discord's Community Guidelines and Terms of Service.
+
+Moderators may warn, mute, timeout or remove members who break these rules.
+```
+
+### `#announcements` (pinned)
+
+```markdown
+# CircuitCore 1.0.0 is out
+
+The first stable release ships as **one universal jar** that runs on Paper 1.21 through 26.4.1.
+
+- 70 machines, energy networks, automation, research and gear
+- In-game guide and full wiki included
+- Fixed compatibility with 1.21.3+ attribute names and 26.x Material names
+
+Download and checksums: #downloads
+Support: #support
+```
+
+### `#downloads` (pinned)
+
+```markdown
+# Downloads
+
+**CircuitCore 1.0.0 — Universal (Paper 1.21 – 26.4.1)**
+- GitHub release: https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0
+- File: `CircuitCore-1.0.0.jar` (378,907 bytes)
+- SHA-256: `E759B07F8A6F86B10E28A0897585B22031892A04E2F2C79B7B9A6FD2CAD92FA0`
+- Requires Java 21+; Paper 26.x servers require Java 25.
+
+**Install**
+1. Stop the server.
+2. Put `CircuitCore-1.0.0.jar` in the server's `plugins/` folder.
+3. Start the server and run `/cc guide` in-game.
+
+Source code, older versions and issue tracker: https://github.com/imnewunknown/CircuitCore
+```
+
+### `#wiki` (pinned)
+
+```markdown
+# CircuitCore Wiki
+
+Everything you need to install, configure and play CircuitCore 1.0.0.
+
+**Online wiki:** https://imnewunknown.github.io/CircuitCore/
+**PDF edition:** https://github.com/imnewunknown/CircuitCore/blob/main/docs/CircuitCore-Wiki.pdf
+
+**Popular pages**
+- Installation — https://imnewunknown.github.io/CircuitCore/installation.html
+- Quick Start — https://imnewunknown.github.io/CircuitCore/quick-start.html
+- Compatibility (1.21 – 26.4.1) — https://imnewunknown.github.io/CircuitCore/compatibility.html
+- Energy — https://imnewunknown.github.io/CircuitCore/energy.html
+- Machines & Automation — https://imnewunknown.github.io/CircuitCore/machines.html
+- Components & Devices — https://imnewunknown.github.io/CircuitCore/components-devices.html
+- Chemistry — https://imnewunknown.github.io/CircuitCore/chemistry.html
+- Commands & Permissions — https://imnewunknown.github.io/CircuitCore/commands-permissions.html
+- Configuration — https://imnewunknown.github.io/CircuitCore/configuration.html
+- FAQ — https://imnewunknown.github.io/CircuitCore/faq.html
+
+This channel is read-only and kept up to date by the CircuitCore team.
+```
+
+### `#roles` (pinned)
+
+```markdown
+# Roles & Reaction Roles
+
+Pick the roles you want! Reaction roles are coming with our bots — for now ask a Moderator or assign them from Server Settings → Roles.
+
+**Staff**
+🔴 Admin — server management
+🟠 Moderator — keeps chat friendly
+🟢 Helper — answers questions in #support
+
+**Community**
+🔵 Contributor — helped with bug reports, suggestions or support
+⚙️ Tinkerer — CircuitCore players and builders
+🛠️ Builder — shares factories and screenshots in #screenshots
+🐞 Bug Hunter — found and reported a bug
+📣 Release Ping — notified when a new version drops
+
+More fun roles and colors are on the way!
+```
+
+### `#faq` (pinned)
+
+```markdown
+**What is CircuitCore?**
+A server-side Paper technology plugin with 70 machines, energy networks, automation, research, gear and an in-game guide.
+
+**Which Minecraft versions are supported?**
+One jar supports Paper 1.21 through 26.4.1. It is compiled against the 1.21 API and resolves renamed runtime names automatically. Tested on 1.21.1, 1.21.4, 1.21.11, 26.2, 26.4 and 26.4.1.
+
+**Which server software is supported?**
+Paper and Purpur. Spigot and Vanilla are not supported.
+
+**Which Java version do I need?**
+Java 21 or newer. Paper 26.x servers themselves require Java 25.
+
+**Why can't I find CircuitCore on Modrinth yet?**
+The Modrinth project is pending manual review. Until it is approved, download from the GitHub release in #downloads.
+
+**The plugin is not loading. What should I check?**
+Confirm you are on Paper/Purpur, use Java 21+, and share your server startup log in #support.
+
+**How do I report a bug?**
+Post in #bug-reports using the template pinned there, or open an issue on GitHub: https://github.com/imnewunknown/CircuitCore/issues
+```
+
+### `#bug-reports` (pinned template)
+
+```markdown
+**Server software and build:** (e.g. Paper 1.21.4 build 123)
+**Java version:**
+**CircuitCore version:** 1.0.0
+**Other plugins:**
+**What happened:**
+**What you expected:**
+**Steps to reproduce:**
+1.
+2.
+3.
+**Console errors / log:** (upload to https://mclo.gs)
+**Screenshots or video:**
+```
+
+### `#support` (pinned intro)
+
+```markdown
+Need help? Post:
+1. Server software and version (Paper/Purpur + build)
+2. Java version
+3. What you tried
+4. Full error or latest.log (https://mclo.gs)
+
+Please do not DM staff for support unless asked.
+```
+
+### `#open-a-ticket` (pinned)
+
+```markdown
+# Open a Ticket
+
+Need help from the CircuitCore team? Here is how it works:
+
+1. Click the button below to open a private ticket channel.
+2. Describe your issue: server version (Paper/Purpur + build), Java version, CircuitCore version and what happened.
+3. Attach logs or screenshots if you have them.
+4. Close the ticket with the button when you are done.
+
+**Read first:** #faq and #support. Please do not DM staff directly.
+
+The ticket button is being connected with Ticket Tool. Until it is live, post in #support and a Helper will help you.
+```
+
+### FUN channels
+
+```markdown
+# #memes
+Welcome to #memes 😄
+Keep it friendly: no slurs, hate, NSFW or spam. CircuitCore, Minecraft and tech memes are the house specialty.
+```
+
+```markdown
+# #off-topic
+This is #off-topic — talk about anything: games, movies, music, tech or your day.
+Server rules still apply; take CircuitCore support questions to #support.
+```
+
+```markdown
+# #pets
+Show us your pets! 🐾
+Photos of cats, dogs, birds, fish, reptiles and every other friend are welcome. Cat tax applies.
+```
+
+```markdown
+# #music
+What are you listening to? 🎧
+Share tracks and playlists here, and join the Music Lounge voice channel for listening parties.
+```
+
+```markdown
+# #bot-commands
+Use this channel for bot commands: MEE6 levels, music and whatever else we add later.
+Keep other channels clean of command spam. 🎮
+```
+
+## 5. Bots, reaction roles and the ticket system
+
+MEE6 is already in the server (welcome messages, levels, moderation helpers). To add more bots:
+
+1. Open **Server Settings → Apps → App Directory** (or the App Directory in the server menu).
+2. Search for the bot: **Ticket Tool** (private ticket channels and close buttons), **Carl-bot** (reaction roles, auto-roles, logging) and optional fun bots (music, games, meme commands).
+3. Click **Add to Server**, choose **CircuitCore Community**, authorize the requested permissions, and complete Discord's hCaptcha if it appears. Do not bypass the captcha; complete it in the Discord window.
+4. On the bot dashboard, enable **Reaction Roles** and bind the community roles to message reactions in `#roles`, then replace the `#roles` message note with the final instructions.
+5. Enable the **Ticket Tool** panel in `#open-a-ticket` with a button that opens a private ticket channel, staff ping for Helper/Moderator, and a Close button. Then update the last line of the `#open-a-ticket` message.
+
+Current status: adding bots through the App Directory triggers hCaptcha, so the ticket button and reaction roles are waiting for the server owner to complete it.
+
+## 6. Release announcements without a bot
+
+The `#announcements` channel can be updated through a **Webhook**:
+
+1. Edit `#announcements` → **Integrations** → **Webhooks** → **New Webhook**.
+2. Name it `CircuitCore Releases` and copy the Webhook URL.
+3. Keep the URL private (anyone with it can post). A small script or CI step can post each new release.
+
+## 7. Invite
+
+Permanent invite: **https://discord.gg/pXudBhDt6n** (created for `#welcome` with no expiry and no use limit).
