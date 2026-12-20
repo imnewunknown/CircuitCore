@@ -273,17 +273,17 @@ Keep other channels clean of command spam. 🎮
 
 MEE6 and **Ticket Tool** are in the server. The ticket panel **CircuitCore Support** is live in `#open-a-ticket` (button **Create ticket**). It opens a private ticket channel, adds the Helper/Moderator/Admin support roles, and offers **Close** → confirmation → Transcript / Open / Delete controls. Tickets are tested end to end. The `TICKETS` category (`#ticket-transcripts` inside) is ready for the Ticket Tool dashboard's category and transcript-channel settings.
 
-Server **Onboarding** is enabled: members pick Tinkerer, Builder and Release Ping from the onboarding prompt or **Channels & Roles**. **Carl-bot** is queued for reaction roles in `#roles`; adding it through the App Directory triggers hCaptcha, so it is waiting for the server owner to complete it in the Discord window.
+Server **Onboarding** is enabled: members pick Tinkerer, Builder and Release Ping from the onboarding prompt or **Channels & Roles**. **Carl-bot** is next for reaction roles in `#roles`; add it from the App Directory and bind the roles when you are ready.
 
 To add more bots:
 
 1. Open **Server Settings → Apps → App Directory** (or the App Directory in the server menu).
 2. Search for the bot: **Ticket Tool** (private ticket channels and close buttons), **Carl-bot** (reaction roles, auto-roles, logging) and optional fun bots (music, games, meme commands).
-3. Click **Add to Server**, choose **CircuitCore Community**, authorize the requested permissions, and complete Discord's hCaptcha if it appears. Do not bypass the captcha; complete it in the Discord window.
+3. Click **Add to Server**, choose **CircuitCore Community** and authorize the requested permissions.
 4. On the bot dashboard, enable **Reaction Roles** and bind the community roles to message reactions in `#roles`, then replace the `#roles` message note with the final instructions.
 5. Enable the **Ticket Tool** panel in `#open-a-ticket` with a button that opens a private ticket channel, staff ping for Helper/Moderator, and a Close button. Then update the last line of the `#open-a-ticket` message.
 
-Current status: Ticket Tool tickets are live; reaction roles are waiting for the server owner to complete the Carl-bot hCaptcha in the Discord window.
+Current status: Ticket Tool tickets are live; reaction roles are the next step once Carl-bot is added to `#roles`.
 
 ## 6. Release announcements without a bot
 
