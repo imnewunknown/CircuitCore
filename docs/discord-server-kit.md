@@ -165,7 +165,7 @@ Pick the roles you want! Use **Channels & Roles** at the top of the channel list
 🔵 Contributor — helped with bug reports, suggestions or support
 🐞 Bug Hunter — found and reported a bug
 
-Reaction roles are coming soon with Carl-bot — for now use the Onboarding picker.
+Reaction roles are being set up with Carl-bot - for now use the Onboarding picker.
 ```
 
 ### `#faq` (pinned)
@@ -273,17 +273,17 @@ Keep other channels clean of command spam. 🎮
 
 MEE6 and **Ticket Tool** are in the server. The ticket panel **CircuitCore Support** is live in `#open-a-ticket` (button **Create ticket**). It opens a private ticket channel, adds the Helper/Moderator/Admin support roles, and offers **Close** → confirmation → Transcript / Open / Delete controls. Tickets are tested end to end. The `TICKETS` category (`#ticket-transcripts` inside) is ready for the Ticket Tool dashboard's category and transcript-channel settings.
 
-Server **Onboarding** is enabled: members pick Tinkerer, Builder and Release Ping from the onboarding prompt or **Channels & Roles**. **Carl-bot** is next for reaction roles in `#roles`; add it from the App Directory and bind the roles when you are ready.
+Server **Onboarding** is enabled: members pick Tinkerer, Builder and Release Ping from the onboarding prompt or **Channels & Roles**. **Carl-bot** is in the server; bind the community roles to reactions in `#roles` to finish enabling reaction roles.
 
-To add more bots:
+To add optional bots:
 
 1. Open **Server Settings → Apps → App Directory** (or the App Directory in the server menu).
-2. Search for the bot: **Ticket Tool** (private ticket channels and close buttons), **Carl-bot** (reaction roles, auto-roles, logging) and optional fun bots (music, games, meme commands).
+2. Search for the bot you want (for example music, games or meme bots).
 3. Click **Add to Server**, choose **CircuitCore Community** and authorize the requested permissions.
 4. On the bot dashboard, enable **Reaction Roles** and bind the community roles to message reactions in `#roles`, then replace the `#roles` message note with the final instructions.
 5. Enable the **Ticket Tool** panel in `#open-a-ticket` with a button that opens a private ticket channel, staff ping for Helper/Moderator, and a Close button. Then update the last line of the `#open-a-ticket` message.
 
-Current status: Ticket Tool tickets are live; reaction roles are the next step once Carl-bot is added to `#roles`.
+Current status: Ticket Tool tickets are live; Carl-bot is in the server and reaction roles are waiting to be bound in `#roles`.
 
 ## 6. Release announcements without a bot
 
