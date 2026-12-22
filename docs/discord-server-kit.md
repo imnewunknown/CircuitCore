@@ -18,7 +18,7 @@ The **CircuitCore Community** server is live at **https://discord.gg/pXudBhDt6n*
 | COMMUNITY | `#bug-reports` | Text | Public bug reports | No |
 | SUPPORT | `#support` | Text | Help with installing or using CircuitCore | No |
 | SUPPORT | `#faq` | Text | Common answers | Yes |
-| SUPPORT | `#open-a-ticket` | Text | Ticket panel and instructions | No |
+| SUPPORT | `#open-a-ticket` | Text | Ticket panels (support + staff applications) and instructions | No |
 | DEVELOPMENT | `#changelog` | Text | Version changes | Yes |
 | DEVELOPMENT | `#dev-log` | Text | Progress notes | No |
 | FUN | `#memes` | Text | CircuitCore, Minecraft and tech memes | No |
@@ -40,7 +40,7 @@ For `#welcome`, `#rules`, `#announcements`, `#downloads`, `#wiki`, `#roles`, `#f
 | --- | --- | --- | --- | --- |
 | Admin | Red `#e74c3c` | Yes | No | Administrator (trusted maintainers only) |
 | Moderator | Orange `#e67e22` | Yes | No | Kick Members, Manage Messages, Timeout Members |
-| Helper | Green `#2ecc71` | Yes | Yes | None; answers in `#support` |
+| Helper | Green `#2ecc71` | Yes | Yes | None; answers in `#support`. Earned through the Staff Applications ticket |
 | Contributor | Blue `#3498db` | Yes | No | None; cosmetic for good bug reports or help |
 | Tinkerer | Purple `#9b59b6` | No | No | None; CircuitCore players and builders |
 | Builder | Yellow `#f1c40f` | No | No | None; shares factories and screenshots |
@@ -148,24 +148,21 @@ This channel is read-only and kept up to date by the CircuitCore team.
 ```markdown
 # Roles
 
-Pick the roles you want! Use **Channels & Roles** at the top of the channel list (or the onboarding prompt) to pick your community roles.
-
-**Self-selectable roles (Onboarding)**
+**Reaction roles (Carl-bot)** — react to the **Roles** message below:
 ⚙️ Tinkerer — CircuitCore players and builders
 🛠️ Builder — shares factories and screenshots in #screenshots
 📣 Release Ping — notified when a new version drops
+Remove your reaction to drop a role. The Onboarding picker (Channels & Roles) offers the same community roles.
 
 **Staff (assigned manually)**
 Ⓜ️ Manager — manage staff and server
 🔴 Admin — server management
 🟠 Moderator — keeps chat friendly
-🟢 Helper — answers questions in #support
+🟢 Helper — answers questions in #support. Want to join the team? Open the **Apply for Helper** panel in #open-a-ticket.
 
 **Community (earned / assigned)**
 🔵 Contributor — helped with bug reports, suggestions or support
 🐞 Bug Hunter — found and reported a bug
-
-Reaction roles are being set up with Carl-bot - for now use the Onboarding picker.
 ```
 
 ### `#faq` (pinned)
@@ -234,6 +231,9 @@ Need help from the CircuitCore team? Here is how it works:
 3. Attach logs or screenshots if you have them.
 4. When you are done, press **Close** in your ticket. Staff can reopen or delete it from the controls message.
 
+**Apply for the team**
+Want to become a Helper? Click **Apply for Helper** on the **Staff Applications** panel below and fill in the short form. Staff will review your answers, may send you a few questions or tasks, and when the review is finished they will either grant **Helper**, offer a lower role, or close the application.
+
 **Read first:** #faq and #support. Please do not DM staff directly.
 ```
 
@@ -271,19 +271,20 @@ Keep other channels clean of command spam. 🎮
 
 ## 5. Bots, reaction roles and the ticket system
 
-MEE6 and **Ticket Tool** are in the server. The ticket panel **CircuitCore Support** is live in `#open-a-ticket` (button **Create ticket**). It opens a private ticket channel, adds the Helper/Moderator/Admin support roles, and offers **Close** → confirmation → Transcript / Open / Delete controls. Tickets are tested end to end. The `TICKETS` category (`#ticket-transcripts` inside) is ready for the Ticket Tool dashboard's category and transcript-channel settings.
+**Carl-bot**, **MEE6** and **Ticket Tool** are in the server.
 
-Server **Onboarding** is enabled: members pick Tinkerer, Builder and Release Ping from the onboarding prompt or **Channels & Roles**. **Carl-bot** is in the server; bind the community roles to reactions in `#roles` to finish enabling reaction roles.
+- **Reaction roles (Carl-bot):** live in `#roles`. The **Roles** message posted by Carl-bot has ⚙️ Tinkerer, 🛠️ Builder and 📣 Release Ping; reacting grants the role and removing the reaction drops it. Staff roles are never self-selectable.
+- **Ticket Tool — CircuitCore Support:** live in `#open-a-ticket` (button **Create ticket**). Opens a private ticket channel, adds the Moderator/Admin support roles, and offers **Close** → confirmation → Transcript / Open / Delete controls. The `TICKETS` category (`#ticket-transcripts` inside) holds closed-ticket transcripts.
+- **Ticket Tool — Staff Applications:** live in `#open-a-ticket` (button **Apply for Helper**). The panel opens a private application ticket (`helper-app-{count}`) under `SUPPORT`; closed applications move to `TICKETS`. The form asks for Minecraft IGN, why they want to be Helper, experience with servers/plugins/moderation, weekly time + timezone, and anything else. Answers are posted in the ticket automatically. Support team roles Manager, Admin, Moderator and Ticket Tool can see application tickets; Helper is not a support role so Helpers cannot read other applications. Staff review each application manually, send extra questions or tasks in the ticket, then grant Helper, a lower role, or nothing — no role is awarded automatically.
+- **Onboarding** also offers Tinkerer, Builder and Release Ping via **Channels & Roles**.
 
 To add optional bots:
 
 1. Open **Server Settings → Apps → App Directory** (or the App Directory in the server menu).
 2. Search for the bot you want (for example music, games or meme bots).
 3. Click **Add to Server**, choose **CircuitCore Community** and authorize the requested permissions.
-4. On the bot dashboard, enable **Reaction Roles** and bind the community roles to message reactions in `#roles`, then replace the `#roles` message note with the final instructions.
-5. Enable the **Ticket Tool** panel in `#open-a-ticket` with a button that opens a private ticket channel, staff ping for Helper/Moderator, and a Close button. Then update the last line of the `#open-a-ticket` message.
 
-Current status: Ticket Tool tickets are live; Carl-bot is in the server and reaction roles are waiting to be bound in `#roles`.
+Current status: Carl-bot reaction roles (Tinkerer, Builder, Release Ping) are live in `#roles`; Ticket Tool Support and Staff Applications panels are live in `#open-a-ticket`; staff evaluate Helper applications manually. The old `#roles` note about reaction roles "coming soon" still needs to be replaced with the updated `#roles` text above.
 
 ## 6. Release announcements without a bot
 
