@@ -80,19 +80,30 @@
   <div class="card">
     <strong>Server Settings → Roles → Create Role</strong>
     <table>
-      <thead><tr><th>Role</th><th>Color</th><th>Hoist</th><th>Mentionable</th><th>Key permissions</th></tr></thead>
+      <thead><tr><th>Role</th><th>Color</th><th>Hoist</th><th>Mentionable</th><th>Key permissions / purpose</th></tr></thead>
       <tbody>
+        <tr><td>Manager</td><td><code>#454292</code></td><td>No</td><td>No</td><td>Administrator; manages staff and server</td></tr>
         <tr><td>Admin</td><td>Red <code>#e74c3c</code></td><td>Yes</td><td>No</td><td>Administrator (trusted maintainers only)</td></tr>
         <tr><td>Moderator</td><td>Orange <code>#e67e22</code></td><td>Yes</td><td>No</td><td>Kick Members, Manage Messages, Timeout Members</td></tr>
         <tr><td>Helper</td><td>Green <code>#2ecc71</code></td><td>Yes</td><td>Yes</td><td>None; answers in #support. Earned through the Staff Applications ticket</td></tr>
         <tr><td>Contributor</td><td>Blue <code>#3498db</code></td><td>Yes</td><td>No</td><td>None; cosmetic for good bug reports or help</td></tr>
-        <tr><td>Tinkerer</td><td>Purple <code>#9b59b6</code></td><td>No</td><td>No</td><td>None; CircuitCore players and builders</td></tr>
-        <tr><td>Builder</td><td>Yellow <code>#f1c40f</code></td><td>No</td><td>No</td><td>None; shares factories and screenshots</td></tr>
+        <tr><td>Tinkerer</td><td>Purple <code>#9b59b6</code></td><td>No</td><td>No</td><td>None; CircuitCore players and builders (self-selectable)</td></tr>
+        <tr><td>Builder</td><td>Yellow <code>#f1c40f</code></td><td>No</td><td>No</td><td>None; shares factories and screenshots (self-selectable)</td></tr>
         <tr><td>Bug Hunter</td><td>Pink <code>#e91e63</code></td><td>No</td><td>No</td><td>None; found and reported a bug</td></tr>
-        <tr><td>Release Ping</td><td>Teal <code>#1abc9c</code></td><td>No</td><td>Yes</td><td>None; notified when a version drops</td></tr>
+        <tr><td>Release Ping</td><td>Teal <code>#1abc9c</code></td><td>No</td><td>Yes</td><td>None; notified when a version drops (self-selectable)</td></tr>
+        <tr><td>Suggestor</td><td><code>#9c388d</code></td><td>No</td><td>No</td><td>None; reward for the MEE6 <code>Idea Machine</code> achievement</td></tr>
+        <tr><td>Special</td><td><code>#607d8a</code></td><td>No</td><td>No</td><td>None; reward for the MEE6 <code>Special User</code> achievement</td></tr>
+        <tr><td>Signal Cadet</td><td>Blue <code>#3498db</code></td><td>No</td><td>No</td><td>None; Tatsu level role at 500 score</td></tr>
+        <tr><td>Circuit Engineer</td><td>Purple <code>#9b59b6</code></td><td>No</td><td>No</td><td>None; Tatsu level role at 2,500 score</td></tr>
+        <tr><td>Circuit Architect</td><td>Yellow <code>#f1c40f</code></td><td>No</td><td>No</td><td>None; Tatsu level role at 7,500 score</td></tr>
+        <tr><td>Volt</td><td>Teal <code>#1abc9c</code></td><td>No</td><td>No</td><td>None; Tatsu server item, bright teal name color</td></tr>
+        <tr><td>Overclocked</td><td>Red <code>#e74c3c</code></td><td>No</td><td>No</td><td>None; Tatsu server item, crimson red name color</td></tr>
+        <tr><td>Founder</td><td>Pink <code>#e91e63</code></td><td>No</td><td>No</td><td>None; special/team role, assigned manually</td></tr>
+        <tr><td>Developer</td><td>Purple <code>#71368a</code></td><td>No</td><td>No</td><td>None; special/team role, assigned manually</td></tr>
+        <tr><td>VIP</td><td>Orange <code>#e67e22</code></td><td>No</td><td>No</td><td>None; special supporter role, assigned manually</td></tr>
       </tbody>
     </table>
-    <span class="muted">Hierarchy (highest first): Admin → Moderator → Helper → Contributor → Tinkerer → Builder → Bug Hunter → Release Ping → MEE6 (managed) → @everyone.</span>
+    <span class="muted">Human-role order (highest first): Manager → Admin → Moderator → Helper → Contributor → Tinkerer → Builder → Bug Hunter → Release Ping → Suggestor → Special → Signal Cadet → Circuit Engineer → Circuit Architect → Volt → Overclocked → Founder → Developer → VIP → @everyone. Bot-managed roles (Ticket Tool, MEE6, carl-bot, Tatsu) sit where Discord placed them and grant no extra human permissions. Staff roles are never self-selectable.</span>
   </div>
 
   <h2>4. Channel content (copy &amp; paste)</h2>
@@ -193,14 +204,31 @@ This channel is read-only and kept up to date by the CircuitCore team.</pre>
 Remove your reaction to drop a role. The Onboarding picker (Channels &amp; Roles) offers the same community roles.
 
 **Staff (assigned manually)**
-Ⓜ️ Manager — manage staff and server
+Ⓜ️ Manager — manages staff and server
 🔴 Admin — server management
 🟠 Moderator — keeps chat friendly
-🟢 Helper — answers questions in #support. Want to join the team? Open the **Apply for Helper** panel in #open-a-ticket.
+🟢 Helper — answers questions in #support. Want to join the team? Open the **Staff Applications** panel in #open-a-ticket; staff review every application manually.
 
-**Community (earned / assigned)**
+**Community &amp; special roles (earned / assigned manually)**
 🔵 Contributor — helped with bug reports, suggestions or support
-🐞 Bug Hunter — found and reported a bug</pre>
+🐞 Bug Hunter — found and reported a bug
+💡 Suggestor — shared ideas that improved CircuitCore
+✨ Special — outstanding community members
+👑 Founder / 🛠️ Developer / 💎 VIP — project team and special supporters
+
+**Tatsu levels (earn score in #bot-commands)**
+Chatting earns Tatsu score. Level roles advance automatically:
+Signal Cadet — 500 score
+Circuit Engineer — 2,500 score
+Circuit Architect — 7,500 score
+Your previous level role is removed when you advance.
+
+**Tatsu server shop**
+Spend server points with `t@userguilditems` on name-color roles:
+⚡ Volt — bright teal name color
+🔥 Overclocked — crimson red name color
+
+MEE6 achievements unlock automatically for chatting, reactions, voice, threads and helpful community actions. Use bot commands in #bot-commands.</pre>
   </div>
 
   <div class="card">
@@ -297,25 +325,49 @@ Share tracks and playlists here, and join the Music Lounge voice channel for lis
 
   <div class="card">
     <div class="card-head"><h3>#bot-commands</h3><button class="copy" data-copy="c-bots">Copy</button></div>
-    <pre id="c-bots">Use this channel for bot commands: MEE6 levels, music and whatever else we add later.
+    <pre id="c-bots">Use this channel for bot commands and leveling: MEE6 achievements and the Tatsu economy.
+Tatsu: `t!help` for commands, and `t@userguilditems` to spend server points on name-color roles.
 Keep other channels clean of command spam. 🎮</pre>
   </div>
 
-  <h2>5. Bots, reaction roles and the ticket system</h2>
+  <h2>5. Bots, reaction roles, achievements and economy</h2>
   <div class="card">
-    <p><strong>Carl-bot</strong>, <strong>MEE6</strong> and <strong>Ticket Tool</strong> are in the server.</p>
+    <p>The server uses free third-party bots only: <strong>Carl-bot</strong>, <strong>MEE6</strong>, <strong>Tatsu</strong> and <strong>Ticket Tool</strong>. No custom bot is required; the optional custom bot is kept on hold. <strong>MEE6 Economy is not used</strong> because it requires Premium.</p>
     <ul>
       <li><strong>Reaction roles (Carl-bot):</strong> live in <code>#roles</code>. The <strong>Roles</strong> message posted by Carl-bot has ⚙️ Tinkerer, 🛠️ Builder and 📣 Release Ping; reacting grants the role and removing the reaction drops it. Staff roles are never self-selectable.</li>
       <li><strong>Ticket Tool — CircuitCore Support:</strong> live in <code>#open-a-ticket</code> (button <strong>Create ticket</strong>). Opens a private ticket channel, adds the Moderator/Admin support roles, and offers <strong>Close</strong> → confirmation → Transcript / Open / Delete controls. The <code>TICKETS</code> category (<code>#ticket-transcripts</code> inside) holds closed-ticket transcripts.</li>
       <li><strong>Ticket Tool — Staff Applications:</strong> live in <code>#open-a-ticket</code> (button <strong>Apply for Helper</strong>). The panel opens a private application ticket (<code>helper-app-{count}</code>) under <code>SUPPORT</code>; closed applications move to <code>TICKETS</code>. The form asks for Minecraft IGN, why they want to be Helper, experience with servers/plugins/moderation, weekly time + timezone, and anything else. Answers are posted in the ticket automatically. Support team roles Manager, Admin, Moderator and Ticket Tool can see application tickets; Helper is not a support role so Helpers cannot read other applications. Staff review each application manually, send extra questions or tasks in the ticket, then grant Helper, a lower role, or nothing — no role is awarded automatically.</li>
       <li><strong>Onboarding</strong> also offers Tinkerer, Builder and Release Ping via <strong>Channels &amp; Roles</strong>.</li>
+      <li><strong>MEE6 Achievements:</strong> 12 achievements configured for free (no Premium):
+        <ul>
+          <li><code>First Signal</code></li>
+          <li><code>Chatterbox</code> — Bronze/Silver/Gold/Platinum at 20 / 100 / 500 / 1,000 messages</li>
+          <li><code>Signal Booster</code> — 10 / 50 / 250 / 1,000 reactions</li>
+          <li><code>Voice Circuit</code> — 10 / 60 / 300 / 600 minutes in voice</li>
+          <li><code>Thread Weaver</code> — 5 / 25 / 100 / 200 threads</li>
+          <li><code>Thread Regular</code> — 10 / 50 / 250 / 500 thread messages</li>
+          <li><code>Power Surge</code></li>
+          <li>Role-trigger achievements: <code>Community Helper</code>, <code>Bug Hunter</code>, <code>Idea Machine</code> (grants the Suggestor role), <code>Contributor</code>, and <code>Special User</code> (grants the Special role)</li>
+        </ul>
+        Unlock announcements are posted in <code>#bot-commands</code>; <code>Chatterbox (Bronze)</code> was verified unlocking live.
+      </li>
+      <li><strong>Tatsu Economy:</strong> configured through in-Discord commands (no dashboard required):
+        <ul>
+          <li>Leveled roles enabled, with removal of the previous leveled role on rank-up: <code>Signal Cadet</code> at 500 score, <code>Circuit Engineer</code> at 2,500 score, <code>Circuit Architect</code> at 7,500 score.</li>
+          <li>Persistence defaults left unchanged: Server Points per message <code>3–5</code>, Server Score per message <code>10–20</code>.</li>
+          <li>Guild items created: <code>Volt</code> (role Volt, ⚡, “Bright teal name color - show your spark.”) and <code>Overclocked</code> (role Overclocked, 🔥, “Crimson red name color - run hotter than the rest.”). They are bought with server points using <code>t@userguilditems</code> in <code>#bot-commands</code>.</li>
+          <li>The Tatsu server shop is still empty because adding items to the shop requires dashboard access; use <code>t@userguilditems</code> directly until the items are added to the shop.</li>
+          <li>Tatsu prefix is <code>t!</code> (for example <code>t!help</code>); mention commands such as <code>t@userguilditems</code>, <code>t@guilditems</code> and <code>t@leveledroles</code> are also available.</li>
+        </ul>
+      </li>
+      <li><strong>Special / manual roles:</strong> <code>Founder</code>, <code>Developer</code> and <code>VIP</code> were created and saved in Server Settings → Roles; <code>Special</code> is managed by MEE6 achievements. The special-role achievement trigger is configured, but granting <code>Special</code> to a member for a live unlock test has not yet been done.</li>
     </ul>
     <p>To add optional bots (music, games, meme commands):</p>
     <ol>
       <li>Open <strong>Server Settings → Apps → App Directory</strong> (or the App Directory in the server menu).</li>
       <li>Search for the bot and click <strong>Add to Server</strong> → <strong>CircuitCore Community</strong> → authorize the requested permissions.</li>
     </ol>
-    <span class="muted">Current status: Carl-bot reaction roles (Tinkerer, Builder, Release Ping) are live in <code>#roles</code>; Ticket Tool Support and Staff Applications panels are live in <code>#open-a-ticket</code>; staff evaluate Helper applications manually. The old <code>#roles</code> note about reaction roles "coming soon" still needs to be replaced with the updated <code>#roles</code> text above.</span>
+    <span class="muted">Current status: Carl-bot reaction roles (Tinkerer, Builder, Release Ping) are live in <code>#roles</code>; the pinned <code>#roles</code> and <code>#bot-commands</code> messages are updated and live; Ticket Tool Support and Staff Applications panels are live in <code>#open-a-ticket</code>; MEE6 Achievements and 12 achievements are configured; Tatsu Economy, leveled roles and guild items are configured; staff evaluate Helper applications manually.</span>
   </div>
 
   <h2>6. Release announcements without a bot</h2>
@@ -330,6 +382,15 @@ Keep other channels clean of command spam. 🎮</pre>
   <h2>7. Invite</h2>
   <div class="card">
     Permanent invite for <code>#welcome</code> (no expiry, no use limit): <strong>https://discord.gg/pXudBhDt6n</strong>.
+  </div>
+
+  <h2>8. Project publishing status</h2>
+  <div class="card">
+    <ul>
+      <li><strong>GitHub release (live):</strong> <a href="https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0" style="color:var(--accent)">https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0</a> — <code>CircuitCore-1.0.0.jar</code>, primary download.</li>
+      <li><strong>Modrinth:</strong> project submitted and awaiting manual review; the public project page is not live yet.</li>
+      <li><strong>CurseForge:</strong> intentionally skipped by the owner; no CurseForge project was created or uploaded.</li>
+    </ul>
   </div>
 </main>
 <script>

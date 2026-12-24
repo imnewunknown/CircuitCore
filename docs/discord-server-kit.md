@@ -36,18 +36,30 @@ For `#welcome`, `#rules`, `#announcements`, `#downloads`, `#wiki`, `#roles`, `#f
 
 ## 3. Roles
 
-| Role | Color | Hoist | Mentionable | Key permissions |
+| Role | Color | Hoist | Mentionable | Key permissions / purpose |
 | --- | --- | --- | --- | --- |
+| Manager | `#454292` | No | No | Administrator; manages staff and server |
 | Admin | Red `#e74c3c` | Yes | No | Administrator (trusted maintainers only) |
 | Moderator | Orange `#e67e22` | Yes | No | Kick Members, Manage Messages, Timeout Members |
 | Helper | Green `#2ecc71` | Yes | Yes | None; answers in `#support`. Earned through the Staff Applications ticket |
 | Contributor | Blue `#3498db` | Yes | No | None; cosmetic for good bug reports or help |
-| Tinkerer | Purple `#9b59b6` | No | No | None; CircuitCore players and builders |
-| Builder | Yellow `#f1c40f` | No | No | None; shares factories and screenshots |
+| Tinkerer | Purple `#9b59b6` | No | No | None; CircuitCore players and builders (self-selectable) |
+| Builder | Yellow `#f1c40f` | No | No | None; shares factories and screenshots (self-selectable) |
 | Bug Hunter | Pink `#e91e63` | No | No | None; found and reported a bug |
-| Release Ping | Teal `#1abc9c` | No | Yes | None; notified when a version drops |
+| Release Ping | Teal `#1abc9c` | No | Yes | None; notified when a version drops (self-selectable) |
+| Suggestor | `#9c388d` | No | No | None; reward for the MEE6 `Idea Machine` achievement |
+| Special | `#607d8a` | No | No | None; reward for the MEE6 `Special User` achievement |
+| Signal Cadet | Blue `#3498db` | No | No | None; Tatsu level role at 500 score |
+| Circuit Engineer | Purple `#9b59b6` | No | No | None; Tatsu level role at 2,500 score |
+| Circuit Architect | Yellow `#f1c40f` | No | No | None; Tatsu level role at 7,500 score |
+| Volt | Teal `#1abc9c` | No | No | None; Tatsu server item, bright teal name color |
+| Overclocked | Red `#e74c3c` | No | No | None; Tatsu server item, crimson red name color |
+| Founder | Pink `#e91e63` | No | No | None; special/team role, assigned manually |
+| Developer | Purple `#71368a` | No | No | None; special/team role, assigned manually |
+| VIP | Orange `#e67e22` | No | No | None; special supporter role, assigned manually |
 
-Hierarchy (highest first): Admin → Moderator → Helper → Contributor → Tinkerer → Builder → Bug Hunter → Release Ping → MEE6 (managed) → `@everyone`.
+Human-role order (highest first): Manager → Admin → Moderator → Helper → Contributor → Tinkerer → Builder → Bug Hunter → Release Ping → Suggestor → Special → Signal Cadet → Circuit Engineer → Circuit Architect → Volt → Overclocked → Founder → Developer → VIP → `@everyone`.
+Bot-managed roles (`Ticket Tool`, `MEE6`, `carl-bot`, `Tatsu`) sit where Discord placed them in the role list and grant no extra human permissions. Staff roles (Manager, Admin, Moderator, Helper) are never self-selectable.
 `@everyone` keeps only normal community permissions (View Channels, Send Messages, Read History, Reactions, etc.).
 
 ## 4. Channel content (copy-paste)
@@ -155,14 +167,31 @@ This channel is read-only and kept up to date by the CircuitCore team.
 Remove your reaction to drop a role. The Onboarding picker (Channels & Roles) offers the same community roles.
 
 **Staff (assigned manually)**
-Ⓜ️ Manager — manage staff and server
+Ⓜ️ Manager — manages staff and server
 🔴 Admin — server management
 🟠 Moderator — keeps chat friendly
-🟢 Helper — answers questions in #support. Want to join the team? Open the **Apply for Helper** panel in #open-a-ticket.
+🟢 Helper — answers questions in #support. Want to join the team? Open the **Staff Applications** panel in #open-a-ticket; staff review every application manually.
 
-**Community (earned / assigned)**
+**Community & special roles (earned / assigned manually)**
 🔵 Contributor — helped with bug reports, suggestions or support
 🐞 Bug Hunter — found and reported a bug
+💡 Suggestor — shared ideas that improved CircuitCore
+✨ Special — outstanding community members
+👑 Founder / 🛠️ Developer / 💎 VIP — project team and special supporters
+
+**Tatsu levels (earn score in #bot-commands)**
+Chatting earns Tatsu score. Level roles advance automatically:
+Signal Cadet — 500 score
+Circuit Engineer — 2,500 score
+Circuit Architect — 7,500 score
+Your previous level role is removed when you advance.
+
+**Tatsu server shop**
+Spend server points with `t@userguilditems` on name-color roles:
+⚡ Volt — bright teal name color
+🔥 Overclocked — crimson red name color
+
+MEE6 achievements unlock automatically for chatting, reactions, voice, threads and helpful community actions. Use bot commands in #bot-commands.
 ```
 
 ### `#faq` (pinned)
@@ -265,18 +294,36 @@ Share tracks and playlists here, and join the Music Lounge voice channel for lis
 
 ```markdown
 # #bot-commands
-Use this channel for bot commands: MEE6 levels, music and whatever else we add later.
+Use this channel for bot commands and leveling: MEE6 achievements and the Tatsu economy.
+Tatsu: `t!help` for commands, and `t@userguilditems` to spend server points on name-color roles.
 Keep other channels clean of command spam. 🎮
 ```
 
-## 5. Bots, reaction roles and the ticket system
+## 5. Bots, reaction roles, achievements and economy
 
-**Carl-bot**, **MEE6** and **Ticket Tool** are in the server.
+The server uses free third-party bots only: **Carl-bot**, **MEE6**, **Tatsu** and **Ticket Tool**. No custom bot is required; the optional custom bot is kept on hold. **MEE6 Economy is not used** because it requires Premium.
 
 - **Reaction roles (Carl-bot):** live in `#roles`. The **Roles** message posted by Carl-bot has ⚙️ Tinkerer, 🛠️ Builder and 📣 Release Ping; reacting grants the role and removing the reaction drops it. Staff roles are never self-selectable.
 - **Ticket Tool — CircuitCore Support:** live in `#open-a-ticket` (button **Create ticket**). Opens a private ticket channel, adds the Moderator/Admin support roles, and offers **Close** → confirmation → Transcript / Open / Delete controls. The `TICKETS` category (`#ticket-transcripts` inside) holds closed-ticket transcripts.
 - **Ticket Tool — Staff Applications:** live in `#open-a-ticket` (button **Apply for Helper**). The panel opens a private application ticket (`helper-app-{count}`) under `SUPPORT`; closed applications move to `TICKETS`. The form asks for Minecraft IGN, why they want to be Helper, experience with servers/plugins/moderation, weekly time + timezone, and anything else. Answers are posted in the ticket automatically. Support team roles Manager, Admin, Moderator and Ticket Tool can see application tickets; Helper is not a support role so Helpers cannot read other applications. Staff review each application manually, send extra questions or tasks in the ticket, then grant Helper, a lower role, or nothing — no role is awarded automatically.
 - **Onboarding** also offers Tinkerer, Builder and Release Ping via **Channels & Roles**.
+- **MEE6 Achievements:** 12 achievements configured for free (no Premium):
+  - `First Signal`
+  - `Chatterbox` — Bronze/Silver/Gold/Platinum at 20 / 100 / 500 / 1,000 messages
+  - `Signal Booster` — 10 / 50 / 250 / 1,000 reactions
+  - `Voice Circuit` — 10 / 60 / 300 / 600 minutes in voice
+  - `Thread Weaver` — 5 / 25 / 100 / 200 threads
+  - `Thread Regular` — 10 / 50 / 250 / 500 thread messages
+  - `Power Surge`
+  - Role-trigger achievements: `Community Helper`, `Bug Hunter`, `Idea Machine` (grants the Suggestor role), `Contributor`, and `Special User` (grants the Special role)
+  - Unlock announcements are posted in `#bot-commands`; `Chatterbox (Bronze)` was verified unlocking live.
+- **Tatsu Economy:** configured through in-Discord commands (no dashboard required):
+  - Leveled roles enabled, with removal of the previous leveled role on rank-up: `Signal Cadet` at 500 score, `Circuit Engineer` at 2,500 score, `Circuit Architect` at 7,500 score.
+  - Persistence defaults left unchanged: Server Points per message `3–5`, Server Score per message `10–20`.
+  - Guild items created: `Volt` (role Volt, ⚡, “Bright teal name color - show your spark.”) and `Overclocked` (role Overclocked, 🔥, “Crimson red name color - run hotter than the rest.”). They are bought with server points using `t@userguilditems` in `#bot-commands`.
+  - The Tatsu server shop is still empty because adding items to the shop requires dashboard access; use `t@userguilditems` directly until the items are added to the shop.
+  - Tatsu prefix is `t!` (for example `t!help`); mention commands such as `t@userguilditems`, `t@guilditems` and `t@leveledroles` are also available.
+- **Special / manual roles:** `Founder`, `Developer` and `VIP` were created and saved in Server Settings → Roles; `Special` is managed by MEE6 achievements. The special-role achievement trigger is configured, but granting `Special` to a member for a live unlock test has not yet been done.
 
 To add optional bots:
 
@@ -284,7 +331,7 @@ To add optional bots:
 2. Search for the bot you want (for example music, games or meme bots).
 3. Click **Add to Server**, choose **CircuitCore Community** and authorize the requested permissions.
 
-Current status: Carl-bot reaction roles (Tinkerer, Builder, Release Ping) are live in `#roles`; Ticket Tool Support and Staff Applications panels are live in `#open-a-ticket`; staff evaluate Helper applications manually. The old `#roles` note about reaction roles "coming soon" still needs to be replaced with the updated `#roles` text above.
+Current status: Carl-bot reaction roles (Tinkerer, Builder, Release Ping) are live in `#roles`; the pinned `#roles` and `#bot-commands` messages are updated and live; Ticket Tool Support and Staff Applications panels are live in `#open-a-ticket`; MEE6 Achievements and 12 achievements are configured; Tatsu Economy, leveled roles and guild items are configured; staff evaluate Helper applications manually.
 
 ## 6. Release announcements without a bot
 
@@ -297,3 +344,9 @@ The `#announcements` channel can be updated through a **Webhook**:
 ## 7. Invite
 
 Permanent invite: **https://discord.gg/pXudBhDt6n** (created for `#welcome` with no expiry and no use limit).
+
+## 8. Project publishing status
+
+- **GitHub release (live):** https://github.com/imnewunknown/CircuitCore/releases/tag/v1.0.0 — `CircuitCore-1.0.0.jar`, use this as the primary download.
+- **Modrinth:** project submitted and awaiting manual review; the public project page is not live yet.
+- **CurseForge:** intentionally skipped by the owner; no CurseForge project was created or uploaded.
