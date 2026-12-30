@@ -10,7 +10,7 @@ server, AI robot) and power everything with a real energy network.
 
 - **Minecraft:** Paper 1.21 – 26.4.1 (tested on 1.21.1, 1.21.11 and 26.4)
 - **Java:** 21+ (Paper 26.x requires Java 25)
-- **License:** MIT
+- **License:** GPL-3.0
 - **Status:** v1.0.0
 
 > Not affiliated with Mojang.
@@ -543,4 +543,7 @@ Full design docs live in [`design/`](design/00_OVERVIEW.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+GPL-3.0 — see [LICENSE](LICENSE).
+
+When you copy, modify or redistribute CircuitCore, keep the copyright notice and
+credit the original source: [CircuitCore](https://github.com/imnewunknown/CircuitCore).

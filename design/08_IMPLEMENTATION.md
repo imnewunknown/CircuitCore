@@ -324,7 +324,7 @@ jobs:
 ## پرامپت برای چت بعدی
 ```
 Continue developing "CircuitCore", a Paper 1.21.4 Minecraft plugin
-(Java 21, Gradle Kotlin DSL, MIT). Design docs are in:
+(Java 21, Gradle Kotlin DSL, GPL-3.0). Design docs are in:
 E:\about_apps\plugin\design
 Read 00_OVERVIEW.md and 08_IMPLEMENTATION.md first, then only the
 files needed for the current task. M1 (scaffold) and M2 (items +
